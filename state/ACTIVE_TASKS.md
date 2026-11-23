@@ -1,17 +1,17 @@
 # Active Tasks
 
-Event root: `fc78c39036953af8e181fd4070b25dd0a3057351a959744fb669c39cc3ee7c66`
+Event root: `2f9cf5565fc5b01712f2b49718643bd516bc74155ba86e0c87c84f893bb2bd36`
 
 ## claude-gates-node22-docs
 
 - Owner: claude
-- Status: in_progress
+- Status: reviewed
 - Objective: First Collaboration Protocol exercise: fix stale Node 22 statements in the ORISON memory docs on an own branch, have a different AI review it, then merge into orison/integration.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-gates-node22
 - Commit: 96ba9c1228355294640517566f3d54562cf751ce
-- Next: Codex and/or Gemini: review commit 96ba9c1 (git diff aaff993 96ba9c1) and publish a reviewed event citing it.; Claude: after a review is published, re-run typecheck and full tests on Node 22, merge into orison/integration, and publish a merged event.
+- Next: Claude re-runs typecheck and full tests on Node 22, merges feature/orison-claude-gates-node22 into orison/integration, and publishes a merged event.
 
 ## codex-sync-test
 
