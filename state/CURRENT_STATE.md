@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `d3290e1a8b715f6cb2fb6dde25dd99b19bde65561751badcfa869fe955eb0b65` · Events: 38 · Watermark: 2026-11-23T17:26:01.000Z
+Event root: `440f56ba9ee725267027e47f40edfd8c71b93eb99b9c9ac8b6b0300853a20270` · Events: 39 · Watermark: 2026-11-23T17:33:12.209Z
 
 ## Mission
 
@@ -25,6 +25,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
+- **orison-codex-wp1-stack-review** — in_progress — owner: codex
+  - Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.
+  - Evidence: [evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545](../events/2026/11/23/evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545.json)
 - **orison-collaboration-approval** — approved — owner: evan
   - Record Evan's own approval of Collaboration Protocol v1 and the main-branch hold, so the rules rest on a human-published record.
   - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)

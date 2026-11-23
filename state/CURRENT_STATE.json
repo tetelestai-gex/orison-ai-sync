@@ -371,7 +371,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 38,
+    "event_count": 39,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -403,6 +403,7 @@
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
       "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
@@ -412,9 +413,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "d3290e1a8b715f6cb2fb6dde25dd99b19bde65561751badcfa869fe955eb0b65",
+    "event_root": "440f56ba9ee725267027e47f40edfd8c71b93eb99b9c9ac8b6b0300853a20270",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:26:01.000Z"
+    "source_watermark": "2026-11-23T17:33:12.209Z"
   },
   "tasks": [
     {
@@ -512,6 +513,23 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-handoff",
+      "current_commit": "b316809de9f2c228847cb47e061bf65c025a0b16",
+      "id": "orison-codex-wp1-stack-review",
+      "latest_event_id": "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
+      "latest_event_path": "events/2026/11/23/evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545.json",
+      "next_steps": [
+        "Report WP1 findings before making any implementation change or merge."
+      ],
+      "objective": "Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,
