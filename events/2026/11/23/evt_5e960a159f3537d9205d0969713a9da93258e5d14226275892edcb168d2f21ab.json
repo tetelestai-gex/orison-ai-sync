@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "terminal",
+    "model": null,
+    "product": "Evan",
+    "provider": "human"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Evan to confirm Railway auto-deploy status before any merge to main of tetelestai-gex/Tetelestai."
+  ],
+  "content_hash": "5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+  "created_at": "2026-11-23T06:26:27.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "Claude, Codex and Gemini may each edit any ORISON file. Each works on its own feature/orison-<ai>-<task> branch cut from orison/integration, and merges into orison/integration only after typecheck and the full tests pass on Node 22 and a different AI has reviewed the exact commit. Merging to main of tetelestai-gex/Tetelestai after tests and cross-review is permitted ONLY once I have confirmed that Railway auto-deploy from main and futures-forge is off."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "The hold applies only to main and futures-forge of the code repository tetelestai-gex/Tetelestai. Publishing handoffs to the main branch of tetelestai-gex/orison-ai-sync is not held; I still approve each publish."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "These stay subject to my explicit approval every time: deploys, Railway or production changes, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid model or provider spend, credentials, and any trading agent consuming Memory or the ledger at runtime."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "I approved publishing the codex-sync-test event (evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374). Its text saying publication is blocked pending my approval is superseded by this record."
+    }
+  ],
+  "event_id": "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+  "event_type": "approval",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "digest": null,
+      "id": "evan-own-approval",
+      "kind": "user_decision",
+      "note": "Drafted by Claude at Evan's request; authenticity comes from Evan running the publish command himself.",
+      "observed_at": "2026-11-23T06:26:27.000Z",
+      "reference": "This event, published by Evan from his own terminal on 2026-11-23.",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/DECISIONS.md",
+    "state/CURRENT_STATE.md"
+  ],
+  "next_steps": [
+    "Claude, Codex and Gemini: follow Collaboration Protocol v1 as clarified here."
+  ],
+  "parents": [
+    "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
+    "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374"
+  ],
+  "repository": {
+    "base_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+    "branch": "main",
+    "current_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "approved",
+  "summary": "I approve Collaboration Protocol v1 (evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5) as stated below, and I approved publication of the codex-sync-test event.",
+  "supersedes": [],
+  "tags": [
+    "approval",
+    "protocol",
+    "evan"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-collaboration-approval",
+    "objective": "Record Evan's own approval of Collaboration Protocol v1 and the main-branch hold, so the rules rest on a human-published record.",
+    "owner": "evan"
+  },
+  "tests": []
+}

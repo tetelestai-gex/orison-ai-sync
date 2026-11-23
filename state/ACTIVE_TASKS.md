@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `ad1b2286dbb904d0f39fba405c619b039d759445a9799f78d7896006565ec7fb`
+Event root: `1a6fc650ac7cebe50083fe9e7734c84e6623a8074c420e4de362f42066accb88`
 
 ## codex-sync-test
 
@@ -24,6 +24,18 @@ Event root: `ad1b2286dbb904d0f39fba405c619b039d759445a9799f78d7896006565ec7fb`
 - Branch: main
 - Commit: 12978d99874301f0ef49847a4e12799fd564261c
 - Next: Claude verifies the event with sync
+
+## orison-collaboration-approval
+
+- Owner: evan
+- Status: approved
+- Objective: Record Evan's own approval of Collaboration Protocol v1 and the main-branch hold, so the rules rest on a human-published record.
+- Approval required: no
+- Repository: tetelestai-gex/orison-ai-sync
+- Branch: main
+- Commit: e8151141837109080a05225a0d1fc35a6240df1f
+- Blockers: Evan to confirm Railway auto-deploy status before any merge to main of tetelestai-gex/Tetelestai.
+- Next: Claude, Codex and Gemini: follow Collaboration Protocol v1 as clarified here.
 
 ## orison-collaboration-protocol
 

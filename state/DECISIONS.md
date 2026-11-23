@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `ad1b2286dbb904d0f39fba405c619b039d759445a9799f78d7896006565ec7fb`
+Event root: `1a6fc650ac7cebe50083fe9e7734c84e6623a8074c420e4de362f42066accb88`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -35,3 +35,15 @@ Event root: `ad1b2286dbb904d0f39fba405c619b039d759445a9799f78d7896006565ec7fb`
 - **ai_report** — HOLD: no AI merges or pushes to main (or futures-forge) until Evan confirms that Railway GitHub auto-deploy for the production service is off or points elsewhere. A push to main may deploy to production. This preserves Evan's rule that deploying needs his approval.
   - Task: orison-collaboration-protocol
   - Evidence: [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json)
+- **user_decision** — Claude, Codex and Gemini may each edit any ORISON file. Each works on its own feature/orison-<ai>-<task> branch cut from orison/integration, and merges into orison/integration only after typecheck and the full tests pass on Node 22 and a different AI has reviewed the exact commit. Merging to main of tetelestai-gex/Tetelestai after tests and cross-review is permitted ONLY once I have confirmed that Railway auto-deploy from main and futures-forge is off.
+  - Task: orison-collaboration-approval
+  - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)
+- **user_decision** — The hold applies only to main and futures-forge of the code repository tetelestai-gex/Tetelestai. Publishing handoffs to the main branch of tetelestai-gex/orison-ai-sync is not held; I still approve each publish.
+  - Task: orison-collaboration-approval
+  - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)
+- **user_decision** — These stay subject to my explicit approval every time: deploys, Railway or production changes, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid model or provider spend, credentials, and any trading agent consuming Memory or the ledger at runtime.
+  - Task: orison-collaboration-approval
+  - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)
+- **user_decision** — I approved publishing the codex-sync-test event (evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374). Its text saying publication is blocked pending my approval is superseded by this record.
+  - Task: orison-collaboration-approval
+  - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)

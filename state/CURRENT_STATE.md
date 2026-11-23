@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ad1b2286dbb904d0f39fba405c619b039d759445a9799f78d7896006565ec7fb` · Events: 7 · Watermark: 2026-11-23T06:20:50.496Z
+Event root: `1a6fc650ac7cebe50083fe9e7734c84e6623a8074c420e4de362f42066accb88` · Events: 8 · Watermark: 2026-11-23T06:26:27.000Z
 
 ## Mission
 
@@ -18,6 +18,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-ai-sync-mvp** — merged — owner: codex
   - Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.
   - Evidence: [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json)
+- **orison-collaboration-approval** — approved — owner: evan
+  - Record Evan's own approval of Collaboration Protocol v1 and the main-branch hold, so the rules rest on a human-published record.
+  - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)
+  - Blockers: Evan to confirm Railway auto-deploy status before any merge to main of tetelestai-gex/Tetelestai.
 - **orison-collaboration-protocol** — implemented — owner: claude — approval required
   - Let Claude, Codex and Gemini all edit the entire ORISON project (dashboard, server, client, memory, research, docs, tooling) without overwriting each other, with production kept human-gated.
   - Evidence: [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json)

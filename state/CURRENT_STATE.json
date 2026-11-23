@@ -126,6 +126,50 @@
       ],
       "statement": "HOLD: no AI merges or pushes to main (or futures-forge) until Evan confirms that Railway GitHub auto-deploy for the production service is off or points elsewhere. A push to main may deploy to production. This preserves Evan's rule that deploying needs his approval.",
       "task_id": "orison-collaboration-protocol"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+      "event_path": "events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "Claude, Codex and Gemini may each edit any ORISON file. Each works on its own feature/orison-<ai>-<task> branch cut from orison/integration, and merges into orison/integration only after typecheck and the full tests pass on Node 22 and a different AI has reviewed the exact commit. Merging to main of tetelestai-gex/Tetelestai after tests and cross-review is permitted ONLY once I have confirmed that Railway auto-deploy from main and futures-forge is off.",
+      "task_id": "orison-collaboration-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+      "event_path": "events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "The hold applies only to main and futures-forge of the code repository tetelestai-gex/Tetelestai. Publishing handoffs to the main branch of tetelestai-gex/orison-ai-sync is not held; I still approve each publish.",
+      "task_id": "orison-collaboration-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+      "event_path": "events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "These stay subject to my explicit approval every time: deploys, Railway or production changes, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid model or provider spend, credentials, and any trading agent consuming Memory or the ledger at runtime.",
+      "task_id": "orison-collaboration-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+      "event_path": "events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json",
+      "evidence_refs": [
+        "evan-own-approval"
+      ],
+      "statement": "I approved publishing the codex-sync-test event (evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374). Its text saying publication is blocked pending my approval is superseded by this record.",
+      "task_id": "orison-collaboration-approval"
     }
   ],
   "generator_version": "0.1.0",
@@ -201,19 +245,20 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 7,
+    "event_count": 8,
     "event_ids": [
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
+      "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b"
     ],
-    "event_root": "ad1b2286dbb904d0f39fba405c619b039d759445a9799f78d7896006565ec7fb",
+    "event_root": "1a6fc650ac7cebe50083fe9e7734c84e6623a8074c420e4de362f42066accb88",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T06:20:50.496Z"
+    "source_watermark": "2026-11-23T06:26:27.000Z"
   },
   "tasks": [
     {
@@ -269,6 +314,25 @@
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [
+        "Evan to confirm Railway auto-deploy status before any merge to main of tetelestai-gex/Tetelestai."
+      ],
+      "branch": "main",
+      "current_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+      "id": "orison-collaboration-approval",
+      "latest_event_id": "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+      "latest_event_path": "events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json",
+      "next_steps": [
+        "Claude, Codex and Gemini: follow Collaboration Protocol v1 as clarified here."
+      ],
+      "objective": "Record Evan's own approval of Collaboration Protocol v1 and the main-branch hold, so the rules rest on a human-published record.",
+      "owner": "evan",
+      "repository": "tetelestai-gex/orison-ai-sync",
+      "status": "approved"
     },
     {
       "active": true,
