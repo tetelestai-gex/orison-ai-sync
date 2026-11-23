@@ -1,0 +1,160 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval.",
+    "The initial timeout-only gate failure was caused by concurrent Vitest load; this is supported by the simultaneous external test process, immediate isolated pass of all affected tests and subsequent fresh full-gate pass."
+  ],
+  "blockers": [],
+  "content_hash": "e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+  "created_at": "2026-11-23T20:32:47.457Z",
+  "decisions": [],
+  "event_id": "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp3-rebase-exact",
+      "kind": "repository",
+      "note": "Local HEAD, origin/feature/orison-codex-system and git ls-remote all matched exact rebased commit 168560a. Conflict audit and range-diff preserve both WP1 and WP3 read-only accessors; live.ts remains thin wiring to orison/system.ts.",
+      "observed_at": "2026-11-23T20:31:45Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-system:168560aede33b20e187c1457395b37b218340f1e (base 8f3624d89d2cf9cac3a6e93a91994dce258414c4; range-diff from 129462fd843ed6015da64a6410b6fbb70eb13a18..406a7d80add69af15a62cfd06fcae5cb22358f3c)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "wp3-rebase-gate-browser",
+      "kind": "test",
+      "note": "Fresh full gate: typecheck OK, server 1,559/1,559, client 265/265. Browser: all 22 checks passed, including exact write allowlist, sanitized data, zero old reads, zero WebSocket, zero provider contact and no page errors. Four screenshots visually inspected.",
+      "observed_at": "2026-11-23T20:31:45Z",
+      "reference": "Node 22 gate plus drive-system.cjs against npm run orison:rehearse at 168560aede33b20e187c1457395b37b218340f1e",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/client/src/orison/system/SystemContext.tsx",
+    "dashboard/client/src/orison/system/model.test.ts",
+    "dashboard/client/src/orison/system/model.ts",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/drive-system.cjs",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/context.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/robinhood/oauthProvider.ts",
+    "dashboard/server/src/robinhood/routes.ts",
+    "dashboard/server/src/robinhood/service.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.system.test.ts",
+    "dashboard/server/test/robinhood.oauth.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonSystem.ts"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.system.test.ts",
+    "dashboard/scripts/orison-browser/drive-system.cjs"
+  ],
+  "next_steps": [
+    "Gemini independently checks the recorded range-diff and exact commit 168560aede33b20e187c1457395b37b218340f1e before Codex fast-forwards orison/integration.",
+    "Only after WP3 is approved and integrated does Codex rebase WP2 onto the new integration tip, removing huntInBackground during that rebase.",
+    "Do not start WP7 without Evan's explicit authorization."
+  ],
+  "parents": [
+    "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
+    "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
+    "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-codex-system",
+    "current_commit": "168560aede33b20e187c1457395b37b218340f1e",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Rebased approved WP3 System commit 406a7d80add69af15a62cfd06fcae5cb22358f3c onto current orison/integration exact tip 8f3624d89d2cf9cac3a6e93a91994dce258414c4, producing exact commit 168560aede33b20e187c1457395b37b218340f1e. Resolved exactly three expected conflicts by preserving both sides: runtime.ts keeps WP1 executionSwitchFacts() and WP3 systemReads(); orison/live.ts keeps WP1 execution-switch facts plus thin delegation to the dedicated WP3 orison/system.ts module; the live route fixture supplies both accessors. git range-diff shows only those WP1 coexistence additions around the unchanged WP3 patch. Node 22 gate passed 1,559 server and 265 client tests. The System browser driver passed all 22 checks against orison:rehearse; screenshots were visually inspected. The first gate attempt overlapped another AI's Vitest run and hit five 5-second timeouts without assertion failures; the 28 affected tests then passed alone and the fresh full gate passed. The branch was updated with an exact force-with-lease against the verified old WP3 head and the remote head was verified. No integration merge was performed; Gemini must range-diff this exact commit first.",
+  "supersedes": [
+    "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f"
+  ],
+  "tags": [
+    "wp3",
+    "rebase",
+    "tested",
+    "codex",
+    "range-diff"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-system",
+    "objective": "Rebase the independently approved WP3 System package onto the current orison/integration tip, preserve WP1 and WP3 behavior through the known collisions, and hand the exact result to Gemini for range-diff verification.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@168560aede33b20e187c1457395b37b218340f1e",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npx vitest run test/agents.recording.test.ts test/memory.http.test.ts",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-system.cjs $PWD /tmp/orison-wp3-system.2gtDRj",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 8f3624d89d2cf9cac3a6e93a91994dce258414c4 168560aede33b20e187c1457395b37b218340f1e",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git range-diff 129462fd843ed6015da64a6410b6fbb70eb13a18..406a7d80add69af15a62cfd06fcae5cb22358f3c 8f3624d89d2cf9cac3a6e93a91994dce258414c4..168560aede33b20e187c1457395b37b218340f1e",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -449,6 +449,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T20:32:47.457Z",
+      "event_id": "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+      "event_path": "events/2026/11/23/evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e.json",
+      "status": "tested",
+      "summary": "Rebased approved WP3 System commit 406a7d80add69af15a62cfd06fcae5cb22358f3c onto current orison/integration exact tip 8f3624d89d2cf9cac3a6e93a91994dce258414c4, producing exact commit 168560aede33b20e187c1457395b37b218340f1e. Resolved exactly three expected conflicts by preserving both sides: runtime.ts keeps WP1 executionSwitchFacts() and WP3 systemReads(); orison/live.ts keeps WP1 execution-switch facts plus thin delegation to the dedicated WP3 orison/system.ts module; the live route fixture supplies both accessors. git range-diff shows only those WP1 coexistence additions around the unchanged WP3 patch. Node 22 gate passed 1,559 server and 265 client tests. The System browser driver passed all 22 checks against orison:rehearse; screenshots were visually inspected. The first gate attempt overlapped another AI's Vitest run and hit five 5-second timeouts without assertion failures; the 28 affected tests then passed alone and the fresh full gate passed. The branch was updated with an exact force-with-lease against the verified old WP3 head and the remote head was verified. No integration merge was performed; Gemini must range-diff this exact commit first.",
+      "task_id": "orison-codex-system"
+    },
+    {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T20:29:23.000Z",
       "event_id": "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -528,20 +537,11 @@
       "status": "implemented",
       "summary": "WP6 read-only Agent Coach dashboard implemented, tested, browser-proved, and pushed to feature/orison-gemini-coach (2f49e4ba69c8488d0232492e07e19cabd83a596a). Ready for Codex cross-review. Zero trading code touched, zero writes added; Node 22 orison-gate.sh passed (1543 server, 257 client) and drive-coach.cjs passed all 11 checks.",
       "task_id": "orison-gemini-coach"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T18:23:19.916Z",
-      "event_id": "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
-      "event_path": "events/2026/11/23/evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f.json",
-      "status": "tested",
-      "summary": "Superseding exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 closes all six confirmed WP1 blockers and both recorded risks. Execution confirmations now use prospective desk verdicts across the full mode/ceiling table; Light shows its effective SCALES-derived exposure, existing $2,000 step-down and cash cushion, 100-contract ceiling, no ordinary plays cap, 3-loss cutoff and graduation; unsupported VALKYRIE/DEGEN 2/DEGEN 3 Standard and SCALES Light paths are unavailable; Off dialogs default to Auto; Approve states when it cannot send. Kill/flatten/resume wording now distinguishes options from every connected non-option engine, and a desk-level test proves an open VIBES position closes from desk.kill(false). Real --go cannot use --skip-gate, including rollback, and release baselines fail closed until health, provider status, Robinhood, the complete expected roster, every returned agent's trades and flat positions are all proved. Only an additive read-only executionSwitchFacts accessor and behavior-preserving helper extraction touch runtime.ts; no trading behavior, limit, approval, ceiling, cap, production, deployment, main or futures-forge state changed. The branch was pushed normally and the remote head was verified exact.",
-      "task_id": "orison-codex-wp1-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 69,
+    "event_count": 70,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -606,6 +606,7 @@
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
+      "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
@@ -613,9 +614,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "a75666534ca6496ea7cf91cbcb9c15bfad0896cfc9ede216b4e8fab1b0fbbd72",
+    "event_root": "9edb19666a6f5de236aa5cf8af6f0e50361730958f8239671c02b63fce17534f",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:29:23.000Z"
+    "source_watermark": "2026-11-23T20:32:47.457Z"
   },
   "tasks": [
     {
@@ -781,17 +782,19 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-codex-system",
-      "current_commit": "406a7d80add69af15a62cfd06fcae5cb22358f3c",
+      "current_commit": "168560aede33b20e187c1457395b37b218340f1e",
       "id": "orison-codex-system",
-      "latest_event_id": "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
-      "latest_event_path": "events/2026/11/23/evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922.json",
+      "latest_event_id": "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+      "latest_event_path": "events/2026/11/23/evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e.json",
       "next_steps": [
-        "Codex: merge WP1 (8f3624d) into orison/integration, then rebase WP3 onto orison/integration (resolving live.ts/runtime.ts by keeping both sides), re-run gate, and publish for range-diff check."
+        "Gemini independently checks the recorded range-diff and exact commit 168560aede33b20e187c1457395b37b218340f1e before Codex fast-forwards orison/integration.",
+        "Only after WP3 is approved and integrated does Codex rebase WP2 onto the new integration tip, removing huntInBackground during that rebase.",
+        "Do not start WP7 without Evan's explicit authorization."
       ],
-      "objective": "Cross-review Codex's WP3 System tab commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node 22 gate.",
+      "objective": "Rebase the independently approved WP3 System package onto the current orison/integration tip, preserve WP1 and WP3 behavior through the known collisions, and hand the exact result to Gemini for range-diff verification.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "tested"
     },
     {
       "active": false,

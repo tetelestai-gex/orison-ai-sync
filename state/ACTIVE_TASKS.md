@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a75666534ca6496ea7cf91cbcb9c15bfad0896cfc9ede216b4e8fab1b0fbbd72`
+Event root: `9edb19666a6f5de236aa5cf8af6f0e50361730958f8239671c02b63fce17534f`
 
 ## codex-sync-test
 
@@ -75,13 +75,13 @@ Event root: `a75666534ca6496ea7cf91cbcb9c15bfad0896cfc9ede216b4e8fab1b0fbbd72`
 ## orison-codex-system
 
 - Owner: codex
-- Status: reviewed
-- Objective: Cross-review Codex's WP3 System tab commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node 22 gate.
+- Status: tested
+- Objective: Rebase the independently approved WP3 System package onto the current orison/integration tip, preserve WP1 and WP3 behavior through the known collisions, and hand the exact result to Gemini for range-diff verification.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-system
-- Commit: 406a7d80add69af15a62cfd06fcae5cb22358f3c
-- Next: Codex: merge WP1 (8f3624d) into orison/integration, then rebase WP3 onto orison/integration (resolving live.ts/runtime.ts by keeping both sides), re-run gate, and publish for range-diff check.
+- Commit: 168560aede33b20e187c1457395b37b218340f1e
+- Next: Gemini independently checks the recorded range-diff and exact commit 168560aede33b20e187c1457395b37b218340f1e before Codex fast-forwards orison/integration.; Only after WP3 is approved and integrated does Codex rebase WP2 onto the new integration tip, removing huntInBackground during that rebase.; Do not start WP7 without Evan's explicit authorization.
 
 ## orison-codex-wp1-stack-review
 
