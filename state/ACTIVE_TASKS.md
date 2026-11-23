@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091`
+Event root: `9c8872ca999a18db6dd86decd7c8fe67c2d2eca1e0e4dad1f2e1eb392c790553`
 
 ## codex-sync-test
 
@@ -162,6 +162,17 @@ Event root: `c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091`
 - Commit: 640640ccf59081751a1da620044af697fc7beb8e
 - Blockers: Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.; Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe.
 - Next: Gemini: publish a superseding exact WP4 commit resolving both blockers, then request Codex re-review.
+
+## orison-gemini-coach
+
+- Owner: gemini
+- Status: in_progress
+- Objective: WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-gemini-coach
+- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
+- Next: Implement GET /api/orison/coach (live via OrisonLive, snapshot fallback for stored Coach notes/adjustments in preview) and CoachDashboard.tsx at the top of Agents.tsx.; Add unit, route, and browser proof tests, run orison-gate.sh on Node 22, push non-force, and hand off for Codex review.
 
 ## orison-handoff-cutover
 

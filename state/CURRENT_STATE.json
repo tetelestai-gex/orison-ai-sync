@@ -483,7 +483,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 51,
+    "event_count": 52,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -531,13 +531,14 @@
       "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
+      "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091",
+    "event_root": "9c8872ca999a18db6dd86decd7c8fe67c2d2eca1e0e4dad1f2e1eb392c790553",
     "filtered_task": null,
     "source_watermark": "2026-11-23T18:29:50.375Z"
   },
@@ -852,6 +853,24 @@
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-gemini-coach",
+      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "id": "orison-gemini-coach",
+      "latest_event_id": "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
+      "latest_event_path": "events/2026/11/23/evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80.json",
+      "next_steps": [
+        "Implement GET /api/orison/coach (live via OrisonLive, snapshot fallback for stored Coach notes/adjustments in preview) and CoachDashboard.tsx at the top of Agents.tsx.",
+        "Add unit, route, and browser proof tests, run orison-gate.sh on Node 22, push non-force, and hand off for Codex review."
+      ],
+      "objective": "WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.",
+      "owner": "gemini",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

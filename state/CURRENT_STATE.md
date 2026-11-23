@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091` · Events: 51 · Watermark: 2026-11-23T18:29:50.375Z
+Event root: `9c8872ca999a18db6dd86decd7c8fe67c2d2eca1e0e4dad1f2e1eb392c790553` · Events: 52 · Watermark: 2026-11-23T18:29:50.375Z
 
 ## Mission
 
@@ -63,6 +63,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Cross-review Gemini's WP4 Approvals package at its exact published commit against the ORISON hard stops, safety wording, shared-file collision rule, and repository evidence.
   - Evidence: [evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2](../events/2026/11/23/evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2.json)
   - Blockers: Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.; Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe.
+- **orison-gemini-coach** — in_progress — owner: gemini
+  - WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.
+  - Evidence: [evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80](../events/2026/11/23/evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80.json)
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
   - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)

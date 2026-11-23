@@ -1,0 +1,64 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
+  "created_at": "2026-11-23T18:28:30Z",
+  "decisions": [],
+  "event_id": "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/workspace/registry.tsx",
+    "dashboard/client/src/workspace/widgets/pages.tsx",
+    "dashboard/client/src/workspace/widgets/core.tsx",
+    "dashboard/client/src/desk/CoachFeed.tsx"
+  ],
+  "next_steps": [
+    "Implement GET /api/orison/coach (live via OrisonLive, snapshot fallback for stored Coach notes/adjustments in preview) and CoachDashboard.tsx at the top of Agents.tsx.",
+    "Add unit, route, and browser proof tests, run orison-gate.sh on Node 22, push non-force, and hand off for Codex review."
+  ],
+  "parents": [
+    "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-coach",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claiming WP6 (Agent Coach dashboard at the top of Agents, reads first) on branch feature/orison-gemini-coach off 129462fd843ed6015da64a6410b6fbb70eb13a18. Read-only first per HANDOFF.md; no writes added.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp6",
+    "coach",
+    "gemini",
+    "claim"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-coach",
+    "objective": "WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.",
+    "owner": "gemini"
+  },
+  "tests": []
+}
