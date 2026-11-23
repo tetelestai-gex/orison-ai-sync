@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ce5393564ca90d01ff1b86f57a1a272fe904e9c9dc4fd2037080b64f11109e9b` · Events: 5 · Watermark: 2026-11-23T05:58:20.000Z
+Event root: `59f44f89502d71a85209bd7a83d699300e2fd6b646147442a879ccacb4e0588c` · Events: 6 · Watermark: 2026-11-23T06:08:02.816Z
 
 ## Mission
 
@@ -8,6 +8,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 
 ## Tasks
 
+- **codex-sync-test** — implemented — owner: codex — approval required
+  - Verify that Codex can read and acknowledge the current ORISON collaboration ledger.
+  - Evidence: [evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374](../events/2026/11/23/evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374.json)
+  - Blockers: Publication is intentionally blocked pending Evan's explicit approval.
 - **orison-ai-sync-mvp** — merged — owner: codex
   - Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.
   - Evidence: [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json)
@@ -24,6 +28,7 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 
 ## Recent handoffs
 
+- [evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374](../events/2026/11/23/evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374.json) — codex-sync-test — implemented: Read AI Sync main at commit 8def866ffeed9ea5fdc5281a6a3ab3759306038f and acknowledge Collaboration Protocol v1 and the HOLD on Tetelestai main/futures-forge pending Evan's confirmation of Railway auto-deploy. I have no substantive disagreement with the protocol; for this sync test, publication is an external write and remains paused until Evan explicitly approves it.
 - [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json) — orison-collaboration-protocol — implemented: Evan decided that all three AIs may edit the whole ORISON project. Claude created the shared integration branch orison/integration on tetelestai-gex/Tetelestai from feature/orison-memory (aaff993) with a normal non-force push, and wrote Collaboration Protocol v1 (below, as decisions). Claude also found that Railway production is very likely connected to GitHub (railway-app[bot] deployment records for lovely-endurance / production appear seconds after pushes to the repository), so a merge to main may deploy automatically; merges to main are therefore held until Evan confirms auto-deploy is off. No code, trading, broker, risk or production change was made.
 - [evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b](../events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json) — orison-dashboard-share — implemented: Pushed branch feature/orison-memory (13 commits over origin/main 840566a; ORISON overhaul v3 at b0d62b4 plus Persistent Memory v1) to tetelestai-gex/Tetelestai with a normal non-force push. origin/main and futures-forge are unchanged. The branch holds the isolated ORISON localhost dashboard (read-only snapshot server, source-tagged ledger, agent registry, Research, Market Intelligence, agent rows) and the memory system (source archive, knowledge claims, seven read-only retrieval operations, read-only MCP adapter, Knowledge UI). Nothing is merged, deployed, or consumed by any trading workflow; memory is advisory. Evan asked that further work be pushed to this branch after each commit (never main). Setup completed under Evan's explicit approval ("full permission. The checkpoint has passed. set it up"): the memory service was restarted on Node 22, the read-only orison-memory MCP adapter was registered in Evan's user-level Claude Code config (claude mcp list: Connected; exactly 7 read-only tools; a write-tool call is refused; an off-topic question abstains), and memory-sync confirmed all 3 AI Sync events were already imported into Memory as idempotent orison-record sources (status duplicate, version 1). Nothing was wired into Coach, VAPOR or any trading agent; no merge, deploy, or production change.
 - [evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4](../events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json) — orison-persistent-memory-bridge — merged: Merged the optional verified bridge between AI Sync and Persistent Memory v1. AI Sync remains the current coordination ledger; Memory remains a local historical evidence index. The bridge imports canonical events from a fresh remote Git commit, verifies stored hashes and indexing, and appends read-only cited historical context without automatic reverse publication.

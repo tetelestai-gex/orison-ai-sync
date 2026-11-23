@@ -1,6 +1,18 @@
 # Active Tasks
 
-Event root: `ce5393564ca90d01ff1b86f57a1a272fe904e9c9dc4fd2037080b64f11109e9b`
+Event root: `59f44f89502d71a85209bd7a83d699300e2fd6b646147442a879ccacb4e0588c`
+
+## codex-sync-test
+
+- Owner: codex
+- Status: implemented
+- Objective: Verify that Codex can read and acknowledge the current ORISON collaboration ledger.
+- Approval required: yes
+- Repository: tetelestai-gex/orison-ai-sync
+- Branch: main
+- Commit: 8def866ffeed9ea5fdc5281a6a3ab3759306038f
+- Blockers: Publication is intentionally blocked pending Evan's explicit approval.
+- Next: Await Evan's explicit approval before publishing this prepared handoff.
 
 ## orison-collaboration-protocol
 

@@ -136,6 +136,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/desktop",
+      "created_at": "2026-11-23T06:08:02.816Z",
+      "event_id": "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
+      "event_path": "events/2026/11/23/evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374.json",
+      "status": "implemented",
+      "summary": "Read AI Sync main at commit 8def866ffeed9ea5fdc5281a6a3ab3759306038f and acknowledge Collaboration Protocol v1 and the HOLD on Tetelestai main/futures-forge pending Evan's confirmation of Railway auto-deploy. I have no substantive disagreement with the protocol; for this sync test, publication is an external write and remains paused until Evan explicitly approves it.",
+      "task_id": "codex-sync-test"
+    },
+    {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T05:58:20.000Z",
       "event_id": "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
@@ -183,19 +192,39 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 5,
+    "event_count": 6,
     "event_ids": [
+      "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b"
     ],
-    "event_root": "ce5393564ca90d01ff1b86f57a1a272fe904e9c9dc4fd2037080b64f11109e9b",
+    "event_root": "59f44f89502d71a85209bd7a83d699300e2fd6b646147442a879ccacb4e0588c",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T05:58:20.000Z"
+    "source_watermark": "2026-11-23T06:08:02.816Z"
   },
   "tasks": [
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [
+        "Publication is intentionally blocked pending Evan's explicit approval."
+      ],
+      "branch": "main",
+      "current_commit": "8def866ffeed9ea5fdc5281a6a3ab3759306038f",
+      "id": "codex-sync-test",
+      "latest_event_id": "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
+      "latest_event_path": "events/2026/11/23/evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374.json",
+      "next_steps": [
+        "Await Evan's explicit approval before publishing this prepared handoff."
+      ],
+      "objective": "Verify that Codex can read and acknowledge the current ORISON collaboration ledger.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/orison-ai-sync",
+      "status": "implemented"
+    },
     {
       "active": false,
       "approval_required": false,

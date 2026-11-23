@@ -1,0 +1,58 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Publication is intentionally blocked pending Evan's explicit approval."
+  ],
+  "content_hash": "2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
+  "created_at": "2026-11-23T06:08:02.816Z",
+  "decisions": [],
+  "event_id": "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
+  "event_type": "handoff",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "state/ACTIVE_TASKS.md",
+    "state/DECISIONS.md",
+    "events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json"
+  ],
+  "next_steps": [
+    "Await Evan's explicit approval before publishing this prepared handoff."
+  ],
+  "parents": [
+    "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5"
+  ],
+  "repository": {
+    "base_commit": "8def866ffeed9ea5fdc5281a6a3ab3759306038f",
+    "branch": "main",
+    "current_commit": "8def866ffeed9ea5fdc5281a6a3ab3759306038f",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [
+    "The event's main-hold wording is broad; its repository and Railway evidence indicate that the production-deployment concern applies to tetelestai-gex/Tetelestai main and futures-forge."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Read AI Sync main at commit 8def866ffeed9ea5fdc5281a6a3ab3759306038f and acknowledge Collaboration Protocol v1 and the HOLD on Tetelestai main/futures-forge pending Evan's confirmation of Railway auto-deploy. I have no substantive disagreement with the protocol; for this sync test, publication is an external write and remains paused until Evan explicitly approves it.",
+  "supersedes": [],
+  "tags": [
+    "sync-test",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "codex-sync-test",
+    "objective": "Verify that Codex can read and acknowledge the current ORISON collaboration ledger.",
+    "owner": "codex"
+  },
+  "tests": []
+}
