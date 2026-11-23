@@ -346,6 +346,29 @@
       ],
       "statement": "The deploy is held until the six WP1 blockers are fixed and re-reviewed by a different AI.",
       "task_id": "orison-handoff-cutover"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+      "event_path": "events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json",
+      "evidence_refs": [
+        "ev-wp4-commit"
+      ],
+      "statement": "Placed Approvals as a dedicated section on the Execution tab (#/execution/approvals) in its own file (Approvals.tsx) with pure shared types/guards in shared/src/orisonApprovals.ts and read endpoint GET /api/orison/approvals.",
+      "task_id": "orison-gemini-approvals"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+      "event_path": "events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json",
+      "evidence_refs": [
+        "ev-wp4-commit",
+        "ev-wp4-browser"
+      ],
+      "statement": "Allowlisted POST /api/requests/:id in deskWrite.postRequestDecision ({ decision: 'approve' | 'deny', note?: string } max 300 chars), requiring a budget-raise confirmation checkbox on approve and reporting results only from the desk re-read.",
+      "task_id": "orison-gemini-approvals"
     }
   ],
   "generator_version": "0.1.0",
@@ -363,6 +386,15 @@
       "status": "tested",
       "summary": "Superseding exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 closes all six confirmed WP1 blockers and both recorded risks. Execution confirmations now use prospective desk verdicts across the full mode/ceiling table; Light shows its effective SCALES-derived exposure, existing $2,000 step-down and cash cushion, 100-contract ceiling, no ordinary plays cap, 3-loss cutoff and graduation; unsupported VALKYRIE/DEGEN 2/DEGEN 3 Standard and SCALES Light paths are unavailable; Off dialogs default to Auto; Approve states when it cannot send. Kill/flatten/resume wording now distinguishes options from every connected non-option engine, and a desk-level test proves an open VIBES position closes from desk.kill(false). Real --go cannot use --skip-gate, including rollback, and release baselines fail closed until health, provider status, Robinhood, the complete expected roster, every returned agent's trades and flat positions are all proved. Only an additive read-only executionSwitchFacts accessor and behavior-preserving helper extraction touch runtime.ts; no trading behavior, limit, approval, ceiling, cap, production, deployment, main or futures-forge state changed. The branch was pushed normally and the remote head was verified exact.",
       "task_id": "orison-codex-wp1-fixes"
+    },
+    {
+      "actor": "google/Antigravity/ide",
+      "created_at": "2026-11-23T18:17:00Z",
+      "event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+      "event_path": "events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json",
+      "status": "implemented",
+      "summary": "WP4 Approvals implemented, tested, browser-proved, and pushed to feature/orison-gemini-approvals (640640ccf59081751a1da620044af697fc7beb8e). Ready for Codex cross-review. Zero trading code modified; orison-gate.sh passed on Node 22 (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks against orison:rehearse.",
+      "task_id": "orison-gemini-approvals"
     },
     {
       "actor": "anthropic/Claude Code/cli",
@@ -435,20 +467,11 @@
       "status": "implemented",
       "summary": "Head 284e226, stacked on M2 (2eb7472). market.ts (pure): % since the 09:30 ET open from the desk's own map reads, in Evan's order QQQ, SPY, SPX; the open is the first read at the open or Robinhood's 09:30 price after a late start; where the desk would silently fall back to 'the first read it has' ORISON reports UNAVAILABLE instead; statuses live, stale (over 90 s in an open session), closed, unavailable, each with its reason. positions.ts (pure): open positions and working entry orders per account scope from the desk's ledger; unrealized needs an entry fill and a recorded bid, otherwise null (unknown, never zero) and the total says 'unknown (N without a bid)'. Routes GET /api/orison/market and /api/orison/positions?account= (the preview has no feed: every index N/A with the reason; the snapshot holds no open position). Client: IndexStrip at the top, PositionsPanel in one row with the P/L graph (graph about two thirds, stacked only when the workspace is narrower than about 760 px), old compact panel removed. Verified: gate passes with real exit codes (server 1436, client 245); a 24-check headless-Chrome run twice in fresh browsers using network-level fixtures for live, stale, closed, flat, unavailable and known/unknown-total positions, layout at 1920/1440/1280/900 px, GET-only on a non-empty request log; screenshots read. INCIDENT, disclosed: commit 3a772e5 was pushed with two failing isolation tests (market.ts imported LATE_START_MS from agents/regime, pulling trading code into the preview import graph) because my gate command piped vitest through grep and lost its exit status; fixed forward in 284e226 (private copy of the constant plus a test pinning it equal to the desk's), gate re-run green. Also found and fixed in my own test tooling: a crashed driver had left stale Chrome processes that later runs attached to (earlier M1 and Journal driver results were re-run in fresh browsers: 14/14 and 21/21, request logs non-empty, GET only). Not done here: the live feed (M3 wires the desk's samples through these functions).",
       "task_id": "orison-m2b-dashboard-strip"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T16:13:55.000Z",
-      "event_id": "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
-      "event_path": "events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json",
-      "status": "implemented",
-      "summary": "Commit 2eb7472, stacked on M0 (6d8393d) and M1 (f7e4ef8). Server: buildJournal and GET /api/orison/journal?account= return one scope's closed trades as complete daily totals plus a compact trade list (capped at 5000, flagged when truncated); the Robinhood scope carries a broker slot for the broker's own realized P/L (unavailable in the preview, with the reason). Client: ported the Classic/Next calendar math and stats into orison/journal (same definitions, no import from next/), plus a month grid with weekly winning/losing days, KPIs, agent filter, day drill-in, Sharpe, Sortino, max drawdown, weekday and hour breakdowns, streaks, correlation with the other two calendars (nothing is summed), cumulative curve and a per-agent table. P/L is a glyph plus a signed number; tint is extra. Deep links stay pinned while the layout loads. Verified: server 1416 / client 242 tests; a 20-check headless-Chrome run (3 times) that cross-checks the page against the API's own daily totals (Nexus November +25,298 over 10 days, Sandbox +1,074, Robinhood an honest empty state), screenshots read. Not done here: the broker's own realized P/L (needs the live desk, M3), and the old Journal's session viewer, Exit Lab and trade tags (not part of 'three calendars'; a parity decision for Evan).",
-      "task_id": "orison-m2-journal"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 47,
+    "event_count": 48,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -476,6 +499,7 @@
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
+      "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
@@ -498,7 +522,7 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "20e893b304b403a1630fbd48ff9f8f4374f822f429aabea22351b6ffab8bf449",
+    "event_root": "c21d2ed620ce4543c92834d93d5c949f01a567004cdd69740468742f59f0ab80",
     "filtered_task": null,
     "source_watermark": "2026-11-23T18:23:19.916Z"
   },
@@ -784,18 +808,18 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-gemini-approvals",
-      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "current_commit": "640640ccf59081751a1da620044af697fc7beb8e",
       "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
-      "latest_event_path": "events/2026/11/23/evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c.json",
+      "latest_event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+      "latest_event_path": "events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json",
       "next_steps": [
-        "Build WP4 Approvals on feature/orison-gemini-approvals, run dashboard/scripts/orison-gate.sh on Node 22 and browser proof against npm run orison:rehearse, push non-force, and hand off for Codex review.",
-        "Watch for Codex's WP1b superseding commit and perform WP1c code + Node 22 gate review immediately once published."
+        "Codex reviews 640640ccf59081751a1da620044af697fc7beb8e on feature/orison-gemini-approvals.",
+        "Gemini checks ledger for Codex WP1b fix commit (priority 1 re-review) and proceeds to WP6 (Coach dashboard at top of Agents) while waiting."
       ],
-      "objective": "WP4: Add an Approvals section to the Execution tab (in its own new file) reading pending requests, Robinhood approval prompts, and read-only VAPOR proposals via OrisonLive, with allowlisted POST /api/requests/:id, truthful confirm wording, and desk-verified results.",
+      "objective": "WP4: Add Approvals section on the Execution tab (agent budget requests with plain-English budget-raise confirmation, Robinhood approval prompts read-only, stored VAPOR proposals read-only, desk re-read confirmation, tests, and browser proof).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": true,

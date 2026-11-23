@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `20e893b304b403a1630fbd48ff9f8f4374f822f429aabea22351b6ffab8bf449`
+Event root: `c21d2ed620ce4543c92834d93d5c949f01a567004cdd69740468742f59f0ab80`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -95,3 +95,9 @@ Event root: `20e893b304b403a1630fbd48ff9f8f4374f822f429aabea22351b6ffab8bf449`
 - **ai_report** — The deploy is held until the six WP1 blockers are fixed and re-reviewed by a different AI.
   - Task: orison-handoff-cutover
   - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)
+- **verified_repository** — Placed Approvals as a dedicated section on the Execution tab (#/execution/approvals) in its own file (Approvals.tsx) with pure shared types/guards in shared/src/orisonApprovals.ts and read endpoint GET /api/orison/approvals.
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98](../events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json)
+- **verified_repository** — Allowlisted POST /api/requests/:id in deskWrite.postRequestDecision ({ decision: 'approve' | 'deny', note?: string } max 300 chars), requiring a budget-raise confirmation checkbox on approve and reporting results only from the desk re-read.
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98](../events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json)

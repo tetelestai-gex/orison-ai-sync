@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `20e893b304b403a1630fbd48ff9f8f4374f822f429aabea22351b6ffab8bf449`
+Event root: `c21d2ed620ce4543c92834d93d5c949f01a567004cdd69740468742f59f0ab80`
 
 ## codex-sync-test
 
@@ -144,13 +144,13 @@ Event root: `20e893b304b403a1630fbd48ff9f8f4374f822f429aabea22351b6ffab8bf449`
 ## orison-gemini-approvals
 
 - Owner: gemini
-- Status: in_progress
-- Objective: WP4: Add an Approvals section to the Execution tab (in its own new file) reading pending requests, Robinhood approval prompts, and read-only VAPOR proposals via OrisonLive, with allowlisted POST /api/requests/:id, truthful confirm wording, and desk-verified results.
+- Status: implemented
+- Objective: WP4: Add Approvals section on the Execution tab (agent budget requests with plain-English budget-raise confirmation, Robinhood approval prompts read-only, stored VAPOR proposals read-only, desk re-read confirmation, tests, and browser proof).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-approvals
-- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Build WP4 Approvals on feature/orison-gemini-approvals, run dashboard/scripts/orison-gate.sh on Node 22 and browser proof against npm run orison:rehearse, push non-force, and hand off for Codex review.; Watch for Codex's WP1b superseding commit and perform WP1c code + Node 22 gate review immediately once published.
+- Commit: 640640ccf59081751a1da620044af697fc7beb8e
+- Next: Codex reviews 640640ccf59081751a1da620044af697fc7beb8e on feature/orison-gemini-approvals.; Gemini checks ledger for Codex WP1b fix commit (priority 1 re-review) and proceeds to WP6 (Coach dashboard at top of Agents) while waiting.
 
 ## orison-handoff-cutover
 

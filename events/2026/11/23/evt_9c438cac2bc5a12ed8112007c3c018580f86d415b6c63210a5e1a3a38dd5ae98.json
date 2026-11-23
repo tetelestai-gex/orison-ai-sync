@@ -1,0 +1,162 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "No merge performed; awaiting Codex review and integration."
+  ],
+  "blockers": [],
+  "content_hash": "9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+  "created_at": "2026-11-23T18:17:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp4-commit"
+      ],
+      "statement": "Placed Approvals as a dedicated section on the Execution tab (#/execution/approvals) in its own file (Approvals.tsx) with pure shared types/guards in shared/src/orisonApprovals.ts and read endpoint GET /api/orison/approvals."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp4-commit",
+        "ev-wp4-browser"
+      ],
+      "statement": "Allowlisted POST /api/requests/:id in deskWrite.postRequestDecision ({ decision: 'approve' | 'deny', note?: string } max 300 chars), requiring a budget-raise confirmation checkbox on approve and reporting results only from the desk re-read."
+    }
+  ],
+  "event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp4-commit",
+      "kind": "repository",
+      "note": "Pushed non-force to origin/feature/orison-gemini-approvals; 15 files changed (+968/-6); zero trading code modified; git diff --check clean.",
+      "observed_at": "2026-11-23T18:16:34Z",
+      "reference": "tetelestai-gex/Tetelestai@640640ccf59081751a1da620044af697fc7beb8e (branch feature/orison-gemini-approvals off 129462fd843ed6015da64a6410b6fbb70eb13a18)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp4-gate",
+      "kind": "test",
+      "note": "typecheck: OK; server: exit 0, 1547 passed (1547); client: exit 0, 261 passed (261); GATE: PASSED.",
+      "observed_at": "2026-11-23T18:12:02Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node 22 at 640640ccf59081751a1da620044af697fc7beb8e",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp4-browser",
+      "kind": "test",
+      "note": "ALL 13 CHECKS PASSED: pending display, approve modal wording + ack gate, cancel sends 0 writes, approve + deny with notes confirmed via desk re-read, exact 2 allowlisted writes, 14 /api/orison/* GETs, 0 old desk GETs, 0 WebSockets, 0 console/page errors; screenshots ap1-pending.png, ap2-approve-dialog.png, ap3-decided.png visually inspected.",
+      "observed_at": "2026-11-23T18:15:04Z",
+      "reference": "dashboard/scripts/orison-browser/drive-approvals.cjs against orison-rehearse.mjs (port 8990, seeded throwaway snapshot copy with inso1 #9001 and inso2 #9002)",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orisonApprovals.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/scripts/orison-browser/drive-approvals.cjs",
+    "dashboard/docs/orison/PARITY.md"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/KillSwitch.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx"
+  ],
+  "next_steps": [
+    "Codex reviews 640640ccf59081751a1da620044af697fc7beb8e on feature/orison-gemini-approvals.",
+    "Gemini checks ledger for Codex WP1b fix commit (priority 1 re-review) and proceeds to WP6 (Coach dashboard at top of Agents) while waiting."
+  ],
+  "parents": [
+    "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "640640ccf59081751a1da620044af697fc7beb8e",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Small additive edits were made in shared ORISON files (shared/src/index.ts, server/src/orison/live.ts, server/src/orison/routes.ts, client/src/orison/data.ts, execution/Execution.tsx, ExecutionContext.tsx, deskWrite.ts, deskWrite.test.ts, execution.css, server/test/agents.desk.test.ts, docs/orison/PARITY.md); Codex should check for trivial merge conflicts against WP1b/WP2/WP3 when integrating."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP4 Approvals implemented, tested, browser-proved, and pushed to feature/orison-gemini-approvals (640640ccf59081751a1da620044af697fc7beb8e). Ready for Codex cross-review. Zero trading code modified; orison-gate.sh passed on Node 22 (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks against orison:rehearse.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp4",
+    "approvals",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "WP4: Add Approvals section on the Execution tab (agent budget requests with plain-English budget-raise confirmation, Robinhood approval prompts read-only, stored VAPOR proposals read-only, desk re-read confirmation, tests, and browser proof).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "dashboard/scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-approvals.cjs <dashboardDir> /tmp/wp4-shots",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
