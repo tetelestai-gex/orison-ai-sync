@@ -1,0 +1,63 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
+  "created_at": "2026-11-23T18:58:00Z",
+  "decisions": [],
+  "event_id": "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/server/src/orison/positions.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/workspace/widgets/core.tsx",
+    "dashboard/client/src/desk/AllOpenOrders.tsx"
+  ],
+  "next_steps": [
+    "Implement GET /api/orison/execution/live (OrisonLive read-only view of live open positions, working orders, pending Robinhood approval taps, unresolved alerts, and reconciliation status) and PositionsOrders.tsx in Execution.tsx.",
+    "Add unit/route tests and drive-positions-orders.cjs browser proof against orison:rehearse, run Node 22 orison-gate.sh, push non-force, and hand off for Codex review."
+  ],
+  "parents": [
+    "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claiming WP5 (Execution tab: Positions & Orders live read-only section) on branch feature/orison-gemini-positions-orders off 129462fd843ed6015da64a6410b6fbb70eb13a18. Read-only; no writes and no trading-code edits.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp5",
+    "positions-orders",
+    "gemini",
+    "claim"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (open positions across scopes, working Robinhood & paper orders, pending approval taps, unresolved execution alerts and reconciliation timestamp) via GET /api/orison/execution/live.",
+    "owner": "gemini"
+  },
+  "tests": []
+}

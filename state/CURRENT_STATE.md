@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `f53d132ef16cf4a85d28ce1625d05867ffb9f7c778859f9d294246a1bb2f97b9` · Events: 55 · Watermark: 2026-11-23T18:59:16.131Z
+Event root: `b72cd2f8fa042bc19cb308ca4ef04bb781fa9b01290b4fd01f4a02640c5cd161` · Events: 56 · Watermark: 2026-11-23T18:59:16.131Z
 
 ## Mission
 
@@ -70,6 +70,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-coach** — implemented — owner: gemini
   - WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.
   - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)
+- **orison-gemini-positions-orders** — in_progress — owner: gemini
+  - WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (open positions across scopes, working Robinhood & paper orders, pending approval taps, unresolved execution alerts and reconciliation timestamp) via GET /api/orison/execution/live.
+  - Evidence: [evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084](../events/2026/11/23/evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084.json)
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
   - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)
