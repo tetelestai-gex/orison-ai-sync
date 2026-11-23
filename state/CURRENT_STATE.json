@@ -449,6 +449,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T21:06:45.000Z",
+      "event_id": "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
+      "event_path": "events/2026/11/23/evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1.json",
+      "status": "implemented",
+      "summary": "Superseding always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b follows Codex's re-review of v2 exact 4df489c. V2 correctly fixed the four original blockers: all-Off gating through mayScan(), a versioned legacy viewer gate plus scan markers for exact replay, removal of the first-subscriber wake tick, and the principal wording sites; kill, warmup/window phases, Record session, execution modes, approvals, limits, caps and live-order guards remained intact. Two residual issues required this child commit: stored enabled configs for the now-archived futures agents could still make anyAgentOn()/windows() keep an all-options-Off production desk reading, and several operator/user-visible files still described viewer-gated scanning and the obsolete 225-credit figure. Runtime now excludes archived futures configs from both the runnable-agent test and scan windows, with a production-shaped regression; a route-source guard prevents reintroducing a subscriber-triggered desk.tick(); all remaining operator wording now states automatic scanning and the current ~1,200-map-credit estimate. On 4df489c the full gate reached 1,554/1,555 server and 257/257 client tests with one 5-second timeout in the new replay test; that file passed 15/15 alone. On 044e4ec the focused desk/replay suites passed 116/116 and the full Node 22 gate passed 1,557 server plus 257 client tests. Ready for Gemini review. Not merged or deployed.",
+      "task_id": "orison-claude-always-scan"
+    },
+    {
       "actor": "google/Antigravity/ide",
       "created_at": "2026-11-23T21:03:00Z",
       "event_id": "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
@@ -528,20 +537,11 @@
       "status": "implemented",
       "summary": "TRADING-CODE CHANGE, requested explicitly by Evan in chat on 2026-11-23 (his words: 'what I want is to remove the hunt in background switch and have the agents always scanning within their time frames'; a chat instruction relayed by Claude, not a ledger decision). Exact commit 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3 on feature/orison-claude-always-scan, based on the approved WP1 tip 8f3624d (so it fast-forwards after Codex merges WP1). WHY: the production desk is built with viewers = hub.subscriberCount('desk') (agents/routes.ts:184); hunting and the fast map reads required watching() OR the stored huntInBackground (default false), and a hidden browser tab drops the subscription, so on Railway agents stopped hunting whenever no tab was open. After Classic sleeps ORISON opens no WebSocket, so the desk would have stopped scanning. WHAT CHANGED (runtime.ts, 4 lines of logic): hunting and reading are now (phase warmup|window) && skylit configured (hunting only) && !killed(), with no watching()/huntInBackground term; the paused_off_screen status branch and its phase text are no longer produced, so a missing Skylit key now reports connection_error instead of 'desk not on screen'; watching stays in state as information; one flight-recorder meta key (background) dropped. UNCHANGED: only warmup/window phases, kill switch, Record session, every cap, limit, approval, DEGEN_MAX_MODE and the Robinhood/execGuard path. KEPT (additive-only schema): the stored huntInBackground field (marked @deprecated, ignored), its patch handling, the switch-history flag key, the paused_off_screen OperatingCode member. Removed the dead toggle from Classic top bar, Settings, Admin view, reference page; docs updated (AGENTS.md s5, ARCHITECTURE.md). COST: AGENTS.md s5 says about 1,200 Skylit credits on a full day (about $1.20 at $0.001/credit), now spent every trading day inside a 2,000 daily budget; unattended hunting also means enabled live mirrors can place orders with nobody watching, within their caps (the kill switch still stops it). TESTS: 5 new desk tests in agents.desk.test.ts (unwatched desk hunts and trades with the stored value false and true; kill switch still stops it with a browser open; closed windows still do not hunt; missing key labels connection_error); 2 fail on the previous runtime.ts, 3 pass on both and guard what must not change. Claude's Node 22 gate: typecheck OK, server 1552 passed, client 257 passed (scripts/orison-gate.sh, real exit codes). No browser run (server-only behaviour). REVIEW NEEDED from a different AI (Codex suggested): check the 4 logic lines against runtime.ts, that nothing else depended on watching()/paused_off_screen (recording/replay.ts passes its own viewers; ORISON and Classic clients), and that the kill and window guards are intact. FOR WP2 (Codex): orisonSwitches.ts must NOT offer huntInBackground; drop it when you rebase. This supersedes the 'Hunt in background' open question in the integration event once this is reviewed and merged. NOT DEPLOYED: it reaches production only in a release Evan runs; a release is one deploy, so shipping it with the first ORISON deploy changes two things at once (Claude suggests a separate step or with the cutover; Evan decides).",
       "task_id": "orison-claude-always-scan"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T19:38:22.638Z",
-      "event_id": "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
-      "event_path": "events/2026/11/23/evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0.json",
-      "status": "tested",
-      "summary": "Exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 implements WP2 as a separate Execution / Switches surface. It reads a strict, complete 15-agent allowlist from the running desk and exposes desk switches, news halt, stored Coach powers, roster overrides, only runtime-supported Synth and Algo paths, DEGEN 2/3 rules, and PULSE setups; ARCHER and every numeric size, configured risk value, cap, approval, live-mode and ceiling field are excluded. Every transition is confirmed from a pure fail-closed model; consequential transitions require explicit acknowledgement with truthful provider-cost, effective-limit, Algo, Coach, live-mirroring and exit effects. Every apply performs a fresh pre-write desk read, cancels on target drift, derives PULSE's full-list replacement from that fresh state, sends one exact allowlisted write through deskWrite.ts, and reports DONE only after a fresh desk-confirmed reread. Interrupted write responses and failed verification reads remain CHECK and never claim that nothing changed. The only server addition is a read-only ORISON accessor and GET route over structural desk state; no trading source or behavior, live execution, ceiling, approvals, caps, configured limits, deployment, production contact, main or futures-forge state changed. The full Node 22 gate passed 1,555 server and 271 client tests. The local paper rehearsal browser passed 70 checks, accounted for every HTTP write, opened no WebSocket, contacted no remote provider, and covered drift cancellation, PULSE concurrency, ambiguous write response and failed verification read. The branch was pushed normally and its remote head was verified exact.",
-      "task_id": "orison-codex-switches"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 78,
+    "event_count": 79,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -572,6 +572,7 @@
       "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
+      "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
@@ -622,9 +623,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "5480badedc40b1743b30dd388156565003222d883e787d2e0fb222d796f3945b",
+    "event_root": "cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:03:00Z"
+    "source_watermark": "2026-11-23T21:06:45.000Z"
   },
   "tasks": [
     {
@@ -705,17 +706,17 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-always-scan",
-      "current_commit": "4df489c4178a2c41f0e3d09c0736c0cc0da8ef2c",
+      "current_commit": "044e4ec0e783025c5ab0661629af2d4abf2c419b",
       "id": "orison-claude-always-scan",
-      "latest_event_id": "evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
-      "latest_event_path": "events/2026/11/23/evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f.json",
+      "latest_event_id": "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
+      "latest_event_path": "events/2026/11/23/evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1.json",
       "next_steps": [
-        "Codex: run scripts/orison-gate.sh on 4df489c, re-review the four blockers, publish reviewed.",
-        "If approved, merge into orison/integration after 48d5340 (release-tool fix, Gemini reviews it); rebase onto the integration tip if needed.",
-        "Do not ship without Evan's go."
+        "Gemini independently reviews exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b, including the range 8f3624d..044e4ec and publishes a verification event.",
+        "After the release fix is approved and merged, Codex rebases this approved always-scan commit onto the current integration tip if necessary, gates and integrates it before WP3.",
+        "Do not deploy, contact production, change live execution/approvals/limits/caps, or start WP7."
       ],
-      "objective": "Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).",
-      "owner": "claude",
+      "objective": "Make the desk scan automatically inside runnable agents' windows while preserving kill, window, recording, replay and every trading guard.",
+      "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
     },

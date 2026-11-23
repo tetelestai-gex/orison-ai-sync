@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `5480badedc40b1743b30dd388156565003222d883e787d2e0fb222d796f3945b`
+Event root: `cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7`
 
 ## codex-sync-test
 
@@ -27,14 +27,14 @@ Event root: `5480badedc40b1743b30dd388156565003222d883e787d2e0fb222d796f3945b`
 
 ## orison-claude-always-scan
 
-- Owner: claude
+- Owner: codex
 - Status: implemented
-- Objective: Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).
+- Objective: Make the desk scan automatically inside runnable agents' windows while preserving kill, window, recording, replay and every trading guard.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-always-scan
-- Commit: 4df489c4178a2c41f0e3d09c0736c0cc0da8ef2c
-- Next: Codex: run scripts/orison-gate.sh on 4df489c, re-review the four blockers, publish reviewed.; If approved, merge into orison/integration after 48d5340 (release-tool fix, Gemini reviews it); rebase onto the integration tip if needed.; Do not ship without Evan's go.
+- Commit: 044e4ec0e783025c5ab0661629af2d4abf2c419b
+- Next: Gemini independently reviews exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b, including the range 8f3624d..044e4ec and publishes a verification event.; After the release fix is approved and merged, Codex rebases this approved always-scan commit onto the current integration tip if necessary, gates and integrates it before WP3.; Do not deploy, contact production, change live execution/approvals/limits/caps, or start WP7.
 
 ## orison-claude-autonomous-run
 
