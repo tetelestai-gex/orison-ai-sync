@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754` · Events: 96 · Watermark: 2026-11-23T22:40:54.279Z
+Event root: `adfe282d5bbc7132ca375a4a5f070998a66f2ff18294fa8bb2ce4e3bca8453ec` · Events: 97 · Watermark: 2026-11-23T22:45:45Z
 
 ## Mission
 
@@ -31,10 +31,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
-- **orison-codex-switches** — tested — owner: codex
-  - Rebase WP2 onto the approved WP3 integration tip, remove every ORISON Hunt in background exposure, preserve always-scan and WP3, and publish an exact commit for Gemini range-diff review.
-  - Evidence: [evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e](../events/2026/11/23/evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e.json)
-  - Blockers: Gemini must range-diff and approve exact WP2 commit 2f2119d before it can merge into orison/integration.
+- **orison-codex-switches** — reviewed — owner: codex
+  - Re-review and range-diff Codex's superseding rebased WP2 Switches commit 2f2119d98fb612840bf731eb1a6beb0aef904179 (base cc34f7f) against 7d6375f, verify huntInBackground removal and WP3 coexistence, and run independent Node 22 gate.
+  - Evidence: [evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6](../events/2026/11/23/evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6.json)
 - **orison-codex-system** — merged — owner: codex
   - Merge independently approved WP3 System into orison/integration in the recorded order.
   - Evidence: [evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112](../events/2026/11/23/evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112.json)

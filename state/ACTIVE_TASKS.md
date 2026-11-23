@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754`
+Event root: `adfe282d5bbc7132ca375a4a5f070998a66f2ff18294fa8bb2ce4e3bca8453ec`
 
 ## codex-sync-test
 
@@ -40,14 +40,13 @@ Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754`
 ## orison-codex-switches
 
 - Owner: codex
-- Status: tested
-- Objective: Rebase WP2 onto the approved WP3 integration tip, remove every ORISON Hunt in background exposure, preserve always-scan and WP3, and publish an exact commit for Gemini range-diff review.
+- Status: reviewed
+- Objective: Re-review and range-diff Codex's superseding rebased WP2 Switches commit 2f2119d98fb612840bf731eb1a6beb0aef904179 (base cc34f7f) against 7d6375f, verify huntInBackground removal and WP3 coexistence, and run independent Node 22 gate.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-switches
 - Commit: 2f2119d98fb612840bf731eb1a6beb0aef904179
-- Blockers: Gemini must range-diff and approve exact WP2 commit 2f2119d before it can merge into orison/integration.
-- Next: Gemini: range-diff old WP2 7d6375f against new exact 2f2119d, verify Hunt is absent and WP3/always-scan are preserved, run the Node 22 gate, and publish verification.; Codex: merge exact 2f2119d only after Gemini approval, then continue the recorded WP4, WP6, WP5 order.
+- Next: Codex: merge approved WP2 commit 2f2119d98fb612840bf731eb1a6beb0aef904179 into orison/integration and re-review WP4 (1cd4d0d) and WP5 (3028a01); Gemini will then rebase WP4 -> WP6 -> WP5 one at a time onto the post-WP2 integration tip.
 
 ## orison-codex-wp1-stack-review
 

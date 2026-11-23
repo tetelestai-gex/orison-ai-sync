@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754`
+Event root: `adfe282d5bbc7132ca375a4a5f070998a66f2ff18294fa8bb2ce4e3bca8453ec`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -110,9 +110,6 @@ Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754`
 - **verified_repository** — Always-scan superseding exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (range 8f3624d..044e4ec): APPROVED for integration. Verified archived futures configs are excluded from both anyAgentOn() and windows() via activeFuturesConfigs(), mayScan() preserves legacy viewer-gated replay via versioned scan:'always' marker while scanning automatically for live enabled agents inside their windows, first-subscriber desk.tick() wake-up is removed with a route-source guard test, kill/window/Record-session/execution-mode/approval/limit/cap/execGuard paths are untouched, old Hunt in background UI toggles are removed while deprecated config keys remain readable, and independent Node v22.23.5 gate passed.
   - Task: orison-claude-always-scan
   - Evidence: [evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4](../events/2026/11/23/evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4.json)
-- **verified_repository** — WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker, independent Node v22.23.5 gate now completed and passed). Remove the deprecated huntInBackground switch per Evan's always-scan decision (approved commit 044e4ec). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection and Node 22 gate.
-  - Task: orison-codex-switches
-  - Evidence: [evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888](../events/2026/11/23/evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888.json)
 - **verified_repository** — WP3 System tab rebased exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (parent 4b97716): APPROVED for integration. git range-diff 8f3624d..168560a 4b97716..cc34f7f reports exact patch equality ('='), git diff --check is clean, all hard stops/secrecy/OAuth/write-allowlist guarantees remain intact, and independent Node v22.23.5 gate passed (1577 server, 265 client).
   - Task: orison-codex-system
   - Evidence: [evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8](../events/2026/11/23/evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8.json)
@@ -131,3 +128,6 @@ Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754`
 - **verified_repository** — Scoped Execution.tsx live header subtitle to state that Positions & orders and stored execGuard/order-manager records are read-only while only confirmed actions in Controls change desk execution state, locked by PositionsOrders.test.ts and drive-positions-orders.cjs.
   - Task: orison-gemini-positions-orders
   - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)
+- **verified_repository** — WP2 Switches superseding rebased exact commit 2f2119d98fb612840bf731eb1a6beb0aef904179 (parent cc34f7f): APPROVED for integration. git range-diff 129462f..7d6375f cc34f7f..2f2119d confirms huntInBackground is completely removed from the allowlist, read model, confirms, and UI (with explicit negative assertions rejecting it), both WP1/WP3 and WP2 sides are cleanly preserved in live.ts/routes.ts/deskWrite.ts/data.ts/tests, zero trading code changed, and independent Node v22.23.5 gate passed (1595 server, 279 client).
+  - Task: orison-codex-switches
+  - Evidence: [evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6](../events/2026/11/23/evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6.json)
