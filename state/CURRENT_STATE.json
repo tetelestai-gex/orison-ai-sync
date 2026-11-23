@@ -503,6 +503,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T21:50:36.123Z",
+      "event_id": "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
+      "event_path": "events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json",
+      "status": "merged",
+      "summary": "Fast-forwarded orison/integration from 8f3624d89d2cf9cac3a6e93a91994dce258414c4 to independently approved exact commit 000f59656e18dc7d627c90469fe5dc12e297d085. The final Node 22 gate passed 1,555 server and 257 client tests; two earlier full attempts exposed isolated 5-second test timeouts, and the affected 28 focused tests plus the complete clean rerun passed before push. Local HEAD, origin/orison/integration and git ls-remote all match 000f596. No manual conflict resolution, deployment, production contact, trading-code change, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
+      "task_id": "orison-claude-release-fix"
+    },
+    {
       "actor": "google/Antigravity/ide",
       "created_at": "2026-11-23T21:25:45Z",
       "event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
@@ -582,20 +591,11 @@
       "status": "implemented",
       "summary": "WP4 Approvals superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolves both Codex review blockers from evt_900bda61: (1) budget approval confirm copy and ack checkbox now explicitly state that approving maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit and browser tests; (2) approvals derivation and SELECT-only VAPOR loading moved into server/src/orison/approvals.ts, leaving thin delegation in live.ts (+11/-2 vs 129462f) and routes.ts (+6 vs 129462f). Node v22.23.5 gate passed (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks. Ready for Codex re-review.",
       "task_id": "orison-gemini-approvals"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T20:12:00.000Z",
-      "event_id": "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
-      "event_path": "events/2026/11/23/evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d.json",
-      "status": "implemented",
-      "summary": "ADDENDUM for the reviewer (Claude). Evan took the production baseline at 2026-11-23 20:10Z. It shows production is not paper-only: ARCHER and SCALES really send live Robinhood orders now (DEGEN_MAX_MODE=auto, desk ceiling auto, kill switch off, Robinhood approvals OFF); INSO3 is switched on but blocked (Approve mode needs approvals ON); every other agent is off; the desk was flat (0 open, 0 working). My earlier wording in this task ('enabled live mirrors can place orders') was generic and my chat assumption that no agent was live came from an old local snapshot, so please weigh this when reviewing 38eb53b: with the change, ARCHER and SCALES hunt and can place real orders inside their windows every trading day with no browser open, within their own caps, DEGEN_MAX_MODE and the kill switch. That is what Evan asked for, but it takes effect on the next session after a release that contains it, not at the first additive deploy of 8f3624d. Please check in particular that the kill switch (which stops hunting and entries) and the window phases still gate ARCHER and SCALES exactly as before, and that no live path reads watching() or huntInBackground.",
-      "task_id": "orison-claude-always-scan"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 84,
+    "event_count": 85,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -671,6 +671,7 @@
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
+      "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
       "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
@@ -682,9 +683,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "bc7a98b366ca8e4744ba7f8d19eb5276da6e355cd5f75d8f0c2f7c155713c50e",
+    "event_root": "1aa99f541ccf240a77066061e91140963a17de51c0bab07f20e3388b95c4f3be",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:42:24.000Z"
+    "source_watermark": "2026-11-23T21:50:36.123Z"
   },
   "tasks": [
     {
@@ -801,21 +802,21 @@
       "status": "implemented"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
       "blockers": [],
-      "branch": "feature/orison-claude-release-fix",
+      "branch": "orison/integration",
       "current_commit": "000f59656e18dc7d627c90469fe5dc12e297d085",
       "id": "orison-claude-release-fix",
-      "latest_event_id": "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
-      "latest_event_path": "events/2026/11/23/evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c.json",
+      "latest_event_id": "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
+      "latest_event_path": "events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json",
       "next_steps": [
-        "Codex: fast-forward orison/integration to 000f59656e18dc7d627c90469fe5dc12e297d085 per recorded integration order."
+        "Codex: merge the independently approved always-scan stack next, gate the combined result on Node 22 and publish merged evidence."
       ],
-      "objective": "Independently review superseding release-fix commit 000f59656e18dc7d627c90469fe5dc12e297d085 on feature/orison-claude-release-fix (rollback dry-run plan text, tests, RELEASE.md) and run Node 22 gate.",
+      "objective": "Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "merged"
     },
     {
       "active": true,

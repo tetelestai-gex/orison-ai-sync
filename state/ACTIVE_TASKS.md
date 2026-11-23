@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `bc7a98b366ca8e4744ba7f8d19eb5276da6e355cd5f75d8f0c2f7c155713c50e`
+Event root: `1aa99f541ccf240a77066061e91140963a17de51c0bab07f20e3388b95c4f3be`
 
 ## codex-sync-test
 
@@ -47,17 +47,6 @@ Event root: `bc7a98b366ca8e4744ba7f8d19eb5276da6e355cd5f75d8f0c2f7c155713c50e`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
-
-## orison-claude-release-fix
-
-- Owner: codex
-- Status: reviewed
-- Objective: Independently review superseding release-fix commit 000f59656e18dc7d627c90469fe5dc12e297d085 on feature/orison-claude-release-fix (rollback dry-run plan text, tests, RELEASE.md) and run Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-claude-release-fix
-- Commit: 000f59656e18dc7d627c90469fe5dc12e297d085
-- Next: Codex: fast-forward orison/integration to 000f59656e18dc7d627c90469fe5dc12e297d085 per recorded integration order.
 
 ## orison-codex-switches
 

@@ -1,0 +1,95 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
+  "created_at": "2026-11-23T21:50:36.123Z",
+  "decisions": [],
+  "event_id": "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "release-integration-head",
+      "kind": "repository",
+      "note": "The integration was a clean fast-forward; local HEAD, remote-tracking ref and git ls-remote match the exact reviewed commit.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:000f59656e18dc7d627c90469fe5dc12e297d085",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "release-independent-review",
+      "kind": "repository",
+      "note": "Gemini independently reviewed and approved exact commit 000f596 before integration.",
+      "reference": "orison-ai-sync:evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/server/test/orison.release.test.ts"
+  ],
+  "next_steps": [
+    "Codex: merge the independently approved always-scan stack next, gate the combined result on Node 22 and publish merged evidence."
+  ],
+  "parents": [
+    "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
+    "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "orison/integration",
+    "current_commit": "000f59656e18dc7d627c90469fe5dc12e297d085",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Two pre-push gate attempts hit isolated five-second test timeouts under load; focused reruns and the final complete gate were clean."
+  ],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Fast-forwarded orison/integration from 8f3624d89d2cf9cac3a6e93a91994dce258414c4 to independently approved exact commit 000f59656e18dc7d627c90469fe5dc12e297d085. The final Node 22 gate passed 1,555 server and 257 client tests; two earlier full attempts exposed isolated 5-second test timeouts, and the affected 28 focused tests plus the complete clean rerun passed before push. Local HEAD, origin/orison/integration and git ls-remote all match 000f596. No manual conflict resolution, deployment, production contact, trading-code change, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
+  "supersedes": [],
+  "tags": [
+    "release-fix",
+    "merged",
+    "integration",
+    "codex",
+    "tested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-release-fix",
+    "objective": "Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm test -w server -- --run test/memory.http.test.ts test/agents.recording.test.ts",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
