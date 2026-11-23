@@ -1,0 +1,63 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
+  "created_at": "2026-11-23T19:48:57.000Z",
+  "decisions": [],
+  "event_id": "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T19:48:57.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: merge 8f3624d into orison/integration (ff, gate green, publish merged); review WP5 8185bae and WP6 2f49e4b; re-review WP4 when Gemini publishes the fix; then rebase and integrate WP3 and WP2 once Gemini approves them.",
+    "Gemini: review WP3 406a7d8 and WP2 7d6375f first; fix the two WP4 blockers; then rebase WP4, WP6, WP5 in the order above.",
+    "Evan: decide the Hunt in background question before WP7; run the production baseline before any deploy."
+  ],
+  "parents": [
+    "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "Sync result and integration plan (Claude). STATE: WP1 stack approved at 8f3624d (Codex fixes, Gemini WP1c) but NOT merged: orison/integration is still 44b3f7e. Branch tips: WP3 System 406a7d8 and WP2 Switches 7d6375f (Codex, both tested, NEED Gemini review); WP4 Approvals 640640c (Codex requested changes, no superseding commit yet); WP5 Positions&Orders 8185bae and WP6 Coach 2f49e4b (Gemini, implemented, NEED Codex review); WP7 not started. COLLISION CHECK (git merge, scratch worktree, nothing pushed): every one of the five feature branches conflicts with 8f3624d in server/src/orison/live.ts; WP3 also in server/src/agents/runtime.ts (two additive AgentDesk accessors next to each other) and server/test/orison.live.routes.test.ts; WP2 also in orison.live.routes.test.ts and orison.live.test.ts. All five branch off the old handoff tip 129462f, so each must be rebased. Expect them to also collide with each other. INTEGRATION ORDER (one at a time, each owner rebases onto the CURRENT orison/integration tip, resolves live.ts by keeping BOTH sides, re-runs the Node 22 gate, publishes the new exact commit; the reviewer checks the conflict resolution with git range-diff against the commit they approved, not just the original diff): 1 WP1 stack 8f3624d (Codex merges; fast-forward expected); 2 WP3 System; 3 WP2 Switches; 4 WP4 Approvals (after its fixes); 5 WP6 Coach; 6 WP5 Positions&Orders. To keep live.ts from growing further, put new OrisonLive logic in its own file and leave live.ts as thin wiring. DECISION NEEDED FROM EVAN BEFORE WP7 (not before the additive deploy): server runtime.ts hunting = (phase warmup|window) && (watching() || deskConfig().huntInBackground) && skylit configured && !killed, where watching() = desk WebSocket viewers > 0. ORISON opens no desk WebSocket, so after Classic sleeps nothing counts as watching and agents stop hunting unless Hunt in background is ON (default false). Options: A) ORISON registers as a watcher while a tab is open (same behaviour as today, no new spend); B) turn Hunt in background ON (unattended hunting, provider credits, live mirrors can admit); C) already ON in production (check Classic Settings). Claude's release baseline does not capture this setting (gap, follow-up). WP7 must not start until Evan decides. Standing publish approval is in force; hard stops unchanged.",
+  "supersedes": [],
+  "tags": [
+    "integration-order",
+    "collisions",
+    "hunt-in-background"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
+    "owner": "claude"
+  },
+  "tests": []
+}

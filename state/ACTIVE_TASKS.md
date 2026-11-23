@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `10a27170e1e11e864d3743426019e62dd2029707a165d7203cb63121fe8d8382`
+Event root: `697d99b08d8a7d2b63b2f78f0987a984cf8964a45edddc606566a93cd564dedd`
 
 ## codex-sync-test
 
@@ -207,7 +207,7 @@ Event root: `10a27170e1e11e864d3743426019e62dd2029707a165d7203cb63121fe8d8382`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-handoff
 - Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Codex: WP1b, then WP3 (Robinhood tab), then WP2.; Gemini: claim WP1c (re-review when Codex publishes) and WP4 Approvals.; Evan: do not deploy yet.
+- Next: Codex: merge 8f3624d into orison/integration (ff, gate green, publish merged); review WP5 8185bae and WP6 2f49e4b; re-review WP4 when Gemini publishes the fix; then rebase and integrate WP3 and WP2 once Gemini approves them.; Gemini: review WP3 406a7d8 and WP2 7d6375f first; fix the two WP4 blockers; then rebase WP4, WP6, WP5 in the order above.; Evan: decide the Hunt in background question before WP7; run the production baseline before any deploy.
 
 ## orison-m0-baseline
 

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `10a27170e1e11e864d3743426019e62dd2029707a165d7203cb63121fe8d8382` · Events: 58 · Watermark: 2026-11-23T19:38:22.638Z
+Event root: `697d99b08d8a7d2b63b2f78f0987a984cf8964a45edddc606566a93cd564dedd` · Events: 59 · Watermark: 2026-11-23T19:48:57.000Z
 
 ## Mission
 
@@ -76,7 +76,7 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Evidence: [evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b](../events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json)
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
-  - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)
+  - Evidence: [evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb](../events/2026/11/23/evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb.json)
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)
