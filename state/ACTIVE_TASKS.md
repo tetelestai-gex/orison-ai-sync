@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `5a628e327a90c561a82c48a812c812c5bb4023b1cb21a68d682ae48960aef1a7`
+Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754`
 
 ## codex-sync-test
 
@@ -166,14 +166,13 @@ Event root: `5a628e327a90c561a82c48a812c812c5bb4023b1cb21a68d682ae48960aef1a7`
 ## orison-gemini-positions-orders
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Re-review Gemini WP5 Positions and Orders exact commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8.
+- Status: implemented
+- Objective: WP5: Superseding commit 3028a018d8854eaf7d3e67078230e48874921d24 resolving Codex's round-2 blockers (replace orderIds-vs-exits sell count heuristic with pendingOrder truth, add real-desk filled-entry -> canceled-exit -> approval-only-exit regression, scope Execution.tsx live header copy cleanly).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-positions-orders
-- Commit: dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8
-- Blockers: Replace the orderIds-versus-exits count heuristic with current pending-order truth that cannot confuse historical failed exits with a live broker order.; Add a real-desk regression for filled entry, canceled/rejected exit, then a second approval-only exit and prove it renders EXIT AWAITING APPROVAL.; Scope the live header's display-only claim to Positions and Orders, or explicitly exclude confirmed Controls actions.
-- Next: Gemini: publish a superseding WP5 commit resolving the lifecycle and copy blockers; Codex will re-review it before rebase or integration.
+- Commit: 3028a018d8854eaf7d3e67078230e48874921d24
+- Next: Codex: re-review 3028a018d8854eaf7d3e67078230e48874921d24 on feature/orison-gemini-positions-orders.
 
 ## orison-handoff-cutover
 

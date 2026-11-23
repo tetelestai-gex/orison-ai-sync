@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `5a628e327a90c561a82c48a812c812c5bb4023b1cb21a68d682ae48960aef1a7`
+Event root: `37c1ed77c02ce67e18a6bf85e92164e90978ce7886cd5978ae3a376742863754`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -104,15 +104,6 @@ Event root: `5a628e327a90c561a82c48a812c812c5bb4023b1cb21a68d682ae48960aef1a7`
 - **verified_repository** — Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs.
   - Task: orison-gemini-coach
   - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
-- **verified_repository** — Rewrote server/src/orison/livePositions.ts so Robinhood trades derive entry/exit/approval state strictly from pendingOrder, orderIds, and exits — never reading the copied paper ExecutionRecord and never inferring awaitingApproval merely from mode=approve.
-  - Task: orison-gemini-positions-orders
-  - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
-- **verified_repository** — Working sell/exit orders on open trades now emit a dedicated row in workingOrders (side='sell', orderState='working_exit' or 'exit_awaiting_approval', counted in robinhoodWorkingCount and awaitingApprovalCount) while keeping the trade in openPositions with exitInFlight=true.
-  - Task: orison-gemini-positions-orders
-  - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
-- **verified_repository** — Removed the impossible awaiting_approval ExecutionRecord state from orison.livePositions.test.ts, added 3 real-desk fake-Robinhood regressions in agents.desk.test.ts covering before approval, after approval while still working, Auto working entry, Auto working exit, and Approve working exit (before/after tap), and made Execution.tsx header mode-aware ([LIVE DESK · STORED RECORDS] in live mode vs [PREVIEW · STORED RECORDS] in preview, locked by PositionsOrders.test.ts).
-  - Task: orison-gemini-positions-orders
-  - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
 - **verified_repository** — Release-fix superseding exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340, full branch 8f3624d..000f596): APPROVED for integration. planSteps() matches the real rollback path in orison-release.ts line-for-line (explicit deploymentListArgs production read, clean git archive export, single railway up write, health+baseline read, optional baseline comparison; no throwaway worktree or /orison.html probe claim), release plan uses explicit deploymentListArgs flags, unit tests pin both flows, RELEASE.md accurately describes the clean export and Evan's 2026-11-23 production run, zero trading or app runtime code touched, and independent Node v22.23.5 gate passed.
   - Task: orison-claude-release-fix
   - Evidence: [evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c](../events/2026/11/23/evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c.json)
@@ -131,3 +122,12 @@ Event root: `5a628e327a90c561a82c48a812c812c5bb4023b1cb21a68d682ae48960aef1a7`
 - **verified_repository** — POST /api/requests/:id in server/src/agents/routes.ts (via applyRequestDecisionRoute + requestSnapshotMismatch) rejects stale submissions with HTTP 409 Conflict before calling desk.decideRequest() whenever status, updatedAt, fromPct, or toPct drifted, leaving maxPerPlayPct unchanged; locked by real-desk regression in agents.desk.test.ts and unit tests in orison.approvals.test.ts.
   - Task: orison-gemini-approvals
   - Evidence: [evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3](../events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json)
+- **verified_repository** — Removed the orderIds.length vs 1 + exits.length heuristic for working sell/exit orders in server/src/orison/livePositions.ts; sell approval state now reads strictly from the current pendingOrder's own orderId/approvalId fields so historical canceled/rejected exits in orderIds can never mask a new approval-only exit.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)
+- **verified_repository** — Added real-desk fake-Robinhood regression in agents.desk.test.ts (plus unit test in orison.livePositions.test.ts) covering filled entry -> canceled exit (leaving dead orderId in orderIds, exits empty) -> second approval-only exit, proving it renders EXIT AWAITING APPROVAL with awaitingApproval=true.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)
+- **verified_repository** — Scoped Execution.tsx live header subtitle to state that Positions & orders and stored execGuard/order-manager records are read-only while only confirmed actions in Controls change desk execution state, locked by PositionsOrders.test.ts and drive-positions-orders.cjs.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)

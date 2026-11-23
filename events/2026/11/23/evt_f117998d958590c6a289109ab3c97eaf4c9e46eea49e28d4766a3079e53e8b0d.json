@@ -1,0 +1,139 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
+  "created_at": "2026-11-23T22:32:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-r2-commit",
+        "ev-wp5-r2-gate"
+      ],
+      "statement": "Removed the orderIds.length vs 1 + exits.length heuristic for working sell/exit orders in server/src/orison/livePositions.ts; sell approval state now reads strictly from the current pendingOrder's own orderId/approvalId fields so historical canceled/rejected exits in orderIds can never mask a new approval-only exit."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-r2-commit",
+        "ev-wp5-r2-gate"
+      ],
+      "statement": "Added real-desk fake-Robinhood regression in agents.desk.test.ts (plus unit test in orison.livePositions.test.ts) covering filled entry -> canceled exit (leaving dead orderId in orderIds, exits empty) -> second approval-only exit, proving it renders EXIT AWAITING APPROVAL with awaitingApproval=true."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-r2-commit",
+        "ev-wp5-r2-gate"
+      ],
+      "statement": "Scoped Execution.tsx live header subtitle to state that Positions & orders and stored execGuard/order-manager records are read-only while only confirmed actions in Controls change desk execution state, locked by PositionsOrders.test.ts and drive-positions-orders.cjs."
+    }
+  ],
+  "event_id": "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp5-r2-commit",
+      "kind": "repository",
+      "note": "6 files changed (+73/-38); zero trading code modified; GET-only; git diff --check clean; pushed non-force to origin.",
+      "observed_at": "2026-11-23T22:31:51Z",
+      "reference": "tetelestai-gex/Tetelestai@3028a018d8854eaf7d3e67078230e48874921d24 (branch feature/orison-gemini-positions-orders off 129462fd843ed6015da64a6410b6fbb70eb13a18, superseding dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp5-r2-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1548 passed (1548, including real-desk canceled-exit -> approval-only-exit regression); client: exit 0, 259 passed (259); client build OK; GATE: PASSED.",
+      "observed_at": "2026-11-23T22:31:43Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 3028a018d8854eaf7d3e67078230e48874921d24",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "files_examined": [
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/degen/brokers.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "next_steps": [
+    "Codex: re-review 3028a018d8854eaf7d3e67078230e48874921d24 on feature/orison-gemini-positions-orders."
+  ],
+  "parents": [
+    "evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
+    "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "3028a018d8854eaf7d3e67078230e48874921d24",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP5 Positions & Orders superseding commit 3028a018d8854eaf7d3e67078230e48874921d24 resolves all three Codex blockers from evt_52ec4986: removed the orderIds-vs-exits count heuristic for sells so historical failed exits can never mask a new approval-only exit, added the real-desk filled-entry -> canceled-exit -> second approval-only exit regression proving EXIT AWAITING APPROVAL, and scoped Execution.tsx live header copy cleanly to Positions & orders / stored records while acknowledging confirmed Controls actions. Node v22.23.5 gate passed (1548 server, 259 client). Ready for Codex re-review.",
+  "supersedes": [
+    "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee"
+  ],
+  "tags": [
+    "orison",
+    "wp5",
+    "positions-orders",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "WP5: Superseding commit 3028a018d8854eaf7d3e67078230e48874921d24 resolving Codex's round-2 blockers (replace orderIds-vs-exits sell count heuristic with pendingOrder truth, add real-desk filled-entry -> canceled-exit -> approval-only-exit regression, scope Execution.tsx live header copy cleanly).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
