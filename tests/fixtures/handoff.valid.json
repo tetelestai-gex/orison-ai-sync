@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "event_type": "handoff",
+  "created_at": "2026-11-23T02:00:00.000Z",
+  "actor": { "provider": "openai", "product": "Codex", "environment": "desktop", "model": null, "client_version": null },
+  "task": { "id": "orison-sync-synthetic", "objective": "Exercise the synthetic handoff protocol", "owner": "codex", "approval_required": false },
+  "status": "implemented",
+  "repository": {
+    "name": "tetelestai-gex/orison-ai-sync", "branch": "feature/test",
+    "base_commit": "0123456789abcdef0123456789abcdef01234567",
+    "current_commit": "89abcdef0123456789abcdef0123456789abcdef", "dirty": false
+  },
+  "files_examined": ["README.md"],
+  "files_changed": ["tests/fixtures/example.json"],
+  "summary": "Prepared a harmless synthetic handoff.",
+  "decisions": [], "evidence": [], "tests": [], "assumptions": [], "risks": [], "blockers": [],
+  "next_steps": ["Retrieve this event from another environment."],
+  "approval_required": false, "parents": [], "supersedes": [], "tags": ["synthetic", "acceptance"]
+}
+

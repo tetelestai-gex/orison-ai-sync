@@ -1,0 +1,20 @@
+{
+  "conflicts": [],
+  "decisions": [],
+  "generator_version": "0.1.0",
+  "mission": {
+    "digest": "cf612f35346dadd4e6ead2309b83ec2b6956e29279b87ec66979d788e62b97d3",
+    "path": "PROJECT_MISSION.md",
+    "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
+  },
+  "recent_handoffs": [],
+  "schema_version": "1.0.0",
+  "source": {
+    "event_count": 0,
+    "event_ids": [],
+    "event_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "filtered_task": null,
+    "source_watermark": null
+  },
+  "tasks": []
+}
