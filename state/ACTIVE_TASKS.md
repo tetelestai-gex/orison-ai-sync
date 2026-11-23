@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `58934038a76c958ea8dfffaa90a9d5d9bef0102c3be19181df0f7d9dd18e9cd5`
+Event root: `01fed58c6b151c8af1319f5e29c05d3f04eb7d7d293a7da94be232383b18eed0`
 
 ## codex-sync-test
 
@@ -136,7 +136,8 @@ Event root: `58934038a76c958ea8dfffaa90a9d5d9bef0102c3be19181df0f7d9dd18e9cd5`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-data-truth
 - Commit: f7e4ef81e7340e329b35630f16755a4f0f118353
-- Next: Claude merges b10fdb2 into orison/integration first, then re-runs Node 22 typecheck and full tests on f7e4ef8, merges feature/orison-claude-data-truth into orison/integration via PR, and publishes a merged event.
+- Blockers: Apply the never-counted classification consistently to Market Intelligence and Ops read models.; Render the API's notCounted values as a distinct not-counted line in the Dashboard UI.; Correct the Execution Engine documentation to the scoped Nexus figures or explicitly split the 20 local-simulator records.; Remove the obsolete write instruction and unreachable write path from the retired backfill script.
+- Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
 
 ## orison-m2-journal
 

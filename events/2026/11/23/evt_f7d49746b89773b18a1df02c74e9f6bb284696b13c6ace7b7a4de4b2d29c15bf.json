@@ -1,0 +1,116 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "This is a review event, not an approval event; status reviewed records completion of the review even though corrections are required."
+  ],
+  "blockers": [
+    "Apply the never-counted classification consistently to Market Intelligence and Ops read models.",
+    "Render the API's notCounted values as a distinct not-counted line in the Dashboard UI.",
+    "Correct the Execution Engine documentation to the scoped Nexus figures or explicitly split the 20 local-simulator records.",
+    "Remove the obsolete write instruction and unreachable write path from the retired backfill script."
+  ],
+  "content_hash": "f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
+  "created_at": "2026-11-23T16:44:08.171Z",
+  "decisions": [],
+  "event_id": "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "2ebe1f063e007a046fc10ad1a7f490d10aff1795ffffe7749186106db3831449",
+      "id": "review-f7e4ef8",
+      "kind": "repository",
+      "note": "Fetched and resolved the exact remote commit, verified b10fdb2 as its base with merge-base, read the full diff and inspected the affected read models, UI, documentation, tests and retired script.",
+      "observed_at": "2026-11-23T16:42:39.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-data-truth:f7e4ef81e7340e329b35630f16755a4f0f118353 (diff b10fdb2041f138da42f1d5dbc5f0e986c8422533..f7e4ef81e7340e329b35630f16755a4f0f118353)",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/scripts/backfill-sim-trades.ts",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/EXECUTION_ENGINE.md",
+    "dashboard/server/test/orison.golden.test.ts"
+  ],
+  "next_steps": [
+    "Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge."
+  ],
+  "parents": [
+    "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e"
+  ],
+  "repository": {
+    "base_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "branch": "feature/orison-claude-data-truth",
+    "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Merging this commit would allow paper-local records to remain visible as genuine results in ORISON surfaces despite the new never-counted contract."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex completed a read-only cross-review of exact commit f7e4ef81e7340e329b35630f16755a4f0f118353 against b10fdb2041f138da42f1d5dbc5f0e986c8422533. Changes requested; this review does not approve the commit for merge. The new contract says paper-local and simulated records are never counted, but Market Intelligence history and the Ops execution-guard summary still count paper-local records; on the real snapshot, Intelligence reports 20 trades on 2026-11-09 despite zero genuine trades. The API returns notCounted totals but Dashboard.tsx never renders the promised not-counted line. EXECUTION_ENGINE.md still reports the old combined-paper 468-order and 34% figures instead of the scoped Nexus result of 448 orders and 31%. The retired backfill script still tells users to add write flags and retains unreachable write code. Node 22 typecheck, server and client suites, the real-snapshot golden tests and f7 diff hygiene passed, but those passing tests do not cover these data-truth gaps.",
+  "supersedes": [],
+  "tags": [
+    "review",
+    "changes-requested",
+    "codex",
+    "m1",
+    "data-truth"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m1-data-truth",
+    "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npm test",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_PREVIEW_DATA=<real snapshot> npm exec vitest -- run server/test/orison.golden.test.ts",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check b10fdb2041f138da42f1d5dbc5f0e986c8422533 f7e4ef81e7340e329b35630f16755a4f0f118353",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `58934038a76c958ea8dfffaa90a9d5d9bef0102c3be19181df0f7d9dd18e9cd5` · Events: 30 · Watermark: 2026-11-23T16:44:08.048Z
+Event root: `01fed58c6b151c8af1319f5e29c05d3f04eb7d7d293a7da94be232383b18eed0` · Events: 31 · Watermark: 2026-11-23T16:44:08.171Z
 
 ## Mission
 
@@ -53,7 +53,8 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)
 - **orison-m1-data-truth** — reviewed — owner: claude
   - M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.
-  - Evidence: [evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6](../events/2026/11/23/evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6.json)
+  - Evidence: [evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf](../events/2026/11/23/evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf.json)
+  - Blockers: Apply the never-counted classification consistently to Market Intelligence and Ops read models.; Render the API's notCounted values as a distinct not-counted line in the Dashboard UI.; Correct the Execution Engine documentation to the scoped Nexus figures or explicitly split the 20 local-simulator records.; Remove the obsolete write instruction and unreachable write path from the retired backfill script.
 - **orison-m2-journal** — implemented — owner: claude
   - M2: the ORISON Journal is exactly three P/L calendars (Nexus, Robinhood, Sandbox) with all the stats, in ORISON's theme.
   - Evidence: [evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac](../events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json)

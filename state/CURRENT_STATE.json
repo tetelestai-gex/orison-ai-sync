@@ -360,7 +360,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 30,
+    "event_count": 31,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -391,11 +391,12 @@
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
-      "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+      "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
+      "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf"
     ],
-    "event_root": "58934038a76c958ea8dfffaa90a9d5d9bef0102c3be19181df0f7d9dd18e9cd5",
+    "event_root": "01fed58c6b151c8af1319f5e29c05d3f04eb7d7d293a7da94be232383b18eed0",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T16:44:08.048Z"
+    "source_watermark": "2026-11-23T16:44:08.171Z"
   },
   "tasks": [
     {
@@ -646,14 +647,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Apply the never-counted classification consistently to Market Intelligence and Ops read models.",
+        "Render the API's notCounted values as a distinct not-counted line in the Dashboard UI.",
+        "Correct the Execution Engine documentation to the scoped Nexus figures or explicitly split the 20 local-simulator records.",
+        "Remove the obsolete write instruction and unreachable write path from the retired backfill script."
+      ],
       "branch": "feature/orison-claude-data-truth",
       "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
       "id": "orison-m1-data-truth",
-      "latest_event_id": "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
-      "latest_event_path": "events/2026/11/23/evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6.json",
+      "latest_event_id": "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
+      "latest_event_path": "events/2026/11/23/evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf.json",
       "next_steps": [
-        "Claude merges b10fdb2 into orison/integration first, then re-runs Node 22 typecheck and full tests on f7e4ef8, merges feature/orison-claude-data-truth into orison/integration via PR, and publishes a merged event."
+        "Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge."
       ],
       "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
       "owner": "claude",
