@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2`
+Event root: `6a57db64f826736b24cd93b7740517d14035f2e1096f47b4007c2a7454beb6de`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -65,3 +65,6 @@ Event root: `fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2`
 - **ai_report** — A scope is a documented set of sources and there are exactly three (Nexus, Robinhood, Sandbox); paper-local and simulated are never counted in any scope, total or balance. A balance is a provider number with a read time or it is not shown.
   - Task: orison-m1-data-truth
   - Evidence: [evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e](../events/2026/11/23/evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e.json)
+- **ai_report** — Hard stops listed in the summary stay with Evan until he says otherwise.
+  - Task: orison-claude-autonomous-run
+  - Evidence: [evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c](../events/2026/11/23/evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c.json)

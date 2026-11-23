@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2`
+Event root: `6a57db64f826736b24cd93b7740517d14035f2e1096f47b4007c2a7454beb6de`
 
 ## codex-sync-test
 
@@ -24,6 +24,17 @@ Event root: `fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2`
 - Branch: main
 - Commit: 12978d99874301f0ef49847a4e12799fd564261c
 - Next: Claude verifies the event with sync
+
+## orison-claude-autonomous-run
+
+- Owner: claude
+- Status: in_progress
+- Objective: Evan is asleep and asked Claude to run the rest of plan v3 alone: build every milestone that can be built and verified without a production touch, in plan order, on stacked feature/orison-claude-* branches.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-data-truth
+- Commit: f7e4ef81e7340e329b35630f16755a4f0f118353
+- Next: Claude: M0 baseline tooling, then M2, M2b, M3, M4a, M4b, M6, M7 in that order, publishing a handoff per milestone.; Codex or Gemini: review the stack; do not duplicate these tasks without a ledger note.
 
 ## orison-collaboration-approval
 

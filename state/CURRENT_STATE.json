@@ -236,6 +236,17 @@
       ],
       "statement": "A scope is a documented set of sources and there are exactly three (Nexus, Robinhood, Sandbox); paper-local and simulated are never counted in any scope, total or balance. A balance is a provider number with a read time or it is not shown.",
       "task_id": "orison-m1-data-truth"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
+      "event_path": "events/2026/11/23/evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c.json",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "Hard stops listed in the summary stay with Evan until he says otherwise.",
+      "task_id": "orison-claude-autonomous-run"
     }
   ],
   "generator_version": "0.1.0",
@@ -338,7 +349,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 22,
+    "event_count": 23,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -361,11 +372,12 @@
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
-      "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
+      "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
+      "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
     ],
-    "event_root": "fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2",
+    "event_root": "6a57db64f826736b24cd93b7740517d14035f2e1096f47b4007c2a7454beb6de",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T09:16:31.000Z"
+    "source_watermark": "2026-11-23T09:24:48.000Z"
   },
   "tasks": [
     {
@@ -440,6 +452,24 @@
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-data-truth",
+      "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
+      "id": "orison-claude-autonomous-run",
+      "latest_event_id": "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
+      "latest_event_path": "events/2026/11/23/evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c.json",
+      "next_steps": [
+        "Claude: M0 baseline tooling, then M2, M2b, M3, M4a, M4b, M6, M7 in that order, publishing a handoff per milestone.",
+        "Codex or Gemini: review the stack; do not duplicate these tasks without a ledger note."
+      ],
+      "objective": "Evan is asleep and asked Claude to run the rest of plan v3 alone: build every milestone that can be built and verified without a production touch, in plan order, on stacked feature/orison-claude-* branches.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,
