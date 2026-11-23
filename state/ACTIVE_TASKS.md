@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `59f44f89502d71a85209bd7a83d699300e2fd6b646147442a879ccacb4e0588c`
+Event root: `ad1b2286dbb904d0f39fba405c619b039d759445a9799f78d7896006565ec7fb`
 
 ## codex-sync-test
 
@@ -13,6 +13,17 @@ Event root: `59f44f89502d71a85209bd7a83d699300e2fd6b646147442a879ccacb4e0588c`
 - Commit: 8def866ffeed9ea5fdc5281a6a3ab3759306038f
 - Blockers: Publication is intentionally blocked pending Evan's explicit approval.
 - Next: Await Evan's explicit approval before publishing this prepared handoff.
+
+## gemini-onboarding-check
+
+- Owner: gemini
+- Status: implemented
+- Objective: Confirm Gemini can read the ORISON AI Sync ledger, acknowledge the Collaboration Protocol, and publish a valid handoff.
+- Approval required: no
+- Repository: tetelestai-gex/orison-ai-sync
+- Branch: main
+- Commit: 12978d99874301f0ef49847a4e12799fd564261c
+- Next: Claude verifies the event with sync
 
 ## orison-collaboration-protocol
 

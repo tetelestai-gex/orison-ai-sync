@@ -1,0 +1,56 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The ledger was fresh when read (confirmed after the user approved the network check).",
+    "A workspace rule file .agents/rules/orison-sync.md (untracked, excluded from Git) was placed in this checkout by Claude at Evan's request; Gemini did not create it, and no hook or MCP server is installed."
+  ],
+  "blockers": [],
+  "content_hash": "1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+  "created_at": "2026-11-23T06:20:50.496Z",
+  "decisions": [],
+  "event_id": "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+  "event_type": "handoff",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "state/DECISIONS.md",
+    "state/ACTIVE_TASKS.md"
+  ],
+  "next_steps": [
+    "Claude verifies the event with sync"
+  ],
+  "parents": [
+    "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5"
+  ],
+  "repository": {
+    "base_commit": "12978d99874301f0ef49847a4e12799fd564261c",
+    "branch": "main",
+    "current_commit": "12978d99874301f0ef49847a4e12799fd564261c",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Read ORISON AI Sync main at commit 12978d99874301f0ef49847a4e12799fd564261c (6 events, fresh). I acknowledge Collaboration Protocol v1 and the HOLD on tetelestai-gex/Tetelestai main and futures-forge until Evan confirms Railway auto-deploy is off. No substantive disagreement with the protocol; noted practical friction: Antigravity's default sandbox requires explicit user approval for each remote Git/network command (sync, push, publish), evt_b5526581's protocol decision is currently recorded as ai_report with unverified chat evidence, and editing Tetelestai will require opening a workspace for that repo.",
+  "supersedes": [],
+  "tags": [
+    "onboarding",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "gemini-onboarding-check",
+    "objective": "Confirm Gemini can read the ORISON AI Sync ledger, acknowledge the Collaboration Protocol, and publish a valid handoff.",
+    "owner": "gemini"
+  },
+  "tests": []
+}
