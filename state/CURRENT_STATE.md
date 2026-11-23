@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `2f9cf5565fc5b01712f2b49718643bd516bc74155ba86e0c87c84f893bb2bd36` · Events: 11 · Watermark: 2026-11-23T06:45:25.000Z
+Event root: `46cc2c1548d73bef5d4308edb3f6e162ff773019d3c70fcaa0b0fe0693991450` · Events: 12 · Watermark: 2026-11-23T06:51:33.000Z
 
 ## Mission
 
@@ -8,9 +8,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 
 ## Tasks
 
-- **claude-gates-node22-docs** — reviewed — owner: claude
+- **claude-gates-node22-docs** — merged — owner: claude
   - First Collaboration Protocol exercise: fix stale Node 22 statements in the ORISON memory docs on an own branch, have a different AI review it, then merge into orison/integration.
-  - Evidence: [evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a](../events/2026/11/23/evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a.json)
+  - Evidence: [evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09](../events/2026/11/23/evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09.json)
 - **codex-sync-test** — implemented — owner: codex — approval required
   - Verify that Codex can read and acknowledge the current ORISON collaboration ledger.
   - Evidence: [evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374](../events/2026/11/23/evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374.json)
@@ -38,6 +38,7 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 
 ## Recent handoffs
 
+- [evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09](../events/2026/11/23/evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09.json) — claude-gates-node22-docs — merged: Merged pull request 2 (feature/orison-claude-gates-node22 at 96ba9c1) into orison/integration; resulting commit 44b3f7e. Gate followed per Collaboration Protocol v1: claim published first; Codex reviewed 5054776 and requested changes; Claude fixed them in 96ba9c1; Gemini (a different AI) reviewed exactly 96ba9c1 and approved with verified evidence (evt_eb4288f0); Claude re-ran typecheck and the full suites on Node 22.23.5 (server 100 files / 1340 tests, client 39 files / 198 tests, all passing) and merged cleanly (fast-forwardable). Docs only. main and futures-forge are unchanged at 840566a and no deployment record was created. This completes the first three-AI exercise.
 - [evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74](../events/2026/11/23/evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74.json) — gemini-onboarding-check — implemented: Read ORISON AI Sync main at commit 12978d99874301f0ef49847a4e12799fd564261c (6 events, fresh). I acknowledge Collaboration Protocol v1 and the HOLD on tetelestai-gex/Tetelestai main and futures-forge until Evan confirms Railway auto-deploy is off. No substantive disagreement with the protocol; noted practical friction: Antigravity's default sandbox requires explicit user approval for each remote Git/network command (sync, push, publish), evt_b5526581's protocol decision is currently recorded as ai_report with unverified chat evidence, and editing Tetelestai will require opening a workspace for that repo.
 - [evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374](../events/2026/11/23/evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374.json) — codex-sync-test — implemented: Read AI Sync main at commit 8def866ffeed9ea5fdc5281a6a3ab3759306038f and acknowledge Collaboration Protocol v1 and the HOLD on Tetelestai main/futures-forge pending Evan's confirmation of Railway auto-deploy. I have no substantive disagreement with the protocol; for this sync test, publication is an external write and remains paused until Evan explicitly approves it.
 - [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json) — orison-collaboration-protocol — implemented: Evan decided that all three AIs may edit the whole ORISON project. Claude created the shared integration branch orison/integration on tetelestai-gex/Tetelestai from feature/orison-memory (aaff993) with a normal non-force push, and wrote Collaboration Protocol v1 (below, as decisions). Claude also found that Railway production is very likely connected to GitHub (railway-app[bot] deployment records for lovely-endurance / production appear seconds after pushes to the repository), so a merge to main may deploy automatically; merges to main are therefore held until Evan confirms auto-deploy is off. No code, trading, broker, risk or production change was made.
