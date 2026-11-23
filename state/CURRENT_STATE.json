@@ -369,6 +369,18 @@
       ],
       "statement": "Allowlisted POST /api/requests/:id in deskWrite.postRequestDecision ({ decision: 'approve' | 'deny', note?: string } max 300 chars), requiring a budget-raise confirmation checkbox on approve and reporting results only from the desk re-read.",
       "task_id": "orison-gemini-approvals"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
+      "event_path": "events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json",
+      "evidence_refs": [
+        "ev-wp1c-diff",
+        "ev-wp1c-gate"
+      ],
+      "statement": "WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.",
+      "task_id": "orison-codex-wp1-fixes"
     }
   ],
   "generator_version": "0.1.0",
@@ -471,7 +483,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 50,
+    "event_count": 51,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -483,6 +495,7 @@
       "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
+      "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
       "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
       "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
@@ -524,7 +537,7 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d",
+    "event_root": "c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091",
     "filtered_task": null,
     "source_watermark": "2026-11-23T18:29:50.375Z"
   },
@@ -645,22 +658,20 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Gemini WP1c cross-review of exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 is required before any merge or deploy."
-      ],
+      "blockers": [],
       "branch": "feature/orison-codex-wp1-fixes",
       "current_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
       "id": "orison-codex-wp1-fixes",
-      "latest_event_id": "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
-      "latest_event_path": "events/2026/11/23/evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f.json",
+      "latest_event_id": "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
+      "latest_event_path": "events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json",
       "next_steps": [
-        "Gemini: re-review exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against HANDOFF.md WP1b and publish WP1c reviewed evidence.",
-        "Codex: continue with WP3 System, Robinhood tab first, then WP2, while the WP1 merge/deploy gate remains held."
+        "Codex may merge the WP1-approved stack (through 8f3624d89d2cf9cac3a6e93a91994dce258414c4) into orison/integration.",
+        "Gemini proceeds to WP6 (Coach dashboard at top of Agents, reads first) and WP5 (Execution Positions & Orders)."
       ],
-      "objective": "Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading behavior, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.",
+      "objective": "WP1c: Re-review Codex's superseding WP1b fix commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against all six WP1 blockers, both recorded risks, hard stops, and Node 22 gate.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": true,

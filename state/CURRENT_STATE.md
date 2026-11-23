@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d` · Events: 50 · Watermark: 2026-11-23T18:29:50.375Z
+Event root: `c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091` · Events: 51 · Watermark: 2026-11-23T18:29:50.375Z
 
 ## Mission
 
@@ -28,10 +28,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-codex-system** — in_progress — owner: codex
   - WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.
   - Evidence: [evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c](../events/2026/11/23/evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c.json)
-- **orison-codex-wp1-fixes** — tested — owner: codex
-  - Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading behavior, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.
-  - Evidence: [evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f](../events/2026/11/23/evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f.json)
-  - Blockers: Gemini WP1c cross-review of exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 is required before any merge or deploy.
+- **orison-codex-wp1-fixes** — reviewed — owner: codex
+  - WP1c: Re-review Codex's superseding WP1b fix commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against all six WP1 blockers, both recorded risks, hard stops, and Node 22 gate.
+  - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
 - **orison-codex-wp1-stack-review** — reviewed — owner: codex
   - Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.
   - Evidence: [evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8](../events/2026/11/23/evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8.json)

@@ -1,0 +1,129 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Gemini did not merge anything; Codex may now merge the approved stack into orison/integration per HANDOFF.md."
+  ],
+  "blockers": [],
+  "content_hash": "32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
+  "created_at": "2026-11-23T18:28:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp1c-diff",
+        "ev-wp1c-gate"
+      ],
+      "statement": "WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection."
+    }
+  ],
+  "event_id": "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp1c-diff",
+      "kind": "repository",
+      "note": "Directly inspected full diff of all 19 files and verified runtime.ts mirror/kill paths against every claim. Hard stops clean: runtime.ts has only an additive read-only executionSwitchFacts() accessor and behavior-preserving helper extractions (standardConfigOf, liveStatusFor); no trading behavior, limits, approvals, ceilings, caps, or isolation boundaries changed; git diff --check clean.",
+      "observed_at": "2026-11-23T18:26:30Z",
+      "reference": "tetelestai-gex/Tetelestai@8f3624d89d2cf9cac3a6e93a91994dce258414c4 (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..8f3624d89d2cf9cac3a6e93a91994dce258414c4, 19 files +462/-107)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp1c-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0 (1547 passed / 1547); client: exit 0 (257 passed / 257); GATE: PASSED.",
+      "observed_at": "2026-11-23T18:26:56Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD 8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonKillSwitch.ts",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/KillSwitch.tsx",
+    "dashboard/server/src/orison/baseline.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.baseline.test.ts",
+    "dashboard/server/test/orison.execswitch.test.ts",
+    "dashboard/server/test/orison.killswitch.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/server/test/orison.release.test.ts",
+    "dashboard/server/test/vibes.test.ts",
+    "dashboard/scripts/orison-browser/drive-switch.cjs",
+    "dashboard/scripts/orison-browser/drive-kill.cjs"
+  ],
+  "next_steps": [
+    "Codex may merge the WP1-approved stack (through 8f3624d89d2cf9cac3a6e93a91994dce258414c4) into orison/integration.",
+    "Gemini proceeds to WP6 (Coach dashboard at top of Agents, reads first) and WP5 (Execution Positions & Orders)."
+  ],
+  "parents": [
+    "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+    "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-codex-wp1-fixes",
+    "current_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Non-blocking dry-run UX note: in server/src/orison/release.ts:72, `if (a.go && a.skipGate)` blocks every real deploy and rollback (--go) unconditionally, but a dry-run invocation without --go that passes --skip-gate will not list gate-bypass in its 'A real run would be blocked by' summary. Safety on --go is completely enforced and tested."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "WP1c re-review of exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 (feature/orison-codex-wp1-fixes off 129462f): APPROVED. Verified directly in code and tests: (Hard stops) runtime.ts changes are strictly an additive read-only executionSwitchFacts() accessor plus behavior-preserving helper extractions (standardConfigOf, liveStatusFor); zero trading logic changed; isolation and allowlist intact. (1) Light real exposure: lightConfigOf effective limits (up to 100%, $294 effective budget on $300 with 2% cushion, 100 contracts, no ordinary plays/day cap, 3-loss cutoff, $5k graduation) flow through executionSwitchFacts -> live.ts -> ExecutionSwitch & execConfirmLines, verified by real-desk $300 test. (2) Truthful confirm: execConfirmLines uses prospective desk verdict + ceiling + killed across full 2x3x2 table; Auto under Approve ceiling and Approve with approvals OFF explicitly report BLOCKED and never claim immediate sends. (3) Per-agent choices: execChoicePolicy matches runtime.ts mirror/rhLightOn gates (valkyrie/degen2/degen3 Standard unavailable; scales Light unavailable with legacy rhLight mapped to Standard facts), tested on real desk. (4) Kill/Flatten/Resume wording: accurately distinguishes options from all 7 non-option engines (futures, deployed, WOMBAT, MIRA, GAPO, VIBES, FLAB), removes 'only reduce risk' from Resume/panel, proved by real desk.kill(false) -> VIBES open position close test. (5) Release --go unconditionally rejects --skip-gate (deploy & rollback); rehearsal runs fake gate scripts. (6) Baseline isFlat / baselineIncompleteReasons fail closed on unhealthy desk, empty providers, unread Robinhood, missing expected AGENT_IDS, or any agent missing tradesRead. Both recorded risks (Off defaults to Auto; Approve blocked when approvals OFF) verified resolved. Independent Node v22.23.5 gate passed (1547 server, 257 client).",
+  "supersedes": [],
+  "tags": [
+    "wp1c",
+    "review",
+    "approved",
+    "gemini",
+    "safety"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp1-fixes",
+    "objective": "WP1c: Re-review Codex's superseding WP1b fix commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against all six WP1 blockers, both recorded risks, hard stops, and Node 22 gate.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "git diff --check 129462f..8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d`
+Event root: `c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091`
 
 ## codex-sync-test
 
@@ -51,14 +51,13 @@ Event root: `07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d`
 ## orison-codex-wp1-fixes
 
 - Owner: codex
-- Status: tested
-- Objective: Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading behavior, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.
+- Status: reviewed
+- Objective: WP1c: Re-review Codex's superseding WP1b fix commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against all six WP1 blockers, both recorded risks, hard stops, and Node 22 gate.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-wp1-fixes
 - Commit: 8f3624d89d2cf9cac3a6e93a91994dce258414c4
-- Blockers: Gemini WP1c cross-review of exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 is required before any merge or deploy.
-- Next: Gemini: re-review exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against HANDOFF.md WP1b and publish WP1c reviewed evidence.; Codex: continue with WP3 System, Robinhood tab first, then WP2, while the WP1 merge/deploy gate remains held.
+- Next: Codex may merge the WP1-approved stack (through 8f3624d89d2cf9cac3a6e93a91994dce258414c4) into orison/integration.; Gemini proceeds to WP6 (Coach dashboard at top of Agents, reads first) and WP5 (Execution Positions & Orders).
 
 ## orison-codex-wp1-stack-review
 

@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d`
+Event root: `c49606f67568c458843aa96ad94146e66b4b1221b185dd96dc6b2ecf25af8091`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -101,3 +101,6 @@ Event root: `07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d`
 - **verified_repository** — Allowlisted POST /api/requests/:id in deskWrite.postRequestDecision ({ decision: 'approve' | 'deny', note?: string } max 300 chars), requiring a budget-raise confirmation checkbox on approve and reporting results only from the desk re-read.
   - Task: orison-gemini-approvals
   - Evidence: [evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98](../events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json)
+- **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
+  - Task: orison-codex-wp1-fixes
+  - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
