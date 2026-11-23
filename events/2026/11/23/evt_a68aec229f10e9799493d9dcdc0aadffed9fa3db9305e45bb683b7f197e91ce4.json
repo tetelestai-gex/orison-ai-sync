@@ -1,0 +1,134 @@
+{
+  "actor": {
+    "client_version": "codex-cli 0.167.0-alpha.3.2",
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
+  "created_at": "2026-11-23T03:16:10.386Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "reviewed_document",
+      "evidence_refs": [
+        "ARCHITECTURE.md",
+        "TRUST_MODEL.md"
+      ],
+      "statement": "AI Sync remains authoritative for cross-environment tasks, decisions, approvals, handoffs, and current coordination state."
+    },
+    {
+      "approval_required": false,
+      "authority": "reviewed_document",
+      "evidence_refs": [
+        "SECURITY.md",
+        "integrations/orison-memory/README.md"
+      ],
+      "statement": "Persistent Memory remains advisory historical evidence; it never automatically creates or supersedes AI Sync events and never grants trading or execution authority."
+    }
+  ],
+  "event_id": "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "merged-pr-2",
+      "kind": "repository",
+      "note": "GitHub reported pull request 2 merged and origin/main contains the reviewed head.",
+      "observed_at": "2026-11-23T03:15:11.000Z",
+      "reference": "tetelestai-gex/orison-ai-sync#2@01525cc69f4f3c9eb41dca390fad06a9b6c2bc0d",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": null,
+      "id": "memory-acceptance",
+      "kind": "test",
+      "note": "Actual Memory v1 import created both sources, repeat import was idempotent, combined retrieval returned exact citations, and archive verification passed.",
+      "observed_at": null,
+      "reference": "orison-memory sources src_5d4ae895ddad and src_7a80d6e69b04",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "bin/orison-sync.mjs",
+    "src/memory.mjs",
+    "tests/memory.test.mjs",
+    "integrations/orison-memory/README.md",
+    "ARCHITECTURE.md",
+    "SECURITY.md",
+    "TRUST_MODEL.md"
+  ],
+  "files_examined": [
+    "ARCHITECTURE.md",
+    "SECURITY.md",
+    "TRUST_MODEL.md",
+    "integrations/orison-memory/README.md"
+  ],
+  "next_steps": [
+    "Run the four-environment synthetic acceptance sequence using the merged bridge.",
+    "Review Persistent Memory v1 and its Node 22 release gate separately before merging or activating its MCP adapter."
+  ],
+  "parents": [
+    "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150"
+  ],
+  "repository": {
+    "base_commit": "030dadd7bc29692e41e7223e5f81063f4cae4498",
+    "branch": "main",
+    "current_commit": "01525cc69f4f3c9eb41dca390fad06a9b6c2bc0d",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [
+    "Persistent Memory v1 remains an isolated local proof of concept on its own unmerged branch.",
+    "Its documented Node 22 native dependency issue must be repaired and retested before that separate branch is considered for release."
+  ],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Merged the optional verified bridge between AI Sync and Persistent Memory v1. AI Sync remains the current coordination ledger; Memory remains a local historical evidence index. The bridge imports canonical events from a fresh remote Git commit, verifies stored hashes and indexing, and appends read-only cited historical context without automatic reverse publication.",
+  "supersedes": [],
+  "tags": [
+    "memory",
+    "bridge",
+    "reviewed",
+    "merged",
+    "handoff"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-persistent-memory-bridge",
+    "objective": "Combine ORISON AI Sync with Persistent Memory v1 while preserving separate authority and safety boundaries.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "npm test",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npx --yes node@22.22.0 --test --test-reporter=spec",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npm audit --omit=dev --json",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

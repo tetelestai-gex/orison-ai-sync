@@ -24,6 +24,30 @@
       ],
       "statement": "Keep all environment hooks and MCP adapters uninstalled until the explicit-workflow review checkpoint.",
       "task_id": "orison-ai-sync-mvp"
+    },
+    {
+      "approval_required": false,
+      "authority": "reviewed_document",
+      "event_id": "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
+      "event_path": "events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json",
+      "evidence_refs": [
+        "ARCHITECTURE.md",
+        "TRUST_MODEL.md"
+      ],
+      "statement": "AI Sync remains authoritative for cross-environment tasks, decisions, approvals, handoffs, and current coordination state.",
+      "task_id": "orison-persistent-memory-bridge"
+    },
+    {
+      "approval_required": false,
+      "authority": "reviewed_document",
+      "event_id": "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
+      "event_path": "events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json",
+      "evidence_refs": [
+        "SECURITY.md",
+        "integrations/orison-memory/README.md"
+      ],
+      "statement": "Persistent Memory remains advisory historical evidence; it never automatically creates or supersedes AI Sync events and never grants trading or execution authority.",
+      "task_id": "orison-persistent-memory-bridge"
     }
   ],
   "generator_version": "0.1.0",
@@ -33,6 +57,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T03:16:10.386Z",
+      "event_id": "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
+      "event_path": "events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json",
+      "status": "merged",
+      "summary": "Merged the optional verified bridge between AI Sync and Persistent Memory v1. AI Sync remains the current coordination ledger; Memory remains a local historical evidence index. The bridge imports canonical events from a fresh remote Git commit, verifies stored hashes and indexing, and appends read-only cited historical context without automatic reverse publication.",
+      "task_id": "orison-persistent-memory-bridge"
+    },
     {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T02:13:30.034Z",
@@ -54,14 +87,15 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 2,
+    "event_count": 3,
     "event_ids": [
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150"
     ],
-    "event_root": "8b1ad48fe94953f3815c32ed31d4cd70a1c384dce72a0a9bc3ac2a4217081470",
+    "event_root": "1b6226d518c8a8a5ca3bd178ef3609bf3fb2a836ee941dfcfc9fa4e29adab705",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T02:13:30.034Z"
+    "source_watermark": "2026-11-23T03:16:10.386Z"
   },
   "tasks": [
     {
@@ -78,6 +112,24 @@
         "Review each environment adapter separately before installing hooks or MCP configuration."
       ],
       "objective": "Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/orison-ai-sync",
+      "status": "merged"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "main",
+      "current_commit": "01525cc69f4f3c9eb41dca390fad06a9b6c2bc0d",
+      "id": "orison-persistent-memory-bridge",
+      "latest_event_id": "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
+      "latest_event_path": "events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json",
+      "next_steps": [
+        "Run the four-environment synthetic acceptance sequence using the merged bridge.",
+        "Review Persistent Memory v1 and its Node 22 release gate separately before merging or activating its MCP adapter."
+      ],
+      "objective": "Combine ORISON AI Sync with Persistent Memory v1 while preserving separate authority and safety boundaries.",
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "merged"
