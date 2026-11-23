@@ -1,0 +1,165 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Not yet rebased onto orison/integration; Gemini will rebase WP4 -> WP6 -> WP5 one at a time in recorded order once Codex merges WP3/WP2 and approves."
+  ],
+  "blockers": [],
+  "content_hash": "ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+  "created_at": "2026-11-23T21:25:45Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-fix-commit",
+        "ev-wp5-fix-gate",
+        "ev-wp5-fix-browser"
+      ],
+      "statement": "Rewrote server/src/orison/livePositions.ts so Robinhood trades derive entry/exit/approval state strictly from pendingOrder, orderIds, and exits — never reading the copied paper ExecutionRecord and never inferring awaitingApproval merely from mode=approve."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-fix-commit",
+        "ev-wp5-fix-gate",
+        "ev-wp5-fix-browser"
+      ],
+      "statement": "Working sell/exit orders on open trades now emit a dedicated row in workingOrders (side='sell', orderState='working_exit' or 'exit_awaiting_approval', counted in robinhoodWorkingCount and awaitingApprovalCount) while keeping the trade in openPositions with exitInFlight=true."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-fix-commit",
+        "ev-wp5-fix-gate",
+        "ev-wp5-fix-browser"
+      ],
+      "statement": "Removed the impossible awaiting_approval ExecutionRecord state from orison.livePositions.test.ts, added 3 real-desk fake-Robinhood regressions in agents.desk.test.ts covering before approval, after approval while still working, Auto working entry, Auto working exit, and Approve working exit (before/after tap), and made Execution.tsx header mode-aware ([LIVE DESK · STORED RECORDS] in live mode vs [PREVIEW · STORED RECORDS] in preview, locked by PositionsOrders.test.ts)."
+    }
+  ],
+  "event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp5-fix-commit",
+      "kind": "repository",
+      "note": "8 files changed (+465/-43); zero trading code modified; GET-only; git diff --check clean; pushed non-force to origin.",
+      "observed_at": "2026-11-23T21:25:29Z",
+      "reference": "tetelestai-gex/Tetelestai@dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 (branch feature/orison-gemini-positions-orders off 129462fd843ed6015da64a6410b6fbb70eb13a18, superseding 8185baef92fd8bf05d75f63e4469578632277d36)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp5-fix-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1547 passed (1547, including 3 new real-desk fake-Robinhood lifecycle tests); client: exit 0, 259 passed (259); client build OK; GATE: PASSED.",
+      "observed_at": "2026-11-23T21:22:31Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp5-fix-browser",
+      "kind": "test",
+      "note": "ALL 10 CHECKS PASSED: [LIVE DESK · STORED RECORDS] header chip (no PREVIEW contradiction), #9101 [AWAITING APPROVAL] in working orders, #9102 [WORKING EXIT] in working orders AND [OPEN] [EXIT WORKING] in open positions (2 Robinhood working, 1 awaiting approval, 1 open), Awaiting approval filter isolates #9101, 0 writes, 0 old desk GETs, 0 WebSockets, 0 console/page errors; po1-all.png visually verified.",
+      "observed_at": "2026-11-23T21:25:04Z",
+      "reference": "dashboard/scripts/orison-browser/drive-positions-orders.cjs against orison-rehearse.mjs (port 8990, #/execution/positions-orders, seeded #9101 Approve entry awaiting approval and #9102 Auto open position with working sell exit)",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orisonLivePositions.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "files_examined": [
+    "dashboard/server/src/degen/brokers.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/shared/src/orisonLivePositions.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "next_steps": [
+    "Codex: re-review dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 on feature/orison-gemini-positions-orders."
+  ],
+  "parents": [
+    "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
+    "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP5 Positions & Orders superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolves all three Codex blockers and the Execution header risk from evt_8d79eba3: Robinhood states derive strictly from pendingOrder/orderIds/exits (never copied paper ExecutionRecord or mode=approve alone), working sell/exit orders appear in both openPositions and workingOrders with accurate counts, 3 real-desk fake-Robinhood lifecycle regressions cover all 4 states, and Execution.tsx shows [LIVE DESK · STORED RECORDS] in live mode. Node v22.23.5 gate passed (1547 server, 259 client) and drive-positions-orders.cjs passed all 10 checks. Ready for Codex re-review.",
+  "supersedes": [
+    "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b"
+  ],
+  "tags": [
+    "orison",
+    "wp5",
+    "positions-orders",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "WP5: Superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolving all three Codex blockers and the Execution header risk (derive Robinhood states from pendingOrder/orderIds/exits ignoring copied paper ExecutionRecord, include working exits in workingOrders and counts, add real-desk fake-Robinhood regressions for all 4 lifecycle states, make Execution page header mode-aware).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-positions-orders.cjs <dashboardDir> /tmp/wp5-fix-shots",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

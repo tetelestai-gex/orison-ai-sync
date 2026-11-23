@@ -362,18 +362,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
-      "event_path": "events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json",
-      "evidence_refs": [
-        "ev-wp5-commit",
-        "ev-wp5-browser"
-      ],
-      "statement": "Added GET /api/orison/execution/live via OrisonLive.livePositions() -> buildLivePositionsOrders() (strictly read-only, zero trading-code imports; preview returns available:false with empty arrays), paired with existing GET /api/orison/positions in Execution/PositionsOrders.tsx.",
-      "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
       "event_path": "events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json",
       "evidence_refs": [
@@ -442,6 +430,45 @@
       ],
       "statement": "Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs.",
       "task_id": "orison-gemini-coach"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+      "event_path": "events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json",
+      "evidence_refs": [
+        "ev-wp5-fix-commit",
+        "ev-wp5-fix-gate",
+        "ev-wp5-fix-browser"
+      ],
+      "statement": "Rewrote server/src/orison/livePositions.ts so Robinhood trades derive entry/exit/approval state strictly from pendingOrder, orderIds, and exits — never reading the copied paper ExecutionRecord and never inferring awaitingApproval merely from mode=approve.",
+      "task_id": "orison-gemini-positions-orders"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+      "event_path": "events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json",
+      "evidence_refs": [
+        "ev-wp5-fix-commit",
+        "ev-wp5-fix-gate",
+        "ev-wp5-fix-browser"
+      ],
+      "statement": "Working sell/exit orders on open trades now emit a dedicated row in workingOrders (side='sell', orderState='working_exit' or 'exit_awaiting_approval', counted in robinhoodWorkingCount and awaitingApprovalCount) while keeping the trade in openPositions with exitInFlight=true.",
+      "task_id": "orison-gemini-positions-orders"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+      "event_path": "events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json",
+      "evidence_refs": [
+        "ev-wp5-fix-commit",
+        "ev-wp5-fix-gate",
+        "ev-wp5-fix-browser"
+      ],
+      "statement": "Removed the impossible awaiting_approval ExecutionRecord state from orison.livePositions.test.ts, added 3 real-desk fake-Robinhood regressions in agents.desk.test.ts covering before approval, after approval while still working, Auto working entry, Auto working exit, and Approve working exit (before/after tap), and made Execution.tsx header mode-aware ([LIVE DESK · STORED RECORDS] in live mode vs [PREVIEW · STORED RECORDS] in preview, locked by PositionsOrders.test.ts).",
+      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "generator_version": "0.1.0",
@@ -451,6 +478,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "google/Antigravity/ide",
+      "created_at": "2026-11-23T21:25:45Z",
+      "event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+      "event_path": "events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json",
+      "status": "implemented",
+      "summary": "WP5 Positions & Orders superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolves all three Codex blockers and the Execution header risk from evt_8d79eba3: Robinhood states derive strictly from pendingOrder/orderIds/exits (never copied paper ExecutionRecord or mode=approve alone), working sell/exit orders appear in both openPositions and workingOrders with accurate counts, 3 real-desk fake-Robinhood lifecycle regressions cover all 4 states, and Execution.tsx shows [LIVE DESK · STORED RECORDS] in live mode. Node v22.23.5 gate passed (1547 server, 259 client) and drive-positions-orders.cjs passed all 10 checks. Ready for Codex re-review.",
+      "task_id": "orison-gemini-positions-orders"
+    },
     {
       "actor": "google/Antigravity/ide",
       "created_at": "2026-11-23T21:08:30Z",
@@ -531,20 +567,11 @@
       "status": "implemented",
       "summary": "ADDENDUM for the reviewer (Claude). Evan took the production baseline at 2026-11-23 20:10Z. It shows production is not paper-only: ARCHER and SCALES really send live Robinhood orders now (DEGEN_MAX_MODE=auto, desk ceiling auto, kill switch off, Robinhood approvals OFF); INSO3 is switched on but blocked (Approve mode needs approvals ON); every other agent is off; the desk was flat (0 open, 0 working). My earlier wording in this task ('enabled live mirrors can place orders') was generic and my chat assumption that no agent was live came from an old local snapshot, so please weigh this when reviewing 38eb53b: with the change, ARCHER and SCALES hunt and can place real orders inside their windows every trading day with no browser open, within their own caps, DEGEN_MAX_MODE and the kill switch. That is what Evan asked for, but it takes effect on the next session after a release that contains it, not at the first additive deploy of 8f3624d. Please check in particular that the kill switch (which stops hunting and entries) and the window phases still gate ARCHER and SCALES exactly as before, and that no live path reads watching() or huntInBackground.",
       "task_id": "orison-claude-always-scan"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T20:10:18.756Z",
-      "event_id": "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
-      "event_path": "events/2026/11/23/evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528.json",
-      "status": "merged",
-      "summary": "Merged the approved WP1 stack by fast-forwarding orison/integration from 44b3f7e48b5e7434619a6455304832ccf124e1f1 to exact reviewed commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4. Gemini's independent WP1c verification event approved that exact commit before integration. The resulting Node 22 gate passed 1,547 server and 257 client tests. The integration branch was pushed normally and git ls-remote verified the exact remote head. No new conflict resolution or code edit was introduced during the merge; main, futures-forge, deployment, production, live-execution settings, limits, approvals, caps and ceilings were untouched.",
-      "task_id": "orison-codex-wp1-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 80,
+    "event_count": 81,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -622,14 +649,15 @@
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
+      "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
       "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5",
+    "event_root": "49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:08:30Z"
+    "source_watermark": "2026-11-23T21:25:45Z"
   },
   "tasks": [
     {
@@ -1017,25 +1045,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Derive Robinhood entry state and approval state from the actual live pendingOrder/orderIds lifecycle, not the copied paper ExecutionRecord; do not infer awaiting approval merely from mode=approve.",
-        "Include working Robinhood sell/exit orders on open trades in the working-order table and counts instead of dropping them during status filtering/deduplication.",
-        "Add real-desk fake-Robinhood regressions for before approval, after approval but still working, Auto working entry, and working exit; do not use an impossible awaiting_approval ExecutionRecord state."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-positions-orders",
-      "current_commit": "8185baef92fd8bf05d75f63e4469578632277d36",
+      "current_commit": "dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
-      "latest_event_path": "events/2026/11/23/evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b.json",
+      "latest_event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+      "latest_event_path": "events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json",
       "next_steps": [
-        "Gemini publishes a superseding exact WP5 commit and handoff; Codex re-reviews it before rebase or integration.",
-        "Keep WP5 after WP6 in the recorded integration order.",
-        "Do not start WP7 without Evan's explicit authorization."
+        "Codex: re-review dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 on feature/orison-gemini-positions-orders."
       ],
-      "objective": "WP5: add a truthful, read-only live positions and orders section to ORISON Execution.",
+      "objective": "WP5: Superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolving all three Codex blockers and the Execution header risk (derive Robinhood states from pendingOrder/orderIds/exits ignoring copied paper ExecutionRecord, include working exits in workingOrders and counts, add real-desk fake-Robinhood regressions for all 4 lifecycle states, make Execution page header mode-aware).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": true,

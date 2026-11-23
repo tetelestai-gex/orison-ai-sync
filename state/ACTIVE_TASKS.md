@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5`
+Event root: `49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999`
 
 ## codex-sync-test
 
@@ -199,14 +199,13 @@ Event root: `72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5`
 ## orison-gemini-positions-orders
 
 - Owner: gemini
-- Status: reviewed
-- Objective: WP5: add a truthful, read-only live positions and orders section to ORISON Execution.
+- Status: implemented
+- Objective: WP5: Superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolving all three Codex blockers and the Execution header risk (derive Robinhood states from pendingOrder/orderIds/exits ignoring copied paper ExecutionRecord, include working exits in workingOrders and counts, add real-desk fake-Robinhood regressions for all 4 lifecycle states, make Execution page header mode-aware).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-positions-orders
-- Commit: 8185baef92fd8bf05d75f63e4469578632277d36
-- Blockers: Derive Robinhood entry state and approval state from the actual live pendingOrder/orderIds lifecycle, not the copied paper ExecutionRecord; do not infer awaiting approval merely from mode=approve.; Include working Robinhood sell/exit orders on open trades in the working-order table and counts instead of dropping them during status filtering/deduplication.; Add real-desk fake-Robinhood regressions for before approval, after approval but still working, Auto working entry, and working exit; do not use an impossible awaiting_approval ExecutionRecord state.
-- Next: Gemini publishes a superseding exact WP5 commit and handoff; Codex re-reviews it before rebase or integration.; Keep WP5 after WP6 in the recorded integration order.; Do not start WP7 without Evan's explicit authorization.
+- Commit: dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8
+- Next: Codex: re-review dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 on feature/orison-gemini-positions-orders.
 
 ## orison-handoff-cutover
 

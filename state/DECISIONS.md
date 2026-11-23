@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5`
+Event root: `49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -98,9 +98,6 @@ Event root: `72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5`
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
-- **verified_repository** — Added GET /api/orison/execution/live via OrisonLive.livePositions() -> buildLivePositionsOrders() (strictly read-only, zero trading-code imports; preview returns available:false with empty arrays), paired with existing GET /api/orison/positions in Execution/PositionsOrders.tsx.
-  - Task: orison-gemini-positions-orders
-  - Evidence: [evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b](../events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json)
 - **verified_repository** — WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker). Remove the deprecated huntInBackground switch per Evan's always-scan decision (38eb53b). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection.
   - Task: orison-codex-switches
   - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
@@ -119,3 +116,12 @@ Event root: `72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5`
 - **verified_repository** — Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs.
   - Task: orison-gemini-coach
   - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
+- **verified_repository** — Rewrote server/src/orison/livePositions.ts so Robinhood trades derive entry/exit/approval state strictly from pendingOrder, orderIds, and exits — never reading the copied paper ExecutionRecord and never inferring awaitingApproval merely from mode=approve.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
+- **verified_repository** — Working sell/exit orders on open trades now emit a dedicated row in workingOrders (side='sell', orderState='working_exit' or 'exit_awaiting_approval', counted in robinhoodWorkingCount and awaitingApprovalCount) while keeping the trade in openPositions with exitInFlight=true.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
+- **verified_repository** — Removed the impossible awaiting_approval ExecutionRecord state from orison.livePositions.test.ts, added 3 real-desk fake-Robinhood regressions in agents.desk.test.ts covering before approval, after approval while still working, Auto working entry, Auto working exit, and Approve working exit (before/after tap), and made Execution.tsx header mode-aware ([LIVE DESK · STORED RECORDS] in live mode vs [PREVIEW · STORED RECORDS] in preview, locked by PositionsOrders.test.ts).
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
