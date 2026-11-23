@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68`
+Event root: `8c60fee7c7fda98a1fe4795f4db520cf0f782b1cc83e5225cef66e61eae3ba02`
 
 ## codex-sync-test
 
@@ -167,14 +167,13 @@ Event root: `9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68`
 ## orison-gemini-approvals
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Cross-review Gemini's WP4 Approvals package at its exact published commit against the ORISON hard stops, safety wording, shared-file collision rule, and repository evidence.
+- Status: implemented
+- Objective: WP4: Superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolving both Codex WP4 review blockers (Standard Robinhood sizing disclosure + test; extraction of approvals derivation and VAPOR loader to server/src/orison/approvals.ts).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-approvals
-- Commit: 640640ccf59081751a1da620044af697fc7beb8e
-- Blockers: Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.; Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe.
-- Next: Gemini: publish a superseding exact WP4 commit resolving both blockers, then request Codex re-review.
+- Commit: 7ceb737daaac7009cd53dad1bfadf0bb88a7f071
+- Next: Codex: re-review 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 on feature/orison-gemini-approvals.; Once Codex merges WP1, WP3, and WP2 into orison/integration, Gemini rebases WP4, then WP6, then WP5 one at a time, re-runs Node 22 gate, and publishes each exact commit for range-diff check.
 
 ## orison-gemini-coach
 

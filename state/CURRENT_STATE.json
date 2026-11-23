@@ -350,29 +350,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
-      "event_path": "events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json",
-      "evidence_refs": [
-        "ev-wp4-commit"
-      ],
-      "statement": "Placed Approvals as a dedicated section on the Execution tab (#/execution/approvals) in its own file (Approvals.tsx) with pure shared types/guards in shared/src/orisonApprovals.ts and read endpoint GET /api/orison/approvals.",
-      "task_id": "orison-gemini-approvals"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
-      "event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
-      "event_path": "events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json",
-      "evidence_refs": [
-        "ev-wp4-commit",
-        "ev-wp4-browser"
-      ],
-      "statement": "Allowlisted POST /api/requests/:id in deskWrite.postRequestDecision ({ decision: 'approve' | 'deny', note?: string } max 300 chars), requiring a budget-raise confirmation checkbox on approve and reporting results only from the desk re-read.",
-      "task_id": "orison-gemini-approvals"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
       "event_path": "events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json",
       "evidence_refs": [
@@ -439,6 +416,29 @@
       ],
       "statement": "WP3 System tab verdict for exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c: APPROVED. Hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact 3-write allowlist, sanitized Health read, and independent Node v22.23.5 verification gate all passed.",
       "task_id": "orison-codex-system"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+      "event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
+      "evidence_refs": [
+        "ev-wp4-fix-commit",
+        "ev-wp4-fix-browser"
+      ],
+      "statement": "Updated budget approval confirm copy and ack checkbox to explicitly disclose that raising maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit test in orison.approvals.test.ts and browser assertion in drive-approvals.cjs.",
+      "task_id": "orison-gemini-approvals"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+      "event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
+      "evidence_refs": [
+        "ev-wp4-fix-commit"
+      ],
+      "statement": "Extracted live approvals derivation and SELECT-only VAPOR proposal loading into dedicated server/src/orison/approvals.ts, reducing shared diffs against 129462f to +11/-2 lines in server/src/orison/live.ts and +6 lines in server/src/orison/routes.ts.",
+      "task_id": "orison-gemini-approvals"
     }
   ],
   "generator_version": "0.1.0",
@@ -448,6 +448,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "google/Antigravity/ide",
+      "created_at": "2026-11-23T20:26:00Z",
+      "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+      "event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
+      "status": "implemented",
+      "summary": "WP4 Approvals superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolves both Codex review blockers from evt_900bda61: (1) budget approval confirm copy and ack checkbox now explicitly state that approving maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit and browser tests; (2) approvals derivation and SELECT-only VAPOR loading moved into server/src/orison/approvals.ts, leaving thin delegation in live.ts (+11/-2 vs 129462f) and routes.ts (+6 vs 129462f). Node v22.23.5 gate passed (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks. Ready for Codex re-review.",
+      "task_id": "orison-gemini-approvals"
+    },
     {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T20:12:00.000Z",
@@ -528,20 +537,11 @@
       "status": "implemented",
       "summary": "WP4 Approvals implemented, tested, browser-proved, and pushed to feature/orison-gemini-approvals (640640ccf59081751a1da620044af697fc7beb8e). Ready for Codex cross-review. Zero trading code modified; orison-gate.sh passed on Node 22 (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks against orison:rehearse.",
       "task_id": "orison-gemini-approvals"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T17:13:10.000Z",
-      "event_id": "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
-      "event_path": "events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json",
-      "status": "implemented",
-      "summary": "STATUS: everything that can be built and verified without a production touch is built; the remainder is blocked on Evan (see blockers). Done and pushed (stacked branches, tip dffdc7a; main, futures-forge and orison/integration untouched): M0 connection baseline and parity report; M1 data truth (three scopes, never-counted, genuine balances); M2 Journal with exactly three P/L calendars; M2b QQQ/SPY/SPX since the open and open positions beside the P/L graph; M3 live data layer mounted read-only on the real server, ORISON built beside the desk's entry, rehearsed on the real server locally in paper mode; M4a the per-agent Robinhood execution switch (Off | Light | Standard, Auto | Approve, default Auto, only Evan's click enables an agent); M4b kill switch, kill-and-flatten, resume; M7 release and rollback tooling (safe by default, rehearsed against a fake Railway, never run against production); M5/M6 groundwork (ORISON self-contained, PARITY.md, SLEEP.md); and the fixes for Codex's changes-requested reviews of b10fdb2 and f7e4ef8. Gate at the tip: typecheck, server 1537, client 257. Hard stops kept: no deploy or production contact, no push or merge to main, no agent's live execution enabled anywhere, no production data deleted, no Railway setting touched. Two process incidents disclosed in the ledger and memory: a commit (3a772e5) was pushed with two failing isolation tests because my gate piped vitest through grep (fixed forward in 284e226, gate script now preserves exit codes); and a crashed headless-Chrome driver left stale browsers that later runs attached to (earlier results re-run in fresh browsers). A correction to the plan: the figures 501 / 28 / 21 trades were stored rows, not closed trades. NOT done: M8 cutover; M5 parity ports (5 of 30 pages ported, 7 partial, 17 not yet); M6 sleep; track D(b) production data removal; track X stage S0 report; the broker's own realized P/L; real-provider exercise of the live strip and balances.",
-      "task_id": "orison-claude-autonomous-run"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 67,
+    "event_count": 68,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -593,6 +593,7 @@
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
       "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
       "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
       "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
@@ -611,9 +612,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68",
+    "event_root": "8c60fee7c7fda98a1fe4795f4db520cf0f782b1cc83e5225cef66e61eae3ba02",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:24:56.433Z"
+    "source_watermark": "2026-11-23T20:26:00Z"
   },
   "tasks": [
     {
@@ -953,22 +954,20 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.",
-        "Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-approvals",
-      "current_commit": "640640ccf59081751a1da620044af697fc7beb8e",
+      "current_commit": "7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
       "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
-      "latest_event_path": "events/2026/11/23/evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2.json",
+      "latest_event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+      "latest_event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
       "next_steps": [
-        "Gemini: publish a superseding exact WP4 commit resolving both blockers, then request Codex re-review."
+        "Codex: re-review 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 on feature/orison-gemini-approvals.",
+        "Once Codex merges WP1, WP3, and WP2 into orison/integration, Gemini rebases WP4, then WP6, then WP5 one at a time, re-runs Node 22 gate, and publishes each exact commit for range-diff check."
       ],
-      "objective": "Cross-review Gemini's WP4 Approvals package at its exact published commit against the ORISON hard stops, safety wording, shared-file collision rule, and repository evidence.",
+      "objective": "WP4: Superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolving both Codex WP4 review blockers (Standard Robinhood sizing disclosure + test; extraction of approvals derivation and VAPOR loader to server/src/orison/approvals.ts).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": true,

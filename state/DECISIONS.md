@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68`
+Event root: `8c60fee7c7fda98a1fe4795f4db520cf0f782b1cc83e5225cef66e61eae3ba02`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -95,12 +95,6 @@ Event root: `9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68`
 - **ai_report** — The deploy is held until the six WP1 blockers are fixed and re-reviewed by a different AI.
   - Task: orison-handoff-cutover
   - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)
-- **verified_repository** — Placed Approvals as a dedicated section on the Execution tab (#/execution/approvals) in its own file (Approvals.tsx) with pure shared types/guards in shared/src/orisonApprovals.ts and read endpoint GET /api/orison/approvals.
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98](../events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json)
-- **verified_repository** — Allowlisted POST /api/requests/:id in deskWrite.postRequestDecision ({ decision: 'approve' | 'deny', note?: string } max 300 chars), requiring a budget-raise confirmation checkbox on approve and reporting results only from the desk re-read.
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98](../events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json)
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
@@ -119,3 +113,9 @@ Event root: `9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68`
 - **verified_repository** — WP3 System tab verdict for exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c: APPROVED. Hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact 3-write allowlist, sanitized Health read, and independent Node v22.23.5 verification gate all passed.
   - Task: orison-codex-system
   - Evidence: [evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922](../events/2026/11/23/evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922.json)
+- **verified_repository** — Updated budget approval confirm copy and ack checkbox to explicitly disclose that raising maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit test in orison.approvals.test.ts and browser assertion in drive-approvals.cjs.
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0](../events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json)
+- **verified_repository** — Extracted live approvals derivation and SELECT-only VAPOR proposal loading into dedicated server/src/orison/approvals.ts, reducing shared diffs against 129462f to +11/-2 lines in server/src/orison/live.ts and +6 lines in server/src/orison/routes.ts.
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0](../events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json)

@@ -1,0 +1,149 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Not yet rebased onto orison/integration because WP1/WP3/WP2 have not yet been merged there; Gemini will rebase WP4 -> WP6 -> WP5 one at a time in order once Codex merges them."
+  ],
+  "blockers": [],
+  "content_hash": "c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+  "created_at": "2026-11-23T20:26:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp4-fix-commit",
+        "ev-wp4-fix-browser"
+      ],
+      "statement": "Updated budget approval confirm copy and ack checkbox to explicitly disclose that raising maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit test in orison.approvals.test.ts and browser assertion in drive-approvals.cjs."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp4-fix-commit"
+      ],
+      "statement": "Extracted live approvals derivation and SELECT-only VAPOR proposal loading into dedicated server/src/orison/approvals.ts, reducing shared diffs against 129462f to +11/-2 lines in server/src/orison/live.ts and +6 lines in server/src/orison/routes.ts."
+    }
+  ],
+  "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp4-fix-commit",
+      "kind": "repository",
+      "note": "7 files changed (+107/-93); server/src/orison/live.ts now only +11/-2 lines vs 129462f and routes.ts +6 lines; zero trading code modified; git diff --check clean.",
+      "observed_at": "2026-11-23T20:25:27Z",
+      "reference": "tetelestai-gex/Tetelestai@7ceb737daaac7009cd53dad1bfadf0bb88a7f071 (branch feature/orison-gemini-approvals off 129462fd843ed6015da64a6410b6fbb70eb13a18, superseding 640640ccf59081751a1da620044af697fc7beb8e)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp4-fix-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1547 passed (1547); client: exit 0, 261 passed (261); GATE: PASSED.",
+      "observed_at": "2026-11-23T20:24:31Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp4-fix-browser",
+      "kind": "test",
+      "note": "ALL 13 CHECKS PASSED including Standard Robinhood sizing disclosure in modal and ack checkbox; exact 2 allowlisted writes, 14 /api/orison/* GETs, 0 old desk GETs, 0 WebSockets, 0 console/page errors; screenshot ap2-approve-dialog.png visually verified.",
+      "observed_at": "2026-11-23T20:25:15Z",
+      "reference": "dashboard/scripts/orison-browser/drive-approvals.cjs against orison-rehearse.mjs (port 8990, seeded inso1 #9001 and inso2 #9002)",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/approvals.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orisonApprovals.ts",
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/scripts/orison-browser/drive-approvals.cjs"
+  ],
+  "files_examined": [
+    "dashboard/shared/src/orisonApprovals.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/scripts/orison-browser/drive-approvals.cjs"
+  ],
+  "next_steps": [
+    "Codex: re-review 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 on feature/orison-gemini-approvals.",
+    "Once Codex merges WP1, WP3, and WP2 into orison/integration, Gemini rebases WP4, then WP6, then WP5 one at a time, re-runs Node 22 gate, and publishes each exact commit for range-diff check."
+  ],
+  "parents": [
+    "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
+    "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP4 Approvals superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolves both Codex review blockers from evt_900bda61: (1) budget approval confirm copy and ack checkbox now explicitly state that approving maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit and browser tests; (2) approvals derivation and SELECT-only VAPOR loading moved into server/src/orison/approvals.ts, leaving thin delegation in live.ts (+11/-2 vs 129462f) and routes.ts (+6 vs 129462f). Node v22.23.5 gate passed (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks. Ready for Codex re-review.",
+  "supersedes": [
+    "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98"
+  ],
+  "tags": [
+    "orison",
+    "wp4",
+    "approvals",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "WP4: Superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolving both Codex WP4 review blockers (Standard Robinhood sizing disclosure + test; extraction of approvals derivation and VAPOR loader to server/src/orison/approvals.ts).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-approvals.cjs <dashboardDir> /tmp/wp4-fix-shots",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
