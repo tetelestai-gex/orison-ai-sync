@@ -203,6 +203,15 @@
   "recent_handoffs": [
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T08:03:32.000Z",
+      "event_id": "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
+      "event_path": "events/2026/11/23/evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f.json",
+      "status": "implemented",
+      "summary": "Systems map (#/flow): an infinite pannable and zoomable canvas (drag, Ctrl/cmd+scroll or pinch zooming toward the cursor, 5%-400%, no pan limit) in an n8n-style visual grammar themed with ORISON tokens: bolt triggers, rounded nodes with labels below, hubs with round sub-nodes on dashed links, curved labelled edges, one highlighted real-order link. Built from the live registry by buildTopology() so a new agent or system appears by itself (trading agents attach to the Agent desk, supervisors to the Gate pipeline, archived systems group, unfamiliar systems land on a New systems row tagged NEW); every edge cites the source file that makes it true and a test checks the path exists. Plain-text notes can be placed anywhere, dragged, resized and exported or imported; they are saved in the browser only because the preview server is read-only. The citation test also found wrong file paths in the registry (degen2/degen3, INSO agents, backtest script), fixed. Display only: nothing on the page controls any system.",
+      "task_id": "orison-flow-diagram"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T06:51:33.000Z",
       "event_id": "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "event_path": "events/2026/11/23/evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09.json",
@@ -276,7 +285,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 15,
+    "event_count": 16,
     "event_ids": [
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
@@ -287,6 +296,7 @@
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
+      "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
@@ -294,9 +304,9 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "08d20168f4c591c2ac3abf08a038db1dc210c572706e0d3b3b2164700844cbe8",
+    "event_root": "8e17f63349b19d1ae8716583fff5cd03a2fc425b08a4fd835bbd8d884a81cc7a",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T07:30:38.000Z"
+    "source_watermark": "2026-11-23T08:03:32.000Z"
   },
   "tasks": [
     {
@@ -474,17 +484,19 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-flow-exec",
-      "current_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+      "current_commit": "1c72898b93989a61301c30df329668a63058af7d",
       "id": "orison-flow-diagram",
-      "latest_event_id": "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
-      "latest_event_path": "events/2026/11/23/evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628.json",
+      "latest_event_id": "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
+      "latest_event_path": "events/2026/11/23/evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f.json",
       "next_steps": [
-        "Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration."
+        "Codex and/or Gemini: review commit 1c72898 (git diff 44b3f7e 1c72898) and publish a reviewed event citing it.",
+        "Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.",
+        "Evan: open http://localhost:5273/orison.html#/flow and #/execution (preview is running) and say what to change."
       ],
-      "objective": "Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, pan/zoom, detail drawer, list view.",
+      "objective": "Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, infinite pan/zoom, detail drawer, list view, user notes, built from the live registry.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": false,

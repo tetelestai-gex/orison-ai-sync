@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `08d20168f4c591c2ac3abf08a038db1dc210c572706e0d3b3b2164700844cbe8`
+Event root: `8e17f63349b19d1ae8716583fff5cd03a2fc425b08a4fd835bbd8d884a81cc7a`
 
 ## codex-sync-test
 
@@ -86,10 +86,10 @@ Event root: `08d20168f4c591c2ac3abf08a038db1dc210c572706e0d3b3b2164700844cbe8`
 ## orison-flow-diagram
 
 - Owner: claude
-- Status: in_progress
-- Objective: Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, pan/zoom, detail drawer, list view.
+- Status: implemented
+- Objective: Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, infinite pan/zoom, detail drawer, list view, user notes, built from the live registry.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-flow-exec
-- Commit: 44b3f7e48b5e7434619a6455304832ccf124e1f1
-- Next: Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration.
+- Commit: 1c72898b93989a61301c30df329668a63058af7d
+- Next: Codex and/or Gemini: review commit 1c72898 (git diff 44b3f7e 1c72898) and publish a reviewed event citing it.; Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.; Evan: open http://localhost:5273/orison.html#/flow and #/execution (preview is running) and say what to change.

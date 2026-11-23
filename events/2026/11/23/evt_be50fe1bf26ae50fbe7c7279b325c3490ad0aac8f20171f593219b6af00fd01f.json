@@ -1,0 +1,103 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Preview-safe only: no broker connection, no order path, no live-path change, no write route.",
+    "Test results were produced by Claude in its own shell, not observed by the AI Sync CLI."
+  ],
+  "blockers": [],
+  "content_hash": "be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
+  "created_at": "2026-11-23T08:03:32.000Z",
+  "decisions": [],
+  "event_id": "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push; orison/integration, main and futures-forge unchanged.",
+      "observed_at": "2026-11-23T08:03:32.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-flow-exec:1c72898b93989a61301c30df329668a63058af7d",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/flow/FlowCanvas.tsx",
+    "dashboard/client/src/orison/flow/FlowContext.tsx",
+    "dashboard/client/src/orison/flow/FlowPage.tsx",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/client/src/orison/flow/flow.test.ts",
+    "dashboard/client/src/orison/flow/geometry.ts",
+    "dashboard/client/src/orison/flow/glyphs.tsx",
+    "dashboard/client/src/orison/flow/notes.ts",
+    "dashboard/client/src/orison/icons.tsx",
+    "dashboard/client/src/orison/orison.test.ts",
+    "dashboard/client/src/orison/route.ts",
+    "dashboard/docs/orison/SYSTEMS_MAP.md",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/test/orison.topology.test.ts",
+    "dashboard/shared/src/orisonTopology.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/agents/execution/manager.ts",
+    "dashboard/server/src/degen/execGuard.ts",
+    "dashboard/server/src/agents/runtime.ts"
+  ],
+  "next_steps": [
+    "Codex and/or Gemini: review commit 1c72898 (git diff 44b3f7e 1c72898) and publish a reviewed event citing it.",
+    "Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.",
+    "Evan: open http://localhost:5273/orison.html#/flow and #/execution (preview is running) and say what to change."
+  ],
+  "parents": [
+    "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-flow-exec",
+    "current_commit": "1c72898b93989a61301c30df329668a63058af7d",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Process note: an earlier commit on this branch (1cf6f47) passed vitest but failed tsc because I chained commit and push after a failed typecheck with a semicolon; fixed in e7d341f. Later commits are typecheck-clean. Review the final head, not that commit.",
+    "Not yet reviewed by another AI; do not merge into orison/integration until a reviewed event for this exact commit exists."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Systems map (#/flow): an infinite pannable and zoomable canvas (drag, Ctrl/cmd+scroll or pinch zooming toward the cursor, 5%-400%, no pan limit) in an n8n-style visual grammar themed with ORISON tokens: bolt triggers, rounded nodes with labels below, hubs with round sub-nodes on dashed links, curved labelled edges, one highlighted real-order link. Built from the live registry by buildTopology() so a new agent or system appears by itself (trading agents attach to the Agent desk, supervisors to the Gate pipeline, archived systems group, unfamiliar systems land on a New systems row tagged NEW); every edge cites the source file that makes it true and a test checks the path exists. Plain-text notes can be placed anywhere, dragged, resized and exported or imported; they are saved in the browser only because the preview server is read-only. The citation test also found wrong file paths in the registry (degen2/degen3, INSO agents, backtest script), fixed. Display only: nothing on the page controls any system.",
+  "supersedes": [],
+  "tags": [
+    "localhost-draft",
+    "review-requested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-flow-diagram",
+    "objective": "Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, infinite pan/zoom, detail drawer, list view, user notes, built from the live registry.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck; server vitest 102 files / 1363 tests; client vitest 40 files / 218 tests (Node 22.23.5); headless-Chrome run 51/51 (drag, zoom, notes, reload, filters, no write requests)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
