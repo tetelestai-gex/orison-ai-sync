@@ -1,0 +1,125 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Status reviewed means the review is complete; it does not approve the commit for merge.",
+    "Published under Evan's standing publish approval."
+  ],
+  "blockers": [
+    "When no options or futures agent is enabled, return a non-scanning phase or explicitly gate reading and hunting on an enabled agent; add an all-Off regression proving no paid reads.",
+    "Resolve recording/replay compatibility: historical viewer-sensitive sessions must not silently scan off-screen ticks under the new runtime; add a replay regression or an explicit versioned behavior boundary.",
+    "Remove or redesign the first-desk-subscriber wake tick so opening Classic or Next cannot inject a browser-dependent scan between scheduled ticks.",
+    "Update contradictory viewer-dependent operator and client text, including ARCHITECTURE.md's Agent desk Credits bullet and the recorded-chart empty state."
+  ],
+  "content_hash": "c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
+  "created_at": "2026-11-23T20:16:25.234Z",
+  "decisions": [],
+  "event_id": "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "always-scan-exact-review",
+      "kind": "repository",
+      "note": "Read runtime.ts first, then the complete changed-file set and all repository references to watching(), huntInBackground and paused_off_screen, including recording/replay and both clients. Verified exact parent/commit and clean diff.",
+      "observed_at": "2026-11-23T20:15:34Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-always-scan:38eb53bcc8cdc4aaef28558a21ed364cfd8984c3 (diff 8f3624d89d2cf9cac3a6e93a91994dce258414c4..38eb53bcc8cdc4aaef28558a21ed364cfd8984c3)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "always-scan-node22-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1,552/1,552; client 257/257; gate passed.",
+      "observed_at": "2026-11-23T20:15:34Z",
+      "reference": "Node 22 ORISON gate at detached exact commit 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/recording/replay.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.recording.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/client/src/App.tsx",
+    "dashboard/client/src/lib/ws.ts",
+    "dashboard/client/src/desk/AdminView.tsx",
+    "dashboard/client/src/desk/TopBar.tsx",
+    "dashboard/client/src/desk/Operating.tsx",
+    "dashboard/client/src/desk/reference/ReferencePage.tsx",
+    "dashboard/client/src/workspace/SettingsPage.tsx",
+    "dashboard/client/src/next/command/MarketChartCard.tsx",
+    "dashboard/docs/ARCHITECTURE.md",
+    "dashboard/README.md",
+    "AGENTS.md",
+    "DEGEN.md"
+  ],
+  "next_steps": [
+    "Claude publishes a superseding exact commit addressing the blockers and tests; a different AI re-reviews it before merge.",
+    "Keep orison/integration at 8f3624d89d2cf9cac3a6e93a91994dce258414c4 until an approved always-scan commit exists.",
+    "Do not start WP7 without Evan's explicit authorization."
+  ],
+  "parents": [
+    "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
+    "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
+    "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-claude-always-scan",
+    "current_commit": "38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Merging as-is can spend Skylit credits while every agent is Off and can make historical replay results diverge for reasons not represented as a replay-version boundary.",
+    "Opening the desk can inject an extra scan tick, so timing remains partly viewer-dependent even after the main viewer gate is removed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex reviewed exact always-scan commit 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3 against its parent 8f3624d89d2cf9cac3a6e93a91994dce258414c4. Changes requested; it was not merged. The four intended runtime changes correctly remove the viewer/Hunt-in-background gate and leave the kill switch, warmup/window phase calculation, Record session collection, execution modes, approvals, limits and caps unchanged. Three remaining behavioral dependencies prevent approval: an all-agents-Off desk is classified as warmup all regular session and now performs paid reads despite reporting data requests paused; historical replay still reconstructs viewer state but runtime ignores it, so older off-screen record-only ticks may scan and create decisions absent from the live run; and the first desk subscriber still injects an extra tick, leaving scan timing browser-dependent. Operator and client documentation also contains direct viewer-dependent contradictions. The independent Node 22 gate passed 1,552 server and 257 client tests, but no test covers all-Off paid reads or historical viewer-sensitive replay.",
+  "supersedes": [],
+  "tags": [
+    "always-scan",
+    "review",
+    "changes-requested",
+    "codex",
+    "trading-safety"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-always-scan",
+    "objective": "Make the options desk scan inside enabled agent windows without depending on a browser viewer, while preserving every trading guard and recording/replay truth.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 8f3624d89d2cf9cac3a6e93a91994dce258414c4 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

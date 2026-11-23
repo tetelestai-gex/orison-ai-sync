@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `170e9efa1b2374e64fe73fc82da21878bd58519572396e2a62da6a7c367f1b94` · Events: 62 · Watermark: 2026-11-23T20:12:00.000Z
+Event root: `8904e9c585a6d99ca2e4298953f5dd1e5db3a9da50c4bc8402f9b9b821d134c5` · Events: 63 · Watermark: 2026-11-23T20:16:25.234Z
 
 ## Mission
 
@@ -21,9 +21,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-ai-sync-mvp** — merged — owner: codex
   - Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.
   - Evidence: [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json)
-- **orison-claude-always-scan** — implemented — owner: claude
-  - Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).
-  - Evidence: [evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d](../events/2026/11/23/evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d.json)
+- **orison-claude-always-scan** — reviewed — owner: claude
+  - Make the options desk scan inside enabled agent windows without depending on a browser viewer, while preserving every trading guard and recording/replay truth.
+  - Evidence: [evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9](../events/2026/11/23/evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9.json)
+  - Blockers: When no options or futures agent is enabled, return a non-scanning phase or explicitly gate reading and hunting on an enabled agent; add an all-Off regression proving no paid reads.; Resolve recording/replay compatibility: historical viewer-sensitive sessions must not silently scan off-screen ticks under the new runtime; add a replay regression or an explicit versioned behavior boundary.; Remove or redesign the first-desk-subscriber wake tick so opening Classic or Next cannot inject a browser-dependent scan between scheduled ticks.; Update contradictory viewer-dependent operator and client text, including ARCHITECTURE.md's Agent desk Credits bullet and the recorded-chart empty state.
 - **orison-claude-autonomous-run** — implemented — owner: claude
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)

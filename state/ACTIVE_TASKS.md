@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `170e9efa1b2374e64fe73fc82da21878bd58519572396e2a62da6a7c367f1b94`
+Event root: `8904e9c585a6d99ca2e4298953f5dd1e5db3a9da50c4bc8402f9b9b821d134c5`
 
 ## codex-sync-test
 
@@ -28,13 +28,14 @@ Event root: `170e9efa1b2374e64fe73fc82da21878bd58519572396e2a62da6a7c367f1b94`
 ## orison-claude-always-scan
 
 - Owner: claude
-- Status: implemented
-- Objective: Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).
+- Status: reviewed
+- Objective: Make the options desk scan inside enabled agent windows without depending on a browser viewer, while preserving every trading guard and recording/replay truth.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-always-scan
 - Commit: 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3
-- Next: Codex: include the live-agent impact (ARCHER, SCALES) in the review of 38eb53b.; Evan decides when always-scan ships.
+- Blockers: When no options or futures agent is enabled, return a non-scanning phase or explicitly gate reading and hunting on an enabled agent; add an all-Off regression proving no paid reads.; Resolve recording/replay compatibility: historical viewer-sensitive sessions must not silently scan off-screen ticks under the new runtime; add a replay regression or an explicit versioned behavior boundary.; Remove or redesign the first-desk-subscriber wake tick so opening Classic or Next cannot inject a browser-dependent scan between scheduled ticks.; Update contradictory viewer-dependent operator and client text, including ARCHITECTURE.md's Agent desk Credits bullet and the recorded-chart empty state.
+- Next: Claude publishes a superseding exact commit addressing the blockers and tests; a different AI re-reviews it before merge.; Keep orison/integration at 8f3624d89d2cf9cac3a6e93a91994dce258414c4 until an approved always-scan commit exists.; Do not start WP7 without Evan's explicit authorization.
 
 ## orison-claude-autonomous-run
 

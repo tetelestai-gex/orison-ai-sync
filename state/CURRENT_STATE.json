@@ -518,7 +518,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 62,
+    "event_count": 63,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -568,6 +568,7 @@
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
       "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
       "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
       "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
@@ -583,9 +584,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "170e9efa1b2374e64fe73fc82da21878bd58519572396e2a62da6a7c367f1b94",
+    "event_root": "8904e9c585a6d99ca2e4298953f5dd1e5db3a9da50c4bc8402f9b9b821d134c5",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:12:00.000Z"
+    "source_watermark": "2026-11-23T20:16:25.234Z"
   },
   "tasks": [
     {
@@ -664,20 +665,26 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "When no options or futures agent is enabled, return a non-scanning phase or explicitly gate reading and hunting on an enabled agent; add an all-Off regression proving no paid reads.",
+        "Resolve recording/replay compatibility: historical viewer-sensitive sessions must not silently scan off-screen ticks under the new runtime; add a replay regression or an explicit versioned behavior boundary.",
+        "Remove or redesign the first-desk-subscriber wake tick so opening Classic or Next cannot inject a browser-dependent scan between scheduled ticks.",
+        "Update contradictory viewer-dependent operator and client text, including ARCHITECTURE.md's Agent desk Credits bullet and the recorded-chart empty state."
+      ],
       "branch": "feature/orison-claude-always-scan",
       "current_commit": "38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
       "id": "orison-claude-always-scan",
-      "latest_event_id": "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
-      "latest_event_path": "events/2026/11/23/evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d.json",
+      "latest_event_id": "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
+      "latest_event_path": "events/2026/11/23/evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9.json",
       "next_steps": [
-        "Codex: include the live-agent impact (ARCHER, SCALES) in the review of 38eb53b.",
-        "Evan decides when always-scan ships."
+        "Claude publishes a superseding exact commit addressing the blockers and tests; a different AI re-reviews it before merge.",
+        "Keep orison/integration at 8f3624d89d2cf9cac3a6e93a91994dce258414c4 until an approved always-scan commit exists.",
+        "Do not start WP7 without Evan's explicit authorization."
       ],
-      "objective": "Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).",
+      "objective": "Make the options desk scan inside enabled agent windows without depending on a browser viewer, while preserving every trading guard and recording/replay truth.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,
