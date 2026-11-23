@@ -504,6 +504,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T21:56:50.261Z",
+      "event_id": "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
+      "event_path": "events/2026/11/23/evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188.json",
+      "status": "tested",
+      "summary": "Rebased previously approved WP3 exact commit 168560a onto current orison/integration tip 4b97716, producing exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f. The rebase applied without conflicts; git range-diff reports the WP3 patch as exactly equal. Always-scan's runtime gating, archived-agent filtering and tests coexist with WP3's additive read-only systemReads accessor, and live.ts remains thin delegation to orison/system.ts. Node 22 gate passed 1,577 server and 265 client tests. The System rehearsal browser passed all 22 checks with zero old desk reads, zero WebSockets and zero remote-provider contact. The branch was updated with exact force-with-lease against old reviewed head 168560a and the remote head was verified. No integration merge, deployment, production contact, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
+      "task_id": "orison-codex-system"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T21:52:23.694Z",
       "event_id": "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
       "event_path": "events/2026/11/23/evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706.json",
@@ -582,20 +591,11 @@
       "status": "tested",
       "summary": "Rebased approved WP3 System commit 406a7d80add69af15a62cfd06fcae5cb22358f3c onto current orison/integration exact tip 8f3624d89d2cf9cac3a6e93a91994dce258414c4, producing exact commit 168560aede33b20e187c1457395b37b218340f1e. Resolved exactly three expected conflicts by preserving both sides: runtime.ts keeps WP1 executionSwitchFacts() and WP3 systemReads(); orison/live.ts keeps WP1 execution-switch facts plus thin delegation to the dedicated WP3 orison/system.ts module; the live route fixture supplies both accessors. git range-diff shows only those WP1 coexistence additions around the unchanged WP3 patch. Node 22 gate passed 1,559 server and 265 client tests. The System browser driver passed all 22 checks against orison:rehearse; screenshots were visually inspected. The first gate attempt overlapped another AI's Vitest run and hit five 5-second timeouts without assertion failures; the 28 affected tests then passed alone and the fresh full gate passed. The branch was updated with an exact force-with-lease against the verified old WP3 head and the remote head was verified. No integration merge was performed; Gemini must range-diff this exact commit first.",
       "task_id": "orison-codex-system"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T20:29:23.000Z",
-      "event_id": "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
-      "event_path": "events/2026/11/23/evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691.json",
-      "status": "implemented",
-      "summary": "Exact commit 48d5340942b01cb06e2bdbe550136ed3cd251893 on feature/orison-claude-release-fix, based on the merged WP1 tip 8f3624d. INCIDENT (2026-11-23 ~15:18 ET, Evan ran the real release of 8f3624d): after the local gate passed, railway up uploaded deployment b818abfe, which FAILED at Railway's build: 'directory .../snapshot-target-unpack/dashboard does not exist; Railpack failed to prepare the build'. PRODUCTION WAS NOT CHANGED: Railway's own deployment list (read-only) shows fdbc59db still SUCCESS and b818abfe FAILED; no variable, volume or connection was touched. CAUSE (Claude's bug): the Railway service's Root Directory is /dashboard (recorded on every deployment's meta), and orison-release ran railway up with cwd=dashboard/ in an unlinked checkout, so the snapshot held dashboard's contents, not dashboard/ itself. Claude had called 'railway up of dashboard/' the proven method without confirming how the Nov 21 deploy was uploaded; the old rehearsal test even pinned cwd=dashboard/ and its fake Railway never checked the root directory. The rollback path had the same flaw. FIX: release.ts adds rootDirectoryOf and uploadLayout (pure, unit tested); the tool reads the root directory from the deployment list it already reads, refuses BEFORE any upload if it is neither '/dashboard' nor '/', assumes /dashboard with a printed note if Railway reports none, and uploads a clean git archive export of <commit>:dashboard (or <known-good>:dashboard) placed under that directory, then removes it; only committed files go up; rollback no longer needs a worktree. TESTS: the fake railway now fails like the real service when the app folder is missing; the old script fails the new rehearsal tests with the production error text; new rehearsal tests cover the clean layout, an ignored untracked folder not uploaded, root '/', an unreported root, an unexpected root refused before upload, a failed build reported as UNKNOWN with no second deploy, and the rollback layout. Claude's Node 22 gate (scripts/orison-gate.sh, real exit codes): typecheck OK, server 1549 passed and 6 skipped, client 257 passed. The 6 skips are orison.golden.test.ts (needs the git-ignored local snapshot, absent in this fresh checkout, by design). A second full server run under machine load average 35 timed out 5 tests in agents.recording.test.ts (5000 ms default timeout; the same file passes alone, 14 of 14); that is the pre-existing load sensitivity, not this change. SCOPE: release tooling and RELEASE.md only; no app, desk or trading code. NOT VERIFIED: how the real Railway behaves with the new layout, until a real run. REVIEW NEEDED from a different AI before merging into orison/integration: check uploadLayout/stageExport against the real failure, that no path can upload anything but the commit's dashboard/, and that rollback and release stay refused unless confirmed. Evan may deploy 48d5340 before the review (a wrong layout only fails the build); the merge still needs the review. The deploy candidate is now 48d5340, not 8f3624d.",
-      "task_id": "orison-claude-release-fix"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 86,
+    "event_count": 87,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -671,6 +671,7 @@
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
+      "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
       "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
@@ -684,9 +685,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "d285eeb6829669d5c76ea662d07e97555ed5e89667f492a75f30c8341d291374",
+    "event_root": "64ab8d476c0c95aed58cc942dd95a3353e171ed30d769cc983d00dd1702c94a1",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:52:23.694Z"
+    "source_watermark": "2026-11-23T21:56:50.261Z"
   },
   "tasks": [
     {
@@ -841,19 +842,22 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-codex-system",
-      "current_commit": "168560aede33b20e187c1457395b37b218340f1e",
-      "id": "orison-codex-system",
-      "latest_event_id": "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
-      "latest_event_path": "events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json",
-      "next_steps": [
-        "Codex: merge approved WP3 commit 168560aede33b20e187c1457395b37b218340f1e into orison/integration (and follow recorded order with release-fix / always-scan / WP2)."
+      "blockers": [
+        "Gemini must independently range-diff and approve exact commit cc34f7f before it can merge into orison/integration."
       ],
-      "objective": "Re-review and range-diff Codex's rebased WP3 System commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d) against previously approved 406a7d8 and run independent Node 22 gate.",
+      "branch": "feature/orison-codex-system",
+      "current_commit": "cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+      "id": "orison-codex-system",
+      "latest_event_id": "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
+      "latest_event_path": "events/2026/11/23/evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188.json",
+      "next_steps": [
+        "Gemini: range-diff old approved WP3 168560a against new exact cc34f7f, run the Node 22 gate and publish verification.",
+        "Codex: merge exact cc34f7f only after Gemini approval, then rebase WP2 onto the resulting integration tip and remove all ORISON huntInBackground exposure."
+      ],
+      "objective": "Rebase approved WP3 System onto the release-fix plus always-scan integration tip for exact range-diff review.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "tested"
     },
     {
       "active": false,

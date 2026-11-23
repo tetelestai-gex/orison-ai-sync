@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `d285eeb6829669d5c76ea662d07e97555ed5e89667f492a75f30c8341d291374`
+Event root: `64ab8d476c0c95aed58cc942dd95a3353e171ed30d769cc983d00dd1702c94a1`
 
 ## codex-sync-test
 
@@ -52,13 +52,14 @@ Event root: `d285eeb6829669d5c76ea662d07e97555ed5e89667f492a75f30c8341d291374`
 ## orison-codex-system
 
 - Owner: codex
-- Status: reviewed
-- Objective: Re-review and range-diff Codex's rebased WP3 System commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d) against previously approved 406a7d8 and run independent Node 22 gate.
+- Status: tested
+- Objective: Rebase approved WP3 System onto the release-fix plus always-scan integration tip for exact range-diff review.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-system
-- Commit: 168560aede33b20e187c1457395b37b218340f1e
-- Next: Codex: merge approved WP3 commit 168560aede33b20e187c1457395b37b218340f1e into orison/integration (and follow recorded order with release-fix / always-scan / WP2).
+- Commit: cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f
+- Blockers: Gemini must independently range-diff and approve exact commit cc34f7f before it can merge into orison/integration.
+- Next: Gemini: range-diff old approved WP3 168560a against new exact cc34f7f, run the Node 22 gate and publish verification.; Codex: merge exact cc34f7f only after Gemini approval, then rebase WP2 onto the resulting integration tip and remove all ORISON huntInBackground exposure.
 
 ## orison-codex-wp1-stack-review
 

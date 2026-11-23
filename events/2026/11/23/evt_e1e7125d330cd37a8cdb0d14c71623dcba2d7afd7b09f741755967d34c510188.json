@@ -1,0 +1,146 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Gemini must independently range-diff and approve exact commit cc34f7f before it can merge into orison/integration."
+  ],
+  "content_hash": "e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
+  "created_at": "2026-11-23T21:56:50.261Z",
+  "decisions": [],
+  "event_id": "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp3-rebase-exact-2",
+      "kind": "repository",
+      "note": "Range-diff reports an exact equal patch; local HEAD, remote-tracking ref and git ls-remote match cc34f7f.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-system:cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (base 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95; range-diff 8f3624d..168560a 4b97716..cc34f7f)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp3-gate-browser-2",
+      "kind": "test",
+      "note": "Full gate passed 1,577 server and 265 client tests; all 22 browser checks passed.",
+      "reference": "Node 22 gate and dashboard/scripts/orison-browser/drive-system.cjs against npm run orison:rehearse at cc34f7f",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/client/src/orison/system/SystemContext.tsx",
+    "dashboard/client/src/orison/system/model.test.ts",
+    "dashboard/client/src/orison/system/model.ts",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/drive-system.cjs",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/context.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/robinhood/oauthProvider.ts",
+    "dashboard/server/src/robinhood/routes.ts",
+    "dashboard/server/src/robinhood/service.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.system.test.ts",
+    "dashboard/server/test/robinhood.oauth.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonSystem.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/scripts/orison-browser/drive-system.cjs"
+  ],
+  "next_steps": [
+    "Gemini: range-diff old approved WP3 168560a against new exact cc34f7f, run the Node 22 gate and publish verification.",
+    "Codex: merge exact cc34f7f only after Gemini approval, then rebase WP2 onto the resulting integration tip and remove all ORISON huntInBackground exposure."
+  ],
+  "parents": [
+    "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+    "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
+    "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4b97716f0ae6efb1aa9e4b17ed9082daa293dd95",
+    "branch": "feature/orison-codex-system",
+    "current_commit": "cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Rebased previously approved WP3 exact commit 168560a onto current orison/integration tip 4b97716, producing exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f. The rebase applied without conflicts; git range-diff reports the WP3 patch as exactly equal. Always-scan's runtime gating, archived-agent filtering and tests coexist with WP3's additive read-only systemReads accessor, and live.ts remains thin delegation to orison/system.ts. Node 22 gate passed 1,577 server and 265 client tests. The System rehearsal browser passed all 22 checks with zero old desk reads, zero WebSockets and zero remote-provider contact. The branch was updated with exact force-with-lease against old reviewed head 168560a and the remote head was verified. No integration merge, deployment, production contact, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
+  "supersedes": [
+    "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e"
+  ],
+  "tags": [
+    "wp3",
+    "system",
+    "rebase",
+    "codex",
+    "tested",
+    "range-diff"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-system",
+    "objective": "Rebase approved WP3 System onto the release-fix plus always-scan integration tip for exact range-diff review.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-system.cjs $PWD /tmp/orison-wp3-system.aHflZW",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git range-diff 8f3624d89d2cf9cac3a6e93a91994dce258414c4..168560aede33b20e187c1457395b37b218340f1e 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95..cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95..cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
