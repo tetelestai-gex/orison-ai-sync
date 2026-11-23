@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `6749816fe79f184bce3e3f33538925de5866a16a4537bb86ac0ed7424f1d4ed9` · Events: 66 · Watermark: 2026-11-23T20:24:40.267Z
+Event root: `9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68` · Events: 67 · Watermark: 2026-11-23T20:24:56.433Z
 
 ## Mission
 
@@ -71,9 +71,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Cross-review Gemini's WP4 Approvals package at its exact published commit against the ORISON hard stops, safety wording, shared-file collision rule, and repository evidence.
   - Evidence: [evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2](../events/2026/11/23/evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2.json)
   - Blockers: Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.; Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe.
-- **orison-gemini-coach** — implemented — owner: gemini
-  - WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.
-  - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)
+- **orison-gemini-coach** — reviewed — owner: gemini
+  - WP6: add a truthful read-only Agent Coach dashboard at the top of ORISON Agents.
+  - Evidence: [evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6](../events/2026/11/23/evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6.json)
+  - Blockers: Model and read the real DeskState field config.coachEnabled so the running Agent Coach truthfully shows COACH ON or COACH OFF.; Replace the invented config.coach.enabled fixture with a real desk-shaped regression that proves both On and Off values reach the response/UI.
 - **orison-gemini-positions-orders** — reviewed — owner: gemini
   - WP5: add a truthful, read-only live positions and orders section to ORISON Execution.
   - Evidence: [evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b](../events/2026/11/23/evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b.json)

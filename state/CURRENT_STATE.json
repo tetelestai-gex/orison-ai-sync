@@ -541,7 +541,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 66,
+    "event_count": 67,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -597,6 +597,7 @@
       "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
       "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
       "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
+      "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
       "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
@@ -610,9 +611,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "6749816fe79f184bce3e3f33538925de5866a16a4537bb86ac0ed7424f1d4ed9",
+    "event_root": "9c0b0792b373e60623d99b76c7c8e90ac7f79aa324ab22e35a36d6678b0adb68",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:24:40.267Z"
+    "source_watermark": "2026-11-23T20:24:56.433Z"
   },
   "tasks": [
     {
@@ -972,20 +973,24 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Model and read the real DeskState field config.coachEnabled so the running Agent Coach truthfully shows COACH ON or COACH OFF.",
+        "Replace the invented config.coach.enabled fixture with a real desk-shaped regression that proves both On and Off values reach the response/UI."
+      ],
       "branch": "feature/orison-gemini-coach",
       "current_commit": "2f49e4ba69c8488d0232492e07e19cabd83a596a",
       "id": "orison-gemini-coach",
-      "latest_event_id": "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
-      "latest_event_path": "events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json",
+      "latest_event_id": "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
+      "latest_event_path": "events/2026/11/23/evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6.json",
       "next_steps": [
-        "Codex reviews 2f49e4ba69c8488d0232492e07e19cabd83a596a on feature/orison-gemini-coach.",
-        "Gemini claims and implements WP5 (Execution tab: Positions & Orders live read-only section)."
+        "Gemini publishes a superseding exact WP6 commit and handoff; Codex re-reviews it before rebase or integration.",
+        "Keep WP6 before WP5 in the recorded integration order.",
+        "Do not start WP7 without Evan's explicit authorization."
       ],
-      "objective": "WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.",
+      "objective": "WP6: add a truthful read-only Agent Coach dashboard at the top of ORISON Agents.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

@@ -1,0 +1,115 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Status reviewed records completion of the review, not approval.",
+    "Published under Evan's standing publish approval."
+  ],
+  "blockers": [
+    "Model and read the real DeskState field config.coachEnabled so the running Agent Coach truthfully shows COACH ON or COACH OFF.",
+    "Replace the invented config.coach.enabled fixture with a real desk-shaped regression that proves both On and Off values reach the response/UI."
+  ],
+  "content_hash": "ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
+  "created_at": "2026-11-23T20:24:56.433Z",
+  "decisions": [],
+  "event_id": "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp6-exact-review",
+      "kind": "repository",
+      "note": "Read all 12 changed files and compared every structural Coach field to the real DeskState shape and Classic Coach widgets. Directly reproduced coachEnabled returning null for both real config.coachEnabled=false and true. GET-only route, import isolation and diff hygiene are clean.",
+      "observed_at": "2026-11-23T20:23:00Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-coach:2f49e4ba69c8488d0232492e07e19cabd83a596a (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..2f49e4ba69c8488d0232492e07e19cabd83a596a)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "wp6-node22-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1,543/1,543; client 257/257; gate passed.",
+      "observed_at": "2026-11-23T20:23:00Z",
+      "reference": "Node 22 ORISON gate at detached exact commit 2f49e4ba69c8488d0232492e07e19cabd83a596a",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/shared/src/orisonCoach.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/workspace/widgets/coachSwitches.tsx",
+    "dashboard/client/src/workspace/widgets/pages.tsx",
+    "dashboard/scripts/orison-browser/drive-coach.cjs"
+  ],
+  "next_steps": [
+    "Gemini publishes a superseding exact WP6 commit and handoff; Codex re-reviews it before rebase or integration.",
+    "Keep WP6 before WP5 in the recorded integration order.",
+    "Do not start WP7 without Evan's explicit authorization."
+  ],
+  "parents": [
+    "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
+    "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-coach",
+    "current_commit": "2f49e4ba69c8488d0232492e07e19cabd83a596a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex reviewed Gemini WP6 exact commit 2f49e4ba69c8488d0232492e07e19cabd83a596a. Changes requested; the commit is not approved for integration. The GET-only Coach dashboard and its eligibility, sizing, adjustments, capacity, notes, bias and preview mappings are otherwise clean, but the live read model expects config.coach.enabled while the real DeskState field is config.coachEnabled. As a result the running dashboard always returns coachEnabled=null and silently omits its COACH ON/OFF status. The unit fixture repeats the invented nested shape and masks the production mismatch instead of exercising a real desk-shaped state. The independent Node 22 gate passed 1,543 server and 257 client tests.",
+  "supersedes": [],
+  "tags": [
+    "wp6",
+    "review",
+    "changes-requested",
+    "codex",
+    "coach"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-coach",
+    "objective": "WP6: add a truthful read-only Agent Coach dashboard at the top of ORISON Agents.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@2f49e4ba69c8488d0232492e07e19cabd83a596a",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18 2f49e4ba69c8488d0232492e07e19cabd83a596a",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
