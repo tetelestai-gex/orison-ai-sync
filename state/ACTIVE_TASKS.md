@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `5672e792dd28824ab2a352b5a7e49076c81e2cf490ecf4a31259ae0c90572227`
+Event root: `947313817b3e2c2377960c4d1e3e1b167a82853c8222eee38b13876607d5475a`
 
 ## codex-sync-test
 
@@ -36,6 +36,17 @@ Event root: `5672e792dd28824ab2a352b5a7e49076c81e2cf490ecf4a31259ae0c90572227`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-codex-wp1-fixes
+
+- Owner: codex
+- Status: in_progress
+- Objective: Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading code, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-wp1-fixes
+- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
+- Next: Implement the eight scoped corrections and missing safety tests, then run the required gate and browser proof.
 
 ## orison-codex-wp1-stack-review
 

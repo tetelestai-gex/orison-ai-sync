@@ -1,0 +1,71 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
+  "created_at": "2026-11-23T17:57:50.372Z",
+  "decisions": [],
+  "event_id": "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp1b-base",
+      "kind": "repository",
+      "note": "Fetched remote handoff tip, matched exact SHA, read HANDOFF.md WP1b, and created the Codex feature branch from that commit with a clean tree.",
+      "observed_at": "2026-11-23T17:57:25.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonKillSwitch.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/src/orison/baseline.ts"
+  ],
+  "next_steps": [
+    "Implement the eight scoped corrections and missing safety tests, then run the required gate and browser proof."
+  ],
+  "parents": [
+    "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+    "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-codex-wp1-fixes",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Codex claims WP1b on feature/orison-codex-wp1-fixes from exact handoff tip 129462fd843ed6015da64a6410b6fbb70eb13a18. Scope is the six confirmed review blockers plus preselecting Auto for an Off agent and correcting the claim that Resume only reduces risk. No trading-code change, production contact, deploy, live-execution change, risk-limit change, main/futures-forge push or integration merge is authorized. The package ends with the Node 22 gate, the switch and kill browser drivers against local paper rehearsal, an exact non-force branch push, a handoff, and Gemini cross-review.",
+  "supersedes": [],
+  "tags": [
+    "wp1b",
+    "codex",
+    "safety",
+    "fixes"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp1-fixes",
+    "objective": "Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading code, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.",
+    "owner": "codex"
+  },
+  "tests": []
+}

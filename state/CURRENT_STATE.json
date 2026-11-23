@@ -448,7 +448,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 44,
+    "event_count": 45,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -467,6 +467,7 @@
       "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
       "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+      "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
@@ -495,9 +496,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "5672e792dd28824ab2a352b5a7e49076c81e2cf490ecf4a31259ae0c90572227",
+    "event_root": "947313817b3e2c2377960c4d1e3e1b167a82853c8222eee38b13876607d5475a",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:55:50.000Z"
+    "source_watermark": "2026-11-23T17:57:50.372Z"
   },
   "tasks": [
     {
@@ -595,6 +596,23 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-codex-wp1-fixes",
+      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "id": "orison-codex-wp1-fixes",
+      "latest_event_id": "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
+      "latest_event_path": "events/2026/11/23/evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676.json",
+      "next_steps": [
+        "Implement the eight scoped corrections and missing safety tests, then run the required gate and browser proof."
+      ],
+      "objective": "Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading code, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,
