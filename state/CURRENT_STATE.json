@@ -541,7 +541,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 65,
+    "event_count": 66,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -573,6 +573,7 @@
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
       "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
+      "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
       "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
@@ -609,9 +610,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "a150a76ae3de10ed5c4c1af2292561bf1f1d6737cb2eadaa77612154444e1874",
+    "event_root": "6749816fe79f184bce3e3f33538925de5866a16a4537bb86ac0ed7424f1d4ed9",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:16:25.234Z"
+    "source_watermark": "2026-11-23T20:24:40.267Z"
   },
   "tasks": [
     {
@@ -989,20 +990,25 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Derive Robinhood entry state and approval state from the actual live pendingOrder/orderIds lifecycle, not the copied paper ExecutionRecord; do not infer awaiting approval merely from mode=approve.",
+        "Include working Robinhood sell/exit orders on open trades in the working-order table and counts instead of dropping them during status filtering/deduplication.",
+        "Add real-desk fake-Robinhood regressions for before approval, after approval but still working, Auto working entry, and working exit; do not use an impossible awaiting_approval ExecutionRecord state."
+      ],
       "branch": "feature/orison-gemini-positions-orders",
       "current_commit": "8185baef92fd8bf05d75f63e4469578632277d36",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
-      "latest_event_path": "events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json",
+      "latest_event_id": "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
+      "latest_event_path": "events/2026/11/23/evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b.json",
       "next_steps": [
-        "Codex reviews 8185baef92fd8bf05d75f63e4469578632277d36 on feature/orison-gemini-positions-orders (along with WP4 and WP6).",
-        "Gemini watches for Codex WP3 (System: Robinhood + Health) and WP2 (Switches) to cross-review."
+        "Gemini publishes a superseding exact WP5 commit and handoff; Codex re-reviews it before rebase or integration.",
+        "Keep WP5 after WP6 in the recorded integration order.",
+        "Do not start WP7 without Evan's explicit authorization."
       ],
-      "objective": "WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (working Robinhood orders, pending approval taps, live open positions, unresolved execution alerts, reconciliation timestamp beside /api/orison/positions).",
+      "objective": "WP5: add a truthful, read-only live positions and orders section to ORISON Execution.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

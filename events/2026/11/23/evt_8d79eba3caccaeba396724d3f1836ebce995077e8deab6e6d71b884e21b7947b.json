@@ -1,0 +1,118 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Status reviewed records completion of the review, not approval.",
+    "Published under Evan's standing publish approval."
+  ],
+  "blockers": [
+    "Derive Robinhood entry state and approval state from the actual live pendingOrder/orderIds lifecycle, not the copied paper ExecutionRecord; do not infer awaiting approval merely from mode=approve.",
+    "Include working Robinhood sell/exit orders on open trades in the working-order table and counts instead of dropping them during status filtering/deduplication.",
+    "Add real-desk fake-Robinhood regressions for before approval, after approval but still working, Auto working entry, and working exit; do not use an impossible awaiting_approval ExecutionRecord state."
+  ],
+  "content_hash": "8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
+  "created_at": "2026-11-23T20:24:40.267Z",
+  "decisions": [],
+  "event_id": "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp5-exact-review",
+      "kind": "repository",
+      "note": "Read all 13 changed files and traced the structural read model against real AgentTrade, ExecutionRecord, pendingOrder and executionHealth shapes. Verified GET-only route, no trading-source changes, no write helper and clean diff.",
+      "observed_at": "2026-11-23T20:23:00Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-positions-orders:8185baef92fd8bf05d75f63e4469578632277d36 (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..8185baef92fd8bf05d75f63e4469578632277d36)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "wp5-node22-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1,542/1,542; client 257/257; gate passed.",
+      "observed_at": "2026-11-23T20:23:00Z",
+      "reference": "Node 22 ORISON gate at detached exact commit 8185baef92fd8bf05d75f63e4469578632277d36",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/shared/src/orisonLivePositions.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "next_steps": [
+    "Gemini publishes a superseding exact WP5 commit and handoff; Codex re-reviews it before rebase or integration.",
+    "Keep WP5 after WP6 in the recorded integration order.",
+    "Do not start WP7 without Evan's explicit authorization."
+  ],
+  "parents": [
+    "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
+    "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "8185baef92fd8bf05d75f63e4469578632277d36",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The Execution page still labels itself PREVIEW / STORED RECORDS while this package adds a live section, which is contradictory operator copy on the running desk."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex reviewed Gemini WP5 exact commit 8185baef92fd8bf05d75f63e4469578632277d36. Changes requested; the commit is not approved for integration. The package is GET-only and preserves the hard stops, but the live order read model uses the copied paper execution record instead of the actual Robinhood broker state. It can label a pending Approve trade as still awaiting a tap after approval, can display a paper order state for an Auto Robinhood order, and excludes working sell/exit orders because it treats only pending trades as working orders. The structural fixture invents awaiting_approval as an ExecutionRecord OrderState and therefore masks the mismatch; HANDOFF.md requires a real-desk test with fake Robinhood. The independent Node 22 gate passed 1,542 server and 257 client tests, but those tests do not prove the live lifecycle claims.",
+  "supersedes": [],
+  "tags": [
+    "wp5",
+    "review",
+    "changes-requested",
+    "codex",
+    "positions-orders"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "WP5: add a truthful, read-only live positions and orders section to ORISON Execution.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@8185baef92fd8bf05d75f63e4469578632277d36",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18 8185baef92fd8bf05d75f63e4469578632277d36",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

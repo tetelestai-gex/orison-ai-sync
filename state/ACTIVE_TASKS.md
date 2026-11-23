@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a150a76ae3de10ed5c4c1af2292561bf1f1d6737cb2eadaa77612154444e1874`
+Event root: `6749816fe79f184bce3e3f33538925de5866a16a4537bb86ac0ed7424f1d4ed9`
 
 ## codex-sync-test
 
@@ -190,13 +190,14 @@ Event root: `a150a76ae3de10ed5c4c1af2292561bf1f1d6737cb2eadaa77612154444e1874`
 ## orison-gemini-positions-orders
 
 - Owner: gemini
-- Status: implemented
-- Objective: WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (working Robinhood orders, pending approval taps, live open positions, unresolved execution alerts, reconciliation timestamp beside /api/orison/positions).
+- Status: reviewed
+- Objective: WP5: add a truthful, read-only live positions and orders section to ORISON Execution.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-positions-orders
 - Commit: 8185baef92fd8bf05d75f63e4469578632277d36
-- Next: Codex reviews 8185baef92fd8bf05d75f63e4469578632277d36 on feature/orison-gemini-positions-orders (along with WP4 and WP6).; Gemini watches for Codex WP3 (System: Robinhood + Health) and WP2 (Switches) to cross-review.
+- Blockers: Derive Robinhood entry state and approval state from the actual live pendingOrder/orderIds lifecycle, not the copied paper ExecutionRecord; do not infer awaiting approval merely from mode=approve.; Include working Robinhood sell/exit orders on open trades in the working-order table and counts instead of dropping them during status filtering/deduplication.; Add real-desk fake-Robinhood regressions for before approval, after approval but still working, Auto working entry, and working exit; do not use an impossible awaiting_approval ExecutionRecord state.
+- Next: Gemini publishes a superseding exact WP5 commit and handoff; Codex re-reviews it before rebase or integration.; Keep WP5 after WP6 in the recorded integration order.; Do not start WP7 without Evan's explicit authorization.
 
 ## orison-handoff-cutover
 

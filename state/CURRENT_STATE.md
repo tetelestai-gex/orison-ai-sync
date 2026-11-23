@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `a150a76ae3de10ed5c4c1af2292561bf1f1d6737cb2eadaa77612154444e1874` · Events: 65 · Watermark: 2026-11-23T20:16:25.234Z
+Event root: `6749816fe79f184bce3e3f33538925de5866a16a4537bb86ac0ed7424f1d4ed9` · Events: 66 · Watermark: 2026-11-23T20:24:40.267Z
 
 ## Mission
 
@@ -74,9 +74,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-coach** — implemented — owner: gemini
   - WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.
   - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)
-- **orison-gemini-positions-orders** — implemented — owner: gemini
-  - WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (working Robinhood orders, pending approval taps, live open positions, unresolved execution alerts, reconciliation timestamp beside /api/orison/positions).
-  - Evidence: [evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b](../events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json)
+- **orison-gemini-positions-orders** — reviewed — owner: gemini
+  - WP5: add a truthful, read-only live positions and orders section to ORISON Execution.
+  - Evidence: [evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b](../events/2026/11/23/evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b.json)
+  - Blockers: Derive Robinhood entry state and approval state from the actual live pendingOrder/orderIds lifecycle, not the copied paper ExecutionRecord; do not infer awaiting approval merely from mode=approve.; Include working Robinhood sell/exit orders on open trades in the working-order table and counts instead of dropping them during status filtering/deduplication.; Add real-desk fake-Robinhood regressions for before approval, after approval but still working, Auto working entry, and working exit; do not use an impossible awaiting_approval ExecutionRecord state.
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
   - Evidence: [evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb](../events/2026/11/23/evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb.json)
