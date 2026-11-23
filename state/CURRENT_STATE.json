@@ -225,6 +225,17 @@
       ],
       "statement": "Each agent's Robinhood execution switch really sends orders through execGuard and defaults to Auto. ORISON sends no order itself. Only Evan enables an agent, one at a time; AIs never flip an execution switch.",
       "task_id": "orison-evolution-plan"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
+      "event_path": "events/2026/11/23/evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e.json",
+      "evidence_refs": [
+        "commit-head"
+      ],
+      "statement": "A scope is a documented set of sources and there are exactly three (Nexus, Robinhood, Sandbox); paper-local and simulated are never counted in any scope, total or balance. A balance is a provider number with a read time or it is not shown.",
+      "task_id": "orison-m1-data-truth"
     }
   ],
   "generator_version": "0.1.0",
@@ -327,7 +338,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 21,
+    "event_count": 22,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -337,6 +348,7 @@
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
       "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
+      "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
@@ -351,9 +363,9 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056",
+    "event_root": "fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T09:06:39.000Z"
+    "source_watermark": "2026-11-23T09:16:31.000Z"
   },
   "tasks": [
     {
@@ -568,17 +580,19 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-data-truth",
-      "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+      "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
       "id": "orison-m1-data-truth",
-      "latest_event_id": "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
-      "latest_event_path": "events/2026/11/23/evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26.json",
+      "latest_event_id": "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
+      "latest_event_path": "events/2026/11/23/evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e.json",
       "next_steps": [
-        "Claude implements, verifies and pushes, then publishes a handoff."
+        "Codex or Gemini: cross-review b10fdb2 (systems map, Execution tab) and f7e4ef8 (M1); neither merges before a different AI has reviewed it.",
+        "Gemini: M2 Journal (three calendars) builds on these scope names and on notCounted from /api/orison/agents.",
+        "Claude: M0 production baseline script for Evan to run read-only; then M3 live data layer (must pass the desk wallets through balancesFrom)."
       ],
       "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": false,

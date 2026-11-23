@@ -1,0 +1,112 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The golden test needs the git-ignored local snapshot and is skipped where it is absent.",
+    "Merges after the still-unreviewed b10fdb2."
+  ],
+  "blockers": [],
+  "content_hash": "577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
+  "created_at": "2026-11-23T09:16:31.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "commit-head"
+      ],
+      "statement": "A scope is a documented set of sources and there are exactly three (Nexus, Robinhood, Sandbox); paper-local and simulated are never counted in any scope, total or balance. A balance is a provider number with a read time or it is not shown."
+    }
+  ],
+  "event_id": "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "commit-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD; main, futures-forge and orison/integration unchanged.",
+      "observed_at": "2026-11-23T09:16:31.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-data-truth:f7e4ef81e7340e329b35630f16755a4f0f118353",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/scripts/backfill-sim-trades.ts",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.execution.test.ts",
+    "dashboard/server/test/orison.balances.test.ts",
+    "dashboard/server/test/orison.golden.test.ts",
+    "dashboard/server/test/orison.backfill-retired.test.ts",
+    "dashboard/client/src/orison/orison.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/scripts/backfill-sim-trades.ts",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/server/src/agents/runtime.ts"
+  ],
+  "next_steps": [
+    "Codex or Gemini: cross-review b10fdb2 (systems map, Execution tab) and f7e4ef8 (M1); neither merges before a different AI has reviewed it.",
+    "Gemini: M2 Journal (three calendars) builds on these scope names and on notCounted from /api/orison/agents.",
+    "Claude: M0 production baseline script for Evan to run read-only; then M3 live data layer (must pass the desk wallets through balancesFrom)."
+  ],
+  "parents": [
+    "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26"
+  ],
+  "repository": {
+    "base_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "branch": "feature/orison-claude-data-truth",
+    "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Anything outside ORISON that still sends account=paper or live to /api/orison still works through the aliases; if an old name is ever removed, saved selections would fall back to Nexus."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "M1 done and pushed (commit f7e4ef8, stacked on b10fdb2). ORISON has exactly three account scopes: Nexus (paper-nexus only), Robinhood (live-direct + live-mirror) and Sandbox (the stored shadow flag; the stored key is unchanged). Local-simulator fills (paper-local) and simulated backfills belong to no scope: they are kept as records, counted nowhere, and shown only as a not-counted line. Old scope names in saved selections and URLs migrate (paper, live, shadow); simulated is no longer a scope. Genuine balances: a new balances module accepts a number only from the right provider with a read time; the desk reference amount (PAPER_REFERENCE_EQUITY, a sizing input) is never shown as equity; Sandbox has no balance. The backfill-sim script is retired: its write flags exit 1 before the database is opened (dry run remains). Verified on the real snapshot (local-only golden test): Nexus +24,729 over 166 closed trades, Sandbox +1,074 over 18, not counted: 20 local-sim (+897) and 16 simulated (+4,590); scopes plus never-counted equal every closed trade. CORRECTION to the plan: its 501 / 28 / 21 trades were stored rows of any status (Nexus 501 rows = 166 closed + 304 refused + 31 cancelled), not closed trades; the dollar figures were right. No trading-core, production, Railway, broker or schema change; read model, UI and tests only. Known and not fixed here: the dashboard chart x-axis repeats day numbers on sparse data (pre-existing, belongs to the chart owner); the preview balances endpoint reports every provider balance as unavailable because the preview has no provider connection (the live mount in M3 passes the desk wallets through the same function).",
+  "supersedes": [],
+  "tags": [
+    "m1",
+    "data-truth",
+    "implemented"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m1-data-truth",
+    "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck (shared, server, client) clean; server vitest 105 files / 1392 tests; client vitest 40 files / 224 tests (Node 22.23.5); headless-Chrome run of the real UI 13/13 three times (old saved scope names migrate, selector is exactly Nexus/Robinhood/Sandbox, Nexus shows 24,729, Sandbox 1,074, Robinhood an honest empty state, GET only, no page errors)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

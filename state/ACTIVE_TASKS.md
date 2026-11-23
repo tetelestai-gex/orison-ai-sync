@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056`
+Event root: `fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2`
 
 ## codex-sync-test
 
@@ -107,10 +107,10 @@ Event root: `edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056`
 ## orison-m1-data-truth
 
 - Owner: claude
-- Status: in_progress
+- Status: implemented
 - Objective: M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-data-truth
-- Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
-- Next: Claude implements, verifies and pushes, then publishes a handoff.
+- Commit: f7e4ef81e7340e329b35630f16755a4f0f118353
+- Next: Codex or Gemini: cross-review b10fdb2 (systems map, Execution tab) and f7e4ef8 (M1); neither merges before a different AI has reviewed it.; Gemini: M2 Journal (three calendars) builds on these scope names and on notCounted from /api/orison/agents.; Claude: M0 production baseline script for Evan to run read-only; then M3 live data layer (must pass the desk wallets through balancesFrom).

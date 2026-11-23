@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056` · Events: 21 · Watermark: 2026-11-23T09:06:39.000Z
+Event root: `fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2` · Events: 22 · Watermark: 2026-11-23T09:16:31.000Z
 
 ## Mission
 
@@ -44,9 +44,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-flow-sync-memory-diagrams** — implemented — owner: claude
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
   - Evidence: [evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197](../events/2026/11/23/evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197.json)
-- **orison-m1-data-truth** — in_progress — owner: claude
+- **orison-m1-data-truth** — implemented — owner: claude
   - M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.
-  - Evidence: [evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26](../events/2026/11/23/evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26.json)
+  - Evidence: [evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e](../events/2026/11/23/evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e.json)
 - **orison-persistent-memory-bridge** — merged — owner: codex
   - Combine ORISON AI Sync with Persistent Memory v1 while preserving separate authority and safety boundaries.
   - Evidence: [evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4](../events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json)

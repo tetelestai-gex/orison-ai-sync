@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056`
+Event root: `fd6f626fe456e29b4506c04960315d2ba5ad7ab3dd0498563138682fd66dd0b2`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -62,3 +62,6 @@ Event root: `edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056`
 - **ai_report** — Each agent's Robinhood execution switch really sends orders through execGuard and defaults to Auto. ORISON sends no order itself. Only Evan enables an agent, one at a time; AIs never flip an execution switch.
   - Task: orison-evolution-plan
   - Evidence: [evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713](../events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json)
+- **ai_report** — A scope is a documented set of sources and there are exactly three (Nexus, Robinhood, Sandbox); paper-local and simulated are never counted in any scope, total or balance. A balance is a provider number with a read time or it is not shown.
+  - Task: orison-m1-data-truth
+  - Evidence: [evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e](../events/2026/11/23/evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e.json)
