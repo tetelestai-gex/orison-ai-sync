@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `8904e9c585a6d99ca2e4298953f5dd1e5db3a9da50c4bc8402f9b9b821d134c5` · Events: 63 · Watermark: 2026-11-23T20:16:25.234Z
+Event root: `daf96083c1c43b036b576cee297acc2f2140e2175c24f0ff4cf14cd843904475` · Events: 64 · Watermark: 2026-11-23T20:16:25.234Z
 
 ## Mission
 
@@ -29,10 +29,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
-- **orison-codex-switches** — tested — owner: codex
-  - WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, fresh desk-derived results, tested risk acknowledgements, and no numeric sizing, configured risk-value, approval, cap or ceiling editors.
-  - Evidence: [evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0](../events/2026/11/23/evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0.json)
-  - Blockers: Gemini cross-review of exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 is required before merge or cutover.
+- **orison-codex-switches** — reviewed — owner: codex
+  - Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.
+  - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
+  - Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (38eb53b), then publish a superseding exact commit for re-review.
 - **orison-codex-system** — tested — owner: codex
   - WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.
   - Evidence: [evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f](../events/2026/11/23/evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f.json)

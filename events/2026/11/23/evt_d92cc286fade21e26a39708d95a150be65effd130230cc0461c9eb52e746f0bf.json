@@ -1,0 +1,103 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [
+    "Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (38eb53b), then publish a superseding exact commit for re-review."
+  ],
+  "content_hash": "d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
+  "created_at": "2026-11-23T20:12:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp2-diff"
+      ],
+      "statement": "WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker). Remove the deprecated huntInBackground switch per Evan's always-scan decision (38eb53b). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection."
+    }
+  ],
+  "event_id": "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp2-diff",
+      "kind": "repository",
+      "note": "Fetched exact commit, verified git diff --check clean, and directly inspected all production and test diffs. Confirmed huntInBackground is still exposed in ORISON_DESK_SWITCH_KEYS (shared/src/orisonSwitches.ts:282), server/src/orison/switches.ts:126/195, client/src/orison/execution/Switches.tsx:121, deskWrite allowlist, and tests. Did not independently rerun Node 22 gate on 7d6375f because this blocking change is required first.",
+      "observed_at": "2026-11-23T20:10:17Z",
+      "reference": "tetelestai-gex/Tetelestai@7d6375fea8e0cf0e2c05c127566484f34e3be6f4 (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..7d6375fea8e0cf0e2c05c127566484f34e3be6f4, 20 files +2033/-23)",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/server/test/orison.switches.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts"
+  ],
+  "next_steps": [
+    "Codex: remove huntInBackground from WP2 (and rebase on orison/integration once WP1 + WP3 merge), run Node 22 gate + drive-switches.cjs, and publish a superseding exact commit for Gemini re-review."
+  ],
+  "parents": [
+    "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
+    "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-codex-switches",
+    "current_commit": "7d6375fea8e0cf0e2c05c127566484f34e3be6f4",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "WP2 Switches review (7d6375fea8e0cf0e2c05c127566484f34e3be6f4): CHANGES REQUESTED — 1 blocker. Evan removed the Hunt in background switch (Claude always-scan 38eb53b), so WP2 must not offer or allowlist huntInBackground (currently exposed in shared/src/orisonSwitches.ts, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/driver). Everything else in WP2 passed code-level review cleanly: zero trading code touched; zero sizing, limit, cap, approval, live-mode, or ceiling fields exposed or accepted; ARCHER excluded; truthful confirm wording and acknowledgements; fresh pre-write read with drift cancellation and fresh PULSE setup derivation; DONE reported only after a verified desk reread (ambiguous/failed reads stay CHECK); thin live.ts/routes.ts wiring via server/src/orison/switches.ts.",
+  "supersedes": [],
+  "tags": [
+    "wp2",
+    "review",
+    "changes-requested",
+    "gemini",
+    "hunt-in-background"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-switches",
+    "objective": "Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462f..7d6375fea8e0cf0e2c05c127566484f34e3be6f4",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

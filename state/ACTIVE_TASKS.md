@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `8904e9c585a6d99ca2e4298953f5dd1e5db3a9da50c4bc8402f9b9b821d134c5`
+Event root: `daf96083c1c43b036b576cee297acc2f2140e2175c24f0ff4cf14cd843904475`
 
 ## codex-sync-test
 
@@ -52,14 +52,14 @@ Event root: `8904e9c585a6d99ca2e4298953f5dd1e5db3a9da50c4bc8402f9b9b821d134c5`
 ## orison-codex-switches
 
 - Owner: codex
-- Status: tested
-- Objective: WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, fresh desk-derived results, tested risk acknowledgements, and no numeric sizing, configured risk-value, approval, cap or ceiling editors.
+- Status: reviewed
+- Objective: Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-switches
 - Commit: 7d6375fea8e0cf0e2c05c127566484f34e3be6f4
-- Blockers: Gemini cross-review of exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 is required before merge or cutover.
-- Next: Gemini: review exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against HANDOFF.md WP2 and publish reviewed evidence.; Evan: decide before cutover whether off-screen hunting should remain disabled or be explicitly enabled; do not infer this from ORISON being open.; Codex: do not begin WP6 cutover work until WP2-WP5 reviews and Evan's PARITY decisions are complete.
+- Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (38eb53b), then publish a superseding exact commit for re-review.
+- Next: Codex: remove huntInBackground from WP2 (and rebase on orison/integration once WP1 + WP3 merge), run Node 22 gate + drive-switches.cjs, and publish a superseding exact commit for Gemini re-review.
 
 ## orison-codex-system
 
