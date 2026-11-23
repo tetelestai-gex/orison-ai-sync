@@ -504,6 +504,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T21:52:23.694Z",
+      "event_id": "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+      "event_path": "events/2026/11/23/evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706.json",
+      "status": "merged",
+      "summary": "Merged independently approved exact always-scan tip 044e4ec0e783025c5ab0661629af2d4abf2c419b into orison/integration after release-fix 000f596 using a conflict-free no-ff merge. Integration commit 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95 has those exact commits as its two parents, preserving Gemini's reviewed SHA without a rewrite. The Node 22 gate passed 1,565 server and 257 client tests. Local HEAD, origin/orison/integration and git ls-remote match. No manual resolution, deployment, production contact, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
+      "task_id": "orison-claude-always-scan"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T21:50:36.123Z",
       "event_id": "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
       "event_path": "events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json",
@@ -582,20 +591,11 @@
       "status": "implemented",
       "summary": "Exact commit 48d5340942b01cb06e2bdbe550136ed3cd251893 on feature/orison-claude-release-fix, based on the merged WP1 tip 8f3624d. INCIDENT (2026-11-23 ~15:18 ET, Evan ran the real release of 8f3624d): after the local gate passed, railway up uploaded deployment b818abfe, which FAILED at Railway's build: 'directory .../snapshot-target-unpack/dashboard does not exist; Railpack failed to prepare the build'. PRODUCTION WAS NOT CHANGED: Railway's own deployment list (read-only) shows fdbc59db still SUCCESS and b818abfe FAILED; no variable, volume or connection was touched. CAUSE (Claude's bug): the Railway service's Root Directory is /dashboard (recorded on every deployment's meta), and orison-release ran railway up with cwd=dashboard/ in an unlinked checkout, so the snapshot held dashboard's contents, not dashboard/ itself. Claude had called 'railway up of dashboard/' the proven method without confirming how the Nov 21 deploy was uploaded; the old rehearsal test even pinned cwd=dashboard/ and its fake Railway never checked the root directory. The rollback path had the same flaw. FIX: release.ts adds rootDirectoryOf and uploadLayout (pure, unit tested); the tool reads the root directory from the deployment list it already reads, refuses BEFORE any upload if it is neither '/dashboard' nor '/', assumes /dashboard with a printed note if Railway reports none, and uploads a clean git archive export of <commit>:dashboard (or <known-good>:dashboard) placed under that directory, then removes it; only committed files go up; rollback no longer needs a worktree. TESTS: the fake railway now fails like the real service when the app folder is missing; the old script fails the new rehearsal tests with the production error text; new rehearsal tests cover the clean layout, an ignored untracked folder not uploaded, root '/', an unreported root, an unexpected root refused before upload, a failed build reported as UNKNOWN with no second deploy, and the rollback layout. Claude's Node 22 gate (scripts/orison-gate.sh, real exit codes): typecheck OK, server 1549 passed and 6 skipped, client 257 passed. The 6 skips are orison.golden.test.ts (needs the git-ignored local snapshot, absent in this fresh checkout, by design). A second full server run under machine load average 35 timed out 5 tests in agents.recording.test.ts (5000 ms default timeout; the same file passes alone, 14 of 14); that is the pre-existing load sensitivity, not this change. SCOPE: release tooling and RELEASE.md only; no app, desk or trading code. NOT VERIFIED: how the real Railway behaves with the new layout, until a real run. REVIEW NEEDED from a different AI before merging into orison/integration: check uploadLayout/stageExport against the real failure, that no path can upload anything but the commit's dashboard/, and that rollback and release stay refused unless confirmed. Evan may deploy 48d5340 before the review (a wrong layout only fails the build); the merge still needs the review. The deploy candidate is now 48d5340, not 8f3624d.",
       "task_id": "orison-claude-release-fix"
-    },
-    {
-      "actor": "google/Antigravity/ide",
-      "created_at": "2026-11-23T20:26:00Z",
-      "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
-      "event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
-      "status": "implemented",
-      "summary": "WP4 Approvals superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolves both Codex review blockers from evt_900bda61: (1) budget approval confirm copy and ack checkbox now explicitly state that approving maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit and browser tests; (2) approvals derivation and SELECT-only VAPOR loading moved into server/src/orison/approvals.ts, leaving thin delegation in live.ts (+11/-2 vs 129462f) and routes.ts (+6 vs 129462f). Node v22.23.5 gate passed (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks. Ready for Codex re-review.",
-      "task_id": "orison-gemini-approvals"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 85,
+    "event_count": 86,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -678,14 +678,15 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+      "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
       "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "1aa99f541ccf240a77066061e91140963a17de51c0bab07f20e3388b95c4f3be",
+    "event_root": "d285eeb6829669d5c76ea662d07e97555ed5e89667f492a75f30c8341d291374",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:50:36.123Z"
+    "source_watermark": "2026-11-23T21:52:23.694Z"
   },
   "tasks": [
     {
@@ -762,21 +763,21 @@
       "status": "merged"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
       "blockers": [],
-      "branch": "feature/orison-claude-always-scan",
-      "current_commit": "044e4ec0e783025c5ab0661629af2d4abf2c419b",
+      "branch": "orison/integration",
+      "current_commit": "4b97716f0ae6efb1aa9e4b17ed9082daa293dd95",
       "id": "orison-claude-always-scan",
-      "latest_event_id": "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
-      "latest_event_path": "events/2026/11/23/evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4.json",
+      "latest_event_id": "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+      "latest_event_path": "events/2026/11/23/evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706.json",
       "next_steps": [
-        "Codex: integrate approved always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b after release-fix per recorded integration order."
+        "Codex: rebase WP3 exact commit 168560a onto this integration tip, gate and browser-test it, then publish the new exact SHA for Gemini range-diff review."
       ],
-      "objective": "Independently review superseding always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (full range 8f3624d..044e4ec) and run independent Node 22 gate.",
+      "objective": "Integrate the independently approved always-scan stack after the release fix without altering its reviewed commits or production state.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "merged"
     },
     {
       "active": true,

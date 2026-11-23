@@ -1,0 +1,89 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+  "created_at": "2026-11-23T21:52:23.694Z",
+  "decisions": [],
+  "event_id": "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "always-scan-integration-head",
+      "kind": "repository",
+      "note": "The merge commit parents are release-fix 000f596 and exact reviewed always-scan 044e4ec; local, remote-tracking and ls-remote heads match.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:4b97716f0ae6efb1aa9e4b17ed9082daa293dd95",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "always-scan-independent-review",
+      "kind": "repository",
+      "note": "Gemini independently reviewed the complete 8f3624d..044e4ec range and approved exact tip 044e4ec before integration.",
+      "reference": "orison-ai-sync:evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/recording/replay.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.recording.test.ts",
+    "dashboard/shared/src/index.ts"
+  ],
+  "next_steps": [
+    "Codex: rebase WP3 exact commit 168560a onto this integration tip, gate and browser-test it, then publish the new exact SHA for Gemini range-diff review."
+  ],
+  "parents": [
+    "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
+    "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
+    "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "000f59656e18dc7d627c90469fe5dc12e297d085",
+    "branch": "orison/integration",
+    "current_commit": "4b97716f0ae6efb1aa9e4b17ed9082daa293dd95",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "When Evan later deploys this integration, enabled live-switched agents will scan inside their configured windows without a browser open; existing kill switch, execution guard, approvals, limits and caps remain authoritative."
+  ],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Merged independently approved exact always-scan tip 044e4ec0e783025c5ab0661629af2d4abf2c419b into orison/integration after release-fix 000f596 using a conflict-free no-ff merge. Integration commit 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95 has those exact commits as its two parents, preserving Gemini's reviewed SHA without a rewrite. The Node 22 gate passed 1,565 server and 257 client tests. Local HEAD, origin/orison/integration and git ls-remote match. No manual resolution, deployment, production contact, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
+  "supersedes": [],
+  "tags": [
+    "always-scan",
+    "merged",
+    "integration",
+    "codex",
+    "tested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-always-scan",
+    "objective": "Integrate the independently approved always-scan stack after the release fix without altering its reviewed commits or production state.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

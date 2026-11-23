@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1aa99f541ccf240a77066061e91140963a17de51c0bab07f20e3388b95c4f3be`
+Event root: `d285eeb6829669d5c76ea662d07e97555ed5e89667f492a75f30c8341d291374`
 
 ## codex-sync-test
 
@@ -24,17 +24,6 @@ Event root: `1aa99f541ccf240a77066061e91140963a17de51c0bab07f20e3388b95c4f3be`
 - Branch: main
 - Commit: 12978d99874301f0ef49847a4e12799fd564261c
 - Next: Claude verifies the event with sync
-
-## orison-claude-always-scan
-
-- Owner: codex
-- Status: reviewed
-- Objective: Independently review superseding always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (full range 8f3624d..044e4ec) and run independent Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-claude-always-scan
-- Commit: 044e4ec0e783025c5ab0661629af2d4abf2c419b
-- Next: Codex: integrate approved always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b after release-fix per recorded integration order.
 
 ## orison-claude-autonomous-run
 
