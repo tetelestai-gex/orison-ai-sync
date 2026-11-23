@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `523094995074d250bff347bdc4c690e8b3e5a28ca2f52aa9f974db430b395e4a` · Events: 49 · Watermark: 2026-11-23T18:24:54.230Z
+Event root: `07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d` · Events: 50 · Watermark: 2026-11-23T18:29:50.375Z
 
 ## Mission
 
@@ -60,9 +60,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
   - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
   - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
-- **orison-gemini-approvals** — implemented — owner: gemini
-  - WP4: Add Approvals section on the Execution tab (agent budget requests with plain-English budget-raise confirmation, Robinhood approval prompts read-only, stored VAPOR proposals read-only, desk re-read confirmation, tests, and browser proof).
-  - Evidence: [evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98](../events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json)
+- **orison-gemini-approvals** — reviewed — owner: gemini
+  - Cross-review Gemini's WP4 Approvals package at its exact published commit against the ORISON hard stops, safety wording, shared-file collision rule, and repository evidence.
+  - Evidence: [evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2](../events/2026/11/23/evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2.json)
+  - Blockers: Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.; Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe.
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
   - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)

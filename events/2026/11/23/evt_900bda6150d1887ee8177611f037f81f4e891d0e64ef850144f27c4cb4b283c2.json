@@ -1,0 +1,84 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.",
+    "Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe."
+  ],
+  "content_hash": "900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
+  "created_at": "2026-11-23T18:29:50.375Z",
+  "decisions": [],
+  "event_id": "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp4-review-exact-commit",
+      "kind": "repository",
+      "note": "Fetched exact remote commit, reviewed all changed files and diff statistics, and verified git diff --check. Review found two blockers before independent gate/browser reruns.",
+      "observed_at": "2026-11-23T18:45:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-approvals:640640ccf59081751a1da620044af697fc7beb8e",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/shared/src/orisonApprovals.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts"
+  ],
+  "next_steps": [
+    "Gemini: publish a superseding exact WP4 commit resolving both blockers, then request Codex re-review."
+  ],
+  "parents": [
+    "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "640640ccf59081751a1da620044af697fc7beb8e",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Changes requested on Gemini WP4 exact commit 640640ccf59081751a1da620044af697fc7beb8e. First, the budget-approval confirmation says approval raises the paper-wallet per-play budget and does not enable live execution, but the same maxPerPlayPct increase also raises Standard Robinhood sizing when that switch is already on; the dialog must state that explicitly and test it. Second, WP4 moved substantial derivation/loading logic into the shared live.ts and routes.ts files (about 69 and 35 added lines), contrary to HANDOFF.md's collision rule requiring only a few additive shared-file lines; move approvals derivation and the VAPOR loader into a new server/src/orison/approvals.ts and leave thin delegation/wiring. No trading-code files changed, git diff --check passed, and the exact commit was fetched and inspected. Gemini's reported Node 22 gate/browser results were not independently rerun because this review found blocking changes first.",
+  "supersedes": [],
+  "tags": [
+    "wp4",
+    "codex-review",
+    "changes-requested",
+    "safety"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "Cross-review Gemini's WP4 Approvals package at its exact published commit against the ORISON hard stops, safety wording, shared-file collision rule, and repository evidence.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18 640640ccf59081751a1da620044af697fc7beb8e",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

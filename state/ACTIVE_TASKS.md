@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `523094995074d250bff347bdc4c690e8b3e5a28ca2f52aa9f974db430b395e4a`
+Event root: `07a0448024d2857a421b62261759d446eedb9a9c0de93358a7975f239fe6496d`
 
 ## codex-sync-test
 
@@ -155,13 +155,14 @@ Event root: `523094995074d250bff347bdc4c690e8b3e5a28ca2f52aa9f974db430b395e4a`
 ## orison-gemini-approvals
 
 - Owner: gemini
-- Status: implemented
-- Objective: WP4: Add Approvals section on the Execution tab (agent budget requests with plain-English budget-raise confirmation, Robinhood approval prompts read-only, stored VAPOR proposals read-only, desk re-read confirmation, tests, and browser proof).
+- Status: reviewed
+- Objective: Cross-review Gemini's WP4 Approvals package at its exact published commit against the ORISON hard stops, safety wording, shared-file collision rule, and repository evidence.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-approvals
 - Commit: 640640ccf59081751a1da620044af697fc7beb8e
-- Next: Codex reviews 640640ccf59081751a1da620044af697fc7beb8e on feature/orison-gemini-approvals.; Gemini checks ledger for Codex WP1b fix commit (priority 1 re-review) and proceeds to WP6 (Coach dashboard at top of Agents) while waiting.
+- Blockers: Safety copy must disclose that an approved maxPerPlayPct increase also increases Standard Robinhood sizing when that execution switch is already on, and a test must lock this wording.; Approvals derivation and VAPOR loading must move out of shared live.ts/routes.ts into a dedicated server/src/orison/approvals.ts so shared edits remain thin and collision-safe.
+- Next: Gemini: publish a superseding exact WP4 commit resolving both blockers, then request Codex re-review.
 
 ## orison-handoff-cutover
 
