@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1df503cffb9bd02b9819f573e7c8c23ba80fe5b85311a796184ea7dce19c3096`
+Event root: `88cdefd51d70e951269893902deeece9ecff381375a912735a3f15a2ed0e7bc1`
 
 ## codex-sync-test
 
@@ -182,3 +182,14 @@ Event root: `1df503cffb9bd02b9819f573e7c8c23ba80fe5b85311a796184ea7dce19c3096`
 - Branch: feature/orison-claude-exec-switch
 - Commit: ab86acafbb7b448440ac98ed6ef476103d5aacd9
 - Next: Codex: review M4a first and hardest (it is the control that can send real orders).; Claude: M4b kill switch and resume in ORISON, then M7 release tooling.
+
+## orison-m4b-kill-switch
+
+- Owner: claude
+- Status: implemented
+- Objective: M4b: the kill switch, kill-and-flatten and resume in ORISON, since ORISON must be able to stop the desk once the older screens retire.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-kill-switch
+- Commit: d4bd4a53ba5a727d2fb0eb4abf5a6ae3485b1a38
+- Next: Codex: review deskWrite.ts and the two endpoints it can call.; Claude: M7 release tooling (done next), then M6 preparation.
