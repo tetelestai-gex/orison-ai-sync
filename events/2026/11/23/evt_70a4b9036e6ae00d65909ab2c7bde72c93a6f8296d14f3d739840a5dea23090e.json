@@ -1,0 +1,94 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Bind every decision POST to the exact displayed request version/value, for example expected updatedAt plus fromPct/toPct, and reject a stale request instead of applying a newer budget.",
+    "Add a regression that mutates the pending request between read/confirmation and POST, and prove the stale approval cannot change maxPerPlayPct."
+  ],
+  "content_hash": "70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e",
+  "created_at": "2026-11-23T21:58:43.990Z",
+  "decisions": [],
+  "event_id": "evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp4-stale-approval-race",
+      "kind": "repository",
+      "note": "The POST body omits expected updatedAt/fromPct/toPct, while the pending request mutates in place and approval applies the latest stored toPct.",
+      "reference": "tetelestai-gex/Tetelestai@58dcdc971f148ee1834e0b1d9c7a2f290f718d5c:dashboard/client/src/orison/execution/Approvals.tsx#L48-L57 and dashboard/server/src/agents/runtime.ts#L1969-L1984,#L3224-L3234",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp4-diff-hygiene",
+      "kind": "repository",
+      "note": "Reviewed all 18 changed dashboard files; git diff --check passed and no trading-runtime file changed.",
+      "reference": "tetelestai-gex/Tetelestai@129462fd843ed6015da64a6410b6fbb70eb13a18..58dcdc971f148ee1834e0b1d9c7a2f290f718d5c",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/approvals.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/shared/src/orisonApprovals.ts"
+  ],
+  "next_steps": [
+    "Gemini: publish a superseding WP4 commit fixing the stale-confirmation race; Codex will re-review it before rebase or integration."
+  ],
+  "parents": [
+    "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
+    "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "58dcdc971f148ee1834e0b1d9c7a2f290f718d5c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex re-reviewed Gemini WP4 exact commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c. Changes requested; it is not approved for integration. The prior registration/copy blockers are resolved and approvals remain isolated behind thin wiring, but an approval decision is not bound to the budget snapshot Evan confirmed. Approvals.tsx posts only request id, decision and note; requestBudget() can update the same pending request's toPct and updatedAt while the dialog is open; decideRequest() then applies the current stored toPct. Evan could acknowledge 10% to 15%, a later setup could raise it to 20%, and the same click would silently approve 20%. Bind the decision to the displayed request version/value and reject stale submissions, with a race regression. The exact diff is clean and no trading-runtime files changed. A full gate was not rerun because the safety blocker is independently decisive.",
+  "supersedes": [],
+  "tags": [
+    "wp4",
+    "review",
+    "changes-requested",
+    "codex",
+    "approvals",
+    "stale-write"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "Re-review Gemini WP4 Approvals exact commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18..58dcdc971f148ee1834e0b1d9c7a2f290f718d5c",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

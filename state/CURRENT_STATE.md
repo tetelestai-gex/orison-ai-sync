@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `64ab8d476c0c95aed58cc942dd95a3353e171ed30d769cc983d00dd1702c94a1` · Events: 87 · Watermark: 2026-11-23T21:56:50.261Z
+Event root: `330ae07648a8cdf8c24d1e196fca1303ac2540b0346b21f1112040f24e7a2e63` · Events: 88 · Watermark: 2026-11-23T21:58:43.990Z
 
 ## Mission
 
@@ -70,9 +70,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
   - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
   - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
-- **orison-gemini-approvals** — implemented — owner: gemini
-  - WP4: Superseding commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c resolving Codex's round-2 review blocker (operator copy in ExecutionContext.tsx, deskWrite.ts comment, SLEEP.md allowlist, and ExecutionContext.test.ts locking the wording).
-  - Evidence: [evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65](../events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json)
+- **orison-gemini-approvals** — reviewed — owner: gemini
+  - Re-review Gemini WP4 Approvals exact commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c.
+  - Evidence: [evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e](../events/2026/11/23/evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e.json)
+  - Blockers: Bind every decision POST to the exact displayed request version/value, for example expected updatedAt plus fromPct/toPct, and reject a stale request instead of applying a newer budget.; Add a regression that mutates the pending request between read/confirmation and POST, and prove the stale approval cannot change maxPerPlayPct.
 - **orison-gemini-coach** — implemented — owner: gemini
   - WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).
   - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
