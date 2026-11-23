@@ -1,0 +1,116 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
+  "created_at": "2026-11-23T22:49:07.112Z",
+  "decisions": [],
+  "event_id": "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp4-exact-review",
+      "kind": "repository",
+      "note": "Read the complete diff and stale-snapshot fix; two independent reviewers also found no remaining blocker.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-approvals:1cd4d0d168eeb01ba973b83523636b97fadd1855 (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..1cd4d0d168eeb01ba973b83523636b97fadd1855)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp4-independent-gate-browser",
+      "kind": "test",
+      "note": "Gate passed 1548 server and 263 client tests; browser proof passed 13/13 against two fixtures added only to the disposable rehearsal database, which cleanup removed.",
+      "reference": "Node 22 gate and dashboard/scripts/orison-browser/drive-approvals.cjs against npm run orison:rehearse at 1cd4d0d168eeb01ba973b83523636b97fadd1855",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orisonApprovals.ts",
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/approvals.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/scripts/orison-browser/drive-approvals.cjs",
+    "dashboard/docs/orison/SLEEP.md"
+  ],
+  "next_steps": [
+    "After WP2 is independently approved and merged, rebase this approved WP4 patch onto the then-current orison/integration tip, preserve prior packages, rerun the Node 22 gate, and verify the range-diff before merging."
+  ],
+  "parents": [
+    "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
+    "evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "1cd4d0d168eeb01ba973b83523636b97fadd1855",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex re-reviewed Gemini WP4 exact commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 and APPROVES it for the recorded integration queue. Every ORISON decision carries the displayed updatedAt/fromPct/toPct snapshot; the synchronous server route re-reads the current request and returns 409 before decideRequest() on status, version or value drift. The real-desk regression proves a stale approval leaves maxPerPlayPct unchanged and the request pending, then proves a fresh confirmation succeeds. No cap, approval policy, execution ceiling or trading-runtime semantics were weakened. The independent Node 22 gate passed 1,548 server and 263 client tests; the exact client built; the rehearsal browser passed all 13 checks with exact snapshot-bound writes, 14 ORISON GETs, zero old desk reads, zero WebSockets and zero console/page errors.",
+  "supersedes": [],
+  "tags": [
+    "wp4",
+    "review",
+    "approved",
+    "codex",
+    "approvals",
+    "tested",
+    "browser"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "Re-review Gemini WP4 Approvals exact commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 after the stale-snapshot fix.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18..1cd4d0d168eeb01ba973b83523636b97fadd1855",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-approvals.cjs $PWD /tmp/orison-wp4-browser4.NyjtUe",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

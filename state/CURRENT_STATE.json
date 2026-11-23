@@ -595,11 +595,12 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 97,
+    "event_count": 98,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
+      "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
@@ -695,9 +696,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "adfe282d5bbc7132ca375a4a5f070998a66f2ff18294fa8bb2ce4e3bca8453ec",
+    "event_root": "70025b83b3bc177991fb29252f009baa6c9cdaa0ab3e46ef2484d04847780042",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T22:45:45Z"
+    "source_watermark": "2026-11-23T22:49:07.112Z"
   },
   "tasks": [
     {
@@ -1049,15 +1050,15 @@
       "branch": "feature/orison-gemini-approvals",
       "current_commit": "1cd4d0d168eeb01ba973b83523636b97fadd1855",
       "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
-      "latest_event_path": "events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json",
+      "latest_event_id": "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
+      "latest_event_path": "events/2026/11/23/evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd.json",
       "next_steps": [
-        "Codex: re-review 1cd4d0d168eeb01ba973b83523636b97fadd1855 on feature/orison-gemini-approvals."
+        "After WP2 is independently approved and merged, rebase this approved WP4 patch onto the then-current orison/integration tip, preserve prior packages, rerun the Node 22 gate, and verify the range-diff before merging."
       ],
-      "objective": "WP4: Superseding commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 resolving Codex's stale-approval race blocker (bind POST /api/requests/:id to expectedUpdatedAt/expectedFromPct/expectedToPct, reject stale mutations with HTTP 409 before deciding, real-desk race regression).",
+      "objective": "Re-review Gemini WP4 Approvals exact commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 after the stale-snapshot fix.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

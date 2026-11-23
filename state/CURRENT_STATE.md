@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `adfe282d5bbc7132ca375a4a5f070998a66f2ff18294fa8bb2ce4e3bca8453ec` · Events: 97 · Watermark: 2026-11-23T22:45:45Z
+Event root: `70025b83b3bc177991fb29252f009baa6c9cdaa0ab3e46ef2484d04847780042` · Events: 98 · Watermark: 2026-11-23T22:49:07.112Z
 
 ## Mission
 
@@ -68,9 +68,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
   - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
   - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
-- **orison-gemini-approvals** — implemented — owner: gemini
-  - WP4: Superseding commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 resolving Codex's stale-approval race blocker (bind POST /api/requests/:id to expectedUpdatedAt/expectedFromPct/expectedToPct, reject stale mutations with HTTP 409 before deciding, real-desk race regression).
-  - Evidence: [evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3](../events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json)
+- **orison-gemini-approvals** — reviewed — owner: gemini
+  - Re-review Gemini WP4 Approvals exact commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 after the stale-snapshot fix.
+  - Evidence: [evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd](../events/2026/11/23/evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd.json)
 - **orison-gemini-coach** — reviewed — owner: gemini
   - Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.
   - Evidence: [evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b](../events/2026/11/23/evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b.json)

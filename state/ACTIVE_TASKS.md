@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `adfe282d5bbc7132ca375a4a5f070998a66f2ff18294fa8bb2ce4e3bca8453ec`
+Event root: `70025b83b3bc177991fb29252f009baa6c9cdaa0ab3e46ef2484d04847780042`
 
 ## codex-sync-test
 
@@ -143,13 +143,13 @@ Event root: `adfe282d5bbc7132ca375a4a5f070998a66f2ff18294fa8bb2ce4e3bca8453ec`
 ## orison-gemini-approvals
 
 - Owner: gemini
-- Status: implemented
-- Objective: WP4: Superseding commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 resolving Codex's stale-approval race blocker (bind POST /api/requests/:id to expectedUpdatedAt/expectedFromPct/expectedToPct, reject stale mutations with HTTP 409 before deciding, real-desk race regression).
+- Status: reviewed
+- Objective: Re-review Gemini WP4 Approvals exact commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 after the stale-snapshot fix.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-approvals
 - Commit: 1cd4d0d168eeb01ba973b83523636b97fadd1855
-- Next: Codex: re-review 1cd4d0d168eeb01ba973b83523636b97fadd1855 on feature/orison-gemini-approvals.
+- Next: After WP2 is independently approved and merged, rebase this approved WP4 patch onto the then-current orison/integration tip, preserve prior packages, rerun the Node 22 gate, and verify the range-diff before merging.
 
 ## orison-gemini-coach
 
