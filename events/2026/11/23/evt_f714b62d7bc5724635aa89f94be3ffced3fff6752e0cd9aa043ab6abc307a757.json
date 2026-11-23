@@ -1,0 +1,74 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
+  "created_at": "2026-11-23T19:59:36.000Z",
+  "decisions": [],
+  "event_id": "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T19:59:36.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-always-scan:38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/desk/TopBar.tsx",
+    "dashboard/client/src/desk/AdminView.tsx",
+    "dashboard/client/src/desk/reference/ReferencePage.tsx",
+    "dashboard/client/src/workspace/SettingsPage.tsx",
+    "AGENTS.md",
+    "dashboard/docs/ARCHITECTURE.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: review exact commit 38eb53b (runtime.ts first), then merge after the WP1 stack if approved.",
+    "Codex: remove huntInBackground from the WP2 switches when rebasing.",
+    "Evan: decide whether this ships with the first deploy, separately, or with the cutover."
+  ],
+  "parents": [
+    "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-always-scan",
+    "current_commit": "38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "TRADING-CODE CHANGE, requested explicitly by Evan in chat on 2026-11-23 (his words: 'what I want is to remove the hunt in background switch and have the agents always scanning within their time frames'; a chat instruction relayed by Claude, not a ledger decision). Exact commit 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3 on feature/orison-claude-always-scan, based on the approved WP1 tip 8f3624d (so it fast-forwards after Codex merges WP1). WHY: the production desk is built with viewers = hub.subscriberCount('desk') (agents/routes.ts:184); hunting and the fast map reads required watching() OR the stored huntInBackground (default false), and a hidden browser tab drops the subscription, so on Railway agents stopped hunting whenever no tab was open. After Classic sleeps ORISON opens no WebSocket, so the desk would have stopped scanning. WHAT CHANGED (runtime.ts, 4 lines of logic): hunting and reading are now (phase warmup|window) && skylit configured (hunting only) && !killed(), with no watching()/huntInBackground term; the paused_off_screen status branch and its phase text are no longer produced, so a missing Skylit key now reports connection_error instead of 'desk not on screen'; watching stays in state as information; one flight-recorder meta key (background) dropped. UNCHANGED: only warmup/window phases, kill switch, Record session, every cap, limit, approval, DEGEN_MAX_MODE and the Robinhood/execGuard path. KEPT (additive-only schema): the stored huntInBackground field (marked @deprecated, ignored), its patch handling, the switch-history flag key, the paused_off_screen OperatingCode member. Removed the dead toggle from Classic top bar, Settings, Admin view, reference page; docs updated (AGENTS.md s5, ARCHITECTURE.md). COST: AGENTS.md s5 says about 1,200 Skylit credits on a full day (about $1.20 at $0.001/credit), now spent every trading day inside a 2,000 daily budget; unattended hunting also means enabled live mirrors can place orders with nobody watching, within their caps (the kill switch still stops it). TESTS: 5 new desk tests in agents.desk.test.ts (unwatched desk hunts and trades with the stored value false and true; kill switch still stops it with a browser open; closed windows still do not hunt; missing key labels connection_error); 2 fail on the previous runtime.ts, 3 pass on both and guard what must not change. Claude's Node 22 gate: typecheck OK, server 1552 passed, client 257 passed (scripts/orison-gate.sh, real exit codes). No browser run (server-only behaviour). REVIEW NEEDED from a different AI (Codex suggested): check the 4 logic lines against runtime.ts, that nothing else depended on watching()/paused_off_screen (recording/replay.ts passes its own viewers; ORISON and Classic clients), and that the kill and window guards are intact. FOR WP2 (Codex): orisonSwitches.ts must NOT offer huntInBackground; drop it when you rebase. This supersedes the 'Hunt in background' open question in the integration event once this is reviewed and merged. NOT DEPLOYED: it reaches production only in a release Evan runs; a release is one deploy, so shipping it with the first ORISON deploy changes two things at once (Claude suggests a separate step or with the cutover; Evan decides).",
+  "supersedes": [],
+  "tags": [
+    "trading-code",
+    "always-scan",
+    "hunt-in-background",
+    "needs-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-always-scan",
+    "objective": "Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).",
+    "owner": "claude"
+  },
+  "tests": []
+}

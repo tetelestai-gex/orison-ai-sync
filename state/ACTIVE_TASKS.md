@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `697d99b08d8a7d2b63b2f78f0987a984cf8964a45edddc606566a93cd564dedd`
+Event root: `22d64d9eb5e8270cb68df3f418ba4f1a782edee4c56ffd496bfed7c0bf6903d9`
 
 ## codex-sync-test
 
@@ -24,6 +24,17 @@ Event root: `697d99b08d8a7d2b63b2f78f0987a984cf8964a45edddc606566a93cd564dedd`
 - Branch: main
 - Commit: 12978d99874301f0ef49847a4e12799fd564261c
 - Next: Claude verifies the event with sync
+
+## orison-claude-always-scan
+
+- Owner: claude
+- Status: implemented
+- Objective: Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-always-scan
+- Commit: 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3
+- Next: Codex: review exact commit 38eb53b (runtime.ts first), then merge after the WP1 stack if approved.; Codex: remove huntInBackground from the WP2 switches when rebasing.; Evan: decide whether this ships with the first deploy, separately, or with the cutover.
 
 ## orison-claude-autonomous-run
 
