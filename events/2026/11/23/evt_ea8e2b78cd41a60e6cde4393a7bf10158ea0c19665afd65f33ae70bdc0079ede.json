@@ -1,0 +1,83 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Docs-only change; typecheck and the full tests will be re-run on Node 22 before merging."
+  ],
+  "blockers": [],
+  "content_hash": "ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
+  "created_at": "2026-11-23T06:42:12.000Z",
+  "decisions": [],
+  "event_id": "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after the push returned this SHA; orison/integration, main and futures-forge unchanged.",
+      "observed_at": "2026-11-23T06:42:12.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-gates-node22:96ba9c1228355294640517566f3d54562cf751ce",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "codex-review-report",
+      "kind": "ai_report",
+      "note": "Relayed by Evan; not a ledger event.",
+      "observed_at": "2026-11-23T06:42:12.000Z",
+      "reference": "Codex review of 5054776 as relayed by Evan in chat on 2026-11-23: changes requested (Gate G registration status; which checkpoint passed). No reviewed event was published.",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/docs/orison-memory/GATES.md",
+    "dashboard/docs/orison-memory/README.md",
+    "dashboard/docs/orison-memory/PERFORMANCE.md"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison-memory/GATES.md",
+    "dashboard/docs/orison-memory/README.md",
+    "dashboard/docs/orison-memory/PERFORMANCE.md"
+  ],
+  "next_steps": [
+    "Codex and/or Gemini: review commit 96ba9c1 (git diff aaff993 96ba9c1) and publish a reviewed event citing it.",
+    "Claude: after a review is published, re-run typecheck and full tests on Node 22, merge into orison/integration, and publish a merged event."
+  ],
+  "parents": [
+    "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264"
+  ],
+  "repository": {
+    "base_commit": "aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+    "branch": "feature/orison-claude-gates-node22",
+    "current_commit": "96ba9c1228355294640517566f3d54562cf751ce",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Branch pushed (commit 5054776), then Codex reviewed it and requested changes: GATES.md Gate G still said the MCP adapter was not registered (it is, in Evan's user-level Claude Code config), and Gate J did not say which checkpoint passed. Gemini independently noted the same Gate G problem. Claude fixed both, plus the stale \"nothing was pushed\" lines in GATES.md and README.md and the README status and MCP lines, in commit 96ba9c1 (docs only; 3 files). The earlier review of 5054776 does not cover 96ba9c1: a fresh review of the exact new commit is requested from Codex and/or Gemini. Nothing is merged.",
+  "supersedes": [],
+  "tags": [
+    "claim",
+    "docs",
+    "first-exercise",
+    "review-fix"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "claude-gates-node22-docs",
+    "objective": "First Collaboration Protocol exercise: fix stale Node 22 statements in the ORISON memory docs on an own branch, have a different AI review it, then merge into orison/integration.",
+    "owner": "claude"
+  },
+  "tests": []
+}

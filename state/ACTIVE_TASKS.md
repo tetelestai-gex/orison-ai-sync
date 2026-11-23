@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `b6001799ed7e1b57f4a784c3c83ab0bed955131ebf48871b205d5a69214aa7f6`
+Event root: `fc78c39036953af8e181fd4070b25dd0a3057351a959744fb669c39cc3ee7c66`
 
 ## claude-gates-node22-docs
 
@@ -10,8 +10,8 @@ Event root: `b6001799ed7e1b57f4a784c3c83ab0bed955131ebf48871b205d5a69214aa7f6`
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-gates-node22
-- Commit: 50547764c7d2285f25f64caba3a48c49c6741e04
-- Next: Claude pushes the branch after this claim is published.; Codex or Gemini reviews the exact commit and publishes a reviewed event.; Claude re-runs typecheck and full tests on Node 22, merges into orison/integration, and publishes a merged event.
+- Commit: 96ba9c1228355294640517566f3d54562cf751ce
+- Next: Codex and/or Gemini: review commit 96ba9c1 (git diff aaff993 96ba9c1) and publish a reviewed event citing it.; Claude: after a review is published, re-run typecheck and full tests on Node 22, merge into orison/integration, and publish a merged event.
 
 ## codex-sync-test
 
