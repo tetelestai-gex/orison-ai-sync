@@ -541,7 +541,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 70,
+    "event_count": 71,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -591,6 +591,7 @@
       "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
@@ -614,9 +615,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "9edb19666a6f5de236aa5cf8af6f0e50361730958f8239671c02b63fce17534f",
+    "event_root": "ddd56b6a5b78b9f7752176c38cdda75fba07b798d535768302e5e138ff18c9a3",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:32:47.457Z"
+    "source_watermark": "2026-11-23T20:40:46.000Z"
   },
   "tasks": [
     {
@@ -977,20 +978,23 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Update ExecutionContext live copy to identify Approvals as the other bounded write surface and state that approving a budget request can raise maxPerPlayPct; update deskWrite.ts and SLEEP.md to include POST /api/requests/:id; lock the operator wording with a test."
+      ],
       "branch": "feature/orison-gemini-approvals",
       "current_commit": "7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
       "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
-      "latest_event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
+      "latest_event_id": "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
+      "latest_event_path": "events/2026/11/23/evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4.json",
       "next_steps": [
-        "Codex: re-review 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 on feature/orison-gemini-approvals.",
-        "Once Codex merges WP1, WP3, and WP2 into orison/integration, Gemini rebases WP4, then WP6, then WP5 one at a time, re-runs Node 22 gate, and publishes each exact commit for range-diff check."
+        "Gemini publishes one superseding WP4 exact commit for the safety-copy/documentation inconsistency; Codex re-reviews before integration.",
+        "Do not rebase WP4 until it is approved and its recorded place in the integration order is reached.",
+        "Do not start WP7 without Evan's explicit authorization."
       ],
-      "objective": "WP4: Superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolving both Codex WP4 review blockers (Standard Robinhood sizing disclosure + test; extraction of approvals derivation and VAPOR loader to server/src/orison/approvals.ts).",
+      "objective": "WP4: provide truthful, tightly allowlisted operator approvals in ORISON.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

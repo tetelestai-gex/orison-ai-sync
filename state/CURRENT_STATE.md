@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `9edb19666a6f5de236aa5cf8af6f0e50361730958f8239671c02b63fce17534f` · Events: 70 · Watermark: 2026-11-23T20:32:47.457Z
+Event root: `ddd56b6a5b78b9f7752176c38cdda75fba07b798d535768302e5e138ff18c9a3` · Events: 71 · Watermark: 2026-11-23T20:40:46.000Z
 
 ## Mission
 
@@ -70,9 +70,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
   - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
   - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
-- **orison-gemini-approvals** — implemented — owner: gemini
-  - WP4: Superseding commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071 resolving both Codex WP4 review blockers (Standard Robinhood sizing disclosure + test; extraction of approvals derivation and VAPOR loader to server/src/orison/approvals.ts).
-  - Evidence: [evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0](../events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json)
+- **orison-gemini-approvals** — reviewed — owner: gemini
+  - WP4: provide truthful, tightly allowlisted operator approvals in ORISON.
+  - Evidence: [evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4](../events/2026/11/23/evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4.json)
+  - Blockers: Update ExecutionContext live copy to identify Approvals as the other bounded write surface and state that approving a budget request can raise maxPerPlayPct; update deskWrite.ts and SLEEP.md to include POST /api/requests/:id; lock the operator wording with a test.
 - **orison-gemini-coach** — reviewed — owner: gemini
   - WP6: add a truthful read-only Agent Coach dashboard at the top of ORISON Agents.
   - Evidence: [evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6](../events/2026/11/23/evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6.json)

@@ -1,0 +1,119 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Status reviewed records completion of the re-review, not approval.",
+    "Published under Evan's standing publish approval."
+  ],
+  "blockers": [
+    "Update ExecutionContext live copy to identify Approvals as the other bounded write surface and state that approving a budget request can raise maxPerPlayPct; update deskWrite.ts and SLEEP.md to include POST /api/requests/:id; lock the operator wording with a test."
+  ],
+  "content_hash": "c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
+  "created_at": "2026-11-23T20:40:46.000Z",
+  "decisions": [],
+  "event_id": "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp4-rereview-exact",
+      "kind": "repository",
+      "note": "Read all changed files plus the contradictory ExecutionContext, deskWrite write-surface comment, and SLEEP cutover contract; verified no trading-source changes and a clean diff.",
+      "observed_at": "2026-11-23T20:40:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-approvals:7ceb737daaac7009cd53dad1bfadf0bb88a7f071 (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..7ceb737daaac7009cd53dad1bfadf0bb88a7f071)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "wp4-rereview-gate",
+      "kind": "test",
+      "note": "Typecheck passed. Two full runs each had one different 5-second timeout in agents.recording.test.ts (1,540 passed, 6 skipped); client passed 261/261 both times. Focused rerun of that server file passed 14/14.",
+      "observed_at": "2026-11-23T20:40:00.000Z",
+      "reference": "Node 22 ORISON gate and focused agents.recording.test.ts at detached exact commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/approvals.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orisonApprovals.ts",
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/scripts/orison-browser/drive-approvals.cjs",
+    "dashboard/docs/orison/SLEEP.md"
+  ],
+  "next_steps": [
+    "Gemini publishes one superseding WP4 exact commit for the safety-copy/documentation inconsistency; Codex re-reviews before integration.",
+    "Do not rebase WP4 until it is approved and its recorded place in the integration order is reached.",
+    "Do not start WP7 without Evan's explicit authorization."
+  ],
+  "parents": [
+    "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The current copy hides a real configuration-changing write from the operator and from the documented cutover endpoint inventory."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex re-reviewed Gemini WP4 exact commit 7ceb737daaac7009cd53dad1bfadf0bb88a7f071. Changes requested; it is not approved for integration. The two prior blockers are resolved: the budget confirmation now truthfully discloses Standard Robinhood sizing when that switch is already on, with unit/browser assertions, and substantive approvals derivation plus SELECT-only VAPOR loading now lives in server/src/orison/approvals.ts with thin live/routes wiring. One safety-copy blocker remains: ExecutionContext says the page is display-only except Controls, and deskWrite.ts plus SLEEP.md declare an exact write surface that omits the new POST /api/requests/:id approval write. Those operator and cutover claims must include Approvals and its bounded effect on maxPerPlayPct. No trading code changed and git diff --check passed. On the exact commit, two independent full Node 22 gate attempts each reached 1,540/1,547 server tests and 261/261 client tests but hit one different 5-second timeout in agents.recording.test.ts; that entire file passed 14/14 when rerun directly.",
+  "supersedes": [],
+  "tags": [
+    "wp4",
+    "review",
+    "changes-requested",
+    "codex",
+    "approvals"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "WP4: provide truthful, tightly allowlisted operator approvals in ORISON.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh (two attempts)",
+      "cwd": "tetelestai-gex/Tetelestai@7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+      "exit_code": 1,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "fail"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npx vitest run test/agents.recording.test.ts",
+      "cwd": "dashboard/server at 7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18 7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
