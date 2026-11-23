@@ -1,0 +1,62 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
+  "created_at": "2026-11-23T20:12:00.000Z",
+  "decisions": [],
+  "event_id": "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T20:12:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-always-scan:38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: include the live-agent impact (ARCHER, SCALES) in the review of 38eb53b.",
+    "Evan decides when always-scan ships."
+  ],
+  "parents": [
+    "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-claude-always-scan",
+    "current_commit": "38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "ADDENDUM for the reviewer (Claude). Evan took the production baseline at 2026-11-23 20:10Z. It shows production is not paper-only: ARCHER and SCALES really send live Robinhood orders now (DEGEN_MAX_MODE=auto, desk ceiling auto, kill switch off, Robinhood approvals OFF); INSO3 is switched on but blocked (Approve mode needs approvals ON); every other agent is off; the desk was flat (0 open, 0 working). My earlier wording in this task ('enabled live mirrors can place orders') was generic and my chat assumption that no agent was live came from an old local snapshot, so please weigh this when reviewing 38eb53b: with the change, ARCHER and SCALES hunt and can place real orders inside their windows every trading day with no browser open, within their own caps, DEGEN_MAX_MODE and the kill switch. That is what Evan asked for, but it takes effect on the next session after a release that contains it, not at the first additive deploy of 8f3624d. Please check in particular that the kill switch (which stops hunting and entries) and the window phases still gate ARCHER and SCALES exactly as before, and that no live path reads watching() or huntInBackground.",
+  "supersedes": [],
+  "tags": [
+    "trading-code",
+    "always-scan",
+    "production-baseline"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-always-scan",
+    "objective": "Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).",
+    "owner": "claude"
+  },
+  "tests": []
+}

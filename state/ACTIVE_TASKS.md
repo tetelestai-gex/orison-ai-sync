@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `13af67e95f6cfb0b09d47ee30137c7028fe5f2774bfd84143ef497d1fbeeb771`
+Event root: `170e9efa1b2374e64fe73fc82da21878bd58519572396e2a62da6a7c367f1b94`
 
 ## codex-sync-test
 
@@ -34,7 +34,7 @@ Event root: `13af67e95f6cfb0b09d47ee30137c7028fe5f2774bfd84143ef497d1fbeeb771`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-always-scan
 - Commit: 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3
-- Next: Codex: review exact commit 38eb53b (runtime.ts first), then merge after the WP1 stack if approved.; Codex: remove huntInBackground from the WP2 switches when rebasing.; Evan: decide whether this ships with the first deploy, separately, or with the cutover.
+- Next: Codex: include the live-agent impact (ARCHER, SCALES) in the review of 38eb53b.; Evan decides when always-scan ships.
 
 ## orison-claude-autonomous-run
 

@@ -426,6 +426,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T20:12:00.000Z",
+      "event_id": "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
+      "event_path": "events/2026/11/23/evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d.json",
+      "status": "implemented",
+      "summary": "ADDENDUM for the reviewer (Claude). Evan took the production baseline at 2026-11-23 20:10Z. It shows production is not paper-only: ARCHER and SCALES really send live Robinhood orders now (DEGEN_MAX_MODE=auto, desk ceiling auto, kill switch off, Robinhood approvals OFF); INSO3 is switched on but blocked (Approve mode needs approvals ON); every other agent is off; the desk was flat (0 open, 0 working). My earlier wording in this task ('enabled live mirrors can place orders') was generic and my chat assumption that no agent was live came from an old local snapshot, so please weigh this when reviewing 38eb53b: with the change, ARCHER and SCALES hunt and can place real orders inside their windows every trading day with no browser open, within their own caps, DEGEN_MAX_MODE and the kill switch. That is what Evan asked for, but it takes effect on the next session after a release that contains it, not at the first additive deploy of 8f3624d. Please check in particular that the kill switch (which stops hunting and entries) and the window phases still gate ARCHER and SCALES exactly as before, and that no live path reads watching() or huntInBackground.",
+      "task_id": "orison-claude-always-scan"
+    },
+    {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T20:10:18.756Z",
       "event_id": "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
@@ -505,20 +514,11 @@
       "status": "implemented",
       "summary": "STATUS: everything that can be built and verified without a production touch is built; the remainder is blocked on Evan (see blockers). Done and pushed (stacked branches, tip dffdc7a; main, futures-forge and orison/integration untouched): M0 connection baseline and parity report; M1 data truth (three scopes, never-counted, genuine balances); M2 Journal with exactly three P/L calendars; M2b QQQ/SPY/SPX since the open and open positions beside the P/L graph; M3 live data layer mounted read-only on the real server, ORISON built beside the desk's entry, rehearsed on the real server locally in paper mode; M4a the per-agent Robinhood execution switch (Off | Light | Standard, Auto | Approve, default Auto, only Evan's click enables an agent); M4b kill switch, kill-and-flatten, resume; M7 release and rollback tooling (safe by default, rehearsed against a fake Railway, never run against production); M5/M6 groundwork (ORISON self-contained, PARITY.md, SLEEP.md); and the fixes for Codex's changes-requested reviews of b10fdb2 and f7e4ef8. Gate at the tip: typecheck, server 1537, client 257. Hard stops kept: no deploy or production contact, no push or merge to main, no agent's live execution enabled anywhere, no production data deleted, no Railway setting touched. Two process incidents disclosed in the ledger and memory: a commit (3a772e5) was pushed with two failing isolation tests because my gate piped vitest through grep (fixed forward in 284e226, gate script now preserves exit codes); and a crashed headless-Chrome driver left stale browsers that later runs attached to (earlier results re-run in fresh browsers). A correction to the plan: the figures 501 / 28 / 21 trades were stored rows, not closed trades. NOT done: M8 cutover; M5 parity ports (5 of 30 pages ported, 7 partial, 17 not yet); M6 sleep; track D(b) production data removal; track X stage S0 report; the broker's own realized P/L; real-provider exercise of the live strip and balances.",
       "task_id": "orison-claude-autonomous-run"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T17:12:33.000Z",
-      "event_id": "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
-      "event_path": "events/2026/11/23/evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74.json",
-      "status": "implemented",
-      "summary": "Head 48b3635 (stacked on M7). ORISON no longer imports anything outside client/src/orison/ except npm packages and @gexis/shared: api.ts, the fetch hook, GexisChart and chartData were copied into orison/lib and six import sites re-pointed; orison/standalone.test.ts fails if that ever changes. Verified by experiment: a scratch copy of the client with every old interface directory deleted (next, desk, workspace, meet, components, mobile, lib, the desk's App and main) builds ORISON alone (104 modules, 630 kB / 196 kB gzipped) and its source typechecks; npm run build (tsc + vite, both entries) passes at the tip. docs/orison/PARITY.md lists the 30 Classic pages (from workspace/pages.ts) with what ORISON does today: 5 PORTED, 7 PARTIAL, 17 NOT YET, Futures Forge archived. The pages that matter for running the desk (Settings including the Robinhood sign-in, Approvals, the Coach, System Health) are NOT YET, so M8 (production cutover) is NOT ready. docs/orison/SLEEP.md records the groundwork, what ORISON needs from the server (GET /api/orison/*, PUT /api/agents/:id/config, POST /api/agents/kill, /resume; no WebSocket), what would be archived (about 25,600 lines) and the order. Nothing was archived, tagged or removed.",
-      "task_id": "orison-m6-groundwork"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 61,
+    "event_count": 62,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -574,6 +574,7 @@
       "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
+      "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
@@ -582,9 +583,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "13af67e95f6cfb0b09d47ee30137c7028fe5f2774bfd84143ef497d1fbeeb771",
+    "event_root": "170e9efa1b2374e64fe73fc82da21878bd58519572396e2a62da6a7c367f1b94",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:10:18.756Z"
+    "source_watermark": "2026-11-23T20:12:00.000Z"
   },
   "tasks": [
     {
@@ -667,12 +668,11 @@
       "branch": "feature/orison-claude-always-scan",
       "current_commit": "38eb53bcc8cdc4aaef28558a21ed364cfd8984c3",
       "id": "orison-claude-always-scan",
-      "latest_event_id": "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
-      "latest_event_path": "events/2026/11/23/evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757.json",
+      "latest_event_id": "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
+      "latest_event_path": "events/2026/11/23/evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d.json",
       "next_steps": [
-        "Codex: review exact commit 38eb53b (runtime.ts first), then merge after the WP1 stack if approved.",
-        "Codex: remove huntInBackground from the WP2 switches when rebasing.",
-        "Evan: decide whether this ships with the first deploy, separately, or with the cutover."
+        "Codex: include the live-agent impact (ARCHER, SCALES) in the review of 38eb53b.",
+        "Evan decides when always-scan ships."
       ],
       "objective": "Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).",
       "owner": "claude",
