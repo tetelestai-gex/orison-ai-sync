@@ -335,6 +335,17 @@
       ],
       "statement": "This approval ends when I publish an event with status deployed for the task id orison-cutover (the release that makes ORISON the only entry), or earlier if I revoke it by publishing a superseding event. Until then an AI may check the ledger (sync) for this event and for the absence of a deployed orison-cutover event.",
       "task_id": "orison-standing-publish-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+      "event_path": "events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "The deploy is held until the six WP1 blockers are fixed and re-reviewed by a different AI.",
+      "task_id": "orison-handoff-cutover"
     }
   ],
   "generator_version": "0.1.0",
@@ -437,7 +448,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 43,
+    "event_count": 44,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -449,6 +460,7 @@
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
       "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
+      "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
       "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b",
@@ -483,9 +495,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd",
+    "event_root": "5672e792dd28824ab2a352b5a7e49076c81e2cf490ecf4a31259ae0c90572227",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:52:01.000Z"
+    "source_watermark": "2026-11-23T17:55:50.000Z"
   },
   "tasks": [
     {
@@ -749,14 +761,14 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-handoff",
-      "current_commit": "b46920a2bc0b3448a29f68a478b88dcd0a8a0c41",
+      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
       "id": "orison-handoff-cutover",
-      "latest_event_id": "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
-      "latest_event_path": "events/2026/11/23/evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4.json",
+      "latest_event_id": "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+      "latest_event_path": "events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json",
       "next_steps": [
-        "Codex: continue WP1, then WP3 (Robinhood tab), WP2.",
-        "Gemini: claim WP4, then WP6 and WP5.",
-        "Evan: if the decisions should bind, publish them as your own event."
+        "Codex: WP1b, then WP3 (Robinhood tab), then WP2.",
+        "Gemini: claim WP1c (re-review when Codex publishes) and WP4 Approvals.",
+        "Evan: do not deploy yet."
       ],
       "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
       "owner": "claude",

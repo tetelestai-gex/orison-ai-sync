@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd`
+Event root: `5672e792dd28824ab2a352b5a7e49076c81e2cf490ecf4a31259ae0c90572227`
 
 ## codex-sync-test
 
@@ -137,8 +137,8 @@ Event root: `8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd`
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-handoff
-- Commit: b46920a2bc0b3448a29f68a478b88dcd0a8a0c41
-- Next: Codex: continue WP1, then WP3 (Robinhood tab), WP2.; Gemini: claim WP4, then WP6 and WP5.; Evan: if the decisions should bind, publish them as your own event.
+- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
+- Next: Codex: WP1b, then WP3 (Robinhood tab), then WP2.; Gemini: claim WP1c (re-review when Codex publishes) and WP4 Approvals.; Evan: do not deploy yet.
 
 ## orison-m0-baseline
 

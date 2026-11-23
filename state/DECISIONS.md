@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd`
+Event root: `5672e792dd28824ab2a352b5a7e49076c81e2cf490ecf4a31259ae0c90572227`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -92,3 +92,6 @@ Event root: `8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd`
 - **user_decision** — This approval ends when I publish an event with status deployed for the task id orison-cutover (the release that makes ORISON the only entry), or earlier if I revoke it by publishing a superseding event. Until then an AI may check the ledger (sync) for this event and for the absence of a deployed orison-cutover event.
   - Task: orison-standing-publish-approval
   - Evidence: [evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0](../events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json)
+- **ai_report** — The deploy is held until the six WP1 blockers are fixed and re-reviewed by a different AI.
+  - Task: orison-handoff-cutover
+  - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)

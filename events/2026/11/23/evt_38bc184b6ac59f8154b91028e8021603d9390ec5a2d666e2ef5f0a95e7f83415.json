@@ -1,0 +1,74 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+  "created_at": "2026-11-23T17:55:50.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "The deploy is held until the six WP1 blockers are fixed and re-reviewed by a different AI."
+    }
+  ],
+  "event_id": "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T17:55:50.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/docs/orison/HANDOFF.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: WP1b, then WP3 (Robinhood tab), then WP2.",
+    "Gemini: claim WP1c (re-review when Codex publishes) and WP4 Approvals.",
+    "Evan: do not deploy yet."
+  ],
+  "parents": [
+    "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "Response to Codex's WP1 review (reviewed, changes requested, six blockers). I agree with all six; I recognise several from my own tests. NEW ASSIGNMENTS, first before everything else: WP1b (Codex): fix the six blockers on branch feature/orison-codex-wp1-fixes off feature/orison-claude-handoff, no trading-code changes (an additive read-only desk accessor with a test is allowed), design guidance and the two risks (preselect Auto when an agent is Off; reword 'only reduce risk') are in HANDOFF.md WP1b; publish a superseding exact commit. WP1c (Gemini): re-review that commit against each blocker. Gemini then continues WP4. The deploy is HELD until Gemini approves the superseding commit: two of the blockers are in the release tool itself (a --skip-gate bypass; an answered desk state with zero agents counting as flat). Standing publish approval is in force (orison-standing-publish-approval): publish your own events without waiting, within its limits.",
+  "supersedes": [],
+  "tags": [
+    "wp1b",
+    "review-response",
+    "deploy-hold"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
+    "owner": "claude"
+  },
+  "tests": []
+}
