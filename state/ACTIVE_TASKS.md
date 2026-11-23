@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `fdabacc39dfc6105419e508567e013c273b102bd951d882837cb33cf12255759`
+Event root: `0f2653206b32394f25517a91ee6734283c0f0ff31e65961e7c065ff88b08e779`
 
 ## codex-sync-test
 
@@ -36,6 +36,17 @@ Event root: `fdabacc39dfc6105419e508567e013c273b102bd951d882837cb33cf12255759`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-codex-switches
+
+- Owner: codex
+- Status: in_progress
+- Objective: WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, desk-derived results, tested risk acknowledgements, and no sizing, approval, limit or cap controls.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-switches
+- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
+- Next: Inventory Classic desk-wide and per-agent switch fields and the exact server write contracts, then implement WP2 in its own Execution section with pure, desk and browser safety tests.; Run the full Node 22 gate and local paper rehearsal browser proof before a normal feature-branch push and Gemini handoff.
 
 ## orison-codex-system
 

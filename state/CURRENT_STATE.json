@@ -483,7 +483,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 53,
+    "event_count": 54,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -515,6 +515,7 @@
       "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
       "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
+      "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
       "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
@@ -539,9 +540,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "fdabacc39dfc6105419e508567e013c273b102bd951d882837cb33cf12255759",
+    "event_root": "0f2653206b32394f25517a91ee6734283c0f0ff31e65961e7c065ff88b08e779",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T18:58:19.380Z"
+    "source_watermark": "2026-11-23T18:59:16.131Z"
   },
   "tasks": [
     {
@@ -639,6 +640,24 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-codex-switches",
+      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "id": "orison-codex-switches",
+      "latest_event_id": "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
+      "latest_event_path": "events/2026/11/23/evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c.json",
+      "next_steps": [
+        "Inventory Classic desk-wide and per-agent switch fields and the exact server write contracts, then implement WP2 in its own Execution section with pure, desk and browser safety tests.",
+        "Run the full Node 22 gate and local paper rehearsal browser proof before a normal feature-branch push and Gemini handoff."
+      ],
+      "objective": "WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, desk-derived results, tested risk acknowledgements, and no sizing, approval, limit or cap controls.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

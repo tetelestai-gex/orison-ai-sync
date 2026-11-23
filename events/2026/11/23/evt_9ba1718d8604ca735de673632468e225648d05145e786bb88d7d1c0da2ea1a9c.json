@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
+  "created_at": "2026-11-23T18:59:16.131Z",
+  "decisions": [],
+  "event_id": "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp2-base",
+      "kind": "repository",
+      "note": "Created feature/orison-codex-switches from the exact handoff tip with a clean worktree after reading HANDOFF.md WP2 and PARITY.md.",
+      "observed_at": "2026-11-23T18:58:49.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/client/src/workspace/SettingsPage.tsx",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/routes/core.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts"
+  ],
+  "next_steps": [
+    "Inventory Classic desk-wide and per-agent switch fields and the exact server write contracts, then implement WP2 in its own Execution section with pure, desk and browser safety tests.",
+    "Run the full Node 22 gate and local paper rehearsal browser proof before a normal feature-branch push and Gemini handoff."
+  ],
+  "parents": [
+    "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-codex-switches",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Codex claims WP2 on feature/orison-codex-switches from the exact handoff tip 129462fd843ed6015da64a6410b6fbb70eb13a18. The package adds a separate Switches section to Execution: desk-wide boolean controls supported by Classic Settings/Switches and per-agent on/off controls, with current values read through OrisonLive. Risk-raising transitions require an explicit acknowledgement; every transition requires confirmation; results come from a fresh desk answer. Writes will be added narrowly to the single deskWrite.ts allowlist with exact field sets. Sizing, maxPerPlayPct, dailyLossPct, limits, caps, DEGEN_MAX_MODE and Robinhood trade approvals are excluded. No deploy, production contact, main/futures-forge push or merge, live-execution enablement, ceiling/approval/cap/limit change, or trading-code behavior change is authorized.",
+  "supersedes": [],
+  "tags": [
+    "claim",
+    "wp2",
+    "execution",
+    "switches",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-switches",
+    "objective": "WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, desk-derived results, tested risk acknowledgements, and no sizing, approval, limit or cap controls.",
+    "owner": "codex"
+  },
+  "tests": []
+}
