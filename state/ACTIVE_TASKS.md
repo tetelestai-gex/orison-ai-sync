@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166`
+Event root: `703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00`
 
 ## codex-sync-test
 
@@ -41,13 +41,13 @@ Event root: `fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166`
 
 - Owner: codex
 - Status: reviewed
-- Objective: Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.
+- Objective: Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 with independent Node 22 gate evidence (hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-switches
 - Commit: 7d6375fea8e0cf0e2c05c127566484f34e3be6f4
-- Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (38eb53b), then publish a superseding exact commit for re-review.
-- Next: Codex: remove huntInBackground from WP2 (and rebase on orison/integration once WP1 + WP3 merge), run Node 22 gate + drive-switches.cjs, and publish a superseding exact commit for Gemini re-review.
+- Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (approved commit 044e4ec), then publish a superseding exact commit (rebased onto orison/integration) for Gemini re-review.
+- Next: Codex: remove huntInBackground from WP2, rebase on orison/integration once release-fix + always-scan + WP3 merge, gate on Node 22, and publish a superseding exact commit for Gemini range-diff and review.
 
 ## orison-codex-system
 

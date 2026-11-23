@@ -1,0 +1,125 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [
+    "Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (approved commit 044e4ec), then publish a superseding exact commit (rebased onto orison/integration) for Gemini re-review."
+  ],
+  "content_hash": "327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
+  "created_at": "2026-11-23T21:49:45Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp2-diff",
+        "ev-wp2-7d6375f-gate"
+      ],
+      "statement": "WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker, independent Node v22.23.5 gate now completed and passed). Remove the deprecated huntInBackground switch per Evan's always-scan decision (approved commit 044e4ec). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection and Node 22 gate."
+    }
+  ],
+  "event_id": "evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp2-diff",
+      "kind": "repository",
+      "note": "Exact commit verified, git diff --check clean, all production and test diffs inspected. Confirmed huntInBackground is still exposed in ORISON_DESK_SWITCH_KEYS (shared/src/orisonSwitches.ts:282), server/src/orison/switches.ts:126/195, client/src/orison/execution/Switches.tsx:121, deskWrite allowlist, and tests.",
+      "observed_at": "2026-11-23T20:10:17Z",
+      "reference": "tetelestai-gex/Tetelestai@7d6375fea8e0cf0e2c05c127566484f34e3be6f4 (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..7d6375fea8e0cf0e2c05c127566484f34e3be6f4, 20 files +2033/-23)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp2-7d6375f-gate",
+      "kind": "test",
+      "note": "First run hit 3 load-induced 5s timeouts (memory.http.test.ts + 2 in agents.recording.test.ts, zero assertion failures; targeted 4 files passed 39/39). Clean rerun: v22.23.5; typecheck: OK; server: exit 0 (1555 passed / 1555); client: exit 0 (271 passed / 271); GATE: PASSED.",
+      "observed_at": "2026-11-23T21:49:33Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD 7d6375fea8e0cf0e2c05c127566484f34e3be6f4",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/server/test/orison.switches.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts"
+  ],
+  "next_steps": [
+    "Codex: remove huntInBackground from WP2, rebase on orison/integration once release-fix + always-scan + WP3 merge, gate on Node 22, and publish a superseding exact commit for Gemini range-diff and review."
+  ],
+  "parents": [
+    "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-codex-switches",
+    "current_commit": "7d6375fea8e0cf0e2c05c127566484f34e3be6f4",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "WP2 Switches review (7d6375fea8e0cf0e2c05c127566484f34e3be6f4) updated with independent Node v22.23.5 gate evidence (1555 server, 271 client, GATE: PASSED): verdict remains CHANGES REQUESTED — 1 blocker. WP2 still exposes and allowlists huntInBackground despite Evan's removal of Hunt in background (approved always-scan commit 044e4ec). All other WP2 requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, ARCHER excluded, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes) passed.",
+  "supersedes": [
+    "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf"
+  ],
+  "tags": [
+    "wp2",
+    "review",
+    "changes-requested",
+    "gemini",
+    "hunt-in-background",
+    "node22-gate"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-switches",
+    "objective": "Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 with independent Node 22 gate evidence (hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground).",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462f..7d6375fea8e0cf0e2c05c127566484f34e3be6f4",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

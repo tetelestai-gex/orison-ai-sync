@@ -362,17 +362,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
-      "event_path": "events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json",
-      "evidence_refs": [
-        "ev-wp2-diff"
-      ],
-      "statement": "WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker). Remove the deprecated huntInBackground switch per Evan's always-scan decision (38eb53b). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection.",
-      "task_id": "orison-codex-switches"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
       "event_path": "events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json",
       "evidence_refs": [
@@ -493,6 +482,18 @@
       ],
       "statement": "Always-scan superseding exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (range 8f3624d..044e4ec): APPROVED for integration. Verified archived futures configs are excluded from both anyAgentOn() and windows() via activeFuturesConfigs(), mayScan() preserves legacy viewer-gated replay via versioned scan:'always' marker while scanning automatically for live enabled agents inside their windows, first-subscriber desk.tick() wake-up is removed with a route-source guard test, kill/window/Record-session/execution-mode/approval/limit/cap/execGuard paths are untouched, old Hunt in background UI toggles are removed while deprecated config keys remain readable, and independent Node v22.23.5 gate passed.",
       "task_id": "orison-claude-always-scan"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
+      "event_path": "events/2026/11/23/evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888.json",
+      "evidence_refs": [
+        "ev-wp2-diff",
+        "ev-wp2-7d6375f-gate"
+      ],
+      "statement": "WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker, independent Node v22.23.5 gate now completed and passed). Remove the deprecated huntInBackground switch per Evan's always-scan decision (approved commit 044e4ec). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection and Node 22 gate.",
+      "task_id": "orison-codex-switches"
     }
   ],
   "generator_version": "0.1.0",
@@ -595,7 +596,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 89,
+    "event_count": 90,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -609,6 +610,7 @@
       "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
+      "evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
       "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
       "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
       "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
@@ -687,7 +689,7 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166",
+    "event_root": "703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00",
     "filtered_task": null,
     "source_watermark": "2026-11-23T21:58:50.653Z"
   },
@@ -826,17 +828,17 @@
       "active": true,
       "approval_required": false,
       "blockers": [
-        "Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (38eb53b), then publish a superseding exact commit for re-review."
+        "Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (approved commit 044e4ec), then publish a superseding exact commit (rebased onto orison/integration) for Gemini re-review."
       ],
       "branch": "feature/orison-codex-switches",
       "current_commit": "7d6375fea8e0cf0e2c05c127566484f34e3be6f4",
       "id": "orison-codex-switches",
-      "latest_event_id": "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
-      "latest_event_path": "events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json",
+      "latest_event_id": "evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
+      "latest_event_path": "events/2026/11/23/evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888.json",
       "next_steps": [
-        "Codex: remove huntInBackground from WP2 (and rebase on orison/integration once WP1 + WP3 merge), run Node 22 gate + drive-switches.cjs, and publish a superseding exact commit for Gemini re-review."
+        "Codex: remove huntInBackground from WP2, rebase on orison/integration once release-fix + always-scan + WP3 merge, gate on Node 22, and publish a superseding exact commit for Gemini range-diff and review."
       ],
-      "objective": "Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.",
+      "objective": "Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 with independent Node 22 gate evidence (hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground).",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"

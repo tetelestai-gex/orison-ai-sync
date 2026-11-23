@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166`
+Event root: `703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -98,9 +98,6 @@ Event root: `fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166`
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
-- **verified_repository** — WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker). Remove the deprecated huntInBackground switch per Evan's always-scan decision (38eb53b). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection.
-  - Task: orison-codex-switches
-  - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
 - **verified_repository** — WP3 System tab rebased exact commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d): APPROVED for integration. git range-diff against previously approved 406a7d8 shows ONLY the three clean WP1 coexistence conflict resolutions (runtime.ts, live.ts, orison.live.routes.test.ts keeping both sides); hard stops, secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node v22.23.5 gate all passed.
   - Task: orison-codex-system
   - Evidence: [evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2](../events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json)
@@ -131,3 +128,6 @@ Event root: `fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166`
 - **verified_repository** — Always-scan superseding exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (range 8f3624d..044e4ec): APPROVED for integration. Verified archived futures configs are excluded from both anyAgentOn() and windows() via activeFuturesConfigs(), mayScan() preserves legacy viewer-gated replay via versioned scan:'always' marker while scanning automatically for live enabled agents inside their windows, first-subscriber desk.tick() wake-up is removed with a route-source guard test, kill/window/Record-session/execution-mode/approval/limit/cap/execGuard paths are untouched, old Hunt in background UI toggles are removed while deprecated config keys remain readable, and independent Node v22.23.5 gate passed.
   - Task: orison-claude-always-scan
   - Evidence: [evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4](../events/2026/11/23/evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4.json)
+- **verified_repository** — WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker, independent Node v22.23.5 gate now completed and passed). Remove the deprecated huntInBackground switch per Evan's always-scan decision (approved commit 044e4ec). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection and Node 22 gate.
+  - Task: orison-codex-switches
+  - Evidence: [evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888](../events/2026/11/23/evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888.json)

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166` · Events: 89 · Watermark: 2026-11-23T21:58:50.653Z
+Event root: `703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00` · Events: 90 · Watermark: 2026-11-23T21:58:50.653Z
 
 ## Mission
 
@@ -32,9 +32,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
 - **orison-codex-switches** — reviewed — owner: codex
-  - Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.
-  - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
-  - Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (38eb53b), then publish a superseding exact commit for re-review.
+  - Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 with independent Node 22 gate evidence (hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground).
+  - Evidence: [evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888](../events/2026/11/23/evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888.json)
+  - Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (approved commit 044e4ec), then publish a superseding exact commit (rebased onto orison/integration) for Gemini re-review.
 - **orison-codex-system** — tested — owner: codex
   - Rebase approved WP3 System onto the release-fix plus always-scan integration tip for exact range-diff review.
   - Evidence: [evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188](../events/2026/11/23/evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188.json)
