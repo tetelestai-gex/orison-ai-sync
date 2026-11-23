@@ -212,6 +212,15 @@
     },
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T08:03:32.000Z",
+      "event_id": "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
+      "event_path": "events/2026/11/23/evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9.json",
+      "status": "implemented",
+      "summary": "Execution tab (#/execution) and GET /api/orison/execution, read-only, from the stored execution records and order events in the snapshot: order counts and fill rate, venues, venue refusals grouped by the venue's own code with one verbatim message, the setup-to-fill funnel and the gates that stopped setups, every order with its recorded lifecycle, and what each execution control really does (kill, kill+flatten, resume, agent switch, mode ceiling, news halt, and the missing standalone cancel/close), all disabled in the preview. Runtime facts a snapshot cannot give are shown as UNKNOWN. Reading of the stored counts (cause not recorded, paper venues only): across all recorded sessions 468 entry orders were sent for 167 plays and the venue refused 304 (194 duplicate_position, 110 price_outside_market); on the last session 151 orders for 35 plays, 116 refused. docs/orison/EXECUTION_ENGINE.md designs one idempotent order lifecycle for every venue starting in shadow mode (S0 offline replay, S1 in-process shadow, S2 parity, S3 paper cutover, S4 live), with execGuard unchanged and no new order path. Nothing here changes execGuard, the order manager, the live broker, DEGEN_MAX_MODE or any order route.",
+      "task_id": "orison-execution-tab"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T06:51:33.000Z",
       "event_id": "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "event_path": "events/2026/11/23/evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09.json",
@@ -285,10 +294,11 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 16,
+    "event_count": 17,
     "event_ids": [
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
+      "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
@@ -304,7 +314,7 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "8e17f63349b19d1ae8716583fff5cd03a2fc425b08a4fd835bbd8d884a81cc7a",
+    "event_root": "ae49e3e64df98bc7c209b08176601e604bd6674ae29e3a02412dac3451e8016b",
     "filtered_task": null,
     "source_watermark": "2026-11-23T08:03:32.000Z"
   },
@@ -467,17 +477,19 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-flow-exec",
-      "current_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+      "current_commit": "1c72898b93989a61301c30df329668a63058af7d",
       "id": "orison-execution-tab",
-      "latest_event_id": "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
-      "latest_event_path": "events/2026/11/23/evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0.json",
+      "latest_event_id": "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
+      "latest_event_path": "events/2026/11/23/evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9.json",
       "next_steps": [
-        "Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration."
+        "Codex and/or Gemini: review commit 1c72898 (git diff 44b3f7e 1c72898) and publish a reviewed event citing it.",
+        "Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.",
+        "Evan: open http://localhost:5273/orison.html#/flow and #/execution (preview is running) and say what to change."
       ],
-      "objective": "Add an Execution tab to the ORISON localhost draft that shows every order and its lifecycle, the gates that block orders, venues and fills, and the real semantics of the execution controls (disabled in preview); plus a design for a unified execution engine in shadow mode.",
+      "objective": "Add an Execution tab to the ORISON localhost draft: every order and its lifecycle, the gates that block orders, venues and fills, the real semantics of the execution controls (disabled in preview), plus a design for a unified execution engine in shadow mode.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": true,
