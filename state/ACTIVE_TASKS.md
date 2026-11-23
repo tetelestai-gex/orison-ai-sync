@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `8db3ac1bd5f197a044cd21ed4317f5fee0de56239e6d3c524c9cf43b201c943e`
+Event root: `e538232b6bd9be918385945310f81131cb7776a6ed7176f5b8637948fa7ac533`
 
 ## codex-sync-test
 
@@ -71,3 +71,14 @@ Event root: `8db3ac1bd5f197a044cd21ed4317f5fee0de56239e6d3c524c9cf43b201c943e`
 - Commit: 44b3f7e48b5e7434619a6455304832ccf124e1f1
 - Blockers: Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging.
 - Next: Evan: approve the plan, or send changes, and list the extra localhost-draft projects.; Claude: on approval, start G0 (intake and PARITY.md) as claimed ledger tasks; propose the Claude, Codex and Gemini split.; Claude: if Evan wants the plan shared, add it to dashboard/docs/orison/ through the protocol with a cross-review.
+
+## orison-flow-diagram
+
+- Owner: claude
+- Status: in_progress
+- Objective: Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, pan/zoom, detail drawer, list view.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-flow-exec
+- Commit: 44b3f7e48b5e7434619a6455304832ccf124e1f1
+- Next: Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration.

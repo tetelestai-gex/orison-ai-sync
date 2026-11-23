@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `8db3ac1bd5f197a044cd21ed4317f5fee0de56239e6d3c524c9cf43b201c943e` · Events: 13 · Watermark: 2026-11-23T07:26:17.000Z
+Event root: `e538232b6bd9be918385945310f81131cb7776a6ed7176f5b8637948fa7ac533` · Events: 14 · Watermark: 2026-11-23T07:30:38.000Z
 
 ## Mission
 
@@ -36,6 +36,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Plan the evolution of GEXIS into ORISON in production: ORISON as the only live UI served by the existing server, Classic/Next archived, one-step deploy, same desk and order gate.
   - Evidence: [evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08](../events/2026/11/23/evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08.json)
   - Blockers: Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging.
+- **orison-flow-diagram** — in_progress — owner: claude
+  - Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, pan/zoom, detail drawer, list view.
+  - Evidence: [evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628](../events/2026/11/23/evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628.json)
 - **orison-persistent-memory-bridge** — merged — owner: codex
   - Combine ORISON AI Sync with Persistent Memory v1 while preserving separate authority and safety boundaries.
   - Evidence: [evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4](../events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json)

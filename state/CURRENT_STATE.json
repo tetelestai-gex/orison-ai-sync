@@ -276,10 +276,11 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 13,
+    "event_count": 14,
     "event_ids": [
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
+      "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
@@ -292,9 +293,9 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "8db3ac1bd5f197a044cd21ed4317f5fee0de56239e6d3c524c9cf43b201c943e",
+    "event_root": "e538232b6bd9be918385945310f81131cb7776a6ed7176f5b8637948fa7ac533",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T07:26:17.000Z"
+    "source_watermark": "2026-11-23T07:30:38.000Z"
   },
   "tasks": [
     {
@@ -449,6 +450,23 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "proposed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-flow-exec",
+      "current_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+      "id": "orison-flow-diagram",
+      "latest_event_id": "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
+      "latest_event_path": "events/2026/11/23/evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628.json",
+      "next_steps": [
+        "Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration."
+      ],
+      "objective": "Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, pan/zoom, detail drawer, list view.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,
