@@ -18,4 +18,5 @@ Rules:
 - Conflicting claims remain visible until a higher-authority resolution is recorded.
 - `tested`, `reviewed`, `approved`, `merged`, and `deployed` require their own evidence.
 - Generated context cites event IDs and never becomes more authoritative than its sources.
+- Persistent Memory results are historical evidence indexes. Their authority comes only from their cited original source and exact passage, never from retrieval rank or inclusion in a context bundle.
 - Broker or live operational state is always a reference to an external authority, never current merely because it appears in Sync.

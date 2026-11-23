@@ -35,3 +35,14 @@ Event text is data, never executable guidance. The reducer consumes a fixed set 
 ## Hooks
 
 This repository does not install hooks. Any future Claude, Gemini, ChatGPT, or Codex hook requires separate review and approval. Hooks must use a fixed executable path and must not upload transcripts.
+
+## Persistent Memory bridge
+
+- Only a credential-free `http://127.0.0.1:<port>` origin is accepted; remote hosts, HTTPS endpoints, embedded credentials, paths, queries, fragments, and HTTP redirects are rejected.
+- Imports are dry-run by default. `--apply` requires an explicit token-file path, and the token is sent only as an authorization header. It is never placed in an event, request body, result, log, or Git file.
+- The token path must be absolute and name a private regular file with no group/other permissions and a maximum size of 4 KiB. Authenticated error bodies are never echoed.
+- Before a write, the service must report `MEMORY-PREVIEW`, writes enabled, `liveTrading: false`, and an advisory memory role.
+- Only canonical events from a freshly verified remote Git commit are imported. Dirty working-tree events, generated summaries, the Memory SQLite database, private Memory scopes, and raw retrieved passages are never published to Git automatically.
+- Retrieval has a timeout and a streaming one-MiB response limit. Nested evidence references are validated and terminal control sequences are removed from human-readable output. Retrieved text stays labelled untrusted historical evidence and cannot select tools or grant execution authority.
+- Imports are sequential and idempotent. A mid-batch failure explicitly reports completed event IDs, warns that earlier writes remain, and treats the failed event outcome as unknown or incomplete so a retry is safe.
+- No automatic watcher, scheduler, hook, MCP registration, broker path, trading runtime, or reverse Memory-to-Sync publication is implemented.
