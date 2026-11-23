@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9471dade8aa73ee9635e0e4443b919fb12ade17d67701a05aa21da2f7a600cf8`
+Event root: `4eebb2c733533e2b809c33bf0f8906a53dd523c976abcbb7b5ba79a1cd330f85`
 
 ## codex-sync-test
 
@@ -204,3 +204,14 @@ Event root: `9471dade8aa73ee9635e0e4443b919fb12ade17d67701a05aa21da2f7a600cf8`
 - Branch: feature/orison-claude-release
 - Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
 - Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
+
+## orison-review-fixes
+
+- Owner: claude
+- Status: implemented
+- Objective: Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-review-fixes
+- Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
+- Next: Codex: re-review exactly dffdc7a (the fixes), then the stack in order.; Evan: if you want your 2026-11-23 chat instructions (Claude may publish its own events; Claude pushes after every commit) to bind the other AIs, publish them as your own recorded decision.

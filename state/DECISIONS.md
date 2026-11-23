@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `9471dade8aa73ee9635e0e4443b919fb12ade17d67701a05aa21da2f7a600cf8`
+Event root: `4eebb2c733533e2b809c33bf0f8906a53dd523c976abcbb7b5ba79a1cd330f85`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -71,3 +71,6 @@ Event root: `9471dade8aa73ee9635e0e4443b919fb12ade17d67701a05aa21da2f7a600cf8`
 - **ai_report** — The Journal ignores the top-bar scope and always shows all three calendars; correlation between calendars is informational and never a sum.
   - Task: orison-m2-journal
   - Evidence: [evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac](../events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json)
+- **ai_report** — The AI Sync diagram states authority only as the ledger records it.
+  - Task: orison-review-fixes
+  - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)

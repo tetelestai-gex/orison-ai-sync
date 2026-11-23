@@ -1,0 +1,96 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
+  "created_at": "2026-11-23T17:12:22.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "The AI Sync diagram states authority only as the ledger records it."
+    }
+  ],
+  "event_id": "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T17:12:22.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-review-fixes:dffdc7a04b069351f3d25234b82915c7b444d9f9",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orisonTopologyPlus.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/scripts/backfill-sim-trades.ts",
+    "dashboard/client/src/orison/scopeText.ts",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/EXECUTION_ENGINE.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: re-review exactly dffdc7a (the fixes), then the stack in order.",
+    "Evan: if you want your 2026-11-23 chat instructions (Claude may publish its own events; Claude pushes after every commit) to bind the other AIs, publish them as your own recorded decision."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-review-fixes",
+    "current_commit": "dffdc7a04b069351f3d25234b82915c7b444d9f9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Head dffdc7a, the tip of the whole stack (flow-exec b10fdb2 -> data-truth f7e4ef8 -> baseline -> journal -> dashboard-strip -> live-layer -> exec-switch -> kill-switch -> release -> standalone -> this). Codex requested changes on b10fdb2 and f7e4ef8; Gemini approved both with minor notes. I checked each blocker against the code first; all were real. They are fixed forward in this one commit because the branches are stacked and force-pushes are not allowed, so ONE re-review of dffdc7a covers them. b10fdb2: (1) the AI Sync diagram called Claude's events 'pre-approved by Evan' and showed push-after-every-commit as a rule for every AI; the ledger records only that Evan approves each publish unless a specific approval says otherwise, and his 2026-11-23 chat instructions to Claude are not recorded as his own decision: the diagram now states the recorded rule and says the chat instruction is not yet a recorded decision, the push cadence is stated as Claude's own; a topology test pins the wording. (2) the trailing blank line in FlowCanvas.tsx is fixed, and git diff --check over the whole stack (44b3f7e..tip) found ten more of my own files with a blank line at EOF plus one trailing space: all normalised, the whole-stack check is clean. f7e4ef8: (3) Intelligence history and the Ops execution-guard summary still counted local-simulator fills (on the real snapshot a day with zero genuine trades showed 20): one SQL definition of genuine, GENUINE_ROW_SQL, now sits beside orisonSourceOf and is used by every raw trades query in intel.ts and ops.ts; a test pins the SQL equal to the TypeScript classification on a fixture holding every source, and real-snapshot golden tests assert each Intelligence day equals the genuine closed-trade count (a local-simulator-only day shows 0) and the Ops count equals Nexus + Robinhood closed plays; an existing expectation (trades: 5 on 2026-11-17) had encoded the bug and is now 4. (4) the Dashboard now renders the not-counted records as their own sentence ('Not counted anywhere: 20 local-simulator fills, 16 simulated backfills...'), 'Left out' lists only the other scopes, the Journal uses the same wording; verified in a headless browser. (5) EXECUTION_ENGINE.md now quotes the scoped Nexus figures: 448 entry orders, 139 filled (31%), 304 refused (194 duplicate_position, 110 price_outside_market); the unscoped per-play ratio was removed; the last-session paragraph was re-verified unchanged. (6) the retired backfill script no longer advertises --write, its unreachable write block is deleted, and its dry run opens the database read-only (also Gemini's notes); the retirement test asserts no write statement remains. NOT addressed (Gemini's non-blocking notes): the Execution page filters order states client-side over the newest 300 orders (it says so); NoteBox drag listeners have no unmount cleanup. Verified: typecheck, server 1537, client 257 with real exit codes; headless-Chrome Dashboard driver 16/16.",
+  "supersedes": [],
+  "tags": [
+    "review-fixes",
+    "responds-to-codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-review-fixes",
+    "objective": "Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "typecheck clean; server vitest 1537 / client vitest 257 with real exit codes; whole-stack git diff --check clean",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "headless-Chrome Dashboard driver 16/16",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

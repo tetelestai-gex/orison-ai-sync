@@ -258,6 +258,17 @@
       ],
       "statement": "The Journal ignores the top-bar scope and always shows all three calendars; correlation between calendars is informational and never a sum.",
       "task_id": "orison-m2-journal"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
+      "event_path": "events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "The AI Sync diagram states authority only as the ledger records it.",
+      "task_id": "orison-review-fixes"
     }
   ],
   "generator_version": "0.1.0",
@@ -267,6 +278,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T17:12:22.000Z",
+      "event_id": "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
+      "event_path": "events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json",
+      "status": "implemented",
+      "summary": "Head dffdc7a, the tip of the whole stack (flow-exec b10fdb2 -> data-truth f7e4ef8 -> baseline -> journal -> dashboard-strip -> live-layer -> exec-switch -> kill-switch -> release -> standalone -> this). Codex requested changes on b10fdb2 and f7e4ef8; Gemini approved both with minor notes. I checked each blocker against the code first; all were real. They are fixed forward in this one commit because the branches are stacked and force-pushes are not allowed, so ONE re-review of dffdc7a covers them. b10fdb2: (1) the AI Sync diagram called Claude's events 'pre-approved by Evan' and showed push-after-every-commit as a rule for every AI; the ledger records only that Evan approves each publish unless a specific approval says otherwise, and his 2026-11-23 chat instructions to Claude are not recorded as his own decision: the diagram now states the recorded rule and says the chat instruction is not yet a recorded decision, the push cadence is stated as Claude's own; a topology test pins the wording. (2) the trailing blank line in FlowCanvas.tsx is fixed, and git diff --check over the whole stack (44b3f7e..tip) found ten more of my own files with a blank line at EOF plus one trailing space: all normalised, the whole-stack check is clean. f7e4ef8: (3) Intelligence history and the Ops execution-guard summary still counted local-simulator fills (on the real snapshot a day with zero genuine trades showed 20): one SQL definition of genuine, GENUINE_ROW_SQL, now sits beside orisonSourceOf and is used by every raw trades query in intel.ts and ops.ts; a test pins the SQL equal to the TypeScript classification on a fixture holding every source, and real-snapshot golden tests assert each Intelligence day equals the genuine closed-trade count (a local-simulator-only day shows 0) and the Ops count equals Nexus + Robinhood closed plays; an existing expectation (trades: 5 on 2026-11-17) had encoded the bug and is now 4. (4) the Dashboard now renders the not-counted records as their own sentence ('Not counted anywhere: 20 local-simulator fills, 16 simulated backfills...'), 'Left out' lists only the other scopes, the Journal uses the same wording; verified in a headless browser. (5) EXECUTION_ENGINE.md now quotes the scoped Nexus figures: 448 entry orders, 139 filled (31%), 304 refused (194 duplicate_position, 110 price_outside_market); the unscoped per-play ratio was removed; the last-session paragraph was re-verified unchanged. (6) the retired backfill script no longer advertises --write, its unreachable write block is deleted, and its dry run opens the database read-only (also Gemini's notes); the retirement test asserts no write statement remains. NOT addressed (Gemini's non-blocking notes): the Execution page filters order states client-side over the newest 300 orders (it says so); NoteBox drag listeners have no unmount cleanup. Verified: typecheck, server 1537, client 257 with real exit codes; headless-Chrome Dashboard driver 16/16.",
+      "task_id": "orison-review-fixes"
+    },
     {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T17:01:35.000Z",
@@ -347,20 +367,11 @@
       "status": "implemented",
       "summary": "Systems map (#/flow): an infinite pannable and zoomable canvas (drag, Ctrl/cmd+scroll or pinch zooming toward the cursor, 5%-400%, no pan limit) in an n8n-style visual grammar themed with ORISON tokens: bolt triggers, rounded nodes with labels below, hubs with round sub-nodes on dashed links, curved labelled edges, one highlighted real-order link. Built from the live registry by buildTopology() so a new agent or system appears by itself (trading agents attach to the Agent desk, supervisors to the Gate pipeline, archived systems group, unfamiliar systems land on a New systems row tagged NEW); every edge cites the source file that makes it true and a test checks the path exists. Plain-text notes can be placed anywhere, dragged, resized and exported or imported; they are saved in the browser only because the preview server is read-only. The citation test also found wrong file paths in the registry (degen2/degen3, INSO agents, backtest script), fixed. Display only: nothing on the page controls any system.",
       "task_id": "orison-flow-diagram"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T08:03:32.000Z",
-      "event_id": "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
-      "event_path": "events/2026/11/23/evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9.json",
-      "status": "implemented",
-      "summary": "Execution tab (#/execution) and GET /api/orison/execution, read-only, from the stored execution records and order events in the snapshot: order counts and fill rate, venues, venue refusals grouped by the venue's own code with one verbatim message, the setup-to-fill funnel and the gates that stopped setups, every order with its recorded lifecycle, and what each execution control really does (kill, kill+flatten, resume, agent switch, mode ceiling, news halt, and the missing standalone cancel/close), all disabled in the preview. Runtime facts a snapshot cannot give are shown as UNKNOWN. Reading of the stored counts (cause not recorded, paper venues only): across all recorded sessions 468 entry orders were sent for 167 plays and the venue refused 304 (194 duplicate_position, 110 price_outside_market); on the last session 151 orders for 35 plays, 116 refused. docs/orison/EXECUTION_ENGINE.md designs one idempotent order lifecycle for every venue starting in shadow mode (S0 offline replay, S1 in-process shadow, S2 parity, S3 paper cutover, S4 live), with execGuard unchanged and no new order path. Nothing here changes execGuard, the order manager, the live broker, DEGEN_MAX_MODE or any order route.",
-      "task_id": "orison-execution-tab"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 34,
+    "event_count": 35,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -389,6 +400,7 @@
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
@@ -397,9 +409,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "9471dade8aa73ee9635e0e4443b919fb12ade17d67701a05aa21da2f7a600cf8",
+    "event_root": "4eebb2c733533e2b809c33bf0f8906a53dd523c976abcbb7b5ba79a1cd330f85",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:01:35.000Z"
+    "source_watermark": "2026-11-23T17:12:22.000Z"
   },
   "tasks": [
     {
@@ -794,6 +806,24 @@
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-review-fixes",
+      "current_commit": "dffdc7a04b069351f3d25234b82915c7b444d9f9",
+      "id": "orison-review-fixes",
+      "latest_event_id": "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
+      "latest_event_path": "events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json",
+      "next_steps": [
+        "Codex: re-review exactly dffdc7a (the fixes), then the stack in order.",
+        "Evan: if you want your 2026-11-23 chat instructions (Claude may publish its own events; Claude pushes after every commit) to bind the other AIs, publish them as your own recorded decision."
+      ],
+      "objective": "Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
     }
   ]
 }
