@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `4eebb2c733533e2b809c33bf0f8906a53dd523c976abcbb7b5ba79a1cd330f85`
+Event root: `20e4d8baaf4fe34cb577b0cb2cb2588a259c5041128862403cb25e43dae5c2e9`
 
 ## codex-sync-test
 
@@ -193,6 +193,18 @@ Event root: `4eebb2c733533e2b809c33bf0f8906a53dd523c976abcbb7b5ba79a1cd330f85`
 - Branch: feature/orison-claude-kill-switch
 - Commit: d4bd4a53ba5a727d2fb0eb4abf5a6ae3485b1a38
 - Next: Codex: review deskWrite.ts and the two endpoints it can call.; Claude: M7 release tooling (done next), then M6 preparation.
+
+## orison-m6-groundwork
+
+- Owner: claude
+- Status: implemented
+- Objective: M5/M6 groundwork: make ORISON self-contained and write the parity inventory and the sleep plan, without touching any old interface.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-standalone
+- Commit: 48b3635f6b044cab33ee7e38794ad2c3db1776ea
+- Blockers: M6 needs Evan's decision on every PARITY row (port or retire).
+- Next: Evan: decide the PARITY rows, starting with Settings (the Robinhood connection) and Approvals.
 
 ## orison-m7-release-tooling
 

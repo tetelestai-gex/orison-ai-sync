@@ -280,6 +280,15 @@
   "recent_handoffs": [
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T17:12:33.000Z",
+      "event_id": "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
+      "event_path": "events/2026/11/23/evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74.json",
+      "status": "implemented",
+      "summary": "Head 48b3635 (stacked on M7). ORISON no longer imports anything outside client/src/orison/ except npm packages and @gexis/shared: api.ts, the fetch hook, GexisChart and chartData were copied into orison/lib and six import sites re-pointed; orison/standalone.test.ts fails if that ever changes. Verified by experiment: a scratch copy of the client with every old interface directory deleted (next, desk, workspace, meet, components, mobile, lib, the desk's App and main) builds ORISON alone (104 modules, 630 kB / 196 kB gzipped) and its source typechecks; npm run build (tsc + vite, both entries) passes at the tip. docs/orison/PARITY.md lists the 30 Classic pages (from workspace/pages.ts) with what ORISON does today: 5 PORTED, 7 PARTIAL, 17 NOT YET, Futures Forge archived. The pages that matter for running the desk (Settings including the Robinhood sign-in, Approvals, the Coach, System Health) are NOT YET, so M8 (production cutover) is NOT ready. docs/orison/SLEEP.md records the groundwork, what ORISON needs from the server (GET /api/orison/*, PUT /api/agents/:id/config, POST /api/agents/kill, /resume; no WebSocket), what would be archived (about 25,600 lines) and the order. Nothing was archived, tagged or removed.",
+      "task_id": "orison-m6-groundwork"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T17:12:22.000Z",
       "event_id": "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
       "event_path": "events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json",
@@ -358,20 +367,11 @@
       "status": "implemented",
       "summary": "Two diagrams added to the systems map on the same infinite canvas, with Platform / AI Sync / Memory / All buttons and sidebar links (#/flow/region~sync, #/flow/region~memory). AI Sync workflow: READ, UNDERSTAND, CLAIM, WORK, VERIFY, PUBLISH, HAND OFF with the actors (Claude Code, Codex, Gemini, the not-onboarded ChatGPT, Evan), the Claude context hook, the orison-sync CLI, outbox, publication transaction, the ledger (events, generated state, trust model, validator), the code branches and the hold on main drawn as a barrier. Persistent memory: sources, screening, Layer 1 source archive, Layer 2 knowledge, the seven read-only retrieval operations, consumers (Knowledge UI, HTTP API, MCP adapter, CLAUDE.md pointer), the bridges to AI Sync (memory-sync, MCP, CLI context), and memory drawn as NOT connected to the trading agents. Barriers are dotted links ending in a bar. Tests enforce that the seven operations drawn equal the MCP adapter tools, that no edge joins memory to a trading-platform node, that memory citations exist, and that frames do not overlap. Also fixed two UX defects found in review screenshots: notes now sit above systems, and a new note is brought fully into view. The review target for orison-flow-diagram, orison-execution-tab and this task is now this single head. Display only; no write route, no live change.",
       "task_id": "orison-flow-sync-memory-diagrams"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T08:03:32.000Z",
-      "event_id": "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
-      "event_path": "events/2026/11/23/evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f.json",
-      "status": "implemented",
-      "summary": "Systems map (#/flow): an infinite pannable and zoomable canvas (drag, Ctrl/cmd+scroll or pinch zooming toward the cursor, 5%-400%, no pan limit) in an n8n-style visual grammar themed with ORISON tokens: bolt triggers, rounded nodes with labels below, hubs with round sub-nodes on dashed links, curved labelled edges, one highlighted real-order link. Built from the live registry by buildTopology() so a new agent or system appears by itself (trading agents attach to the Agent desk, supervisors to the Gate pipeline, archived systems group, unfamiliar systems land on a New systems row tagged NEW); every edge cites the source file that makes it true and a test checks the path exists. Plain-text notes can be placed anywhere, dragged, resized and exported or imported; they are saved in the browser only because the preview server is read-only. The citation test also found wrong file paths in the registry (degen2/degen3, INSO agents, backtest script), fixed. Display only: nothing on the page controls any system.",
-      "task_id": "orison-flow-diagram"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 35,
+    "event_count": 36,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -389,6 +389,7 @@
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+      "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
@@ -409,9 +410,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "4eebb2c733533e2b809c33bf0f8906a53dd523c976abcbb7b5ba79a1cd330f85",
+    "event_root": "20e4d8baaf4fe34cb577b0cb2cb2588a259c5041128862403cb25e43dae5c2e9",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:12:22.000Z"
+    "source_watermark": "2026-11-23T17:12:33.000Z"
   },
   "tasks": [
     {
@@ -767,6 +768,25 @@
         "Claude: M7 release tooling (done next), then M6 preparation."
       ],
       "objective": "M4b: the kill switch, kill-and-flatten and resume in ORISON, since ORISON must be able to stop the desk once the older screens retire.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [
+        "M6 needs Evan's decision on every PARITY row (port or retire)."
+      ],
+      "branch": "feature/orison-claude-standalone",
+      "current_commit": "48b3635f6b044cab33ee7e38794ad2c3db1776ea",
+      "id": "orison-m6-groundwork",
+      "latest_event_id": "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
+      "latest_event_path": "events/2026/11/23/evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74.json",
+      "next_steps": [
+        "Evan: decide the PARITY rows, starting with Settings (the Robinhood connection) and Approvals."
+      ],
+      "objective": "M5/M6 groundwork: make ORISON self-contained and write the parity inventory and the sleep plan, without touching any old interface.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"

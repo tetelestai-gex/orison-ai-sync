@@ -1,0 +1,86 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "M6 needs Evan's decision on every PARITY row (port or retire)."
+  ],
+  "content_hash": "86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
+  "created_at": "2026-11-23T17:12:33.000Z",
+  "decisions": [],
+  "event_id": "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T17:12:33.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-standalone:48b3635f6b044cab33ee7e38794ad2c3db1776ea",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/lib/",
+    "dashboard/client/src/orison/standalone.test.ts",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/docs/orison/SLEEP.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Evan: decide the PARITY rows, starting with Settings (the Robinhood connection) and Approvals."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-standalone",
+    "current_commit": "48b3635f6b044cab33ee7e38794ad2c3db1776ea",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Head 48b3635 (stacked on M7). ORISON no longer imports anything outside client/src/orison/ except npm packages and @gexis/shared: api.ts, the fetch hook, GexisChart and chartData were copied into orison/lib and six import sites re-pointed; orison/standalone.test.ts fails if that ever changes. Verified by experiment: a scratch copy of the client with every old interface directory deleted (next, desk, workspace, meet, components, mobile, lib, the desk's App and main) builds ORISON alone (104 modules, 630 kB / 196 kB gzipped) and its source typechecks; npm run build (tsc + vite, both entries) passes at the tip. docs/orison/PARITY.md lists the 30 Classic pages (from workspace/pages.ts) with what ORISON does today: 5 PORTED, 7 PARTIAL, 17 NOT YET, Futures Forge archived. The pages that matter for running the desk (Settings including the Robinhood sign-in, Approvals, the Coach, System Health) are NOT YET, so M8 (production cutover) is NOT ready. docs/orison/SLEEP.md records the groundwork, what ORISON needs from the server (GET /api/orison/*, PUT /api/agents/:id/config, POST /api/agents/kill, /resume; no WebSocket), what would be archived (about 25,600 lines) and the order. Nothing was archived, tagged or removed.",
+  "supersedes": [],
+  "tags": [
+    "m5",
+    "m6",
+    "parity",
+    "standalone"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m6-groundwork",
+    "objective": "M5/M6 groundwork: make ORISON self-contained and write the parity inventory and the sleep plan, without touching any old interface.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "typecheck clean; server 1532 / client 255 with real exit codes",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "standalone build experiment with every old UI directory deleted: success",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
