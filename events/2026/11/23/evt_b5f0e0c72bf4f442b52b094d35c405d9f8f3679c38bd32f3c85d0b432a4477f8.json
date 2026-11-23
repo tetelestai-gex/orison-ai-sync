@@ -1,0 +1,133 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Review status records that the review was performed; it does not mean the stack is approved."
+  ],
+  "blockers": [
+    "Make Light's confirmation and displayed effective limits match its actual SCALES full-port runtime behavior, and test the low-balance maximum-exposure case.",
+    "Make confirmation wording truthful for the selected mode, ceiling and desk verdict; Auto under an Approve ceiling must be described as blocked, not immediate.",
+    "Restrict or describe execution choices per agent so VALKYRIE, DEGEN2/3 and SCALES cannot display a READY behavior that runtime will not perform; add per-agent tests without changing trading code.",
+    "Correct Kill and Flatten wording for all engines affected by the global killed flag and add a test covering non-option open positions.",
+    "Remove --skip-gate from real release paths or make --go reject it unconditionally.",
+    "Require a structurally complete, healthy baseline with a nonempty expected agent roster and known positions before treating the desk as flat."
+  ],
+  "content_hash": "b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+  "created_at": "2026-11-23T17:39:14.218Z",
+  "decisions": [],
+  "event_id": "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "c14c9c0b0449fa3d12f9c6a2d639e063c72c706479d2681578efc9e72d15c4f7",
+      "id": "wp1-stack-review-f851ac7",
+      "kind": "repository",
+      "note": "Fetched exact branch and commit heads, verified linear ancestry, read the safety-critical diffs and their runtime call paths, ran the mandated gate and targeted tests under Node 22, and performed whole-stack diff hygiene. The final f851ac7 commit is a two-document assignment update and does not alter the reviewed safety code.",
+      "observed_at": "2026-11-23T17:38:16.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:f851ac7e956313cdd51c0af5c6a7c4f1006fdb33 (stack diff 44b3f7e48b5e7434619a6455304832ccf124e1f1..f851ac7e956313cdd51c0af5c6a7c4f1006fdb33; execution switch 6f4f342bcf06f41c7b6a50921371ee2889746f74..ab86acafbb7b448440ac98ed6ef476103d5aacd9)",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/docs/orison/EXECUTION_ENGINE.md",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/shared/src/orisonKillSwitch.ts",
+    "dashboard/client/src/orison/execution/KillSwitch.tsx",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/src/orison/baseline.ts"
+  ],
+  "next_steps": [
+    "Fix the blockers outside trading code, add the missing safety tests, run the Node 22 gate, publish a superseding exact commit, and have a different AI re-review it before any merge into orison/integration."
+  ],
+  "parents": [
+    "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
+    "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "f851ac7e956313cdd51c0af5c6a7c4f1006fdb33",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The handoff says Auto is the default, but an off agent initializes from the desk's stored default of Approve.",
+    "The kill-switch panel says all controls only reduce risk even though Resume restores new entries."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex completed the first WP1 safety review of the linear ORISON stack through feature/orison-claude-handoff at f851ac7e956313cdd51c0af5c6a7c4f1006fdb33, starting with exact execution-switch commit ab86acafbb7b448440ac98ed6ef476103d5aacd9 as required. Changes requested; the stack is not approved and was not merged. Six merge blockers remain at the handoff tip. (1) Light mode is described using each agent's ordinary stored caps, but runtime replaces them with SCALES full-port settings (up to 100 percent, 100 contracts and effectively no ordinary plays-per-day cap), so the confirmation materially understates possible exposure. (2) confirmation wording says an Auto choice will send immediately even under an Approve ceiling, where runtime blocks it; more generally the confirmation does not incorporate the desk's allowed verdict. (3) the UI offers the same choices to every non-ARCHER agent although VALKYRIE and DEGEN2/3 Standard can display READY but runtime skips them unless Light is on, while SCALES Light never uses the Light path and follows the normal same-contract path. (4) ordinary Kill says open positions stay open, but the global killed flag makes multiple non-option engines close positions on their next manage pass; Flatten also invokes those engines explicitly. (5) a public --skip-gate flag permits a real release to proceed toward railway up without the mandatory gate. (6) an answered desk state with zero agents is converted to zero open and pending positions and can pass goProblems as complete and flat; pre-baseline health is not required to be true. The Node 22 gate and all targeted tests passed, but the tests omit these safety cases. The live-layer isolation, review-fix package, handoff gate/browser harness and whole-stack diff hygiene showed no additional blocker in this review. No code, trading state, production system, main, futures-forge or orison/integration was changed.",
+  "supersedes": [],
+  "tags": [
+    "wp1",
+    "review",
+    "changes-requested",
+    "codex",
+    "safety"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp1-stack-review",
+    "objective": "Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@b316809de9f2c228847cb47e061bf65c025a0b16",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Node 22 targeted execution-switch tests: orison.execswitch, deskWrite, agents.desk",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Node 22 targeted live and kill-switch tests: readonlydb, live, live-routes, killswitch, deskWrite",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Node 22 targeted release tests: release, release rehearsal, baseline",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 44b3f7e48b5e7434619a6455304832ccf124e1f1 f851ac7e956313cdd51c0af5c6a7c4f1006fdb33",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -382,7 +382,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 40,
+    "event_count": 41,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -409,6 +409,7 @@
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
+      "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
       "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
@@ -425,9 +426,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "1b48ad959955ce2eac6044cd1e6915c72cb652a0ab65bdda5066e909f6dfdf11",
+    "event_root": "4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:35:14.000Z"
+    "source_watermark": "2026-11-23T17:39:14.218Z"
   },
   "tasks": [
     {
@@ -529,19 +530,26 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Make Light's confirmation and displayed effective limits match its actual SCALES full-port runtime behavior, and test the low-balance maximum-exposure case.",
+        "Make confirmation wording truthful for the selected mode, ceiling and desk verdict; Auto under an Approve ceiling must be described as blocked, not immediate.",
+        "Restrict or describe execution choices per agent so VALKYRIE, DEGEN2/3 and SCALES cannot display a READY behavior that runtime will not perform; add per-agent tests without changing trading code.",
+        "Correct Kill and Flatten wording for all engines affected by the global killed flag and add a test covering non-option open positions.",
+        "Remove --skip-gate from real release paths or make --go reject it unconditionally.",
+        "Require a structurally complete, healthy baseline with a nonempty expected agent roster and known positions before treating the desk as flat."
+      ],
       "branch": "feature/orison-claude-handoff",
-      "current_commit": "b316809de9f2c228847cb47e061bf65c025a0b16",
+      "current_commit": "f851ac7e956313cdd51c0af5c6a7c4f1006fdb33",
       "id": "orison-codex-wp1-stack-review",
-      "latest_event_id": "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
-      "latest_event_path": "events/2026/11/23/evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545.json",
+      "latest_event_id": "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+      "latest_event_path": "events/2026/11/23/evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8.json",
       "next_steps": [
-        "Report WP1 findings before making any implementation change or merge."
+        "Fix the blockers outside trading code, add the missing safety tests, run the Node 22 gate, publish a superseding exact commit, and have a different AI re-review it before any merge into orison/integration."
       ],
       "objective": "Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": true,

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `1b48ad959955ce2eac6044cd1e6915c72cb652a0ab65bdda5066e909f6dfdf11` · Events: 40 · Watermark: 2026-11-23T17:35:14.000Z
+Event root: `4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d` · Events: 41 · Watermark: 2026-11-23T17:39:14.218Z
 
 ## Mission
 
@@ -25,9 +25,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
-- **orison-codex-wp1-stack-review** — in_progress — owner: codex
+- **orison-codex-wp1-stack-review** — reviewed — owner: codex
   - Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.
-  - Evidence: [evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545](../events/2026/11/23/evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545.json)
+  - Evidence: [evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8](../events/2026/11/23/evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8.json)
+  - Blockers: Make Light's confirmation and displayed effective limits match its actual SCALES full-port runtime behavior, and test the low-balance maximum-exposure case.; Make confirmation wording truthful for the selected mode, ceiling and desk verdict; Auto under an Approve ceiling must be described as blocked, not immediate.; Restrict or describe execution choices per agent so VALKYRIE, DEGEN2/3 and SCALES cannot display a READY behavior that runtime will not perform; add per-agent tests without changing trading code.; Correct Kill and Flatten wording for all engines affected by the global killed flag and add a test covering non-option open positions.; Remove --skip-gate from real release paths or make --go reject it unconditionally.; Require a structurally complete, healthy baseline with a nonempty expected agent roster and known positions before treating the desk as flat.
 - **orison-collaboration-approval** — approved — owner: evan
   - Record Evan's own approval of Collaboration Protocol v1 and the main-branch hold, so the rules rest on a human-published record.
   - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)

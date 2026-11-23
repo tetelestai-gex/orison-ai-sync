@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1b48ad959955ce2eac6044cd1e6915c72cb652a0ab65bdda5066e909f6dfdf11`
+Event root: `4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d`
 
 ## codex-sync-test
 
@@ -40,13 +40,14 @@ Event root: `1b48ad959955ce2eac6044cd1e6915c72cb652a0ab65bdda5066e909f6dfdf11`
 ## orison-codex-wp1-stack-review
 
 - Owner: codex
-- Status: in_progress
+- Status: reviewed
 - Objective: Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-handoff
-- Commit: b316809de9f2c228847cb47e061bf65c025a0b16
-- Next: Report WP1 findings before making any implementation change or merge.
+- Commit: f851ac7e956313cdd51c0af5c6a7c4f1006fdb33
+- Blockers: Make Light's confirmation and displayed effective limits match its actual SCALES full-port runtime behavior, and test the low-balance maximum-exposure case.; Make confirmation wording truthful for the selected mode, ceiling and desk verdict; Auto under an Approve ceiling must be described as blocked, not immediate.; Restrict or describe execution choices per agent so VALKYRIE, DEGEN2/3 and SCALES cannot display a READY behavior that runtime will not perform; add per-agent tests without changing trading code.; Correct Kill and Flatten wording for all engines affected by the global killed flag and add a test covering non-option open positions.; Remove --skip-gate from real release paths or make --go reject it unconditionally.; Require a structurally complete, healthy baseline with a nonempty expected agent roster and known positions before treating the desk as flat.
+- Next: Fix the blockers outside trading code, add the missing safety tests, run the Node 22 gate, publish a superseding exact commit, and have a different AI re-review it before any merge into orison/integration.
 
 ## orison-collaboration-approval
 
