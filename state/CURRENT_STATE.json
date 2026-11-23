@@ -192,6 +192,39 @@
       ],
       "statement": "The plan is saved, not approved. No execution starts until Evan approves it. The main hold stays until the one-step deploy exists and Railway auto-deploy is resolved; all work follows Collaboration Protocol v1.",
       "task_id": "orison-evolution-plan"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
+      "event_path": "events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json",
+      "evidence_refs": [
+        "evan-plan-v3"
+      ],
+      "statement": "Replace GEXIS in place: same Railway service, same server, same volume; no variable, secret, port, Tailscale setting, Discord hook or Railway/GitHub setting is added, removed or changed by any ORISON change; schema changes are additive only.",
+      "task_id": "orison-evolution-plan"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
+      "event_path": "events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json",
+      "evidence_refs": [
+        "evan-plan-v3"
+      ],
+      "statement": "Journal = exactly three P/L calendars (Nexus, Robinhood, Sandbox). Sandbox is the new name for shadow trades and gets its own dashboard account scope. Simulated backfills and local-simulator fills are never results; every balance is genuine (Nexus wallet, Robinhood portfolio) with no reference-equity fallback shown as equity.",
+      "task_id": "orison-evolution-plan"
+    },
+    {
+      "approval_required": true,
+      "authority": "ai_report",
+      "event_id": "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
+      "event_path": "events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json",
+      "evidence_refs": [
+        "evan-plan-v3"
+      ],
+      "statement": "Each agent's Robinhood execution switch really sends orders through execGuard and defaults to Auto. ORISON sends no order itself. Only Evan enables an agent, one at a time; AIs never flip an execution switch.",
+      "task_id": "orison-evolution-plan"
     }
   ],
   "generator_version": "0.1.0",
@@ -294,7 +327,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 19,
+    "event_count": 20,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -302,6 +335,7 @@
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
+      "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
@@ -316,9 +350,9 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb",
+    "event_root": "a06cb95e393ab6a7df035b018c4f0b0138f7d33e3dad5db0250af7db2b902c2f",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T08:25:47.000Z"
+    "source_watermark": "2026-11-23T09:05:24.000Z"
   },
   "tasks": [
     {
@@ -456,23 +490,20 @@
     {
       "active": true,
       "approval_required": true,
-      "blockers": [
-        "Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging."
-      ],
-      "branch": "orison/integration",
-      "current_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+      "blockers": [],
+      "branch": "feature/orison-claude-flow-exec",
+      "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
       "id": "orison-evolution-plan",
-      "latest_event_id": "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
-      "latest_event_path": "events/2026/11/23/evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08.json",
+      "latest_event_id": "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
+      "latest_event_path": "events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json",
       "next_steps": [
-        "Evan: approve the plan, or send changes, and list the extra localhost-draft projects.",
-        "Claude: on approval, start G0 (intake and PARITY.md) as claimed ledger tasks; propose the Claude, Codex and Gemini split.",
-        "Claude: if Evan wants the plan shared, add it to dashboard/docs/orison/ through the protocol with a cross-review."
+        "Claude: M1 data truth on its own branch (claimed next); M0 baseline script for Evan to run read-only.",
+        "Codex or Gemini: review commit b10fdb2 (systems map, Execution tab, diagrams) so it can merge into orison/integration."
       ],
-      "objective": "Plan the evolution of GEXIS into ORISON in production: ORISON as the only live UI served by the existing server, Classic/Next archived, one-step deploy, same desk and order gate.",
+      "objective": "Replace GEXIS with ORISON in place on the existing Railway service, keeping every connection and system.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "proposed"
+      "status": "in_progress"
     },
     {
       "active": true,

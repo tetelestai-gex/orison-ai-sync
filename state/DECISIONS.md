@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb`
+Event root: `a06cb95e393ab6a7df035b018c4f0b0138f7d33e3dad5db0250af7db2b902c2f`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -53,3 +53,12 @@ Event root: `ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb`
 - **ai_report** — The plan is saved, not approved. No execution starts until Evan approves it. The main hold stays until the one-step deploy exists and Railway auto-deploy is resolved; all work follows Collaboration Protocol v1.
   - Task: orison-evolution-plan
   - Evidence: [evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08](../events/2026/11/23/evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08.json)
+- **ai_report** — Replace GEXIS in place: same Railway service, same server, same volume; no variable, secret, port, Tailscale setting, Discord hook or Railway/GitHub setting is added, removed or changed by any ORISON change; schema changes are additive only.
+  - Task: orison-evolution-plan
+  - Evidence: [evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713](../events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json)
+- **ai_report** — Journal = exactly three P/L calendars (Nexus, Robinhood, Sandbox). Sandbox is the new name for shadow trades and gets its own dashboard account scope. Simulated backfills and local-simulator fills are never results; every balance is genuine (Nexus wallet, Robinhood portfolio) with no reference-equity fallback shown as equity.
+  - Task: orison-evolution-plan
+  - Evidence: [evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713](../events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json)
+- **ai_report** — Each agent's Robinhood execution switch really sends orders through execGuard and defaults to Auto. ORISON sends no order itself. Only Evan enables an agent, one at a time; AIs never flip an execution switch.
+  - Task: orison-evolution-plan
+  - Evidence: [evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713](../events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json)

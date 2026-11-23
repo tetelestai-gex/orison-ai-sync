@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb`
+Event root: `a06cb95e393ab6a7df035b018c4f0b0138f7d33e3dad5db0250af7db2b902c2f`
 
 ## codex-sync-test
 
@@ -63,14 +63,13 @@ Event root: `ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb`
 ## orison-evolution-plan
 
 - Owner: claude
-- Status: proposed
-- Objective: Plan the evolution of GEXIS into ORISON in production: ORISON as the only live UI served by the existing server, Classic/Next archived, one-step deploy, same desk and order gate.
+- Status: in_progress
+- Objective: Replace GEXIS with ORISON in place on the existing Railway service, keeping every connection and system.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
-- Branch: orison/integration
-- Commit: 44b3f7e48b5e7434619a6455304832ccf124e1f1
-- Blockers: Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging.
-- Next: Evan: approve the plan, or send changes, and list the extra localhost-draft projects.; Claude: on approval, start G0 (intake and PARITY.md) as claimed ledger tasks; propose the Claude, Codex and Gemini split.; Claude: if Evan wants the plan shared, add it to dashboard/docs/orison/ through the protocol with a cross-review.
+- Branch: feature/orison-claude-flow-exec
+- Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
+- Next: Claude: M1 data truth on its own branch (claimed next); M0 baseline script for Evan to run read-only.; Codex or Gemini: review commit b10fdb2 (systems map, Execution tab, diagrams) so it can merge into orison/integration.
 
 ## orison-execution-tab
 

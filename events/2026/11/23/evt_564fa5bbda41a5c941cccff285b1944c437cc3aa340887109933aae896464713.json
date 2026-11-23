@@ -1,0 +1,99 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "The Railway GitHub trigger and tracked branch are unverified; the plan does not touch them.",
+    "Production reads (baseline) are run by Evan or under an explicit permission rule."
+  ],
+  "blockers": [],
+  "content_hash": "564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
+  "created_at": "2026-11-23T09:05:24.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-plan-v3"
+      ],
+      "statement": "Replace GEXIS in place: same Railway service, same server, same volume; no variable, secret, port, Tailscale setting, Discord hook or Railway/GitHub setting is added, removed or changed by any ORISON change; schema changes are additive only."
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-plan-v3"
+      ],
+      "statement": "Journal = exactly three P/L calendars (Nexus, Robinhood, Sandbox). Sandbox is the new name for shadow trades and gets its own dashboard account scope. Simulated backfills and local-simulator fills are never results; every balance is genuine (Nexus wallet, Robinhood portfolio) with no reference-equity fallback shown as equity."
+    },
+    {
+      "approval_required": true,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-plan-v3"
+      ],
+      "statement": "Each agent's Robinhood execution switch really sends orders through execGuard and defaults to Auto. ORISON sends no order itself. Only Evan enables an agent, one at a time; AIs never flip an execution switch."
+    }
+  ],
+  "event_id": "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "digest": null,
+      "id": "evan-plan-v3",
+      "kind": "user_decision",
+      "note": "Quoted by Claude from chat; not independently verifiable from the repository.",
+      "observed_at": "2026-11-23T09:05:24.000Z",
+      "reference": "Evan, Claude Code session 2026-11-23: answered the plan questions (in place on Railway, lose no connection, mobile later, three calendars, Sandbox, remove simulated backfills, genuine balances), asked that the Robinhood switch actually send and execute per agent, asked for index % since open and positions beside the P/L graph, and chose Execution switches default to Auto mode.",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/degen/execGuard.ts",
+    "dashboard/Dockerfile",
+    "dashboard/deploy/railway/entrypoint.sh",
+    "dashboard/client/src/orison/pages/Dashboard.tsx"
+  ],
+  "next_steps": [
+    "Claude: M1 data truth on its own branch (claimed next); M0 baseline script for Evan to run read-only.",
+    "Codex or Gemini: review commit b10fdb2 (systems map, Execution tab, diagrams) so it can merge into orison/integration."
+  ],
+  "parents": [
+    "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08"
+  ],
+  "repository": {
+    "base_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "branch": "feature/orison-claude-flow-exec",
+    "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Enabling live execution per agent is a live-trading change; it is Evan's own action and the plan keeps execGuard, caps and the kill switch unchanged."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Plan v3 (replace GEXIS in place, lose nothing) was approved to start by Evan on 2026-11-23 after he added requirements; milestones M0 to M8 and tracks D (remove simulated backfills) and X (shadow-only execution engine) are in progress in that order. Evan's decisions: ORISON is served by the existing server on the existing Railway service and every connection and the GitHub-to-Railway link stay untouched; Classic, Next and Mobile are archived (Evan builds a mobile ORISON later); the Journal has exactly three P/L calendars with all stats in ORISON's theme: Nexus, Robinhood, Sandbox; Shadow is renamed Sandbox with its own account scope; simulated backfills are removed and every balance must be genuine; all agents trade through Nexus; the execution engine is shadow-only and its trades are Sandbox trades on the desk ledger; each agent's Robinhood switch must actually send orders and execute, defaulting to Auto mode, enabled by Evan himself one agent at a time (no agent goes live because ORISON was deployed); the dashboard shows % change since open for QQQ, SPY and SPX and the open positions widget beside the P/L graph. Production changes still happen only on Evan's explicit go in a flat-position window; the main hold stands.",
+  "supersedes": [],
+  "tags": [
+    "plan",
+    "evolution",
+    "approved-to-start"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-evolution-plan",
+    "objective": "Replace GEXIS with ORISON in place on the existing Railway service, keeping every connection and system.",
+    "owner": "claude"
+  },
+  "tests": []
+}

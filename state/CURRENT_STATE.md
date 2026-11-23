@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb` · Events: 19 · Watermark: 2026-11-23T08:25:47.000Z
+Event root: `a06cb95e393ab6a7df035b018c4f0b0138f7d33e3dad5db0250af7db2b902c2f` · Events: 20 · Watermark: 2026-11-23T09:05:24.000Z
 
 ## Mission
 
@@ -32,10 +32,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-dashboard-share** — implemented — owner: claude
   - Share the complete ORISON trading dashboard (UI overhaul v3 plus Persistent Memory v1) on a reviewable branch so Codex and Gemini can build on it.
   - Evidence: [evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b](../events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json)
-- **orison-evolution-plan** — proposed — owner: claude — approval required
-  - Plan the evolution of GEXIS into ORISON in production: ORISON as the only live UI served by the existing server, Classic/Next archived, one-step deploy, same desk and order gate.
-  - Evidence: [evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08](../events/2026/11/23/evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08.json)
-  - Blockers: Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging.
+- **orison-evolution-plan** — in_progress — owner: claude — approval required
+  - Replace GEXIS with ORISON in place on the existing Railway service, keeping every connection and system.
+  - Evidence: [evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713](../events/2026/11/23/evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713.json)
 - **orison-execution-tab** — implemented — owner: claude
   - Add an Execution tab to the ORISON localhost draft: every order and its lifecycle, the gates that block orders, venues and fills, the real semantics of the execution controls (disabled in preview), plus a design for a unified execution engine in shadow mode.
   - Evidence: [evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9](../events/2026/11/23/evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9.json)
