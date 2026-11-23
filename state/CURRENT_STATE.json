@@ -4,8 +4,8 @@
     {
       "approval_required": false,
       "authority": "reviewed_document",
-      "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
-      "event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
+      "event_id": "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "event_path": "events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json",
       "evidence_refs": [
         "ARCHITECTURE.md",
         "SECURITY.md"
@@ -16,8 +16,8 @@
     {
       "approval_required": true,
       "authority": "reviewed_document",
-      "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
-      "event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
+      "event_id": "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "event_path": "events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json",
       "evidence_refs": [
         "SECURITY.md",
         "integrations/"
@@ -35,6 +35,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T02:13:30.034Z",
+      "event_id": "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "event_path": "events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json",
+      "status": "merged",
+      "summary": "Reviewed pull request 1, corrected runtime-version validation, Git transport input validation, and lower-authority supersession handling, verified the full suite on Node 26 and Node 22, and merged the ORISON AI Sync MVP into main.",
+      "task_id": "orison-ai-sync-mvp"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T02:02:26.750Z",
       "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
@@ -45,35 +54,33 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 1,
+    "event_count": 2,
     "event_ids": [
-      "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af"
+      "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150"
     ],
-    "event_root": "4b05c0e1e8e233e4c32e364ab446715d598df50c4bdab32f9d209353765b0ef2",
+    "event_root": "8b1ad48fe94953f3815c32ed31d4cd70a1c384dce72a0a9bc3ac2a4217081470",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T02:02:26.750Z"
+    "source_watermark": "2026-11-23T02:13:30.034Z"
   },
   "tasks": [
     {
-      "active": true,
-      "approval_required": true,
-      "blockers": [
-        "Draft pull request review and approval are required before merge."
-      ],
-      "branch": "feature/codex-ai-sync",
-      "current_commit": "1917286dca372c20a51270131fab182f1403f8c6",
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "main",
+      "current_commit": "2757d12dbaa26e9476d753ea49e81d30c29f5de3",
       "id": "orison-ai-sync-mvp",
-      "latest_event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
-      "latest_event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
+      "latest_event_id": "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "latest_event_path": "events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json",
       "next_steps": [
-        "Review pull request 1.",
-        "After merge approval, run the four-environment synthetic acceptance sequence.",
+        "Run the four-environment synthetic acceptance sequence.",
         "Review each environment adapter separately before installing hooks or MCP configuration."
       ],
       "objective": "Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.",
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
-      "status": "tested"
+      "status": "merged"
     }
   ]
 }
