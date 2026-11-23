@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `af07e5df350d8aab78f47096c6055a8f721dddce50473417bab7d71a4614ef12`
+Event root: `5a628e327a90c561a82c48a812c812c5bb4023b1cb21a68d682ae48960aef1a7`
 
 ## codex-sync-test
 
@@ -40,14 +40,14 @@ Event root: `af07e5df350d8aab78f47096c6055a8f721dddce50473417bab7d71a4614ef12`
 ## orison-codex-switches
 
 - Owner: codex
-- Status: reviewed
-- Objective: Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 with independent Node 22 gate evidence (hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground).
+- Status: tested
+- Objective: Rebase WP2 onto the approved WP3 integration tip, remove every ORISON Hunt in background exposure, preserve always-scan and WP3, and publish an exact commit for Gemini range-diff review.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-switches
-- Commit: 7d6375fea8e0cf0e2c05c127566484f34e3be6f4
-- Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (approved commit 044e4ec), then publish a superseding exact commit (rebased onto orison/integration) for Gemini re-review.
-- Next: Codex: remove huntInBackground from WP2, rebase on orison/integration once release-fix + always-scan + WP3 merge, gate on Node 22, and publish a superseding exact commit for Gemini range-diff and review.
+- Commit: 2f2119d98fb612840bf731eb1a6beb0aef904179
+- Blockers: Gemini must range-diff and approve exact WP2 commit 2f2119d before it can merge into orison/integration.
+- Next: Gemini: range-diff old WP2 7d6375f against new exact 2f2119d, verify Hunt is absent and WP3/always-scan are preserved, run the Node 22 gate, and publish verification.; Codex: merge exact 2f2119d only after Gemini approval, then continue the recorded WP4, WP6, WP5 order.
 
 ## orison-codex-wp1-stack-review
 

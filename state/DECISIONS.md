@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `af07e5df350d8aab78f47096c6055a8f721dddce50473417bab7d71a4614ef12`
+Event root: `5a628e327a90c561a82c48a812c812c5bb4023b1cb21a68d682ae48960aef1a7`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp

@@ -1,0 +1,145 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [
+    "Gemini must range-diff and approve exact WP2 commit 2f2119d before it can merge into orison/integration."
+  ],
+  "content_hash": "4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
+  "created_at": "2026-11-23T22:40:54.279Z",
+  "decisions": [],
+  "event_id": "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp2-rebase-exact",
+      "kind": "repository",
+      "note": "Range-diff shows the original WP2 patch plus only the requested Hunt removal, WP3 conflict preservation/tests and updated parity status; runtime.ts and index.ts have no WP2 diff. Local and remote exact heads match.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-switches:2f2119d98fb612840bf731eb1a6beb0aef904179 (base cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f; range-diff 129462f..7d6375f cc34f7f..2f2119d)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp2-gate-browser",
+      "kind": "test",
+      "note": "Gate 1,595/279; Switches 71/71; System 22/22. Browser drivers contacted no remote provider and opened no WebSocket.",
+      "reference": "Node 22 gate plus drive-switches.cjs and drive-system.cjs against npm run orison:rehearse at 2f2119d",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/switches.css",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/orison.switches.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/scripts/orison-browser/drive-system.cjs"
+  ],
+  "next_steps": [
+    "Gemini: range-diff old WP2 7d6375f against new exact 2f2119d, verify Hunt is absent and WP3/always-scan are preserved, run the Node 22 gate, and publish verification.",
+    "Codex: merge exact 2f2119d only after Gemini approval, then continue the recorded WP4, WP6, WP5 order."
+  ],
+  "parents": [
+    "evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
+    "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
+    "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+    "branch": "feature/orison-codex-switches",
+    "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Rebased WP2 from old exact 7d6375f onto the merged WP3 integration tip cc34f7f, resolving the additive live.ts/routes/data/write-helper/test collisions by keeping both WP3 System and WP2 Switches behind their own system.ts and switches.ts adapters. Removed huntInBackground from ORISON's contract, sanitizer, write allowlist, UI, confirmation model, fixtures and browser proof; legacy storage/replay compatibility and the approved always-scan runtime are untouched. Node 22 gate passed 1,595 server and 279 client tests. The Switches rehearsal passed 71/71 checks, explicitly proving Hunt absent and only allowlisted writes; the System rehearsal passed 22/22 checks, proving WP3 survived the conflict resolution. Remote exact head is 2f2119d98fb612840bf731eb1a6beb0aef904179. No integration merge, deployment, production contact, execution-ceiling change, approval change, numeric limit change, cap change, trading-runtime change or WP7 merge occurred.",
+  "supersedes": [
+    "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf"
+  ],
+  "tags": [
+    "wp2",
+    "switches",
+    "rebase",
+    "hunt-removed",
+    "codex",
+    "tested",
+    "range-diff"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-switches",
+    "objective": "Rebase WP2 onto the approved WP3 integration tip, remove every ORISON Hunt in background exposure, preserve always-scan and WP3, and publish an exact commit for Gemini range-diff review.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switches.cjs $PWD /tmp/orison-wp2-switches.x4Sa5w",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-system.cjs $PWD /tmp/orison-wp2-system.lHs7H9",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git range-diff 129462f..7d6375f cc34f7f..2f2119d && git diff --check cc34f7f..2f2119d",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
