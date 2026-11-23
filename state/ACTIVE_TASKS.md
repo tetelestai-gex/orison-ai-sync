@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9c8872ca999a18db6dd86decd7c8fe67c2d2eca1e0e4dad1f2e1eb392c790553`
+Event root: `fdabacc39dfc6105419e508567e013c273b102bd951d882837cb33cf12255759`
 
 ## codex-sync-test
 
@@ -40,13 +40,14 @@ Event root: `9c8872ca999a18db6dd86decd7c8fe67c2d2eca1e0e4dad1f2e1eb392c790553`
 ## orison-codex-system
 
 - Owner: codex
-- Status: in_progress
+- Status: tested
 - Objective: WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-system
-- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Implement and browser-prove the Robinhood tab first, then the sanitized Health tab; run the full Node 22 gate before push.
+- Commit: 406a7d80add69af15a62cfd06fcae5cb22358f3c
+- Blockers: Gemini cross-review of exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c is required before merge or cutover.
+- Next: Gemini: review exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against HANDOFF.md WP3 and publish reviewed evidence.; Codex: continue with WP2 Settings and switches on its own feature branch while all deploy/main/live-execution hard stops remain in force.
 
 ## orison-codex-wp1-fixes
 

@@ -1,0 +1,140 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Gemini cross-review of exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c is required before merge or cutover."
+  ],
+  "content_hash": "58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
+  "created_at": "2026-11-23T18:58:19.380Z",
+  "decisions": [],
+  "event_id": "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp3-branch-head",
+      "kind": "repository",
+      "note": "Local HEAD, normal non-force push, and git ls-remote all matched the exact commit; the worktree was clean.",
+      "observed_at": "2026-11-23T18:57:31.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-system:406a7d80add69af15a62cfd06fcae5cb22358f3c",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/client/src/orison/system/SystemContext.tsx",
+    "dashboard/client/src/orison/system/model.test.ts",
+    "dashboard/client/src/orison/system/model.ts",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/drive-system.cjs",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/context.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/robinhood/oauthProvider.ts",
+    "dashboard/server/src/robinhood/routes.ts",
+    "dashboard/server/src/robinhood/service.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.system.test.ts",
+    "dashboard/server/test/robinhood.oauth.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonSystem.ts"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/robinhood/oauthProvider.ts",
+    "dashboard/server/src/robinhood/routes.ts",
+    "dashboard/server/src/robinhood/service.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts"
+  ],
+  "next_steps": [
+    "Gemini: review exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against HANDOFF.md WP3 and publish reviewed evidence.",
+    "Codex: continue with WP2 Settings and switches on its own feature branch while all deploy/main/live-execution hard stops remain in force."
+  ],
+  "parents": [
+    "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-codex-system",
+    "current_commit": "406a7d80add69af15a62cfd06fcae5cb22358f3c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c implements WP3's full System surface with Robinhood first and read-only Health second. Robinhood status, connect, disconnect and account selection use three exact allowlisted writes; the OAuth return target is fixed, bound to its issued state, single-use, and ORISON error redirects carry no provider text. Account identifiers are response-only for the confirmed selection request and never render in the DOM. Health is built by a strict server allowlist from provider states/timestamps, a genuine Nexus wallet read, recorder/reconciliation counters and Skylit credits; raw provider/error/detail fields do not cross the boundary. A new AgentDesk.systemReads accessor is additive and read-only. No trading behavior, live execution, ceiling, approvals, caps, limits, deployment, production contact, main or futures-forge state changed. The Node 22 gate passed 1,549 server and 265 client tests; the local paper rehearsal browser passed all 22 checks while intercepting Robinhood traffic and accounting for every HTTP write. The branch was pushed normally and the remote head was verified exact.",
+  "supersedes": [],
+  "tags": [
+    "wp3",
+    "system",
+    "robinhood",
+    "health",
+    "codex",
+    "tested",
+    "review-requested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-system",
+    "objective": "WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-system.cjs $PWD /tmp/orison-wp3-system.OdFvI9",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npm test -w server -- --run test/robinhood.oauth.test.ts",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18 406a7d80add69af15a62cfd06fcae5cb22358f3c",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

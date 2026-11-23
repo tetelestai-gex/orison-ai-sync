@@ -392,6 +392,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T18:58:19.380Z",
+      "event_id": "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
+      "event_path": "events/2026/11/23/evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f.json",
+      "status": "tested",
+      "summary": "Exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c implements WP3's full System surface with Robinhood first and read-only Health second. Robinhood status, connect, disconnect and account selection use three exact allowlisted writes; the OAuth return target is fixed, bound to its issued state, single-use, and ORISON error redirects carry no provider text. Account identifiers are response-only for the confirmed selection request and never render in the DOM. Health is built by a strict server allowlist from provider states/timestamps, a genuine Nexus wallet read, recorder/reconciliation counters and Skylit credits; raw provider/error/detail fields do not cross the boundary. A new AgentDesk.systemReads accessor is additive and read-only. No trading behavior, live execution, ceiling, approvals, caps, limits, deployment, production contact, main or futures-forge state changed. The Node 22 gate passed 1,549 server and 265 client tests; the local paper rehearsal browser passed all 22 checks while intercepting Robinhood traffic and accounting for every HTTP write. The branch was pushed normally and the remote head was verified exact.",
+      "task_id": "orison-codex-system"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T18:23:19.916Z",
       "event_id": "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "event_path": "events/2026/11/23/evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f.json",
@@ -470,20 +479,11 @@
       "status": "implemented",
       "summary": "Commit 6f4f342, stacked on M2b (284e226). Server: registerOrisonRoutes is mounted in index.ts with a read-only, briefly cached database view (SELECT/WITH only AND SQLite must report the statement readonly, which also stops WITH...INSERT; no run()), and a live provider (live.ts, no trading imports): meta from the desk's own ceiling and kill state (liveTrading only when DEGEN_MAX_MODE is not paper), the index strip from the desk's map reads, balances from the desk wallets through the genuine-balance rule, and an honest 'broker read not wired'. ONE additive, read-only accessor was added to the desk (agents/runtime.ts marketReads(), beside storyMarket()): it calls nothing and changes nothing (tested). Positions read only open/pending rows. OrisonMeta widened to PREVIEW|LIVE. Client: a second Vite input ships orison.html in the same dist the server already serves (ORISON is a 74 kB gzipped chunk; the desk's own entry is unchanged) and /orison is the short address; mode-aware refresh (the preview never polls, verified; live polls market and positions every 10 s, meta 15 s, others 15-120 s, paused while the tab is hidden); truthful LIVE DESK / PAPER ONLY / ORDERS ALLOWED / KILLED chips replace the preview's false-in-live ones. Rehearsal: scripts/orison-rehearse.mjs (npm run orison:rehearse) runs the REAL server locally in paper mode on a COPY of the snapshot in a clean environment (no keys, throwaway HOME, refuses with a .env or an existing database, removes what it created). Verified: gate with real exit codes (server 1461, client 246); on the real server 16 of 21 ORISON endpoints were byte-identical to the isolated preview (the other 5 differ only in live-vs-snapshot facts: the running desk's own counters moved, no snapshot label); Nexus +24,729 over 166 closed; 104 ORISON requests left the trades table (566 rows), setups and kv unchanged; balances and the strip were honestly unavailable (no provider keys); a 16-check headless-Chrome run against the real server (LIVE chips, polling, no old-desk API request, no WebSocket, GET only on a non-empty request log, Journal equals the preview); the preview's earlier drivers re-run unchanged (14, 21, 24) plus a new never-polls check. NOT done and NOT touched: anything in production, Railway, the GitHub link, any variable; the live strip and balances with real providers (no keys locally); the broker's own realized P/L.",
       "task_id": "orison-m3-live-layer"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T16:29:20.000Z",
-      "event_id": "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
-      "event_path": "events/2026/11/23/evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8.json",
-      "status": "implemented",
-      "summary": "Head 284e226, stacked on M2 (2eb7472). market.ts (pure): % since the 09:30 ET open from the desk's own map reads, in Evan's order QQQ, SPY, SPX; the open is the first read at the open or Robinhood's 09:30 price after a late start; where the desk would silently fall back to 'the first read it has' ORISON reports UNAVAILABLE instead; statuses live, stale (over 90 s in an open session), closed, unavailable, each with its reason. positions.ts (pure): open positions and working entry orders per account scope from the desk's ledger; unrealized needs an entry fill and a recorded bid, otherwise null (unknown, never zero) and the total says 'unknown (N without a bid)'. Routes GET /api/orison/market and /api/orison/positions?account= (the preview has no feed: every index N/A with the reason; the snapshot holds no open position). Client: IndexStrip at the top, PositionsPanel in one row with the P/L graph (graph about two thirds, stacked only when the workspace is narrower than about 760 px), old compact panel removed. Verified: gate passes with real exit codes (server 1436, client 245); a 24-check headless-Chrome run twice in fresh browsers using network-level fixtures for live, stale, closed, flat, unavailable and known/unknown-total positions, layout at 1920/1440/1280/900 px, GET-only on a non-empty request log; screenshots read. INCIDENT, disclosed: commit 3a772e5 was pushed with two failing isolation tests (market.ts imported LATE_START_MS from agents/regime, pulling trading code into the preview import graph) because my gate command piped vitest through grep and lost its exit status; fixed forward in 284e226 (private copy of the constant plus a test pinning it equal to the desk's), gate re-run green. Also found and fixed in my own test tooling: a crashed driver had left stale Chrome processes that later runs attached to (earlier M1 and Journal driver results were re-run in fresh browsers: 14/14 and 21/21, request logs non-empty, GET only). Not done here: the live feed (M3 wires the desk's samples through these functions).",
-      "task_id": "orison-m2b-dashboard-strip"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 52,
+    "event_count": 53,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -504,6 +504,7 @@
       "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b",
       "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
       "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
+      "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
@@ -538,9 +539,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "9c8872ca999a18db6dd86decd7c8fe67c2d2eca1e0e4dad1f2e1eb392c790553",
+    "event_root": "fdabacc39dfc6105419e508567e013c273b102bd951d882837cb33cf12255759",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T18:29:50.375Z"
+    "source_watermark": "2026-11-23T18:58:19.380Z"
   },
   "tasks": [
     {
@@ -642,19 +643,22 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Gemini cross-review of exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c is required before merge or cutover."
+      ],
       "branch": "feature/orison-codex-system",
-      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "current_commit": "406a7d80add69af15a62cfd06fcae5cb22358f3c",
       "id": "orison-codex-system",
-      "latest_event_id": "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
-      "latest_event_path": "events/2026/11/23/evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c.json",
+      "latest_event_id": "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
+      "latest_event_path": "events/2026/11/23/evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f.json",
       "next_steps": [
-        "Implement and browser-prove the Robinhood tab first, then the sanitized Health tab; run the full Node 22 gate before push."
+        "Gemini: review exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against HANDOFF.md WP3 and publish reviewed evidence.",
+        "Codex: continue with WP2 Settings and switches on its own feature branch while all deploy/main/live-execution hard stops remain in force."
       ],
       "objective": "WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "tested"
     },
     {
       "active": true,
