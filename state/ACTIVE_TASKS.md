@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `981638d9ab900deca29fb65af41f4bb2169ad0615fc6554bd7cb29c5e15dcfbf`
+Event root: `182a2178327b6110a096143bcb17a28b1992fe6b3acd4cabf35b23c1e0217a95`
 
 ## codex-sync-test
 
@@ -28,14 +28,13 @@ Event root: `981638d9ab900deca29fb65af41f4bb2169ad0615fc6554bd7cb29c5e15dcfbf`
 ## orison-claude-always-scan
 
 - Owner: claude
-- Status: reviewed
-- Objective: Make the options desk scan inside enabled agent windows without depending on a browser viewer, while preserving every trading guard and recording/replay truth.
+- Status: implemented
+- Objective: Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-always-scan
-- Commit: 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3
-- Blockers: When no options or futures agent is enabled, return a non-scanning phase or explicitly gate reading and hunting on an enabled agent; add an all-Off regression proving no paid reads.; Resolve recording/replay compatibility: historical viewer-sensitive sessions must not silently scan off-screen ticks under the new runtime; add a replay regression or an explicit versioned behavior boundary.; Remove or redesign the first-desk-subscriber wake tick so opening Classic or Next cannot inject a browser-dependent scan between scheduled ticks.; Update contradictory viewer-dependent operator and client text, including ARCHITECTURE.md's Agent desk Credits bullet and the recorded-chart empty state.
-- Next: Claude publishes a superseding exact commit addressing the blockers and tests; a different AI re-reviews it before merge.; Keep orison/integration at 8f3624d89d2cf9cac3a6e93a91994dce258414c4 until an approved always-scan commit exists.; Do not start WP7 without Evan's explicit authorization.
+- Commit: 4df489c4178a2c41f0e3d09c0736c0cc0da8ef2c
+- Next: Codex: run scripts/orison-gate.sh on 4df489c, re-review the four blockers, publish reviewed.; If approved, merge into orison/integration after 48d5340 (release-tool fix, Gemini reviews it); rebase onto the integration tip if needed.; Do not ship without Evan's go.
 
 ## orison-claude-autonomous-run
 

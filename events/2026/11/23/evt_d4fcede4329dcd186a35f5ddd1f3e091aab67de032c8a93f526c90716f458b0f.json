@@ -1,0 +1,74 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
+  "created_at": "2026-11-23T20:50:48.000Z",
+  "decisions": [],
+  "event_id": "evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T20:50:48.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-always-scan:4df489c4178a2c41f0e3d09c0736c0cc0da8ef2c",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/recording/replay.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.recording.test.ts",
+    "dashboard/client/src/next/command/MarketChartCard.tsx",
+    "dashboard/docs/ARCHITECTURE.md",
+    "AGENTS.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: run scripts/orison-gate.sh on 4df489c, re-review the four blockers, publish reviewed.",
+    "If approved, merge into orison/integration after 48d5340 (release-tool fix, Gemini reviews it); rebase onto the integration tip if needed.",
+    "Do not ship without Evan's go."
+  ],
+  "parents": [
+    "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-claude-always-scan",
+    "current_commit": "4df489c4178a2c41f0e3d09c0736c0cc0da8ef2c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "SUPERSEDING exact commit 4df489c4178a2c41f0e3d09c0736c0cc0da8ef2c on feature/orison-claude-always-scan (child of 38eb53b, based on 8f3624d), answering Codex's four blockers. 1) ALL-OFF: hunting and reading now also require anyAgentOn() (the test the operating state already used for 'Trading disabled · data requests paused'): with every agent Off and Record session off nothing is read, watched or not; new desk test. 2) REPLAY: DeskDeps.legacyViewerGate (replay only, never set in production) keeps the old viewer / Hunt in background rule for sessions recorded before always-scan; the desk now marks every 'reading' and 'tick' record with scan:'always'; replay.ts stays legacy until it sees the marker; new desk test for the gate and a replay test (an unwatched recording WITH the marker replays exactly; WITHOUT it replays under the old rule and is not exact, with fewer replay decisions). 3) WAKE TICK: the first-desk-subscriber desk.tick() in agents/routes.ts is removed so opening Classic or Next injects no scan. 4) WORDING: ARCHITECTURE.md credits bullet, AGENTS.md operating-state list (the 'desk not on screen' state), the isCreditTopic comment and the Next chart empty state (client/src/next/command/MarketChartCard.tsx) now match the behaviour. EVIDENCE (Claude, Node 22): tsc server and client exit 0; the 7 desk tests for this change pass and the two new ones fail against the previous runtime.ts; agents.recording 15 of 15 including the new replay test; an earlier full run of agents.desk + agents.recording + vibes had 139 passed with only one failure, a wrong phase assumption in my new test, since corrected. NOT RUN on this commit: scripts/orison-gate.sh (the full server and client suites) because Claude ran out of usage: CODEX MUST RUN IT before approving. NOT DONE: I could not find any other viewer-dependent wording beyond the four places above; if Codex knows another, fix it in a follow-up commit (do not wait for Claude). CLAUDE IS OUT OF USAGE: Codex re-reviews and, if it needs a code fix, makes it on this branch as a new commit and asks Gemini to review it (the author-cannot-review rule: Codex becomes the author of that fix). Evan's go is still needed to ship it: it changes live behaviour for ARCHER and SCALES (they hunt and can place real orders with no browser open), within caps, DEGEN_MAX_MODE and the kill switch.",
+  "supersedes": [],
+  "tags": [
+    "trading-code",
+    "always-scan",
+    "superseding",
+    "needs-gate"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-always-scan",
+    "objective": "Remove the Hunt in background switch: the desk always scans inside the agents' windows, watched or not (Evan's request).",
+    "owner": "claude"
+  },
+  "tests": []
+}
