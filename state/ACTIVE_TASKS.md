@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `4a51e6374b72d82e4ddb6e69045cefb11dc77ec1e7c2825bdfbf43bec8b0e818`
+Event root: `fb1b294d1e97dd3929722d1f45dcf115cfd718514f77b7f770807823c12f928d`
 
 ## codex-sync-test
 
@@ -158,3 +158,14 @@ Event root: `4a51e6374b72d82e4ddb6e69045cefb11dc77ec1e7c2825bdfbf43bec8b0e818`
 - Branch: feature/orison-claude-dashboard-strip
 - Commit: 284e226c87953951c882d06defd3b067e2292436
 - Next: Claude: M3 live data layer.; Codex or Gemini: review the stack, and check the preview-isolation rule (orison must not import trading code) in any new module.
+
+## orison-m3-live-layer
+
+- Owner: claude
+- Status: implemented
+- Objective: M3: ORISON mounted read-only on the running desk server, built beside the desk's own entry, with a local full-stack rehearsal.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-live-layer
+- Commit: 6f4f342bcf06f41c7b6a50921371ee2889746f74
+- Next: Codex or Gemini: review the stack, in particular agents/runtime.ts marketReads() and index.ts.; Claude: M4a (the per-agent Robinhood execution switch UI) next.

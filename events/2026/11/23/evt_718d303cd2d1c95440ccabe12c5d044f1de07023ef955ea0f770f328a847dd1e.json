@@ -1,0 +1,101 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
+  "created_at": "2026-11-23T16:42:09.000Z",
+  "decisions": [],
+  "event_id": "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T16:42:09.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-live-layer:6f4f342bcf06f41c7b6a50921371ee2889746f74",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/client/vite.config.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/scripts/orison-rehearse.mjs"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex or Gemini: review the stack, in particular agents/runtime.ts marketReads() and index.ts.",
+    "Claude: M4a (the per-agent Robinhood execution switch UI) next."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-live-layer",
+    "current_commit": "6f4f342bcf06f41c7b6a50921371ee2889746f74",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "agents/runtime.ts is trading-adjacent: the only change is the additive read-only marketReads(), but it deserves a reviewer's eye.",
+    "The live strip and balances were only exercised with a fake desk and with no provider keys; their first real exercise is after a deploy."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Commit 6f4f342, stacked on M2b (284e226). Server: registerOrisonRoutes is mounted in index.ts with a read-only, briefly cached database view (SELECT/WITH only AND SQLite must report the statement readonly, which also stops WITH...INSERT; no run()), and a live provider (live.ts, no trading imports): meta from the desk's own ceiling and kill state (liveTrading only when DEGEN_MAX_MODE is not paper), the index strip from the desk's map reads, balances from the desk wallets through the genuine-balance rule, and an honest 'broker read not wired'. ONE additive, read-only accessor was added to the desk (agents/runtime.ts marketReads(), beside storyMarket()): it calls nothing and changes nothing (tested). Positions read only open/pending rows. OrisonMeta widened to PREVIEW|LIVE. Client: a second Vite input ships orison.html in the same dist the server already serves (ORISON is a 74 kB gzipped chunk; the desk's own entry is unchanged) and /orison is the short address; mode-aware refresh (the preview never polls, verified; live polls market and positions every 10 s, meta 15 s, others 15-120 s, paused while the tab is hidden); truthful LIVE DESK / PAPER ONLY / ORDERS ALLOWED / KILLED chips replace the preview's false-in-live ones. Rehearsal: scripts/orison-rehearse.mjs (npm run orison:rehearse) runs the REAL server locally in paper mode on a COPY of the snapshot in a clean environment (no keys, throwaway HOME, refuses with a .env or an existing database, removes what it created). Verified: gate with real exit codes (server 1461, client 246); on the real server 16 of 21 ORISON endpoints were byte-identical to the isolated preview (the other 5 differ only in live-vs-snapshot facts: the running desk's own counters moved, no snapshot label); Nexus +24,729 over 166 closed; 104 ORISON requests left the trades table (566 rows), setups and kv unchanged; balances and the strip were honestly unavailable (no provider keys); a 16-check headless-Chrome run against the real server (LIVE chips, polling, no old-desk API request, no WebSocket, GET only on a non-empty request log, Journal equals the preview); the preview's earlier drivers re-run unchanged (14, 21, 24) plus a new never-polls check. NOT done and NOT touched: anything in production, Railway, the GitHub link, any variable; the live strip and balances with real providers (no keys locally); the broker's own realized P/L.",
+  "supersedes": [],
+  "tags": [
+    "m3",
+    "live-layer"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m3-live-layer",
+    "objective": "M3: ORISON mounted read-only on the running desk server, built beside the desk's own entry, with a local full-stack rehearsal.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "typecheck clean; server vitest 1461 / client vitest 246 with real exit codes",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "real-server rehearsal: 16/21 endpoints identical to the preview, 104 requests with zero ledger change",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "headless-Chrome live driver 16/16; preview drivers 14/14, 21/21, 24/24, never-polls 3/3",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
