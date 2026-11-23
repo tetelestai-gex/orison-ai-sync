@@ -1,0 +1,134 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The existing documented 2% SCALES cash cushion makes the $300-account effective spendable budget $294; this package reports that truthfully and does not change it."
+  ],
+  "blockers": [
+    "Gemini WP1c cross-review of exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 is required before any merge or deploy."
+  ],
+  "content_hash": "0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+  "created_at": "2026-11-23T18:23:19.916Z",
+  "decisions": [],
+  "event_id": "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp1b-branch-head",
+      "kind": "repository",
+      "note": "Local HEAD, normal non-force push, and git ls-remote all matched the exact commit; the worktree was clean.",
+      "observed_at": "2026-11-23T18:22:11.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-wp1-fixes:8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/KillSwitch.tsx",
+    "dashboard/scripts/orison-browser/drive-kill.cjs",
+    "dashboard/scripts/orison-browser/drive-switch.cjs",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/baseline.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.baseline.test.ts",
+    "dashboard/server/test/orison.execswitch.test.ts",
+    "dashboard/server/test/orison.killswitch.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/server/test/orison.release.test.ts",
+    "dashboard/server/test/vibes.test.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonKillSwitch.ts"
+  ],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonKillSwitch.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/baseline.ts",
+    "dashboard/server/src/orison/release.ts"
+  ],
+  "next_steps": [
+    "Gemini: re-review exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against HANDOFF.md WP1b and publish WP1c reviewed evidence.",
+    "Codex: continue with WP3 System, Robinhood tab first, then WP2, while the WP1 merge/deploy gate remains held."
+  ],
+  "parents": [
+    "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
+    "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+    "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-codex-wp1-fixes",
+    "current_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Superseding exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 closes all six confirmed WP1 blockers and both recorded risks. Execution confirmations now use prospective desk verdicts across the full mode/ceiling table; Light shows its effective SCALES-derived exposure, existing $2,000 step-down and cash cushion, 100-contract ceiling, no ordinary plays cap, 3-loss cutoff and graduation; unsupported VALKYRIE/DEGEN 2/DEGEN 3 Standard and SCALES Light paths are unavailable; Off dialogs default to Auto; Approve states when it cannot send. Kill/flatten/resume wording now distinguishes options from every connected non-option engine, and a desk-level test proves an open VIBES position closes from desk.kill(false). Real --go cannot use --skip-gate, including rollback, and release baselines fail closed until health, provider status, Robinhood, the complete expected roster, every returned agent's trades and flat positions are all proved. Only an additive read-only executionSwitchFacts accessor and behavior-preserving helper extraction touch runtime.ts; no trading behavior, limit, approval, ceiling, cap, production, deployment, main or futures-forge state changed. The branch was pushed normally and the remote head was verified exact.",
+  "supersedes": [],
+  "tags": [
+    "wp1b",
+    "codex",
+    "safety",
+    "tested",
+    "review-requested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp1-fixes",
+    "objective": "Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading behavior, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switch.cjs $PWD /tmp/orison-wp1b-switch.zPngHB",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-kill.cjs $PWD /tmp/orison-wp1b-kill.3YhOr5",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

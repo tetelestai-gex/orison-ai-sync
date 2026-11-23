@@ -356,6 +356,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T18:23:19.916Z",
+      "event_id": "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+      "event_path": "events/2026/11/23/evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f.json",
+      "status": "tested",
+      "summary": "Superseding exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 closes all six confirmed WP1 blockers and both recorded risks. Execution confirmations now use prospective desk verdicts across the full mode/ceiling table; Light shows its effective SCALES-derived exposure, existing $2,000 step-down and cash cushion, 100-contract ceiling, no ordinary plays cap, 3-loss cutoff and graduation; unsupported VALKYRIE/DEGEN 2/DEGEN 3 Standard and SCALES Light paths are unavailable; Off dialogs default to Auto; Approve states when it cannot send. Kill/flatten/resume wording now distinguishes options from every connected non-option engine, and a desk-level test proves an open VIBES position closes from desk.kill(false). Real --go cannot use --skip-gate, including rollback, and release baselines fail closed until health, provider status, Robinhood, the complete expected roster, every returned agent's trades and flat positions are all proved. Only an additive read-only executionSwitchFacts accessor and behavior-preserving helper extraction touch runtime.ts; no trading behavior, limit, approval, ceiling, cap, production, deployment, main or futures-forge state changed. The branch was pushed normally and the remote head was verified exact.",
+      "task_id": "orison-codex-wp1-fixes"
+    },
+    {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T17:13:10.000Z",
       "event_id": "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
@@ -435,23 +444,15 @@
       "status": "implemented",
       "summary": "Commit 2eb7472, stacked on M0 (6d8393d) and M1 (f7e4ef8). Server: buildJournal and GET /api/orison/journal?account= return one scope's closed trades as complete daily totals plus a compact trade list (capped at 5000, flagged when truncated); the Robinhood scope carries a broker slot for the broker's own realized P/L (unavailable in the preview, with the reason). Client: ported the Classic/Next calendar math and stats into orison/journal (same definitions, no import from next/), plus a month grid with weekly winning/losing days, KPIs, agent filter, day drill-in, Sharpe, Sortino, max drawdown, weekday and hour breakdowns, streaks, correlation with the other two calendars (nothing is summed), cumulative curve and a per-agent table. P/L is a glyph plus a signed number; tint is extra. Deep links stay pinned while the layout loads. Verified: server 1416 / client 242 tests; a 20-check headless-Chrome run (3 times) that cross-checks the page against the API's own daily totals (Nexus November +25,298 over 10 days, Sandbox +1,074, Robinhood an honest empty state), screenshots read. Not done here: the broker's own realized P/L (needs the live desk, M3), and the old Journal's session viewer, Exit Lab and trade tags (not part of 'three calendars'; a parity decision for Evan).",
       "task_id": "orison-m2-journal"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T16:13:50.000Z",
-      "event_id": "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
-      "event_path": "events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json",
-      "status": "implemented",
-      "summary": "Commit 6d8393d. server/src/orison/baseline.ts (pure): summarizeBaseline records provider states, the Robinhood connection, the desk ceiling and kill state, DEGEN_MAX_MODE's mode word, whether each wallet was genuinely read (never amounts), each agent's stored Robinhood switch and mode with the desk's own robinhoodLive verdict, and environment variable NAMES only. compareBaselines is the connection parity report (any change to a variable name, provider, Robinhood connection, ceiling, or an agent's switch, mode or readiness blocks the release). readiness() lists which agents really send orders and which are switched on but blocked and why. server/scripts/orison-baseline.ts: --url (a reachable desk), --railway (production through the signed-in CLI: railway variables --kv and four GETs inside the container via railway ssh), --compare A B (exit 1 on any difference), --show-commands (prints exactly what would run and runs nothing). A failed read is a missing answer, never an empty desk. Privacy: values are cut at '=' in memory, no provider messages, no balances; tested with a planted fake secret and a stub desk in a real process. The production path (--railway) has NOT been run: production reads need Evan. Evan runs: npm run orison-baseline -w server -- --railway --deployment <id> --out baseline-before.json (add --show-commands first to read what it does).",
-      "task_id": "orison-m0-baseline"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 46,
+    "event_count": 47,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
+      "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
@@ -497,9 +498,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "cc2a55afa3dd8c28479a426c4205a6b7e929c74c8e5677171b52aafae97fd892",
+    "event_root": "20e893b304b403a1630fbd48ff9f8f4374f822f429aabea22351b6ffab8bf449",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T18:01:00.000Z"
+    "source_watermark": "2026-11-23T18:23:19.916Z"
   },
   "tasks": [
     {
@@ -601,19 +602,22 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-codex-wp1-fixes",
-      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
-      "id": "orison-codex-wp1-fixes",
-      "latest_event_id": "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
-      "latest_event_path": "events/2026/11/23/evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676.json",
-      "next_steps": [
-        "Implement the eight scoped corrections and missing safety tests, then run the required gate and browser proof."
+      "blockers": [
+        "Gemini WP1c cross-review of exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 is required before any merge or deploy."
       ],
-      "objective": "Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading code, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.",
+      "branch": "feature/orison-codex-wp1-fixes",
+      "current_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+      "id": "orison-codex-wp1-fixes",
+      "latest_event_id": "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+      "latest_event_path": "events/2026/11/23/evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f.json",
+      "next_steps": [
+        "Gemini: re-review exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against HANDOFF.md WP1b and publish WP1c reviewed evidence.",
+        "Codex: continue with WP3 System, Robinhood tab first, then WP2, while the WP1 merge/deploy gate remains held."
+      ],
+      "objective": "Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading behavior, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "tested"
     },
     {
       "active": true,
