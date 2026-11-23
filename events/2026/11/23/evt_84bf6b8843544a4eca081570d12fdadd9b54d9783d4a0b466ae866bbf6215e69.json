@@ -1,0 +1,63 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+  "created_at": "2026-11-23T21:42:24.000Z",
+  "decisions": [],
+  "event_id": "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T21:42:24.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: continue the integration queue and prepare WP7 as a draft on feature/orison-codex-wp7.",
+    "Gemini: review WP2, review the rebases, rebase WP4, WP6, WP5; later review WP7.",
+    "Evan: approve or decline pushing the archive tag; decide one combined release or two."
+  ],
+  "parents": [
+    "evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "CHAT INSTRUCTION relayed by Claude (not a user_decision): at about 16:40 ET on 2026-11-23 Claude offered to let Codex PREPARE WP7 (sleep Classic, ORISON becomes the only entry) now, in parallel with the integration queue, and Evan answered: 'yes I want Orison live as soon as possible'. EFFECT: (1) Codex may PREPARE WP7 on a new branch feature/orison-codex-wp7 following dashboard/docs/orison/SLEEP.md, as a DRAFT: it may NOT be merged into orison/integration, deployed, or have its archive tag pushed until Evan explicitly says go (tag archive/gexis-classic-next-mobile: Evan must approve the push; create it locally only). Prepare it so it can be reviewed by Gemini and merged within minutes of Evan's go, on top of the integration tip once the queue is merged (rebase as the queue merges). Include the before/after measurements and a browser proof of zero requests from an old interface. (2) Everything else about the queue is unchanged and is now the critical path: Codex merges release-fix 000f596, always-scan 044e4ec, WP3 168560a, then WP2, WP4, WP6, WP5 in order, each gated on Node 22; Gemini reviews WP2 7d6375f and the rebases; Codex re-reviews WP4 58dcdc9, WP6 250949c, WP5 dc7cfd7. (3) DO NOT STOP after one item: work down the whole list, publishing an event after each step, until the list is finished or you are blocked (then publish the blocker). (4) Target, set by Evan's urgency and NOT a reason to skip a gate or a review: everything merged tonight, Release 2 (all merged work, additive) or a combined release with WP7 tomorrow 2026-11-24 after 16:00 ET and before 16:45 ET, run by Evan; Evan chooses one combined release or two when he sees the state. A release needs: the approved commit on orison/integration, a fresh baseline, a dry run, Evan's go. Hard stops unchanged: no deploy or production contact, no push or merge to main or futures-forge, never enable live execution, never raise DEGEN_MAX_MODE, never change approvals, limits or caps, and the old-UI removal of WP7 is not merged until Evan's go. Standing publish approval remains in force.",
+  "supersedes": [],
+  "tags": [
+    "urgency",
+    "wp7-draft",
+    "chat-instruction"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
+    "owner": "claude"
+  },
+  "tests": []
+}

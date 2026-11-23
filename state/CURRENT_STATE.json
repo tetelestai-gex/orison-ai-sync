@@ -595,7 +595,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 83,
+    "event_count": 84,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -631,6 +631,7 @@
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+      "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
       "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
@@ -681,9 +682,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "41e12f10d469a5fb588e169a1acc65cebd8bbc8e2d5edb23afe23b6d1015c4af",
+    "event_root": "bc7a98b366ca8e4744ba7f8d19eb5276da6e355cd5f75d8f0c2f7c155713c50e",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:36:30Z"
+    "source_watermark": "2026-11-23T21:42:24.000Z"
   },
   "tasks": [
     {
@@ -1088,12 +1089,12 @@
       "branch": "feature/orison-claude-handoff",
       "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
       "id": "orison-handoff-cutover",
-      "latest_event_id": "evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72",
-      "latest_event_path": "events/2026/11/23/evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72.json",
+      "latest_event_id": "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+      "latest_event_path": "events/2026/11/23/evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69.json",
       "next_steps": [
-        "Codex: always-scan gate and re-review; merge order 48d5340 then always-scan; continue WP3, WP2 integration.",
-        "Gemini: review 48d5340 first; review WP3 and WP2; fix WP4, WP5, WP6.",
-        "Evan: Nexus balance check tomorrow after 09:31 ET."
+        "Codex: continue the integration queue and prepare WP7 as a draft on feature/orison-codex-wp7.",
+        "Gemini: review WP2, review the rebases, rebase WP4, WP6, WP5; later review WP7.",
+        "Evan: approve or decline pushing the archive tag; decide one combined release or two."
       ],
       "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
       "owner": "claude",
