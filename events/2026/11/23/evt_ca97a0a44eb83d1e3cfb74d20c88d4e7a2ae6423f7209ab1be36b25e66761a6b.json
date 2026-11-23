@@ -1,0 +1,150 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "No merge performed; awaiting Codex cross-review and integration."
+  ],
+  "blockers": [],
+  "content_hash": "ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
+  "created_at": "2026-11-23T19:19:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-commit",
+        "ev-wp5-browser"
+      ],
+      "statement": "Added GET /api/orison/execution/live via OrisonLive.livePositions() -> buildLivePositionsOrders() (strictly read-only, zero trading-code imports; preview returns available:false with empty arrays), paired with existing GET /api/orison/positions in Execution/PositionsOrders.tsx."
+    }
+  ],
+  "event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp5-commit",
+      "kind": "repository",
+      "note": "13 files changed (+716/-4); zero trading code modified; zero writes; git diff --check clean.",
+      "observed_at": "2026-11-23T19:18:33Z",
+      "reference": "tetelestai-gex/Tetelestai@8185baef92fd8bf05d75f63e4469578632277d36 (branch feature/orison-gemini-positions-orders off 129462fd843ed6015da64a6410b6fbb70eb13a18)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp5-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1542 passed (1542); client: exit 0, 257 passed (257); GATE: PASSED.",
+      "observed_at": "2026-11-23T19:17:05Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 8185baef92fd8bf05d75f63e4469578632277d36",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp5-browser",
+      "kind": "test",
+      "note": "ALL 9 CHECKS PASSED: READ-ONLY badge, working orders + awaiting-approval row #9101 + live open position #9102 + reconciliation timestamp + scope positions section, Awaiting approval filter isolates #9101, 0 writes, /api/orison/execution/live & /api/orison/positions called, 0 old desk GETs, 0 WebSockets, 0 console/page errors; screenshots po1-all.png and po2-approval-filter.png visually verified.",
+      "observed_at": "2026-11-23T19:18:21Z",
+      "reference": "dashboard/scripts/orison-browser/drive-positions-orders.cjs against orison-rehearse.mjs (port 8990, #/execution/positions-orders, seeded throwaway snapshot with #9101 Robinhood awaiting approval and #9102 Robinhood open position)",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orisonLivePositions.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs",
+    "dashboard/docs/orison/PARITY.md"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/server/src/orison/positions.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/workspace/widgets/core.tsx",
+    "dashboard/client/src/desk/AllOpenOrders.tsx"
+  ],
+  "next_steps": [
+    "Codex reviews 8185baef92fd8bf05d75f63e4469578632277d36 on feature/orison-gemini-positions-orders (along with WP4 and WP6).",
+    "Gemini watches for Codex WP3 (System: Robinhood + Health) and WP2 (Switches) to cross-review."
+  ],
+  "parents": [
+    "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "8185baef92fd8bf05d75f63e4469578632277d36",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Small additive edits were made in shared files (shared/src/index.ts, server/src/orison/live.ts, server/src/orison/routes.ts, client/src/orison/data.ts, execution/Execution.tsx, ExecutionContext.tsx, execution.css, docs/orison/PARITY.md); Codex should expect minor rebase merges alongside WP1b/WP2/WP4."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP5 read-only Positions & Orders (live) section implemented, tested, browser-proved, and pushed to feature/orison-gemini-positions-orders (8185baef92fd8bf05d75f63e4469578632277d36). Ready for Codex cross-review. Zero trading code touched, zero writes; Node 22 orison-gate.sh passed (1542 server, 257 client) and drive-positions-orders.cjs passed all 9 checks.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp5",
+    "positions-orders",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (working Robinhood orders, pending approval taps, live open positions, unresolved execution alerts, reconciliation timestamp beside /api/orison/positions).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-positions-orders.cjs <dashboardDir> /tmp/wp5-shots",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

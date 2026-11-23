@@ -404,6 +404,18 @@
       ],
       "statement": "Added GET /api/orison/coach via OrisonLive.coach() -> buildLiveCoach() (preview degrades to SELECT-only stored coach_notes and active coach_adjustments with available:false), mounted in CoachDashboard.tsx at the top of Agents.tsx.",
       "task_id": "orison-gemini-coach"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
+      "event_path": "events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json",
+      "evidence_refs": [
+        "ev-wp5-commit",
+        "ev-wp5-browser"
+      ],
+      "statement": "Added GET /api/orison/execution/live via OrisonLive.livePositions() -> buildLivePositionsOrders() (strictly read-only, zero trading-code imports; preview returns available:false with empty arrays), paired with existing GET /api/orison/positions in Execution/PositionsOrders.tsx.",
+      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "generator_version": "0.1.0",
@@ -413,6 +425,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "google/Antigravity/ide",
+      "created_at": "2026-11-23T19:19:00Z",
+      "event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
+      "event_path": "events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json",
+      "status": "implemented",
+      "summary": "WP5 read-only Positions & Orders (live) section implemented, tested, browser-proved, and pushed to feature/orison-gemini-positions-orders (8185baef92fd8bf05d75f63e4469578632277d36). Ready for Codex cross-review. Zero trading code touched, zero writes; Node 22 orison-gate.sh passed (1542 server, 257 client) and drive-positions-orders.cjs passed all 9 checks.",
+      "task_id": "orison-gemini-positions-orders"
+    },
     {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T18:58:19.380Z",
@@ -493,20 +514,11 @@
       "status": "implemented",
       "summary": "Head d4bd4a5, stacked on M4a (ab86aca). These controls only REDUCE risk and call the desk's existing endpoints with exact bodies: POST /api/agents/kill {flatten:false|true} and POST /api/agents/resume {}. Shared pure rules (orisonKillSwitch.ts): the three actions, isKillKind (own properties only), killedAfter, killConfirmLines worded from what the desk's own code does (Kill cancels unfilled entries and leaves open positions managed; Flatten also places a limit sell at the last bid for every open options play, is not guaranteed to fill and is not retried, and mentions real orders only when the ceiling allows them). Client: deskWrite.postKill refuses anything else before a request exists; KillSwitch.tsx shows the desk's own state ([RUNNING]/[KILLED]), a confirm per action (Flatten needs an acknowledgement), and reports the result from the DESK'S killed flag after the action, never from the click. Verified: gate with real exit codes; desk behaviour on the REAL desk with the fake Robinhood (Kill stops new entries and a killed agent shows KILLED not READY; Resume restores entries; Flatten with nothing open sets the flag and places no order); real-server rehearsal (paper mode, copy of the snapshot), headless Chrome, 17 checks: exactly four writes (kill, resume, kill+flatten, resume) with exact bodies, Flatten's Send disabled until acknowledged, Cancel sends nothing. Not touched: production, Railway, any real order.",
       "task_id": "orison-m4b-kill-switch"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T16:51:37.000Z",
-      "event_id": "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
-      "event_path": "events/2026/11/23/evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599.json",
-      "status": "implemented",
-      "summary": "Head ab86aca, stacked on M3 (6f4f342). ORISON sends no order itself: it sets three stored fields of an agent (robinhood, rhLight, liveMode) through the desk's EXISTING PUT /api/agents/:id/config, so the clamps, the DEGEN_MAX_MODE ceiling, the caps, execGuard tickets, the kill switch and the desk's own audit note all still apply. The control is Off | Light | Standard plus Auto | Approve (Light = rhLight, the SCALES-style mirror sized from the account's cash; Standard = robinhood, the Robinhood MCP mirror; exactly one on, never both), default Auto. Shared pure rules (orisonExecSwitch.ts): execPatchFor, isExecPatch (exactly those three keys), execVerdict (OFF / PAPER ONLY / KILLED / BLOCKED / READY from the desk's own answer), execConfirmLines (never promises an order under a paper ceiling or the kill switch). Server: GET /api/orison/execution/agents returns each agent's stored switch, mode, limits and the desk's robinhoodLive verdict verbatim, read fresh (not from the 2 s cache), ARCHER excluded (live only). Client: execution/deskWrite.ts is the only write and refuses anything but the three-field patch before a request exists; ExecutionSwitch.tsx shows a row per agent, a modal confirm with an 'I understand this can send real orders' acknowledgement before any ON, and reports the result from the DESK'S answer after the save: ON is DONE only if the desk says READY, otherwise CHECK 'Saved, but the desk reports PAPER ONLY / BLOCKED ... No order will be sent'. Off needs no acknowledgement. Verified: gate with real exit codes (server 1485, client 250). Desk behaviour on the REAL desk with the harness's FAKE Robinhood (no real order anywhere): Standard+Auto on an allowing desk becomes READY and a clean play is sent as a ticketed order; Approve with Robinhood approvals OFF is BLOCKED ('Trade approvals are OFF') and sends nothing; a paper ceiling is PAPER ONLY and sends nothing; Off stops it; Light clears Standard; only the three fields change; the desk writes its audit note; ARCHER is never offered. Real-server rehearsal in paper mode on a copy of the snapshot, headless Chrome, 25 checks: the dialog's first line says NO real order will be sent (ceiling paper); exactly two writes (Standard+Auto, then Off), both PUT /api/agents/degen/config with exactly the three fields; ON reported as CHECK not DONE; the stored config afterwards differed from the baseline only in the two switches (every limit identical); the desk recorded both changes as warning notes; SCALES untouched. A real-money fact surfaced by the desk's own tests: RH light steps aside once the Robinhood account passes the desk's graduation balance, so Light on a large account sends nothing; the confirm text says so. NO agent was enabled anywhere real, production and Railway were not touched, and raising the ceiling or Robinhood approvals stays with Evan. The first live enablement is Evan's own action after cutover (one agent, small caps, watch the Execution tab and Robinhood's own order list).",
-      "task_id": "orison-m4a-exec-switch"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 56,
+    "event_count": 57,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -555,6 +567,7 @@
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
       "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
+      "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
       "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
@@ -565,9 +578,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "b72cd2f8fa042bc19cb308ca4ef04bb781fa9b01290b4fd01f4a02640c5cd161",
+    "event_root": "3f9fd8d6bf0232c8cdf46741d08321b62f4181c046cc08654e143215f65d1a79",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T18:59:16.131Z"
+    "source_watermark": "2026-11-23T19:19:00Z"
   },
   "tasks": [
     {
@@ -925,18 +938,18 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-gemini-positions-orders",
-      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "current_commit": "8185baef92fd8bf05d75f63e4469578632277d36",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
-      "latest_event_path": "events/2026/11/23/evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084.json",
+      "latest_event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
+      "latest_event_path": "events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json",
       "next_steps": [
-        "Implement GET /api/orison/execution/live (OrisonLive read-only view of live open positions, working orders, pending Robinhood approval taps, unresolved alerts, and reconciliation status) and PositionsOrders.tsx in Execution.tsx.",
-        "Add unit/route tests and drive-positions-orders.cjs browser proof against orison:rehearse, run Node 22 orison-gate.sh, push non-force, and hand off for Codex review."
+        "Codex reviews 8185baef92fd8bf05d75f63e4469578632277d36 on feature/orison-gemini-positions-orders (along with WP4 and WP6).",
+        "Gemini watches for Codex WP3 (System: Robinhood + Health) and WP2 (Switches) to cross-review."
       ],
-      "objective": "WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (open positions across scopes, working Robinhood & paper orders, pending approval taps, unresolved execution alerts and reconciliation timestamp) via GET /api/orison/execution/live.",
+      "objective": "WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (working Robinhood orders, pending approval taps, live open positions, unresolved execution alerts, reconciliation timestamp beside /api/orison/positions).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": true,

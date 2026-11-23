@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `b72cd2f8fa042bc19cb308ca4ef04bb781fa9b01290b4fd01f4a02640c5cd161`
+Event root: `3f9fd8d6bf0232c8cdf46741d08321b62f4181c046cc08654e143215f65d1a79`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -110,3 +110,6 @@ Event root: `b72cd2f8fa042bc19cb308ca4ef04bb781fa9b01290b4fd01f4a02640c5cd161`
 - **verified_repository** — Added GET /api/orison/coach via OrisonLive.coach() -> buildLiveCoach() (preview degrades to SELECT-only stored coach_notes and active coach_adjustments with available:false), mounted in CoachDashboard.tsx at the top of Agents.tsx.
   - Task: orison-gemini-coach
   - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)
+- **verified_repository** — Added GET /api/orison/execution/live via OrisonLive.livePositions() -> buildLivePositionsOrders() (strictly read-only, zero trading-code imports; preview returns available:false with empty arrays), paired with existing GET /api/orison/positions in Execution/PositionsOrders.tsx.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b](../events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json)

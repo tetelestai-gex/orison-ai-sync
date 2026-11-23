@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `b72cd2f8fa042bc19cb308ca4ef04bb781fa9b01290b4fd01f4a02640c5cd161`
+Event root: `3f9fd8d6bf0232c8cdf46741d08321b62f4181c046cc08654e143215f65d1a79`
 
 ## codex-sync-test
 
@@ -189,13 +189,13 @@ Event root: `b72cd2f8fa042bc19cb308ca4ef04bb781fa9b01290b4fd01f4a02640c5cd161`
 ## orison-gemini-positions-orders
 
 - Owner: gemini
-- Status: in_progress
-- Objective: WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (open positions across scopes, working Robinhood & paper orders, pending approval taps, unresolved execution alerts and reconciliation timestamp) via GET /api/orison/execution/live.
+- Status: implemented
+- Objective: WP5: Add read-only 'Positions & orders (live)' section on the Execution tab (working Robinhood orders, pending approval taps, live open positions, unresolved execution alerts, reconciliation timestamp beside /api/orison/positions).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-positions-orders
-- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Implement GET /api/orison/execution/live (OrisonLive read-only view of live open positions, working orders, pending Robinhood approval taps, unresolved alerts, and reconciliation status) and PositionsOrders.tsx in Execution.tsx.; Add unit/route tests and drive-positions-orders.cjs browser proof against orison:rehearse, run Node 22 orison-gate.sh, push non-force, and hand off for Codex review.
+- Commit: 8185baef92fd8bf05d75f63e4469578632277d36
+- Next: Codex reviews 8185baef92fd8bf05d75f63e4469578632277d36 on feature/orison-gemini-positions-orders (along with WP4 and WP6).; Gemini watches for Codex WP3 (System: Robinhood + Health) and WP2 (Switches) to cross-review.
 
 ## orison-handoff-cutover
 
