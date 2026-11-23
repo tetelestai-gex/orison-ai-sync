@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `0f2653206b32394f25517a91ee6734283c0f0ff31e65961e7c065ff88b08e779`
+Event root: `f53d132ef16cf4a85d28ce1625d05867ffb9f7c778859f9d294246a1bb2f97b9`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -104,3 +104,9 @@ Event root: `0f2653206b32394f25517a91ee6734283c0f0ff31e65961e7c065ff88b08e779`
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
+- **verified_repository** — Implemented WP6 strictly read-only per HANDOFF.md ('reads first; ask before adding a write'): zero write buttons, zero deskWrite changes, zero trading-code edits.
+  - Task: orison-gemini-coach
+  - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)
+- **verified_repository** — Added GET /api/orison/coach via OrisonLive.coach() -> buildLiveCoach() (preview degrades to SELECT-only stored coach_notes and active coach_adjustments with available:false), mounted in CoachDashboard.tsx at the top of Agents.tsx.
+  - Task: orison-gemini-coach
+  - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)

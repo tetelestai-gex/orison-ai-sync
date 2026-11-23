@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `0f2653206b32394f25517a91ee6734283c0f0ff31e65961e7c065ff88b08e779`
+Event root: `f53d132ef16cf4a85d28ce1625d05867ffb9f7c778859f9d294246a1bb2f97b9`
 
 ## codex-sync-test
 
@@ -178,13 +178,13 @@ Event root: `0f2653206b32394f25517a91ee6734283c0f0ff31e65961e7c065ff88b08e779`
 ## orison-gemini-coach
 
 - Owner: gemini
-- Status: in_progress
+- Status: implemented
 - Objective: WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-coach
-- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Implement GET /api/orison/coach (live via OrisonLive, snapshot fallback for stored Coach notes/adjustments in preview) and CoachDashboard.tsx at the top of Agents.tsx.; Add unit, route, and browser proof tests, run orison-gate.sh on Node 22, push non-force, and hand off for Codex review.
+- Commit: 2f49e4ba69c8488d0232492e07e19cabd83a596a
+- Next: Codex reviews 2f49e4ba69c8488d0232492e07e19cabd83a596a on feature/orison-gemini-coach.; Gemini claims and implements WP5 (Execution tab: Positions & Orders live read-only section).
 
 ## orison-handoff-cutover
 

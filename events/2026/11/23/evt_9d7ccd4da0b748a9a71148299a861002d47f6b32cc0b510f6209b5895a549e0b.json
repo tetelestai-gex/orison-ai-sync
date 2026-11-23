@@ -1,0 +1,158 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "No merge performed; awaiting Codex cross-review and integration."
+  ],
+  "blockers": [],
+  "content_hash": "9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
+  "created_at": "2026-11-23T18:57:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp6-commit",
+        "ev-wp6-browser"
+      ],
+      "statement": "Implemented WP6 strictly read-only per HANDOFF.md ('reads first; ask before adding a write'): zero write buttons, zero deskWrite changes, zero trading-code edits."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp6-commit"
+      ],
+      "statement": "Added GET /api/orison/coach via OrisonLive.coach() -> buildLiveCoach() (preview degrades to SELECT-only stored coach_notes and active coach_adjustments with available:false), mounted in CoachDashboard.tsx at the top of Agents.tsx."
+    }
+  ],
+  "event_id": "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp6-commit",
+      "kind": "repository",
+      "note": "12 files changed (+1237/-6); zero trading code modified; git diff --check clean.",
+      "observed_at": "2026-11-23T18:56:11Z",
+      "reference": "tetelestai-gex/Tetelestai@2f49e4ba69c8488d0232492e07e19cabd83a596a (branch feature/orison-gemini-coach off 129462fd843ed6015da64a6410b6fbb70eb13a18)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp6-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1543 passed (1543); client: exit 0, 257 passed (257); GATE: PASSED.",
+      "observed_at": "2026-11-23T18:54:10Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 2f49e4ba69c8488d0232492e07e19cabd83a596a",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp6-browser",
+      "kind": "test",
+      "note": "ALL 11 CHECKS PASSED: Coach dashboard visually above Agents table, live eligibility rows + active adjustments, shared capacity KPIs + per-agent capacity table, Coach decisions filter + bias flags, collapse/expand, 0 writes, GET /api/orison/coach seen, 0 old desk GETs, 0 WebSockets, 0 console/page errors; screenshots c1-eligibility.png, c2-capacity.png, c3-decisions.png visually verified.",
+      "observed_at": "2026-11-23T18:55:59Z",
+      "reference": "dashboard/scripts/orison-browser/drive-coach.cjs against orison-rehearse.mjs (port 8990, #/agents)",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orisonCoach.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/scripts/orison-browser/drive-coach.cjs",
+    "dashboard/docs/orison/PARITY.md"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/workspace/registry.tsx",
+    "dashboard/client/src/workspace/widgets/pages.tsx",
+    "dashboard/client/src/workspace/widgets/core.tsx",
+    "dashboard/client/src/desk/CoachFeed.tsx",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts"
+  ],
+  "next_steps": [
+    "Codex reviews 2f49e4ba69c8488d0232492e07e19cabd83a596a on feature/orison-gemini-coach.",
+    "Gemini claims and implements WP5 (Execution tab: Positions & Orders live read-only section)."
+  ],
+  "parents": [
+    "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-coach",
+    "current_commit": "2f49e4ba69c8488d0232492e07e19cabd83a596a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Small additive edits were made in shared files (shared/src/index.ts, server/src/orison/live.ts, server/src/orison/routes.ts, client/src/orison/data.ts, client/src/orison/pages/Agents.tsx, docs/orison/PARITY.md); Codex should expect minor rebase merges alongside WP1b/WP4."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP6 read-only Agent Coach dashboard implemented, tested, browser-proved, and pushed to feature/orison-gemini-coach (2f49e4ba69c8488d0232492e07e19cabd83a596a). Ready for Codex cross-review. Zero trading code touched, zero writes added; Node 22 orison-gate.sh passed (1543 server, 257 client) and drive-coach.cjs passed all 11 checks.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp6",
+    "coach",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-coach",
+    "objective": "WP6: Add read-only Agent Coach dashboard at the top of the Agents page (eligibility, benching, sizing, active adjustments, shared desk capacity & exposure, Coach decisions feed & bias flags) via GET /api/orison/coach.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-coach.cjs <dashboardDir> /tmp/wp6-shots",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
