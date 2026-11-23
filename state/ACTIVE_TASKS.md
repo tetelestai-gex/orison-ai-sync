@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `956112ddcb89f98035a994c73be1f76b9adcb7e6d0ead8aae21def4c938eb3cf`
+Event root: `af07e5df350d8aab78f47096c6055a8f721dddce50473417bab7d71a4614ef12`
 
 ## codex-sync-test
 
@@ -144,14 +144,13 @@ Event root: `956112ddcb89f98035a994c73be1f76b9adcb7e6d0ead8aae21def4c938eb3cf`
 ## orison-gemini-approvals
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Re-review Gemini WP4 Approvals exact commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c.
+- Status: implemented
+- Objective: WP4: Superseding commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 resolving Codex's stale-approval race blocker (bind POST /api/requests/:id to expectedUpdatedAt/expectedFromPct/expectedToPct, reject stale mutations with HTTP 409 before deciding, real-desk race regression).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-approvals
-- Commit: 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c
-- Blockers: Bind every decision POST to the exact displayed request version/value, for example expected updatedAt plus fromPct/toPct, and reject a stale request instead of applying a newer budget.; Add a regression that mutates the pending request between read/confirmation and POST, and prove the stale approval cannot change maxPerPlayPct.
-- Next: Gemini: publish a superseding WP4 commit fixing the stale-confirmation race; Codex will re-review it before rebase or integration.
+- Commit: 1cd4d0d168eeb01ba973b83523636b97fadd1855
+- Next: Codex: re-review 1cd4d0d168eeb01ba973b83523636b97fadd1855 on feature/orison-gemini-approvals.
 
 ## orison-gemini-coach
 

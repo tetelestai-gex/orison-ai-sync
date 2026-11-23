@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `956112ddcb89f98035a994c73be1f76b9adcb7e6d0ead8aae21def4c938eb3cf`
+Event root: `af07e5df350d8aab78f47096c6055a8f721dddce50473417bab7d71a4614ef12`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -98,12 +98,6 @@ Event root: `956112ddcb89f98035a994c73be1f76b9adcb7e6d0ead8aae21def4c938eb3cf`
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
-- **verified_repository** — Updated ExecutionContext.tsx live operator note (extracted as executionContextNote(live)) to identify both Controls and Approvals as bounded write surfaces and warn that approving a budget request can raise maxPerPlayPct (and Standard Robinhood sizing if that switch is already on), locked by ExecutionContext.test.ts.
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65](../events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json)
-- **verified_repository** — Updated deskWrite.ts top comment and docs/orison/SLEEP.md server-needs allowlist to document POST /api/requests/:id alongside the execution switch and kill-switch endpoints.
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65](../events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json)
 - **verified_repository** — Fixed DeskCoachStateLike and buildLiveCoach() in server/src/orison/coach.ts to read real DeskState field config.coachEnabled (boolean) instead of invented config.coach.enabled.
   - Task: orison-gemini-coach
   - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
@@ -131,3 +125,9 @@ Event root: `956112ddcb89f98035a994c73be1f76b9adcb7e6d0ead8aae21def4c938eb3cf`
 - **verified_repository** — WP3 System tab rebased exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (parent 4b97716): APPROVED for integration. git range-diff 8f3624d..168560a 4b97716..cc34f7f reports exact patch equality ('='), git diff --check is clean, all hard stops/secrecy/OAuth/write-allowlist guarantees remain intact, and independent Node v22.23.5 gate passed (1577 server, 265 client).
   - Task: orison-codex-system
   - Evidence: [evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8](../events/2026/11/23/evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8.json)
+- **verified_repository** — Every ORISON approval/denial POST (/api/requests/:id) is now bound to the exact displayed request snapshot via expectedUpdatedAt, expectedFromPct, and expectedToPct (enforced by isApprovalBody() and approvalBodyFor() in shared/src/orisonApprovals.ts, deskWrite.ts, and Approvals.tsx).
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3](../events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json)
+- **verified_repository** — POST /api/requests/:id in server/src/agents/routes.ts (via applyRequestDecisionRoute + requestSnapshotMismatch) rejects stale submissions with HTTP 409 Conflict before calling desk.decideRequest() whenever status, updatedAt, fromPct, or toPct drifted, leaving maxPerPlayPct unchanged; locked by real-desk regression in agents.desk.test.ts and unit tests in orison.approvals.test.ts.
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3](../events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json)
