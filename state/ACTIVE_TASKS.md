@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `182a2178327b6110a096143bcb17a28b1992fe6b3acd4cabf35b23c1e0217a95`
+Event root: `1db7d4c655fa0e2f935442b3b400ca28e71876cf5e6ec37a4b39ee109e1cc4ef`
 
 ## codex-sync-test
 
@@ -220,7 +220,7 @@ Event root: `182a2178327b6110a096143bcb17a28b1992fe6b3acd4cabf35b23c1e0217a95`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-handoff
 - Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Codex: merge 8f3624d into orison/integration (ff, gate green, publish merged); review WP5 8185bae and WP6 2f49e4b; re-review WP4 when Gemini publishes the fix; then rebase and integrate WP3 and WP2 once Gemini approves them.; Gemini: review WP3 406a7d8 and WP2 7d6375f first; fix the two WP4 blockers; then rebase WP4, WP6, WP5 in the order above.; Evan: decide the Hunt in background question before WP7; run the production baseline before any deploy.
+- Next: Codex: always-scan gate and re-review; merge order 48d5340 then always-scan; continue WP3, WP2 integration.; Gemini: review 48d5340 first; review WP3 and WP2; fix WP4, WP5, WP6.; Evan: Nexus balance check tomorrow after 09:31 ET.
 
 ## orison-m0-baseline
 

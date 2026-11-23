@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `182a2178327b6110a096143bcb17a28b1992fe6b3acd4cabf35b23c1e0217a95` · Events: 74 · Watermark: 2026-11-23T20:50:48.000Z
+Event root: `1db7d4c655fa0e2f935442b3b400ca28e71876cf5e6ec37a4b39ee109e1cc4ef` · Events: 75 · Watermark: 2026-11-23T20:50:53.000Z
 
 ## Mission
 
@@ -84,7 +84,7 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Blockers: Derive Robinhood entry state and approval state from the actual live pendingOrder/orderIds lifecycle, not the copied paper ExecutionRecord; do not infer awaiting approval merely from mode=approve.; Include working Robinhood sell/exit orders on open trades in the working-order table and counts instead of dropping them during status filtering/deduplication.; Add real-desk fake-Robinhood regressions for before approval, after approval but still working, Auto working entry, and working exit; do not use an impossible awaiting_approval ExecutionRecord state.
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
-  - Evidence: [evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb](../events/2026/11/23/evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb.json)
+  - Evidence: [evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72](../events/2026/11/23/evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72.json)
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)

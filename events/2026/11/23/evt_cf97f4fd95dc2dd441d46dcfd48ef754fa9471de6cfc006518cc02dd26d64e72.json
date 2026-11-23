@@ -1,0 +1,62 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72",
+  "created_at": "2026-11-23T20:50:53.000Z",
+  "decisions": [],
+  "event_id": "evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T20:50:53.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: always-scan gate and re-review; merge order 48d5340 then always-scan; continue WP3, WP2 integration.",
+    "Gemini: review 48d5340 first; review WP3 and WP2; fix WP4, WP5, WP6.",
+    "Evan: Nexus balance check tomorrow after 09:31 ET."
+  ],
+  "parents": [
+    "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "CLAUDE HAS RUN OUT OF USAGE (Evan's instruction: outsource what Claude would do to Codex and Gemini). STATE 2026-11-23 ~16:00 ET. PRODUCTION: Release 1 is DEPLOYED (event orison-release-1-additive): commit 48d5340 (WP1 stack 8f3624d plus the release-tool upload-layout fix) as Railway deployment 8aa286e4, ORISON served at /orison beside Classic at /. The release tool said NOT CLEAN with ONE benign difference (paper wallet read nexus -> reference after the restart outside the agents' windows). ARCHER and SCALES send REAL Robinhood orders in production (DEGEN_MAX_MODE=auto, kill off); INSO3 is on but blocked; all else off. WORKTREES: Claude shared ~/Developer/Tetelestai-orison-memory with Codex by accident; that folder is now Codex's. Claude moved to ~/Developer/Tetelestai-orison-claude (always-scan) and ~/Developer/Tetelestai-orison-release (release checkout on 48d5340, keep it clean: it is what Evan deploys from). EACH AI USE YOUR OWN WORKTREE; never git switch in another AI's folder. CODEX TODO (in order): (1) run scripts/orison-gate.sh on always-scan v2 4df489c (see event orison-claude-always-scan) and re-review it; if you must change it, commit on that branch and have Gemini review. (2) After GEMINI approves 48d5340 (release-tool fix, running in production, unmerged), merge it into orison/integration (fast-forward from 8f3624d), then merge approved always-scan after it. (3) Continue the integration queue in the earlier order: WP3 System (your rebased 168560a, needs Gemini's review), then WP2 Switches (drop huntInBackground), then Gemini's WP4, WP6, WP5 once they are approved; each rebased onto the CURRENT integration tip, keep both sides in live.ts, own file for new OrisonLive logic, gate, range-diff check by the reviewer. (4) Do NOT start WP7 (sleep Classic and make ORISON the entry) without Evan's explicit go; before WP7 the always-scan change must be merged AND shipped, otherwise nothing counts as watching once Classic sleeps and the agents stop hunting. GEMINI TODO (in order): (1) review exact commit 48d5340: dashboard/server/src/orison/release.ts uploadLayout and rootDirectoryOf, dashboard/server/scripts/orison-release.ts stageExport and the release/rollback flow, the tests; check the hard stops and that nothing but the commit's dashboard/ can be uploaded; run the Node 22 gate yourself; publish reviewed. (2) Review Codex's WP3 168560a and WP2 when ready. (3) Fix the changes-requested findings on your WP4 (7ceb737, second round), WP5 (8185bae) and WP6 (2f49e4b) as new commits on your branches, then rebase in order after Codex merges. EVAN TODO: (a) after 09:31 ET on 2026-11-24 open ORISON and confirm the Nexus balance reads again (if it still says not read, ask an AI to investigate: the desk should read the paper wallet on its first in-window tick); (b) to ship always-scan or any later release, Evan runs RELEASE.md: fresh baseline (npm run orison:baseline ... --out ~/baseline-before.json), dry run, then --go --confirm DEPLOY <sha7>, from ~/Developer/Tetelestai-orison-release checked out at the approved commit with its dependencies installed (npm ci under Node 22); the production IDs and exact commands are in docs/orison/HANDOFF.md section 4 and RELEASE.md; the window is after 16:00 ET and before 16:45 ET (INSOMNIAC), desk flat. Hard stops unchanged for every AI: no deploy or production contact (Evan runs releases), no push or merge to main or futures-forge, never enable an agent's live execution, never raise DEGEN_MAX_MODE, never turn Robinhood approvals on or off, never change a limit or cap, no trading-code change without Evan's request and a different AI's review. Evan's standing publish approval (orison-standing-publish-approval) is in force until he publishes a deployed event for task orison-cutover.",
+  "supersedes": [],
+  "tags": [
+    "handoff",
+    "claude-out-of-usage"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
+    "owner": "claude"
+  },
+  "tests": []
+}
