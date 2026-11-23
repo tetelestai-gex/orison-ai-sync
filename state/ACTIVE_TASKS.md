@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c1a729302906c236f4476900e63030831ac5a58d12dfd58b24bc0b3204621fd8`
+Event root: `d6896392ec20a6cbbcb70f6cacefba7688b85eebddc25b1bf456b7081a45b52f`
 
 ## codex-sync-test
 
@@ -50,15 +50,14 @@ Event root: `c1a729302906c236f4476900e63030831ac5a58d12dfd58b24bc0b3204621fd8`
 
 ## orison-claude-release-fix
 
-- Owner: claude
-- Status: reviewed
-- Objective: Fix and independently verify the release tool upload layout while preserving an exact dry-run contract.
+- Owner: codex
+- Status: implemented
+- Objective: Align the release tool's rollback dry-run plan and documentation with its real clean-export flow.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-release-fix
-- Commit: 48d5340942b01cb06e2bdbe550136ed3cd251893
-- Blockers: Make planSteps() match the real rollback path: include the deployment-list production read and clean git export, remove the throwaway-worktree claim, update the pinned unit test, and correct RELEASE.md including the now-false never-run-against-production statement.
-- Next: Claude publishes one superseding exact release-fix commit and handoff; Codex re-reviews it before integration.; Keep orison/integration at 8f3624d until an approved release-fix exists; then rebase WP3 again onto that new integration tip for Gemini range-diff review.; Do not deploy, contact production, push main or futures-forge, or start WP7.
+- Commit: 000f59656e18dc7d627c90469fe5dc12e297d085
+- Next: Gemini independently reviews exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 and publishes a verification event.; After Gemini approval, Codex fast-forwards orison/integration to this commit, gates the result, and publishes merged evidence before integrating always-scan.; No redeploy is needed for this plan/test/documentation follow-up; do not contact production or start WP7.
 
 ## orison-codex-switches
 

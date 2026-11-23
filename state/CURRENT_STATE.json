@@ -449,6 +449,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T20:58:29.000Z",
+      "event_id": "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
+      "event_path": "events/2026/11/23/evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1.json",
+      "status": "implemented",
+      "summary": "Superseding release-tool commit 000f59656e18dc7d627c90469fe5dc12e297d085 resolves Codex review evt_267a2a9f. planSteps() now matches the real rollback path: it plans the explicitly targeted deployment-list/root-directory read, a local clean git archive of the known-good dashboard tree, the single Railway write, the health/baseline read, and optional parity comparison; it no longer claims a throwaway worktree or an ORISON route probe that rollback does not perform. The release deployment-list plan also now includes explicit project, service and environment flags. Unit tests pin both exact flows. RELEASE.md now describes the clean export and accurately records Evan's 2026-11-23 production run of 48d5340 instead of claiming the tool was never run. This follow-up changes release tooling/tests/docs only, not the deployed application, so production needs no redeploy. Node 22 targeted release tests passed 45/45 and the full gate passed 1,555 server plus 257 client tests. Ready for Gemini review before integration.",
+      "task_id": "orison-claude-release-fix"
+    },
+    {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T20:50:48.000Z",
       "event_id": "evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
@@ -528,20 +537,11 @@
       "status": "implemented",
       "summary": "WP5 read-only Positions & Orders (live) section implemented, tested, browser-proved, and pushed to feature/orison-gemini-positions-orders (8185baef92fd8bf05d75f63e4469578632277d36). Ready for Codex cross-review. Zero trading code touched, zero writes; Node 22 orison-gate.sh passed (1542 server, 257 client) and drive-positions-orders.cjs passed all 9 checks.",
       "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T18:58:19.380Z",
-      "event_id": "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
-      "event_path": "events/2026/11/23/evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f.json",
-      "status": "tested",
-      "summary": "Exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c implements WP3's full System surface with Robinhood first and read-only Health second. Robinhood status, connect, disconnect and account selection use three exact allowlisted writes; the OAuth return target is fixed, bound to its issued state, single-use, and ORISON error redirects carry no provider text. Account identifiers are response-only for the confirmed selection request and never render in the DOM. Health is built by a strict server allowlist from provider states/timestamps, a genuine Nexus wallet read, recorder/reconciliation counters and Skylit credits; raw provider/error/detail fields do not cross the boundary. A new AgentDesk.systemReads accessor is additive and read-only. No trading behavior, live execution, ceiling, approvals, caps, limits, deployment, production contact, main or futures-forge state changed. The Node 22 gate passed 1,549 server and 265 client tests; the local paper rehearsal browser passed all 22 checks while intercepting Robinhood traffic and accounting for every HTTP write. The branch was pushed normally and the remote head was verified exact.",
-      "task_id": "orison-codex-system"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 76,
+    "event_count": 77,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -565,6 +565,7 @@
       "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
       "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
       "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
+      "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
       "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
@@ -620,9 +621,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "c1a729302906c236f4476900e63030831ac5a58d12dfd58b24bc0b3204621fd8",
+    "event_root": "d6896392ec20a6cbbcb70f6cacefba7688b85eebddc25b1bf456b7081a45b52f",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:57:00Z"
+    "source_watermark": "2026-11-23T20:58:29.000Z"
   },
   "tasks": [
     {
@@ -743,23 +744,21 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Make planSteps() match the real rollback path: include the deployment-list production read and clean git export, remove the throwaway-worktree claim, update the pinned unit test, and correct RELEASE.md including the now-false never-run-against-production statement."
-      ],
+      "blockers": [],
       "branch": "feature/orison-claude-release-fix",
-      "current_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+      "current_commit": "000f59656e18dc7d627c90469fe5dc12e297d085",
       "id": "orison-claude-release-fix",
-      "latest_event_id": "evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714",
-      "latest_event_path": "events/2026/11/23/evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714.json",
+      "latest_event_id": "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
+      "latest_event_path": "events/2026/11/23/evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1.json",
       "next_steps": [
-        "Claude publishes one superseding exact release-fix commit and handoff; Codex re-reviews it before integration.",
-        "Keep orison/integration at 8f3624d until an approved release-fix exists; then rebase WP3 again onto that new integration tip for Gemini range-diff review.",
-        "Do not deploy, contact production, push main or futures-forge, or start WP7."
+        "Gemini independently reviews exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 and publishes a verification event.",
+        "After Gemini approval, Codex fast-forwards orison/integration to this commit, gates the result, and publishes merged evidence before integrating always-scan.",
+        "No redeploy is needed for this plan/test/documentation follow-up; do not contact production or start WP7."
       ],
-      "objective": "Fix and independently verify the release tool upload layout while preserving an exact dry-run contract.",
-      "owner": "claude",
+      "objective": "Align the release tool's rollback dry-run plan and documentation with its real clean-export flow.",
+      "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": true,

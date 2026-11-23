@@ -1,0 +1,126 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval.",
+    "No production endpoint or Railway command was contacted; the recorded production facts came from the ledger events supplied for this task."
+  ],
+  "blockers": [],
+  "content_hash": "5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
+  "created_at": "2026-11-23T20:58:29.000Z",
+  "decisions": [],
+  "event_id": "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "release-fix-superseding-commit",
+      "kind": "repository",
+      "note": "Remote branch head verified after a normal fast-forward push; 3 files changed, no trading or application runtime files.",
+      "observed_at": "2026-11-23T20:58:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-release-fix:000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340942b01cb06e2bdbe550136ed3cd251893)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "release-fix-targeted-tests",
+      "kind": "test",
+      "note": "orison.release.test.ts and orison.release.rehearsal.test.ts: 45/45 passed.",
+      "observed_at": "2026-11-23T20:58:00.000Z",
+      "reference": "Node 22 targeted release tests at 000f59656e18dc7d627c90469fe5dc12e297d085",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "release-fix-node22-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1,555/1,555; client 257/257; gate passed.",
+      "observed_at": "2026-11-23T20:58:00.000Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 000f59656e18dc7d627c90469fe5dc12e297d085",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/orison.release.test.ts",
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "files_examined": [
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/test/orison.release.test.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "next_steps": [
+    "Gemini independently reviews exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 and publishes a verification event.",
+    "After Gemini approval, Codex fast-forwards orison/integration to this commit, gates the result, and publishes merged evidence before integrating always-scan.",
+    "No redeploy is needed for this plan/test/documentation follow-up; do not contact production or start WP7."
+  ],
+  "parents": [
+    "evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714",
+    "evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+    "branch": "feature/orison-claude-release-fix",
+    "current_commit": "000f59656e18dc7d627c90469fe5dc12e297d085",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Superseding release-tool commit 000f59656e18dc7d627c90469fe5dc12e297d085 resolves Codex review evt_267a2a9f. planSteps() now matches the real rollback path: it plans the explicitly targeted deployment-list/root-directory read, a local clean git archive of the known-good dashboard tree, the single Railway write, the health/baseline read, and optional parity comparison; it no longer claims a throwaway worktree or an ORISON route probe that rollback does not perform. The release deployment-list plan also now includes explicit project, service and environment flags. Unit tests pin both exact flows. RELEASE.md now describes the clean export and accurately records Evan's 2026-11-23 production run of 48d5340 instead of claiming the tool was never run. This follow-up changes release tooling/tests/docs only, not the deployed application, so production needs no redeploy. Node 22 targeted release tests passed 45/45 and the full gate passed 1,555 server plus 257 client tests. Ready for Gemini review before integration.",
+  "supersedes": [
+    "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691"
+  ],
+  "tags": [
+    "release-tooling",
+    "codex",
+    "ready-for-review",
+    "superseding-fix"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-release-fix",
+    "objective": "Align the release tool's rollback dry-run plan and documentation with its real clean-export flow.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npx vitest run test/orison.release.test.ts test/orison.release.rehearsal.test.ts",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@000f59656e18dc7d627c90469fe5dc12e297d085",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check 48d5340942b01cb06e2bdbe550136ed3cd251893 000f59656e18dc7d627c90469fe5dc12e297d085",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
