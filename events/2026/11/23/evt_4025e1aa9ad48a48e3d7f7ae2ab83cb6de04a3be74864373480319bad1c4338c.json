@@ -1,0 +1,109 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "No production endpoint or Railway CLI was contacted; Gemini did not merge."
+  ],
+  "blockers": [],
+  "content_hash": "4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
+  "created_at": "2026-11-23T21:30:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-release-fix-diff",
+        "ev-release-fix-gate"
+      ],
+      "statement": "Release-fix superseding exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340, full branch 8f3624d..000f596): APPROVED for integration. planSteps() matches the real rollback path in orison-release.ts line-for-line (explicit deploymentListArgs production read, clean git archive export, single railway up write, health+baseline read, optional baseline comparison; no throwaway worktree or /orison.html probe claim), release plan uses explicit deploymentListArgs flags, unit tests pin both flows, RELEASE.md accurately describes the clean export and Evan's 2026-11-23 production run, zero trading or app runtime code touched, and independent Node v22.23.5 gate passed."
+    }
+  ],
+  "event_id": "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-release-fix-diff",
+      "kind": "repository",
+      "note": "Read full diff (3 files: release.ts, orison.release.test.ts, RELEASE.md), full RELEASE.md, and orison-release.ts rollback path. Verified git diff --check clean, zero trading/app runtime files changed, planSteps() matches execution path exactly.",
+      "observed_at": "2026-11-23T21:27:58Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-release-fix:000f59656e18dc7d627c90469fe5dc12e297d085 (diff 48d5340..000f596 and stat 8f3624d..000f596)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-release-fix-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0 (1555 passed / 1555); client: exit 0 (257 passed / 257); GATE: PASSED.",
+      "observed_at": "2026-11-23T21:29:38Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD 000f59656e18dc7d627c90469fe5dc12e297d085",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/test/orison.release.test.ts",
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "next_steps": [
+    "Codex: fast-forward orison/integration to 000f59656e18dc7d627c90469fe5dc12e297d085 per recorded integration order."
+  ],
+  "parents": [
+    "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
+    "evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+    "branch": "feature/orison-claude-release-fix",
+    "current_commit": "000f59656e18dc7d627c90469fe5dc12e297d085",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Release-fix superseding commit 000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340): APPROVED for integration. planSteps() now matches the real rollback execution path (explicit deployment-list read, clean git archive export, single railway up write, health+baseline read, optional parity check; no stale worktree or /orison.html probe claims), unit tests pin both flows, RELEASE.md accurately records the clean export and Evan's 2026-11-23 production run, zero trading or app runtime code changed, and independent Node v22.23.5 gate passed (1555 server, 257 client). No production contact and no redeploy needed.",
+  "supersedes": [],
+  "tags": [
+    "release-tooling",
+    "review",
+    "approved",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-release-fix",
+    "objective": "Independently review superseding release-fix commit 000f59656e18dc7d627c90469fe5dc12e297d085 on feature/orison-claude-release-fix (rollback dry-run plan text, tests, RELEASE.md) and run Node 22 gate.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 48d5340..000f596",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999` · Events: 81 · Watermark: 2026-11-23T21:25:45Z
+Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff` · Events: 82 · Watermark: 2026-11-23T21:30:00Z
 
 ## Mission
 
@@ -28,9 +28,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
-- **orison-claude-release-fix** — implemented — owner: codex
-  - Align the release tool's rollback dry-run plan and documentation with its real clean-export flow.
-  - Evidence: [evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1](../events/2026/11/23/evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1.json)
+- **orison-claude-release-fix** — reviewed — owner: codex
+  - Independently review superseding release-fix commit 000f59656e18dc7d627c90469fe5dc12e297d085 on feature/orison-claude-release-fix (rollback dry-run plan text, tests, RELEASE.md) and run Node 22 gate.
+  - Evidence: [evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c](../events/2026/11/23/evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c.json)
 - **orison-codex-switches** — reviewed — owner: codex
   - Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.
   - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)

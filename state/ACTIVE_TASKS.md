@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999`
+Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff`
 
 ## codex-sync-test
 
@@ -51,13 +51,13 @@ Event root: `49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999`
 ## orison-claude-release-fix
 
 - Owner: codex
-- Status: implemented
-- Objective: Align the release tool's rollback dry-run plan and documentation with its real clean-export flow.
+- Status: reviewed
+- Objective: Independently review superseding release-fix commit 000f59656e18dc7d627c90469fe5dc12e297d085 on feature/orison-claude-release-fix (rollback dry-run plan text, tests, RELEASE.md) and run Node 22 gate.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-release-fix
 - Commit: 000f59656e18dc7d627c90469fe5dc12e297d085
-- Next: Gemini independently reviews exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 and publishes a verification event.; After Gemini approval, Codex fast-forwards orison/integration to this commit, gates the result, and publishes merged evidence before integrating always-scan.; No redeploy is needed for this plan/test/documentation follow-up; do not contact production or start WP7.
+- Next: Codex: fast-forward orison/integration to 000f59656e18dc7d627c90469fe5dc12e297d085 per recorded integration order.
 
 ## orison-codex-switches
 

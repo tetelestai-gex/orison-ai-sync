@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999`
+Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -125,3 +125,6 @@ Event root: `49e1686956072c66cae50d669605e2cdbf12950c95d32fd975bdea2398df4999`
 - **verified_repository** — Removed the impossible awaiting_approval ExecutionRecord state from orison.livePositions.test.ts, added 3 real-desk fake-Robinhood regressions in agents.desk.test.ts covering before approval, after approval while still working, Auto working entry, Auto working exit, and Approve working exit (before/after tap), and made Execution.tsx header mode-aware ([LIVE DESK · STORED RECORDS] in live mode vs [PREVIEW · STORED RECORDS] in preview, locked by PositionsOrders.test.ts).
   - Task: orison-gemini-positions-orders
   - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
+- **verified_repository** — Release-fix superseding exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340, full branch 8f3624d..000f596): APPROVED for integration. planSteps() matches the real rollback path in orison-release.ts line-for-line (explicit deploymentListArgs production read, clean git archive export, single railway up write, health+baseline read, optional baseline comparison; no throwaway worktree or /orison.html probe claim), release plan uses explicit deploymentListArgs flags, unit tests pin both flows, RELEASE.md accurately describes the clean export and Evan's 2026-11-23 production run, zero trading or app runtime code touched, and independent Node v22.23.5 gate passed.
+  - Task: orison-claude-release-fix
+  - Evidence: [evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c](../events/2026/11/23/evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c.json)
