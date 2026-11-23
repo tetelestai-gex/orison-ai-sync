@@ -1,0 +1,105 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "Live production state (mode ceiling, Robinhood sign-in) was not verified: the production read was denied by the safety classifier and not worked around.",
+    "The interpretation that ORISON keeps the same desk and single order gate (no new order path) is unconfirmed by Evan."
+  ],
+  "blockers": [
+    "Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging."
+  ],
+  "content_hash": "a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
+  "created_at": "2026-11-23T07:26:17.000Z",
+  "decisions": [
+    {
+      "approval_required": true,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-evolution-answers"
+      ],
+      "statement": "Evan's direction for the evolution: ORISON becomes the live app served by the same server; Classic and Next must sleep completely (archived, no switch, no API calls, no polling, no server usage); a smooth one-step deploy function; ORISON takes over everything GEXIS was (same desk, agents, Robinhood path and execGuard gate under a new name and UI); he still has more projects to add to the localhost draft before ORISON is ready."
+    },
+    {
+      "approval_required": true,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-evolution-answers"
+      ],
+      "statement": "The plan is saved, not approved. No execution starts until Evan approves it. The main hold stays until the one-step deploy exists and Railway auto-deploy is resolved; all work follows Collaboration Protocol v1."
+    }
+  ],
+  "event_id": "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "digest": null,
+      "id": "evan-evolution-answers",
+      "kind": "user_decision",
+      "note": "Quoted by Claude from chat; not independently verifiable from the repository.",
+      "observed_at": "2026-11-23T07:26:17.000Z",
+      "reference": "Evan, Claude Code session 2026-11-23: chose option 1 but with Classic and Next fully dormant; asked for a smooth one-step deploy; said ORISON takes over everything GEXIS was and that he still has projects to add to the localhost draft; then answered Save this plan for later.",
+      "verified": false
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "integration-head",
+      "kind": "repository",
+      "note": "git ls-remote; the facts about what is mounted in production come from reading this commit.",
+      "observed_at": "2026-11-23T07:26:17.000Z",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:44b3f7e48b5e7434619a6455304832ccf124e1f1",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/App.tsx",
+    "dashboard/client/src/workspace/pages.ts",
+    "dashboard/client/src/orison/data.ts"
+  ],
+  "next_steps": [
+    "Evan: approve the plan, or send changes, and list the extra localhost-draft projects.",
+    "Claude: on approval, start G0 (intake and PARITY.md) as claimed ledger tasks; propose the Claude, Codex and Gemini split.",
+    "Claude: if Evan wants the plan shared, add it to dashboard/docs/orison/ through the protocol with a cross-review."
+  ],
+  "parents": [
+    "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "orison/integration",
+    "current_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Merging to main of the code repository probably auto-deploys to production; the main hold stays.",
+    "Archiving Classic before parity would remove capabilities; the plan gates archival on parity sign-off."
+  ],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "ORISON EVOLUTION PLAN v2 written and SAVED FOR LATER; Evan did not approve it for execution. Findings: ORISON is not mounted in production (separate preview app on a snapshot, 4 of 30 GEXIS pages; Journal, System and Settings are placeholders); registerOrisonRoutes is built to be mounted unchanged; ORISON imports only 4 things from Next. Plan: W0 intake and PARITY.md (all 30 pages: port, merge or retire; retire needs Evan); W1 operations parity and an action layer over the existing desk endpoints; W2 live data layer (read-only DB handle, desk WS subscription) and data-correctness fixes; W3 Classic, Next and Mobile archived by git tag and archive branch, removed from the main tree, measured for zero archived-UI requests; W4 Research Engine and remaining pages; W5 UI-only rename; W6 performance; W7 one-step release and rollback command plus minimal CI; W8 trading-connection hygiene with no behaviour change. Gates G0 to G6; cutover only on Evan's go in a flat-position window. The trading core and the single execGuard order gate are unchanged; no new order path; AI builders never place orders. Full plan text is in Claude's local plan file and will be put into the repo docs through the Collaboration Protocol if Evan wants it shared.",
+  "supersedes": [],
+  "tags": [
+    "plan",
+    "evolution",
+    "orison",
+    "saved-for-later"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-evolution-plan",
+    "objective": "Plan the evolution of GEXIS into ORISON in production: ORISON as the only live UI served by the existing server, Classic/Next archived, one-step deploy, same desk and order gate.",
+    "owner": "claude"
+  },
+  "tests": []
+}

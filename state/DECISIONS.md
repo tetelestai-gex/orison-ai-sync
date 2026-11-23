@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `46cc2c1548d73bef5d4308edb3f6e162ff773019d3c70fcaa0b0fe0693991450`
+Event root: `8db3ac1bd5f197a044cd21ed4317f5fee0de56239e6d3c524c9cf43b201c943e`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -47,3 +47,9 @@ Event root: `46cc2c1548d73bef5d4308edb3f6e162ff773019d3c70fcaa0b0fe0693991450`
 - **user_decision** — I approved publishing the codex-sync-test event (evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374). Its text saying publication is blocked pending my approval is superseded by this record.
   - Task: orison-collaboration-approval
   - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)
+- **ai_report** — Evan's direction for the evolution: ORISON becomes the live app served by the same server; Classic and Next must sleep completely (archived, no switch, no API calls, no polling, no server usage); a smooth one-step deploy function; ORISON takes over everything GEXIS was (same desk, agents, Robinhood path and execGuard gate under a new name and UI); he still has more projects to add to the localhost draft before ORISON is ready.
+  - Task: orison-evolution-plan
+  - Evidence: [evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08](../events/2026/11/23/evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08.json)
+- **ai_report** — The plan is saved, not approved. No execution starts until Evan approves it. The main hold stays until the one-step deploy exists and Railway auto-deploy is resolved; all work follows Collaboration Protocol v1.
+  - Task: orison-evolution-plan
+  - Evidence: [evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08](../events/2026/11/23/evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08.json)

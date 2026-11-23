@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `46cc2c1548d73bef5d4308edb3f6e162ff773019d3c70fcaa0b0fe0693991450`
+Event root: `8db3ac1bd5f197a044cd21ed4317f5fee0de56239e6d3c524c9cf43b201c943e`
 
 ## codex-sync-test
 
@@ -59,3 +59,15 @@ Event root: `46cc2c1548d73bef5d4308edb3f6e162ff773019d3c70fcaa0b0fe0693991450`
 - Branch: feature/orison-memory
 - Commit: aaff99331ddb7eebbac82e7ad779b0d06efd80ff
 - Next: Codex and Gemini: review feature/orison-memory read-only; do not push to main or futures-forge.; Evan: confirm v3 as the base and review Memory quality on a real transcript.; Evan: decide separately whether, and how, any trading workflow may consume Memory (a reviewed change with rollback; see GATES.md).
+
+## orison-evolution-plan
+
+- Owner: claude
+- Status: proposed
+- Objective: Plan the evolution of GEXIS into ORISON in production: ORISON as the only live UI served by the existing server, Classic/Next archived, one-step deploy, same desk and order gate.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: 44b3f7e48b5e7434619a6455304832ccf124e1f1
+- Blockers: Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging.
+- Next: Evan: approve the plan, or send changes, and list the extra localhost-draft projects.; Claude: on approval, start G0 (intake and PARITY.md) as claimed ledger tasks; propose the Claude, Codex and Gemini split.; Claude: if Evan wants the plan shared, add it to dashboard/docs/orison/ through the protocol with a cross-review.
