@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `22d64d9eb5e8270cb68df3f418ba4f1a782edee4c56ffd496bfed7c0bf6903d9`
+Event root: `13af67e95f6cfb0b09d47ee30137c7028fe5f2774bfd84143ef497d1fbeeb771`
 
 ## codex-sync-test
 
@@ -71,17 +71,6 @@ Event root: `22d64d9eb5e8270cb68df3f418ba4f1a782edee4c56ffd496bfed7c0bf6903d9`
 - Commit: 406a7d80add69af15a62cfd06fcae5cb22358f3c
 - Blockers: Gemini cross-review of exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c is required before merge or cutover.
 - Next: Gemini: review exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against HANDOFF.md WP3 and publish reviewed evidence.; Codex: continue with WP2 Settings and switches on its own feature branch while all deploy/main/live-execution hard stops remain in force.
-
-## orison-codex-wp1-fixes
-
-- Owner: codex
-- Status: reviewed
-- Objective: WP1c: Re-review Codex's superseding WP1b fix commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against all six WP1 blockers, both recorded risks, hard stops, and Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-codex-wp1-fixes
-- Commit: 8f3624d89d2cf9cac3a6e93a91994dce258414c4
-- Next: Codex may merge the WP1-approved stack (through 8f3624d89d2cf9cac3a6e93a91994dce258414c4) into orison/integration.; Gemini proceeds to WP6 (Coach dashboard at top of Agents, reads first) and WP5 (Execution Positions & Orders).
 
 ## orison-codex-wp1-stack-review
 

@@ -426,6 +426,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T20:10:18.756Z",
+      "event_id": "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
+      "event_path": "events/2026/11/23/evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528.json",
+      "status": "merged",
+      "summary": "Merged the approved WP1 stack by fast-forwarding orison/integration from 44b3f7e48b5e7434619a6455304832ccf124e1f1 to exact reviewed commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4. Gemini's independent WP1c verification event approved that exact commit before integration. The resulting Node 22 gate passed 1,547 server and 257 client tests. The integration branch was pushed normally and git ls-remote verified the exact remote head. No new conflict resolution or code edit was introduced during the merge; main, futures-forge, deployment, production, live-execution settings, limits, approvals, caps and ceilings were untouched.",
+      "task_id": "orison-codex-wp1-fixes"
+    },
+    {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T19:59:36.000Z",
       "event_id": "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
@@ -505,20 +514,11 @@
       "status": "implemented",
       "summary": "Head 48b3635 (stacked on M7). ORISON no longer imports anything outside client/src/orison/ except npm packages and @gexis/shared: api.ts, the fetch hook, GexisChart and chartData were copied into orison/lib and six import sites re-pointed; orison/standalone.test.ts fails if that ever changes. Verified by experiment: a scratch copy of the client with every old interface directory deleted (next, desk, workspace, meet, components, mobile, lib, the desk's App and main) builds ORISON alone (104 modules, 630 kB / 196 kB gzipped) and its source typechecks; npm run build (tsc + vite, both entries) passes at the tip. docs/orison/PARITY.md lists the 30 Classic pages (from workspace/pages.ts) with what ORISON does today: 5 PORTED, 7 PARTIAL, 17 NOT YET, Futures Forge archived. The pages that matter for running the desk (Settings including the Robinhood sign-in, Approvals, the Coach, System Health) are NOT YET, so M8 (production cutover) is NOT ready. docs/orison/SLEEP.md records the groundwork, what ORISON needs from the server (GET /api/orison/*, PUT /api/agents/:id/config, POST /api/agents/kill, /resume; no WebSocket), what would be archived (about 25,600 lines) and the order. Nothing was archived, tagged or removed.",
       "task_id": "orison-m6-groundwork"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T17:12:22.000Z",
-      "event_id": "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
-      "event_path": "events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json",
-      "status": "implemented",
-      "summary": "Head dffdc7a, the tip of the whole stack (flow-exec b10fdb2 -> data-truth f7e4ef8 -> baseline -> journal -> dashboard-strip -> live-layer -> exec-switch -> kill-switch -> release -> standalone -> this). Codex requested changes on b10fdb2 and f7e4ef8; Gemini approved both with minor notes. I checked each blocker against the code first; all were real. They are fixed forward in this one commit because the branches are stacked and force-pushes are not allowed, so ONE re-review of dffdc7a covers them. b10fdb2: (1) the AI Sync diagram called Claude's events 'pre-approved by Evan' and showed push-after-every-commit as a rule for every AI; the ledger records only that Evan approves each publish unless a specific approval says otherwise, and his 2026-11-23 chat instructions to Claude are not recorded as his own decision: the diagram now states the recorded rule and says the chat instruction is not yet a recorded decision, the push cadence is stated as Claude's own; a topology test pins the wording. (2) the trailing blank line in FlowCanvas.tsx is fixed, and git diff --check over the whole stack (44b3f7e..tip) found ten more of my own files with a blank line at EOF plus one trailing space: all normalised, the whole-stack check is clean. f7e4ef8: (3) Intelligence history and the Ops execution-guard summary still counted local-simulator fills (on the real snapshot a day with zero genuine trades showed 20): one SQL definition of genuine, GENUINE_ROW_SQL, now sits beside orisonSourceOf and is used by every raw trades query in intel.ts and ops.ts; a test pins the SQL equal to the TypeScript classification on a fixture holding every source, and real-snapshot golden tests assert each Intelligence day equals the genuine closed-trade count (a local-simulator-only day shows 0) and the Ops count equals Nexus + Robinhood closed plays; an existing expectation (trades: 5 on 2026-11-17) had encoded the bug and is now 4. (4) the Dashboard now renders the not-counted records as their own sentence ('Not counted anywhere: 20 local-simulator fills, 16 simulated backfills...'), 'Left out' lists only the other scopes, the Journal uses the same wording; verified in a headless browser. (5) EXECUTION_ENGINE.md now quotes the scoped Nexus figures: 448 entry orders, 139 filled (31%), 304 refused (194 duplicate_position, 110 price_outside_market); the unscoped per-play ratio was removed; the last-session paragraph was re-verified unchanged. (6) the retired backfill script no longer advertises --write, its unreachable write block is deleted, and its dry run opens the database read-only (also Gemini's notes); the retirement test asserts no write statement remains. NOT addressed (Gemini's non-blocking notes): the Execution page filters order states client-side over the newest 300 orders (it says so); NoteBox drag listeners have no unmount cleanup. Verified: typecheck, server 1537, client 257 with real exit codes; headless-Chrome Dashboard driver 16/16.",
-      "task_id": "orison-review-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 60,
+    "event_count": 61,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -555,6 +555,7 @@
       "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
       "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
       "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
+      "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
@@ -581,9 +582,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "22d64d9eb5e8270cb68df3f418ba4f1a782edee4c56ffd496bfed7c0bf6903d9",
+    "event_root": "13af67e95f6cfb0b09d47ee30137c7028fe5f2774bfd84143ef497d1fbeeb771",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T19:59:36.000Z"
+    "source_watermark": "2026-11-23T20:10:18.756Z"
   },
   "tasks": [
     {
@@ -743,22 +744,22 @@
       "status": "tested"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
       "blockers": [],
-      "branch": "feature/orison-codex-wp1-fixes",
+      "branch": "orison/integration",
       "current_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
       "id": "orison-codex-wp1-fixes",
-      "latest_event_id": "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
-      "latest_event_path": "events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json",
+      "latest_event_id": "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
+      "latest_event_path": "events/2026/11/23/evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528.json",
       "next_steps": [
-        "Codex may merge the WP1-approved stack (through 8f3624d89d2cf9cac3a6e93a91994dce258414c4) into orison/integration.",
-        "Gemini proceeds to WP6 (Coach dashboard at top of Agents, reads first) and WP5 (Execution Positions & Orders)."
+        "Codex: review exact always-scan commit 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3 and merge it next only if the trading-code review and independent Node 22 gate pass.",
+        "Do not start WP7 until Evan explicitly authorizes it."
       ],
-      "objective": "WP1c: Re-review Codex's superseding WP1b fix commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 against all six WP1 blockers, both recorded risks, hard stops, and Node 22 gate.",
+      "objective": "Merge the independently approved WP1 stack into orison/integration without changing main, futures-forge, deployment or production state.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "merged"
     },
     {
       "active": true,

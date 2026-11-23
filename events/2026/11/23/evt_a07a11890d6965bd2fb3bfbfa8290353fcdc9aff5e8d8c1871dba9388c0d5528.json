@@ -1,0 +1,93 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
+  "created_at": "2026-11-23T20:10:18.756Z",
+  "decisions": [],
+  "event_id": "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp1-integration-head",
+      "kind": "repository",
+      "note": "The merge was a fast-forward; local HEAD, origin/orison/integration and git ls-remote all matched exact commit 8f3624d with a clean worktree.",
+      "observed_at": "2026-11-23T20:09:43.000Z",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "wp1-independent-review",
+      "kind": "repository",
+      "note": "Gemini independently reviewed and approved exact commit 8f3624d before integration.",
+      "observed_at": "2026-11-23T18:28:00.000Z",
+      "reference": "orison-ai-sync:evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/scripts/orison-gate.sh",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/src/orison/baseline.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonKillSwitch.ts"
+  ],
+  "next_steps": [
+    "Codex: review exact always-scan commit 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3 and merge it next only if the trading-code review and independent Node 22 gate pass.",
+    "Do not start WP7 until Evan explicitly authorizes it."
+  ],
+  "parents": [
+    "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+    "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
+    "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "orison/integration",
+    "current_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Merged the approved WP1 stack by fast-forwarding orison/integration from 44b3f7e48b5e7434619a6455304832ccf124e1f1 to exact reviewed commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4. Gemini's independent WP1c verification event approved that exact commit before integration. The resulting Node 22 gate passed 1,547 server and 257 client tests. The integration branch was pushed normally and git ls-remote verified the exact remote head. No new conflict resolution or code edit was introduced during the merge; main, futures-forge, deployment, production, live-execution settings, limits, approvals, caps and ceilings were untouched.",
+  "supersedes": [],
+  "tags": [
+    "wp1",
+    "merged",
+    "integration",
+    "codex",
+    "tested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp1-fixes",
+    "objective": "Merge the independently approved WP1 stack into orison/integration without changing main, futures-forge, deployment or production state.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@orison/integration",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
