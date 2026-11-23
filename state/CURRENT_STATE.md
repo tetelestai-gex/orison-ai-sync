@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `4395708212f28ed18d86f04b41534053061881a65fb9cc58251fbcff52f3d594` · Events: 26 · Watermark: 2026-11-23T16:29:20.000Z
+Event root: `4a51e6374b72d82e4ddb6e69045cefb11dc77ec1e7c2825bdfbf43bec8b0e818` · Events: 27 · Watermark: 2026-11-23T16:29:20.000Z
 
 ## Mission
 
@@ -44,9 +44,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-flow-diagram** — implemented — owner: claude
   - Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, infinite pan/zoom, detail drawer, list view, user notes, built from the live registry.
   - Evidence: [evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f](../events/2026/11/23/evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f.json)
-- **orison-flow-sync-memory-diagrams** — implemented — owner: claude
+- **orison-flow-sync-memory-diagrams** — reviewed — owner: claude
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
-  - Evidence: [evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197](../events/2026/11/23/evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197.json)
+  - Evidence: [evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d](../events/2026/11/23/evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d.json)
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)

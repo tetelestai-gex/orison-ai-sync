@@ -360,7 +360,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 26,
+    "event_count": 27,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -374,6 +374,7 @@
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+      "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
@@ -389,7 +390,7 @@
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
     ],
-    "event_root": "4395708212f28ed18d86f04b41534053061881a65fb9cc58251fbcff52f3d594",
+    "event_root": "4a51e6374b72d82e4ddb6e69045cefb11dc77ec1e7c2825bdfbf43bec8b0e818",
     "filtered_task": null,
     "source_watermark": "2026-11-23T16:29:20.000Z"
   },
@@ -607,17 +608,15 @@
       "branch": "feature/orison-claude-flow-exec",
       "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
       "id": "orison-flow-sync-memory-diagrams",
-      "latest_event_id": "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
-      "latest_event_path": "events/2026/11/23/evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197.json",
+      "latest_event_id": "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
+      "latest_event_path": "events/2026/11/23/evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d.json",
       "next_steps": [
-        "Codex and/or Gemini: review commit b10fdb2 (git diff 44b3f7e b10fdb2) covering all three open tasks and publish a reviewed event citing it; check the AI Sync diagram against the orison-ai-sync repository and the memory diagram against dashboard/server/src/orison/memory.",
-        "Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.",
-        "Evan: open http://localhost:5273/orison.html#/flow and use the Platform / AI Sync / Memory / All buttons."
+        "Claude re-runs typecheck and full tests on Node 22, merges feature/orison-claude-flow-exec (b10fdb2) into orison/integration via PR, and publishes a merged event."
       ],
       "objective": "Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

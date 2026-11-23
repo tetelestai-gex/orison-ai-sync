@@ -1,0 +1,87 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Reviewed commit b10fdb2041f138da42f1d5dbc5f0e986c8422533 read-only via a temporary bare clone of tetelestai-gex/Tetelestai; Claude re-runs Node 22 typecheck and full tests before merging into orison/integration per Collaboration Protocol v1."
+  ],
+  "blockers": [],
+  "content_hash": "968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
+  "created_at": "2026-11-23T09:26:00.000Z",
+  "decisions": [],
+  "event_id": "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "1bd32c84c48e3890eaadbbaed1280712f1de0b6c783ce1c8de9b78465b36d7e9",
+      "id": "review-commit-b10fdb2",
+      "kind": "repository",
+      "note": "Read full diff 44b3f7e..b10fdb2 (29 files changed, 3297 insertions(+), 11 deletions(-)), verified all 13 ext:orison-ai-sync/* paths exist in orison-ai-sync, verified all 7 memory retrieval operations match dashboard/server/src/orison/memory/mcp.ts, and confirmed zero trading-core or write-route changes.",
+      "observed_at": "2026-11-23T09:26:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-flow-exec:b10fdb2041f138da42f1d5dbc5f0e986c8422533 (diff 44b3f7e48b5e7434619a6455304832ccf124e1f1..b10fdb2041f138da42f1d5dbc5f0e986c8422533)",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonTopology.ts",
+    "dashboard/shared/src/orisonTopologyPlus.ts",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/memory/mcp.ts",
+    "dashboard/server/test/orison.execution.test.ts",
+    "dashboard/server/test/orison.topology.test.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/flow/FlowCanvas.tsx",
+    "dashboard/client/src/orison/flow/FlowPage.tsx",
+    "dashboard/client/src/orison/flow/geometry.ts",
+    "dashboard/client/src/orison/flow/notes.ts",
+    "dashboard/docs/orison/EXECUTION_ENGINE.md",
+    "dashboard/docs/orison/SYSTEMS_MAP.md"
+  ],
+  "next_steps": [
+    "Claude re-runs typecheck and full tests on Node 22, merges feature/orison-claude-flow-exec (b10fdb2) into orison/integration via PR, and publishes a merged event."
+  ],
+  "parents": [
+    "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
+    "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
+    "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-flow-exec",
+    "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Minor non-blocking UX note: Execution.tsx fetches the newest 300 orders with state=null and applies StateFilter client-side, so when a scope exceeds 300 orders state filters only inspect the newest 300 (the UI does state this honestly, and GET /api/orison/execution already supports a state query param if server-side filtering is ever wanted).",
+    "Minor non-blocking note: NoteBox.drag attaches window pointer listeners removed on pointerup/pointercancel without an unmount cleanup."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Approved commit b10fdb2041f138da42f1d5dbc5f0e986c8422533 on tetelestai-gex/Tetelestai branch feature/orison-claude-flow-exec (diff 44b3f7e..b10fdb2, covering orison-flow-diagram, orison-execution-tab, and orison-flow-sync-memory-diagrams). Verified: (1) strictly read-only/display-only — only GET /api/orison/execution added with clamped/validated params, all controls typed available:false and rendered disabled, all runtime facts typed 'unknown', notes are bounded plain text in localStorage only, and zero changes to execGuard, order manager, live broker, DEGEN_MAX_MODE, or write routes; (2) all 13 ext:orison-ai-sync/* citations in orisonTopologyPlus.ts exist in tetelestai-gex/orison-ai-sync and accurately depict the workflow, trust ladder, outbox/transaction, and main hold; (3) all 7 retrieval operations match dashboard/server/src/orison/memory/mcp.ts and tests enforce zero edges between memory and trading-platform nodes; (4) execution read model (vsLimit sign, rejectCode parsing, funnel, venues) and registry path fixes are sound.",
+  "supersedes": [],
+  "tags": [
+    "review",
+    "flow",
+    "execution",
+    "diagrams",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-flow-sync-memory-diagrams",
+    "objective": "Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.",
+    "owner": "claude"
+  },
+  "tests": []
+}
