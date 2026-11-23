@@ -1,0 +1,23 @@
+{
+  "name": "orison-ai-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Private, Git-backed AI coordination and verified handoffs for ORISON",
+  "bin": {
+    "orison-sync": "./bin/orison-sync.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec",
+    "validate": "node bin/orison-sync.mjs validate",
+    "doctor": "node bin/orison-sync.mjs doctor",
+    "context": "node bin/orison-sync.mjs context"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

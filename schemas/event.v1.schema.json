@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orison.local/schemas/event.v1.schema.json",
+  "title": "ORISON AI Sync event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "event_id", "content_hash", "event_type", "created_at",
+    "actor", "task", "status", "repository", "files_examined", "files_changed",
+    "summary", "decisions", "evidence", "tests", "assumptions", "risks",
+    "blockers", "next_steps", "approval_required", "parents", "supersedes", "tags"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "event_id": { "type": "string", "pattern": "^evt_[a-f0-9]{64}$" },
+    "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "event_type": { "enum": ["handoff", "task", "decision", "verification", "approval", "conflict", "incident"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "actor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provider", "product", "environment"],
+      "properties": {
+        "provider": { "enum": ["anthropic", "google", "openai", "human", "automation"] },
+        "product": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "environment": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "model": { "type": ["string", "null"], "maxLength": 100 },
+        "client_version": { "type": ["string", "null"], "maxLength": 100 }
+      }
+    },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "objective", "owner", "approval_required"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$" },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "owner": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "approval_required": { "type": "boolean" }
+      }
+    },
+    "status": { "enum": ["proposed", "in_progress", "implemented", "tested", "reviewed", "approved", "merged", "deployed"] },
+    "repository": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["name", "branch", "base_commit", "current_commit", "dirty"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "base_commit": { "type": ["string", "null"], "pattern": "^[a-f0-9]{7,64}$" },
+        "current_commit": { "type": ["string", "null"], "pattern": "^[a-f0-9]{7,64}$" },
+        "dirty": { "type": "boolean" }
+      }
+    },
+    "files_examined": { "$ref": "#/$defs/paths" },
+    "files_changed": { "$ref": "#/$defs/paths" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 8000 },
+    "decisions": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["statement", "authority", "evidence_refs", "approval_required"],
+        "properties": {
+          "statement": { "type": "string", "minLength": 1, "maxLength": 3000 },
+          "authority": { "$ref": "#/$defs/authority" },
+          "evidence_refs": { "type": "array", "items": { "type": "string", "maxLength": 500 }, "uniqueItems": true },
+          "approval_required": { "type": "boolean" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array", "maxItems": 200,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "reference", "authority", "verified"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,100}$" },
+          "kind": { "enum": ["user_decision", "repository", "test", "ci", "document", "research", "broker_record", "ai_report"] },
+          "reference": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "authority": { "$ref": "#/$defs/authority" },
+          "verified": { "type": "boolean" },
+          "digest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+          "observed_at": { "type": ["string", "null"], "format": "date-time" },
+          "note": { "type": ["string", "null"], "maxLength": 2000 }
+        }
+      }
+    },
+    "tests": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["command", "cwd", "result", "exit_code", "output_digest", "observed_by_cli"],
+        "properties": {
+          "command": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "cwd": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "result": { "enum": ["pass", "fail", "not_run", "reported"] },
+          "exit_code": { "type": ["integer", "null"] },
+          "output_digest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+          "observed_by_cli": { "type": "boolean" }
+        }
+      }
+    },
+    "assumptions": { "$ref": "#/$defs/notes" },
+    "risks": { "$ref": "#/$defs/notes" },
+    "blockers": { "$ref": "#/$defs/notes" },
+    "next_steps": { "$ref": "#/$defs/notes" },
+    "approval_required": { "type": "boolean" },
+    "parents": { "$ref": "#/$defs/eventIds" },
+    "supersedes": { "$ref": "#/$defs/eventIds" },
+    "tags": { "type": "array", "maxItems": 50, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,49}$" }, "uniqueItems": true }
+  },
+  "$defs": {
+    "authority": { "enum": ["user_decision", "verified_repository", "authoritative_record", "reviewed_document", "ai_report", "unverified"] },
+    "eventIds": { "type": "array", "maxItems": 100, "items": { "type": "string", "pattern": "^evt_[a-f0-9]{64}$" }, "uniqueItems": true },
+    "notes": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 3000 } },
+    "paths": { "type": "array", "maxItems": 1000, "items": { "type": "string", "minLength": 1, "maxLength": 500 }, "uniqueItems": true }
+  }
+}

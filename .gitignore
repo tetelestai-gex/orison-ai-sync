@@ -1,0 +1,5 @@
+node_modules/
+.orison-sync/
+coverage/
+*.log
+.DS_Store

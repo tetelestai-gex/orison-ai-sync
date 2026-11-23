@@ -1,0 +1,79 @@
+{
+  "conflicts": [],
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "reviewed_document",
+      "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
+      "evidence_refs": [
+        "ARCHITECTURE.md",
+        "SECURITY.md"
+      ],
+      "statement": "Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.",
+      "task_id": "orison-ai-sync-mvp"
+    },
+    {
+      "approval_required": true,
+      "authority": "reviewed_document",
+      "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
+      "evidence_refs": [
+        "SECURITY.md",
+        "integrations/"
+      ],
+      "statement": "Keep all environment hooks and MCP adapters uninstalled until the explicit-workflow review checkpoint.",
+      "task_id": "orison-ai-sync-mvp"
+    }
+  ],
+  "generator_version": "0.1.0",
+  "mission": {
+    "digest": "4f716823c58f7cda077167b5da23d706e5fb6373c23900132cdf87214110f5d0",
+    "path": "PROJECT_MISSION.md",
+    "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
+  },
+  "recent_handoffs": [
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T02:02:26.750Z",
+      "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
+      "status": "tested",
+      "summary": "Implemented the isolated AI Sync MVP with immutable content-addressed events, deterministic generated state, evidence-gated lifecycle statuses, recoverable outbox publication, non-force concurrent Git updates, remote verification, secret rejection, prompt-injection warnings, and trading isolation tests.",
+      "task_id": "orison-ai-sync-mvp"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source": {
+    "event_count": 1,
+    "event_ids": [
+      "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af"
+    ],
+    "event_root": "4b05c0e1e8e233e4c32e364ab446715d598df50c4bdab32f9d209353765b0ef2",
+    "filtered_task": null,
+    "source_watermark": "2026-11-23T02:02:26.750Z"
+  },
+  "tasks": [
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [
+        "Draft pull request review and approval are required before merge."
+      ],
+      "branch": "feature/codex-ai-sync",
+      "current_commit": "1917286dca372c20a51270131fab182f1403f8c6",
+      "id": "orison-ai-sync-mvp",
+      "latest_event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "latest_event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
+      "next_steps": [
+        "Review pull request 1.",
+        "After merge approval, run the four-environment synthetic acceptance sequence.",
+        "Review each environment adapter separately before installing hooks or MCP configuration."
+      ],
+      "objective": "Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/orison-ai-sync",
+      "status": "tested"
+    }
+  ]
+}
