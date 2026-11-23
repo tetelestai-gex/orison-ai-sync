@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `1b6226d518c8a8a5ca3bd178ef3609bf3fb2a836ee941dfcfc9fa4e29adab705` · Events: 3 · Watermark: 2026-11-23T03:16:10.386Z
+Event root: `3a512ee2762b1817b77b2bba66d2f0c9bda7c86e131416b83de39549b85328d7` · Events: 4 · Watermark: 2026-11-23T05:05:08.000Z
 
 ## Mission
 
@@ -11,12 +11,16 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-ai-sync-mvp** — merged — owner: codex
   - Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.
   - Evidence: [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json)
+- **orison-dashboard-share** — implemented — owner: claude
+  - Share the complete ORISON trading dashboard (UI overhaul v3 plus Persistent Memory v1) on a reviewable branch so Codex and Gemini can build on it.
+  - Evidence: [evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b](../events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json)
 - **orison-persistent-memory-bridge** — merged — owner: codex
   - Combine ORISON AI Sync with Persistent Memory v1 while preserving separate authority and safety boundaries.
   - Evidence: [evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4](../events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json)
 
 ## Recent handoffs
 
+- [evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b](../events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json) — orison-dashboard-share — implemented: Pushed branch feature/orison-memory (13 commits over origin/main 840566a; ORISON overhaul v3 at b0d62b4 plus Persistent Memory v1) to tetelestai-gex/Tetelestai with a normal non-force push. origin/main and futures-forge are unchanged. The branch holds the isolated ORISON localhost dashboard (read-only snapshot server, source-tagged ledger, agent registry, Research, Market Intelligence, agent rows) and the memory system (source archive, knowledge claims, seven read-only retrieval operations, read-only MCP adapter, Knowledge UI). Nothing is merged, deployed, or consumed by any trading workflow; memory is advisory. Evan asked that further work be pushed to this branch after each commit (never main). Setup completed under Evan's explicit approval ("full permission. The checkpoint has passed. set it up"): the memory service was restarted on Node 22, the read-only orison-memory MCP adapter was registered in Evan's user-level Claude Code config (claude mcp list: Connected; exactly 7 read-only tools; a write-tool call is refused; an off-topic question abstains), and memory-sync confirmed all 3 AI Sync events were already imported into Memory as idempotent orison-record sources (status duplicate, version 1). Nothing was wired into Coach, VAPOR or any trading agent; no merge, deploy, or production change.
 - [evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4](../events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json) — orison-persistent-memory-bridge — merged: Merged the optional verified bridge between AI Sync and Persistent Memory v1. AI Sync remains the current coordination ledger; Memory remains a local historical evidence index. The bridge imports canonical events from a fresh remote Git commit, verifies stored hashes and indexing, and appends read-only cited historical context without automatic reverse publication.
 - [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json) — orison-ai-sync-mvp — merged: Reviewed pull request 1, corrected runtime-version validation, Git transport input validation, and lower-authority supersession handling, verified the full suite on Node 26 and Node 22, and merged the ORISON AI Sync MVP into main.
 - [evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af](../events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json) — orison-ai-sync-mvp — tested: Implemented the isolated AI Sync MVP with immutable content-addressed events, deterministic generated state, evidence-gated lifecycle statuses, recoverable outbox publication, non-force concurrent Git updates, remote verification, secret rejection, prompt-injection warnings, and trading isolation tests.

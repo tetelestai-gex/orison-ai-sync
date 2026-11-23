@@ -48,6 +48,50 @@
       ],
       "statement": "Persistent Memory remains advisory historical evidence; it never automatically creates or supersedes AI Sync events and never grants trading or execution authority.",
       "task_id": "orison-persistent-memory-bridge"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "event_path": "events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json",
+      "evidence_refs": [
+        "conv-2026-11-23-where-code-goes"
+      ],
+      "statement": "Dashboard code lives in tetelestai-gex/Tetelestai on feature/orison-memory; orison-ai-sync stays a thin coordination ledger that holds only handoffs and does not receive trading code.",
+      "task_id": "orison-dashboard-share"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "event_path": "events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json",
+      "evidence_refs": [
+        "conv-2026-11-23-where-code-goes"
+      ],
+      "statement": "Claude pushes each new commit on feature/orison-* branches after it is made, never to main or production branches.",
+      "task_id": "orison-dashboard-share"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "event_path": "events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json",
+      "evidence_refs": [
+        "user-checkpoint-pass"
+      ],
+      "statement": "Evan approved the Persistent Memory review checkpoint as passed and authorised setup of the read-only orison-memory MCP adapter and the AI Sync to Memory import. This satisfies the condition in evt_beb5c07c to keep hooks and MCP adapters uninstalled until the explicit-workflow review checkpoint, for Claude Code on Evan's machine.",
+      "task_id": "orison-dashboard-share"
+    },
+    {
+      "approval_required": true,
+      "authority": "ai_report",
+      "event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "event_path": "events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json",
+      "evidence_refs": [
+        "user-checkpoint-pass"
+      ],
+      "statement": "The orison-memory MCP adapter and the AI Sync context hook are read-only context sources for Claude Code only. Runtime consumption of Memory by Coach, VAPOR or any trading agent, LLM-assisted extraction, merge and deploy remain unauthorised and need a separate reviewed change with a rollback.",
+      "task_id": "orison-dashboard-share"
     }
   ],
   "generator_version": "0.1.0",
@@ -57,6 +101,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T05:05:08.000Z",
+      "event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "event_path": "events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json",
+      "status": "implemented",
+      "summary": "Pushed branch feature/orison-memory (13 commits over origin/main 840566a; ORISON overhaul v3 at b0d62b4 plus Persistent Memory v1) to tetelestai-gex/Tetelestai with a normal non-force push. origin/main and futures-forge are unchanged. The branch holds the isolated ORISON localhost dashboard (read-only snapshot server, source-tagged ledger, agent registry, Research, Market Intelligence, agent rows) and the memory system (source archive, knowledge claims, seven read-only retrieval operations, read-only MCP adapter, Knowledge UI). Nothing is merged, deployed, or consumed by any trading workflow; memory is advisory. Evan asked that further work be pushed to this branch after each commit (never main). Setup completed under Evan's explicit approval (\"full permission. The checkpoint has passed. set it up\"): the memory service was restarted on Node 22, the read-only orison-memory MCP adapter was registered in Evan's user-level Claude Code config (claude mcp list: Connected; exactly 7 read-only tools; a write-tool call is refused; an off-topic question abstains), and memory-sync confirmed all 3 AI Sync events were already imported into Memory as idempotent orison-record sources (status duplicate, version 1). Nothing was wired into Coach, VAPOR or any trading agent; no merge, deploy, or production change.",
+      "task_id": "orison-dashboard-share"
+    },
     {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T03:16:10.386Z",
@@ -87,15 +140,16 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 3,
+    "event_count": 4,
     "event_ids": [
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
-      "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150"
+      "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b"
     ],
-    "event_root": "1b6226d518c8a8a5ca3bd178ef3609bf3fb2a836ee941dfcfc9fa4e29adab705",
+    "event_root": "3a512ee2762b1817b77b2bba66d2f0c9bda7c86e131416b83de39549b85328d7",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T03:16:10.386Z"
+    "source_watermark": "2026-11-23T05:05:08.000Z"
   },
   "tasks": [
     {
@@ -115,6 +169,25 @@
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-memory",
+      "current_commit": "aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+      "id": "orison-dashboard-share",
+      "latest_event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "latest_event_path": "events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json",
+      "next_steps": [
+        "Codex and Gemini: review feature/orison-memory read-only; do not push to main or futures-forge.",
+        "Evan: confirm v3 as the base and review Memory quality on a real transcript.",
+        "Evan: decide separately whether, and how, any trading workflow may consume Memory (a reviewed change with rollback; see GATES.md)."
+      ],
+      "objective": "Share the complete ORISON trading dashboard (UI overhaul v3 plus Persistent Memory v1) on a reviewable branch so Codex and Gemini can build on it.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
     },
     {
       "active": false,

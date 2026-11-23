@@ -1,0 +1,286 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "ORISON v3 (b0d62b4) was treated as the approved stable base; Evan has not confirmed this in so many words.",
+    "The memory demo transcript is a labelled sample fixture, not a real chat.",
+    "Test results were first produced on Node 26.13 because node@22 broke locally after a Homebrew upgrade on 2026-11-22. On 2026-11-23 node@22 was repaired (brew reinstall node@22, now 22.23.5) and typecheck plus the full server and client suites were re-run on Node 22 and passed; the totals below are the Node 22 run."
+  ],
+  "blockers": [],
+  "content_hash": "c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+  "created_at": "2026-11-23T05:05:08.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "conv-2026-11-23-where-code-goes"
+      ],
+      "statement": "Dashboard code lives in tetelestai-gex/Tetelestai on feature/orison-memory; orison-ai-sync stays a thin coordination ledger that holds only handoffs and does not receive trading code."
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "conv-2026-11-23-where-code-goes"
+      ],
+      "statement": "Claude pushes each new commit on feature/orison-* branches after it is made, never to main or production branches."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "user-checkpoint-pass"
+      ],
+      "statement": "Evan approved the Persistent Memory review checkpoint as passed and authorised setup of the read-only orison-memory MCP adapter and the AI Sync to Memory import. This satisfies the condition in evt_beb5c07c to keep hooks and MCP adapters uninstalled until the explicit-workflow review checkpoint, for Claude Code on Evan's machine."
+    },
+    {
+      "approval_required": true,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "user-checkpoint-pass"
+      ],
+      "statement": "The orison-memory MCP adapter and the AI Sync context hook are read-only context sources for Claude Code only. Runtime consumption of Memory by Coach, VAPOR or any trading agent, LLM-assisted extraction, merge and deploy remain unauthorised and need a separate reviewed change with a rollback."
+    }
+  ],
+  "event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "remote-branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after the push returned this SHA; origin/main and origin/futures-forge still 840566a.",
+      "observed_at": "2026-11-23T04:35:57.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-memory:aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "conv-2026-11-23-where-code-goes",
+      "kind": "ai_report",
+      "note": "Reported by Claude from the user answers in chat; not independently verifiable from the repository. Evan can upgrade it to a user_decision event.",
+      "observed_at": "2026-11-23T04:35:57.000Z",
+      "reference": "Claude Code session, 2026-11-23: Evan chose Code in Tetelestai plus handoff in AI Sync, and push after every commit.",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "memory-gates-doc",
+      "kind": "document",
+      "note": "Phase gates, deferred items, and approvals needed. Authored by Claude.",
+      "observed_at": "2026-11-23T04:35:57.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-memory:dashboard/docs/orison-memory/GATES.md",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "node22-rerun",
+      "kind": "test",
+      "note": "Run by Claude in its own shell, not by the AI Sync CLI, so it is reported, not CLI-observed.",
+      "observed_at": "2026-11-23T04:43:29.000Z",
+      "reference": "Claude Code session, 2026-11-23: typecheck clean; server 100 files / 1340 tests and client 39 files / 198 tests passed on Node 22.23.5 in the memory worktree at aaff993.",
+      "verified": false
+    },
+    {
+      "authority": "user_decision",
+      "digest": null,
+      "id": "user-checkpoint-pass",
+      "kind": "user_decision",
+      "note": "Quoted by Claude from the chat; not independently verifiable from the repository. The scope is the MCP adapter, the memory import and publishing this handoff; it does not extend to trading-agent consumption, merge or deploy.",
+      "observed_at": "2026-11-23T05:05:08.000Z",
+      "reference": "Evan, Claude Code session 2026-11-23: \"full permission. The checkpoint has passed. set it up\"",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "mcp-registered",
+      "kind": "ai_report",
+      "note": "Run by Claude in its own shell.",
+      "observed_at": "2026-11-23T05:05:08.000Z",
+      "reference": "claude mcp get orison-memory: user scope, stdio, status Connected, PATH pinned to node@22, ORISON_MEMORY_DB pointing at the worktree data-memory database.",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "dashboard/.gitignore",
+    "dashboard/ORISON-PREVIEW.md",
+    "dashboard/client/orison.html",
+    "dashboard/client/src/desk/AgentLab.tsx",
+    "dashboard/client/src/desk/PerformanceChart.tsx",
+    "dashboard/client/src/desk/desk.css",
+    "dashboard/client/src/meet/meetState.ts",
+    "dashboard/client/src/next/components/GexisChart.tsx",
+    "dashboard/client/src/orison/Brand.tsx",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/PnlChart.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/Spark.tsx",
+    "dashboard/client/src/orison/Trades.tsx",
+    "dashboard/client/src/orison/Tree.tsx",
+    "dashboard/client/src/orison/agents.test.ts",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/assets/orison-icon.svg",
+    "dashboard/client/src/orison/assets/orison-logo-horizontal.svg",
+    "dashboard/client/src/orison/assets/orison-logo-stacked.svg",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/fmt.ts",
+    "dashboard/client/src/orison/icons.tsx",
+    "dashboard/client/src/orison/main.tsx",
+    "dashboard/client/src/orison/memory/AgentMemory.tsx",
+    "dashboard/client/src/orison/memory/Knowledge.tsx",
+    "dashboard/client/src/orison/memory/memApi.ts",
+    "dashboard/client/src/orison/memory/memory.css",
+    "dashboard/client/src/orison/memory/parts.tsx",
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/orison.test.ts",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/Placeholder.tsx",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/client/src/orison/route.ts",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/ui.tsx",
+    "dashboard/client/src/orison/useWidth.ts",
+    "dashboard/client/vite.orison.config.ts",
+    "dashboard/design-references/orison-icon.svg",
+    "dashboard/design-references/orison-logo-horizontal.svg",
+    "dashboard/design-references/orison-logo-stacked.svg",
+    "dashboard/design-references/orison-logo.png",
+    "dashboard/design-references/ref-dark-dashboard.png",
+    "dashboard/design-references/ref-light-nav-panel.png",
+    "dashboard/docs/orison-memory/AUDIT.md",
+    "dashboard/docs/orison-memory/DESIGN.md",
+    "dashboard/docs/orison-memory/GATES.md",
+    "dashboard/docs/orison-memory/OPERATIONS.md",
+    "dashboard/docs/orison-memory/PERFORMANCE.md",
+    "dashboard/docs/orison-memory/README.md",
+    "dashboard/docs/orison-memory/SECURITY.md",
+    "dashboard/docs/orison-memory/fixtures/sample-desk-planning-transcript.txt",
+    "dashboard/docs/orison-memory/mcp.example.json",
+    "dashboard/package.json",
+    "dashboard/scripts/orison-make-snapshot.mjs",
+    "dashboard/scripts/orison-memory-ingest.mjs",
+    "dashboard/scripts/orison-memory.mjs",
+    "dashboard/scripts/orison-preview.mjs",
+    "dashboard/server/src/agents/meta.ts",
+    "dashboard/server/src/agents/override.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/strategies/archer.ts",
+    "dashboard/server/src/agents/telemetry/records.ts",
+    "dashboard/server/src/degen/notify.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/memory/app.ts",
+    "dashboard/server/src/orison/memory/archive.ts",
+    "dashboard/server/src/orison/memory/bench.ts",
+    "dashboard/server/src/orison/memory/cli.ts",
+    "dashboard/server/src/orison/memory/extract.ts",
+    "dashboard/server/src/orison/memory/knowledge.ts",
+    "dashboard/server/src/orison/memory/mcp.ts",
+    "dashboard/server/src/orison/memory/retrieve.ts",
+    "dashboard/server/src/orison/memory/schema.ts",
+    "dashboard/server/src/orison/memory/security.ts",
+    "dashboard/server/src/orison/memory/server.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/src/orison/preview/app.ts",
+    "dashboard/server/src/orison/preview/banner.ts",
+    "dashboard/server/src/orison/preview/guard.ts",
+    "dashboard/server/src/orison/preview/index.ts",
+    "dashboard/server/src/orison/preview/snapshot.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.override.test.ts",
+    "dashboard/server/test/memory.archive.test.ts",
+    "dashboard/server/test/memory.http.test.ts",
+    "dashboard/server/test/memory.knowledge.test.ts",
+    "dashboard/server/test/memory.mcp.test.ts",
+    "dashboard/server/test/memory.quality.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.preview.safety.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/memory.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison-memory/GATES.md",
+    "dashboard/docs/orison-memory/README.md",
+    "dashboard/docs/orison-memory/SECURITY.md"
+  ],
+  "next_steps": [
+    "Codex and Gemini: review feature/orison-memory read-only; do not push to main or futures-forge.",
+    "Evan: confirm v3 as the base and review Memory quality on a real transcript.",
+    "Evan: decide separately whether, and how, any trading workflow may consume Memory (a reviewed change with rollback; see GATES.md)."
+  ],
+  "parents": [
+    "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4"
+  ],
+  "repository": {
+    "base_commit": "b0d62b49809e356529e951e9aba9b0c5cb0922a9",
+    "branch": "feature/orison-memory",
+    "current_commit": "aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The orison-memory MCP server depends on the Tetelestai-orison-memory worktree path, its data-memory database, and Node 22; deleting the worktree or the database breaks it. Remove it with: claude mcp remove orison-memory -s user.",
+    "Only Claude Code on Evan's machine has the adapter registered. Codex and Gemini do not read Memory unless Evan registers it for them; they read AI Sync directly.",
+    "The branch includes commit db166a5, the ARCHER baseline: the deployed working-tree state of production trading code. The repository is private; do not widen access.",
+    "Runtime consumption of Memory by Coach, VAPOR or any agent, LLM extraction, merge, and deploy are NOT authorised; see GATES.md."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Pushed branch feature/orison-memory (13 commits over origin/main 840566a; ORISON overhaul v3 at b0d62b4 plus Persistent Memory v1) to tetelestai-gex/Tetelestai with a normal non-force push. origin/main and futures-forge are unchanged. The branch holds the isolated ORISON localhost dashboard (read-only snapshot server, source-tagged ledger, agent registry, Research, Market Intelligence, agent rows) and the memory system (source archive, knowledge claims, seven read-only retrieval operations, read-only MCP adapter, Knowledge UI). Nothing is merged, deployed, or consumed by any trading workflow; memory is advisory. Evan asked that further work be pushed to this branch after each commit (never main). Setup completed under Evan's explicit approval (\"full permission. The checkpoint has passed. set it up\"): the memory service was restarted on Node 22, the read-only orison-memory MCP adapter was registered in Evan's user-level Claude Code config (claude mcp list: Connected; exactly 7 read-only tools; a write-tool call is refused; an off-topic question abstains), and memory-sync confirmed all 3 AI Sync events were already imported into Memory as idempotent orison-record sources (status duplicate, version 1). Nothing was wired into Coach, VAPOR or any trading agent; no merge, deploy, or production change.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "dashboard",
+    "persistent-memory",
+    "branch-share",
+    "mcp-adapter",
+    "memory-sync"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-dashboard-share",
+    "objective": "Share the complete ORISON trading dashboard (UI overhaul v3 plus Persistent Memory v1) on a reviewable branch so Codex and Gemini can build on it.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck; server vitest 100 files / 1340 tests; client vitest 39 files / 198 tests; all re-run on Node 22.23.5 and passed (memory suites: 72 tests); browser checkpoint 25/25",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "MCP stdio check: tools/list returns 7 tools; memory_search and memory_get_context return cited evidence including the imported Codex bridge event; off-topic task returns 0 items and abstained=true; calling memory_ingest is rejected (unknown tool)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
