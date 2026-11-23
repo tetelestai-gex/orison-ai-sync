@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c21d2ed620ce4543c92834d93d5c949f01a567004cdd69740468742f59f0ab80`
+Event root: `523094995074d250bff347bdc4c690e8b3e5a28ca2f52aa9f974db430b395e4a`
 
 ## codex-sync-test
 
@@ -36,6 +36,17 @@ Event root: `c21d2ed620ce4543c92834d93d5c949f01a567004cdd69740468742f59f0ab80`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-codex-system
+
+- Owner: codex
+- Status: in_progress
+- Objective: WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-system
+- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
+- Next: Implement and browser-prove the Robinhood tab first, then the sanitized Health tab; run the full Node 22 gate before push.
 
 ## orison-codex-wp1-fixes
 

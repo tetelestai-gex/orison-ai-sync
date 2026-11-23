@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `c21d2ed620ce4543c92834d93d5c949f01a567004cdd69740468742f59f0ab80` · Events: 48 · Watermark: 2026-11-23T18:23:19.916Z
+Event root: `523094995074d250bff347bdc4c690e8b3e5a28ca2f52aa9f974db430b395e4a` · Events: 49 · Watermark: 2026-11-23T18:24:54.230Z
 
 ## Mission
 
@@ -25,6 +25,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
+- **orison-codex-system** — in_progress — owner: codex
+  - WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.
+  - Evidence: [evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c](../events/2026/11/23/evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c.json)
 - **orison-codex-wp1-fixes** — tested — owner: codex
   - Fix all six confirmed WP1 safety blockers and the two recorded risks without changing trading behavior, prove them under Node 22 and in the local rehearsal browser, and hand the exact commit to Gemini for review.
   - Evidence: [evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f](../events/2026/11/23/evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f.json)
