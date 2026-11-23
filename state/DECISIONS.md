@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d`
+Event root: `8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -80,3 +80,15 @@ Event root: `c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d`
 - **ai_report** — Execution tab: desk-wide switches, Approvals, Positions & Orders, every agent's switches. System tab: Robinhood and Health. Agents tab: Coach at the top. Research tab untouched. 18 pages retired.
   - Task: orison-handoff-cutover
   - Evidence: [evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4](../events/2026/11/23/evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4.json)
+- **user_decision** — Until the full ORISON cutover has finished, Claude, Codex and Gemini may each publish their own events to the main branch of tetelestai-gex/orison-ai-sync (claims, handoffs, reviews, merged and similar progress events that follow the Collaboration Protocol and report real work with honest evidence) without waiting for my approval of each publish.
+  - Task: orison-standing-publish-approval
+  - Evidence: [evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0](../events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json)
+- **user_decision** — This covers ONLY the act of publishing ledger events. It does NOT approve anything that orison-collaboration-approval keeps under my explicit approval every time: deploys, Railway or production changes, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid model or provider spend, credentials, or any trading agent consuming Memory or the ledger at runtime. It does not approve a push or merge to main or futures-forge of tetelestai-gex/Tetelestai, and it does not remove the rule that a merge into orison/integration needs a review of the exact commit by a different AI.
+  - Task: orison-standing-publish-approval
+  - Evidence: [evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0](../events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json)
+- **user_decision** — No AI may record a decision in my name: an event that claims user_decision authority is valid only if I publish it myself from my own terminal.
+  - Task: orison-standing-publish-approval
+  - Evidence: [evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0](../events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json)
+- **user_decision** — This approval ends when I publish an event with status deployed for the task id orison-cutover (the release that makes ORISON the only entry), or earlier if I revoke it by publishing a superseding event. Until then an AI may check the ledger (sync) for this event and for the absence of a deployed orison-cutover event.
+  - Task: orison-standing-publish-approval
+  - Evidence: [evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0](../events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json)

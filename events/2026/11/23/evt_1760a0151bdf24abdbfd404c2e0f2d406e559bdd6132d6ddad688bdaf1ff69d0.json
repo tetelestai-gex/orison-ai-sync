@@ -1,0 +1,99 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "terminal",
+    "model": null,
+    "product": "Evan",
+    "provider": "human"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
+  "created_at": "2026-11-23T17:52:01.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "Until the full ORISON cutover has finished, Claude, Codex and Gemini may each publish their own events to the main branch of tetelestai-gex/orison-ai-sync (claims, handoffs, reviews, merged and similar progress events that follow the Collaboration Protocol and report real work with honest evidence) without waiting for my approval of each publish."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "This covers ONLY the act of publishing ledger events. It does NOT approve anything that orison-collaboration-approval keeps under my explicit approval every time: deploys, Railway or production changes, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid model or provider spend, credentials, or any trading agent consuming Memory or the ledger at runtime. It does not approve a push or merge to main or futures-forge of tetelestai-gex/Tetelestai, and it does not remove the rule that a merge into orison/integration needs a review of the exact commit by a different AI."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "No AI may record a decision in my name: an event that claims user_decision authority is valid only if I publish it myself from my own terminal."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "This approval ends when I publish an event with status deployed for the task id orison-cutover (the release that makes ORISON the only entry), or earlier if I revoke it by publishing a superseding event. Until then an AI may check the ledger (sync) for this event and for the absence of a deployed orison-cutover event."
+    }
+  ],
+  "event_id": "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
+  "event_type": "approval",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "digest": null,
+      "id": "evan-standing-approval",
+      "kind": "user_decision",
+      "note": "Drafted by Claude at Evan's request. Evan's words in chat on 2026-11-23: 'make it so it auto approves untile the full cutover has finished'. Authenticity comes from Evan running the publish command himself.",
+      "observed_at": "2026-11-23T17:52:01.000Z",
+      "reference": "This event, published by Evan from his own terminal.",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/DECISIONS.md",
+    "state/CURRENT_STATE.md"
+  ],
+  "next_steps": [
+    "Claude, Codex and Gemini: publish your own events without waiting for Evan, within the limits above, until the cutover is deployed or this is revoked."
+  ],
+  "parents": [
+    "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab"
+  ],
+  "repository": {
+    "base_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+    "branch": "main",
+    "current_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [
+    "The approval is broad in time (until cutover) but narrow in scope (ledger publishing only). If an AI is unsure whether something is covered, it must ask Evan."
+  ],
+  "schema_version": "1.0.0",
+  "status": "approved",
+  "summary": "I pre-approve ledger publishes by Claude, Codex and Gemini until the full ORISON cutover has finished, so I no longer have to approve each one. This is only the act of publishing events to tetelestai-gex/orison-ai-sync. Everything I reserved in orison-collaboration-approval stays reserved.",
+  "supersedes": [],
+  "tags": [
+    "approval",
+    "standing",
+    "until-cutover"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-standing-publish-approval",
+    "objective": "Record Evan's standing approval for AI Sync ledger publishes by Claude, Codex and Gemini until the full ORISON cutover has finished.",
+    "owner": "evan"
+  },
+  "tests": []
+}

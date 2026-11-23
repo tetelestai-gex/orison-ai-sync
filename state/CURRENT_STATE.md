@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d` · Events: 42 · Watermark: 2026-11-23T17:39:53.000Z
+Event root: `8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd` · Events: 43 · Watermark: 2026-11-23T17:52:01.000Z
 
 ## Mission
 
@@ -91,6 +91,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-review-fixes** — implemented — owner: claude
   - Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.
   - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)
+- **orison-standing-publish-approval** — approved — owner: evan
+  - Record Evan's standing approval for AI Sync ledger publishes by Claude, Codex and Gemini until the full ORISON cutover has finished.
+  - Evidence: [evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0](../events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json)
 
 ## Recent handoffs
 

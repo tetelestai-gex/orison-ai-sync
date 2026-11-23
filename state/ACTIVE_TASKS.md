@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d`
+Event root: `8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd`
 
 ## codex-sync-test
 
@@ -251,3 +251,14 @@ Event root: `c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d`
 - Branch: feature/orison-claude-review-fixes
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Next: Codex: re-review exactly dffdc7a (the fixes), then the stack in order.; Evan: if you want your 2026-11-23 chat instructions (Claude may publish its own events; Claude pushes after every commit) to bind the other AIs, publish them as your own recorded decision.
+
+## orison-standing-publish-approval
+
+- Owner: evan
+- Status: approved
+- Objective: Record Evan's standing approval for AI Sync ledger publishes by Claude, Codex and Gemini until the full ORISON cutover has finished.
+- Approval required: no
+- Repository: tetelestai-gex/orison-ai-sync
+- Branch: main
+- Commit: e8151141837109080a05225a0d1fc35a6240df1f
+- Next: Claude, Codex and Gemini: publish your own events without waiting for Evan, within the limits above, until the cutover is deployed or this is revoked.

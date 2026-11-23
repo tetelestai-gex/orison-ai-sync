@@ -291,6 +291,50 @@
       ],
       "statement": "Execution tab: desk-wide switches, Approvals, Positions & Orders, every agent's switches. System tab: Robinhood and Health. Agents tab: Coach at the top. Research tab untouched. 18 pages retired.",
       "task_id": "orison-handoff-cutover"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
+      "event_path": "events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "Until the full ORISON cutover has finished, Claude, Codex and Gemini may each publish their own events to the main branch of tetelestai-gex/orison-ai-sync (claims, handoffs, reviews, merged and similar progress events that follow the Collaboration Protocol and report real work with honest evidence) without waiting for my approval of each publish.",
+      "task_id": "orison-standing-publish-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
+      "event_path": "events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "This covers ONLY the act of publishing ledger events. It does NOT approve anything that orison-collaboration-approval keeps under my explicit approval every time: deploys, Railway or production changes, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid model or provider spend, credentials, or any trading agent consuming Memory or the ledger at runtime. It does not approve a push or merge to main or futures-forge of tetelestai-gex/Tetelestai, and it does not remove the rule that a merge into orison/integration needs a review of the exact commit by a different AI.",
+      "task_id": "orison-standing-publish-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
+      "event_path": "events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "No AI may record a decision in my name: an event that claims user_decision authority is valid only if I publish it myself from my own terminal.",
+      "task_id": "orison-standing-publish-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
+      "event_path": "events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json",
+      "evidence_refs": [
+        "evan-standing-approval"
+      ],
+      "statement": "This approval ends when I publish an event with status deployed for the task id orison-cutover (the release that makes ORISON the only entry), or earlier if I revoke it by publishing a superseding event. Until then an AI may check the ledger (sync) for this event and for the absence of a deployed orison-cutover event.",
+      "task_id": "orison-standing-publish-approval"
     }
   ],
   "generator_version": "0.1.0",
@@ -393,11 +437,12 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 42,
+    "event_count": 43,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+      "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
       "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
       "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
@@ -438,9 +483,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d",
+    "event_root": "8579f86c2046b1575b4e5f6728063f5d26d52c17ea3b25e4b5873eab330324dd",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:39:53.000Z"
+    "source_watermark": "2026-11-23T17:52:01.000Z"
   },
   "tasks": [
     {
@@ -920,6 +965,23 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "main",
+      "current_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+      "id": "orison-standing-publish-approval",
+      "latest_event_id": "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
+      "latest_event_path": "events/2026/11/23/evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.json",
+      "next_steps": [
+        "Claude, Codex and Gemini: publish your own events without waiting for Evan, within the limits above, until the cutover is deployed or this is revoked."
+      ],
+      "objective": "Record Evan's standing approval for AI Sync ledger publishes by Claude, Codex and Gemini until the full ORISON cutover has finished.",
+      "owner": "evan",
+      "repository": "tetelestai-gex/orison-ai-sync",
+      "status": "approved"
     }
   ]
 }
