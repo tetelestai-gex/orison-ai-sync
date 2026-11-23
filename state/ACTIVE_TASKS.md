@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `e538232b6bd9be918385945310f81131cb7776a6ed7176f5b8637948fa7ac533`
+Event root: `08d20168f4c591c2ac3abf08a038db1dc210c572706e0d3b3b2164700844cbe8`
 
 ## codex-sync-test
 
@@ -71,6 +71,17 @@ Event root: `e538232b6bd9be918385945310f81131cb7776a6ed7176f5b8637948fa7ac533`
 - Commit: 44b3f7e48b5e7434619a6455304832ccf124e1f1
 - Blockers: Evan to approve the plan and answer the open items: remaining localhost-draft projects, Mobile UI fate, Railway auto-deploy, the production read, staging.
 - Next: Evan: approve the plan, or send changes, and list the extra localhost-draft projects.; Claude: on approval, start G0 (intake and PARITY.md) as claimed ledger tasks; propose the Claude, Codex and Gemini split.; Claude: if Evan wants the plan shared, add it to dashboard/docs/orison/ through the protocol with a cross-review.
+
+## orison-execution-tab
+
+- Owner: claude
+- Status: in_progress
+- Objective: Add an Execution tab to the ORISON localhost draft that shows every order and its lifecycle, the gates that block orders, venues and fills, and the real semantics of the execution controls (disabled in preview); plus a design for a unified execution engine in shadow mode.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-flow-exec
+- Commit: 44b3f7e48b5e7434619a6455304832ccf124e1f1
+- Next: Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration.
 
 ## orison-flow-diagram
 

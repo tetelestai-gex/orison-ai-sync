@@ -276,7 +276,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 14,
+    "event_count": 15,
     "event_ids": [
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
@@ -289,11 +289,12 @@
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "e538232b6bd9be918385945310f81131cb7776a6ed7176f5b8637948fa7ac533",
+    "event_root": "08d20168f4c591c2ac3abf08a038db1dc210c572706e0d3b3b2164700844cbe8",
     "filtered_task": null,
     "source_watermark": "2026-11-23T07:30:38.000Z"
   },
@@ -450,6 +451,23 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "proposed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-flow-exec",
+      "current_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+      "id": "orison-execution-tab",
+      "latest_event_id": "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
+      "latest_event_path": "events/2026/11/23/evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0.json",
+      "next_steps": [
+        "Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration."
+      ],
+      "objective": "Add an Execution tab to the ORISON localhost draft that shows every order and its lifecycle, the gates that block orders, venues and fills, and the real semantics of the execution controls (disabled in preview); plus a design for a unified execution engine in shadow mode.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

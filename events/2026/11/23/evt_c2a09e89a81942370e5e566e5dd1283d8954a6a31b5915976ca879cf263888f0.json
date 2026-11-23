@@ -1,0 +1,66 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Preview-safe only: no broker connection, no order path, no live-path change. Evan asked for these two additions to the ORISON localhost draft on 2026-11-23."
+  ],
+  "blockers": [],
+  "content_hash": "c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
+  "created_at": "2026-11-23T07:30:38.000Z",
+  "decisions": [],
+  "event_id": "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.execution.test.ts",
+    "dashboard/client/src/orison/execution/*",
+    "dashboard/client/src/orison/route.ts",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/docs/orison/EXECUTION_ENGINE.md"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/route.ts",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/agents/execution/manager.ts"
+  ],
+  "next_steps": [
+    "Claude builds on feature/orison-claude-flow-exec, pushes after each commit, then requests a cross-review from Codex or Gemini before merging into orison/integration."
+  ],
+  "parents": [
+    "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-flow-exec",
+    "current_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claim: a read-only Execution page (#/execution) and GET /api/orison/execution built from stored execution records and order events in the snapshot, and a design document for a unified execution engine that starts in SHADOW mode (computes, never sends). No change to execGuard, the order manager, the live broker path, DEGEN_MAX_MODE, or any order route; controls render disabled in preview.",
+  "supersedes": [],
+  "tags": [
+    "claim",
+    "localhost-draft"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-execution-tab",
+    "objective": "Add an Execution tab to the ORISON localhost draft that shows every order and its lifecycle, the gates that block orders, venues and fills, and the real semantics of the execution controls (disabled in preview); plus a design for a unified execution engine in shadow mode.",
+    "owner": "claude"
+  },
+  "tests": []
+}
