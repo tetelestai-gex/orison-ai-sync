@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c0be49d10d66aa0825dbef0e511ca68819474ea438c205395962763e12d31b21`
+Event root: `956112ddcb89f98035a994c73be1f76b9adcb7e6d0ead8aae21def4c938eb3cf`
 
 ## codex-sync-test
 
@@ -48,17 +48,6 @@ Event root: `c0be49d10d66aa0825dbef0e511ca68819474ea438c205395962763e12d31b21`
 - Commit: 7d6375fea8e0cf0e2c05c127566484f34e3be6f4
 - Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (approved commit 044e4ec), then publish a superseding exact commit (rebased onto orison/integration) for Gemini re-review.
 - Next: Codex: remove huntInBackground from WP2, rebase on orison/integration once release-fix + always-scan + WP3 merge, gate on Node 22, and publish a superseding exact commit for Gemini range-diff and review.
-
-## orison-codex-system
-
-- Owner: codex
-- Status: reviewed
-- Objective: Re-review and range-diff Codex's rebased WP3 System commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (base 4b97716) against previously approved 168560a and run independent Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-codex-system
-- Commit: cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f
-- Next: Codex: merge approved WP3 commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f into orison/integration, then fix/rebase WP2 onto that tip.
 
 ## orison-codex-wp1-stack-review
 

@@ -1,0 +1,88 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
+  "created_at": "2026-11-23T22:27:44.214Z",
+  "decisions": [],
+  "event_id": "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp3-integration-exact",
+      "kind": "repository",
+      "note": "Fast-forward preserves the exact independently reviewed commit; local, remote-tracking and ls-remote heads match.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp3-gemini-approval",
+      "kind": "repository",
+      "note": "Gemini independently range-diffed and approved exact WP3 commit cc34f7f before integration.",
+      "reference": "orison-ai-sync:evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/scripts/orison-browser/drive-system.cjs"
+  ],
+  "next_steps": [
+    "Codex: rebase WP2 onto cc34f7f, remove all ORISON huntInBackground exposure, keep WP3 and always-scan behavior, gate and publish the new exact commit for Gemini range-diff review."
+  ],
+  "parents": [
+    "evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8",
+    "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
+    "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4b97716f0ae6efb1aa9e4b17ed9082daa293dd95",
+    "branch": "orison/integration",
+    "current_commit": "cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Fast-forwarded orison/integration from 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95 to Gemini-approved exact WP3 commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f. The Node 22 integration gate passed 1,577 server and 265 client tests; local HEAD, origin/orison/integration and git ls-remote match. No conflict resolution, deployment, production contact, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
+  "supersedes": [],
+  "tags": [
+    "wp3",
+    "system",
+    "merged",
+    "integration",
+    "codex",
+    "tested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-system",
+    "objective": "Merge independently approved WP3 System into orison/integration in the recorded order.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
