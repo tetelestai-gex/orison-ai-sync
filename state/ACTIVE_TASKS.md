@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `01fed58c6b151c8af1319f5e29c05d3f04eb7d7d293a7da94be232383b18eed0`
+Event root: `1df503cffb9bd02b9819f573e7c8c23ba80fe5b85311a796184ea7dce19c3096`
 
 ## codex-sync-test
 
@@ -171,3 +171,14 @@ Event root: `01fed58c6b151c8af1319f5e29c05d3f04eb7d7d293a7da94be232383b18eed0`
 - Branch: feature/orison-claude-live-layer
 - Commit: 6f4f342bcf06f41c7b6a50921371ee2889746f74
 - Next: Codex or Gemini: review the stack, in particular agents/runtime.ts marketReads() and index.ts.; Claude: M4a (the per-agent Robinhood execution switch UI) next.
+
+## orison-m4a-exec-switch
+
+- Owner: claude
+- Status: implemented
+- Objective: M4a: the per-agent Robinhood execution switch in ORISON (Evan's explicit request), with the desk's own verdict and a confirm step; only Evan's click enables an agent.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-exec-switch
+- Commit: ab86acafbb7b448440ac98ed6ef476103d5aacd9
+- Next: Codex: review M4a first and hardest (it is the control that can send real orders).; Claude: M4b kill switch and resume in ORISON, then M7 release tooling.

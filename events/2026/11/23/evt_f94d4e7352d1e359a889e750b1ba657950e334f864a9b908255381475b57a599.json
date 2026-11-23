@@ -1,0 +1,101 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
+  "created_at": "2026-11-23T16:51:37.000Z",
+  "decisions": [],
+  "event_id": "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T16:51:37.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-exec-switch:ab86acafbb7b448440ac98ed6ef476103d5aacd9",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/data.ts"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: review M4a first and hardest (it is the control that can send real orders).",
+    "Claude: M4b kill switch and resume in ORISON, then M7 release tooling."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-exec-switch",
+    "current_commit": "ab86acafbb7b448440ac98ed6ef476103d5aacd9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "This is the one ORISON control that can lead to real orders. It deserves a careful independent review of deskWrite.ts, orisonExecSwitch.ts and the confirm wording before any deploy.",
+    "The first agent to go live should be one with small caps; Approve mode needs Robinhood trade approvals ON (they are OFF on the agent account), which is why Auto is the default."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Head ab86aca, stacked on M3 (6f4f342). ORISON sends no order itself: it sets three stored fields of an agent (robinhood, rhLight, liveMode) through the desk's EXISTING PUT /api/agents/:id/config, so the clamps, the DEGEN_MAX_MODE ceiling, the caps, execGuard tickets, the kill switch and the desk's own audit note all still apply. The control is Off | Light | Standard plus Auto | Approve (Light = rhLight, the SCALES-style mirror sized from the account's cash; Standard = robinhood, the Robinhood MCP mirror; exactly one on, never both), default Auto. Shared pure rules (orisonExecSwitch.ts): execPatchFor, isExecPatch (exactly those three keys), execVerdict (OFF / PAPER ONLY / KILLED / BLOCKED / READY from the desk's own answer), execConfirmLines (never promises an order under a paper ceiling or the kill switch). Server: GET /api/orison/execution/agents returns each agent's stored switch, mode, limits and the desk's robinhoodLive verdict verbatim, read fresh (not from the 2 s cache), ARCHER excluded (live only). Client: execution/deskWrite.ts is the only write and refuses anything but the three-field patch before a request exists; ExecutionSwitch.tsx shows a row per agent, a modal confirm with an 'I understand this can send real orders' acknowledgement before any ON, and reports the result from the DESK'S answer after the save: ON is DONE only if the desk says READY, otherwise CHECK 'Saved, but the desk reports PAPER ONLY / BLOCKED ... No order will be sent'. Off needs no acknowledgement. Verified: gate with real exit codes (server 1485, client 250). Desk behaviour on the REAL desk with the harness's FAKE Robinhood (no real order anywhere): Standard+Auto on an allowing desk becomes READY and a clean play is sent as a ticketed order; Approve with Robinhood approvals OFF is BLOCKED ('Trade approvals are OFF') and sends nothing; a paper ceiling is PAPER ONLY and sends nothing; Off stops it; Light clears Standard; only the three fields change; the desk writes its audit note; ARCHER is never offered. Real-server rehearsal in paper mode on a copy of the snapshot, headless Chrome, 25 checks: the dialog's first line says NO real order will be sent (ceiling paper); exactly two writes (Standard+Auto, then Off), both PUT /api/agents/degen/config with exactly the three fields; ON reported as CHECK not DONE; the stored config afterwards differed from the baseline only in the two switches (every limit identical); the desk recorded both changes as warning notes; SCALES untouched. A real-money fact surfaced by the desk's own tests: RH light steps aside once the Robinhood account passes the desk's graduation balance, so Light on a large account sends nothing; the confirm text says so. NO agent was enabled anywhere real, production and Railway were not touched, and raising the ceiling or Robinhood approvals stays with Evan. The first live enablement is Evan's own action after cutover (one agent, small caps, watch the Execution tab and Robinhood's own order list).",
+  "supersedes": [],
+  "tags": [
+    "m4a",
+    "exec-switch",
+    "live-trading-control"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m4a-exec-switch",
+    "objective": "M4a: the per-agent Robinhood execution switch in ORISON (Evan's explicit request), with the desk's own verdict and a confirm step; only Evan's click enables an agent.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "typecheck clean; server vitest 1485 / client vitest 250 with real exit codes",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "9 desk-behaviour tests (real desk, fake Robinhood), 9 pure-rule tests, 4 guarded-write tests",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "headless-Chrome switch driver 25/25 against the real server (paper mode, copy of the snapshot, no keys)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
