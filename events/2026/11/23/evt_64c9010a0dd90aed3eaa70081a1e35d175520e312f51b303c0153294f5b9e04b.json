@@ -1,0 +1,90 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+  "created_at": "2026-11-23T22:51:11.430Z",
+  "decisions": [],
+  "event_id": "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp2-integration-exact",
+      "kind": "repository",
+      "note": "Fast-forward preserves the exact independently reviewed commit; local, remote-tracking and ls-remote heads match.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:2f2119d98fb612840bf731eb1a6beb0aef904179",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp2-gemini-approval",
+      "kind": "repository",
+      "note": "Gemini independently range-diffed and approved exact WP2 commit 2f2119d before integration.",
+      "reference": "orison-ai-sync:evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/scripts/orison-browser/drive-switches.cjs"
+  ],
+  "next_steps": [
+    "Rebase approved WP4 exact patch onto this integration tip, preserve WP1-WP3 and always-scan, gate and range-diff before merging."
+  ],
+  "parents": [
+    "evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6",
+    "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
+    "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+    "branch": "orison/integration",
+    "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Fast-forwarded orison/integration from cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f to Gemini-approved exact WP2 commit 2f2119d98fb612840bf731eb1a6beb0aef904179. The Node 22 integration gate passed 1,595 server and 279 client tests; local HEAD, origin/orison/integration and git ls-remote match. Hunt in background is absent from ORISON while legacy storage/replay compatibility and always-scan remain untouched. No deployment, production contact, live-execution change, approval change, numeric limit change, cap change, trading-runtime change or WP7 merge occurred.",
+  "supersedes": [],
+  "tags": [
+    "wp2",
+    "switches",
+    "merged",
+    "integration",
+    "codex",
+    "tested"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-switches",
+    "objective": "Merge independently approved WP2 Switches into orison/integration in the recorded order.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

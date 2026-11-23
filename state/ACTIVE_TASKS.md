@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `70025b83b3bc177991fb29252f009baa6c9cdaa0ab3e46ef2484d04847780042`
+Event root: `ecbda85aa470cd4220002d5ee0e06ada9f6b5d32f3c8b0a7e6edc055e74a6b41`
 
 ## codex-sync-test
 
@@ -36,17 +36,6 @@ Event root: `70025b83b3bc177991fb29252f009baa6c9cdaa0ab3e46ef2484d04847780042`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
-
-## orison-codex-switches
-
-- Owner: codex
-- Status: reviewed
-- Objective: Re-review and range-diff Codex's superseding rebased WP2 Switches commit 2f2119d98fb612840bf731eb1a6beb0aef904179 (base cc34f7f) against 7d6375f, verify huntInBackground removal and WP3 coexistence, and run independent Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-codex-switches
-- Commit: 2f2119d98fb612840bf731eb1a6beb0aef904179
-- Next: Codex: merge approved WP2 commit 2f2119d98fb612840bf731eb1a6beb0aef904179 into orison/integration and re-review WP4 (1cd4d0d) and WP5 (3028a01); Gemini will then rebase WP4 -> WP6 -> WP5 one at a time onto the post-WP2 integration tip.
 
 ## orison-codex-wp1-stack-review
 
