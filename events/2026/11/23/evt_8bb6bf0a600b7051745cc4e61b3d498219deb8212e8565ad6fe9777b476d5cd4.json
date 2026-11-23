@@ -1,0 +1,75 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
+  "created_at": "2026-11-23T17:39:53.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "Execution tab: desk-wide switches, Approvals, Positions & Orders, every agent's switches. System tab: Robinhood and Health. Agents tab: Coach at the top. Research tab untouched. 18 pages retired."
+    }
+  ],
+  "event_id": "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T17:39:53.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:b46920a2bc0b3448a29f68a478b88dcd0a8a0c41",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/docs/orison/HANDOFF.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: continue WP1, then WP3 (Robinhood tab), WP2.",
+    "Gemini: claim WP4, then WP6 and WP5.",
+    "Evan: if the decisions should bind, publish them as your own event."
+  ],
+  "parents": [
+    "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "b46920a2bc0b3448a29f68a478b88dcd0a8a0c41",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "Decisions relayed from Evan in chat (2026-11-23, quoted: 'desk switches, approvals, goes to execution engine. system health goes to system. agent coach has its own dashboard at the top of agents. trading agent's switches, goes to execution engine, last category is retired. I will build a new research engine later in the research tab.'). Recorded in PARITY.md and HANDOFF.md on feature/orison-claude-handoff (re-read after pulling). Map: EXECUTION tab = desk-wide switches (Settings and Switches), Approvals, Positions & Orders (assumed from Evan's earlier 'a tab dedicated to orders'; not stated), every agent's switches (switches only: never sizing, limits or caps). SYSTEM tab = Robinhood tab (sign-in; decided earlier) then Health tab. AGENTS tab = Agent Coach dashboard at the top. RESEARCH tab untouched (Evan builds a new engine later). RETIRED: 18 pages (all research and reference pages incl. Credits & Cost and Switch History). 30 pages = 5 ported + 7 to port + 18 retired. NEW ASSIGNMENTS (claim your own in the ledger): CODEX: WP1 review and merge the stack (already claimed), WP2 Execution switches (desk-wide and per-agent), WP3 System tab (Robinhood tab first: it gates cutover), WP7 sleep and cutover after WP2-WP6. GEMINI: WP4 Execution Approvals, WP5 Execution Positions & Orders, WP6 Agent Coach dashboard at the top of Agents (reads first). Gemini reviews WP2, WP3, WP7; Codex reviews WP4, WP5, WP6. The Execution page has three owners: each section in its own new file, a few additive lines in shared files, rebase before pushing. Order of importance: Robinhood tab, Approvals, desk switches, Coach, Positions & Orders, per-agent switches, Health tab. Open and small: the empty Settings page is removed from navigation at cutover unless Evan wants display preferences.",
+  "supersedes": [],
+  "tags": [
+    "decision",
+    "parity",
+    "assignments"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
+    "owner": "claude"
+  },
+  "tests": []
+}

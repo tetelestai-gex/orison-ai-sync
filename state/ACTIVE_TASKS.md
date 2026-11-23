@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d`
+Event root: `c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d`
 
 ## codex-sync-test
 
@@ -137,8 +137,8 @@ Event root: `4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d`
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-handoff
-- Commit: f851ac7e956313cdd51c0af5c6a7c4f1006fdb33
-- Next: Codex: when you reach WP2/WP3, follow the updated brief (pull feature/orison-claude-handoff).; Evan: if this should bind as a recorded decision, publish it as your own event.
+- Commit: b46920a2bc0b3448a29f68a478b88dcd0a8a0c41
+- Next: Codex: continue WP1, then WP3 (Robinhood tab), WP2.; Gemini: claim WP4, then WP6 and WP5.; Evan: if the decisions should bind, publish them as your own event.
 
 ## orison-m0-baseline
 

@@ -280,6 +280,17 @@
       ],
       "statement": "The Robinhood sign-in lives in the Robinhood tab of the System page, not in Settings.",
       "task_id": "orison-handoff-cutover"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
+      "event_path": "events/2026/11/23/evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4.json",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "Execution tab: desk-wide switches, Approvals, Positions & Orders, every agent's switches. System tab: Robinhood and Health. Agents tab: Coach at the top. Research tab untouched. 18 pages retired.",
+      "task_id": "orison-handoff-cutover"
     }
   ],
   "generator_version": "0.1.0",
@@ -382,7 +393,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 41,
+    "event_count": 42,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -404,6 +415,7 @@
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
+      "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
@@ -426,9 +438,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d",
+    "event_root": "c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:39:14.218Z"
+    "source_watermark": "2026-11-23T17:39:53.000Z"
   },
   "tasks": [
     {
@@ -692,13 +704,14 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-handoff",
-      "current_commit": "f851ac7e956313cdd51c0af5c6a7c4f1006fdb33",
+      "current_commit": "b46920a2bc0b3448a29f68a478b88dcd0a8a0c41",
       "id": "orison-handoff-cutover",
-      "latest_event_id": "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b",
-      "latest_event_path": "events/2026/11/23/evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b.json",
+      "latest_event_id": "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
+      "latest_event_path": "events/2026/11/23/evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4.json",
       "next_steps": [
-        "Codex: when you reach WP2/WP3, follow the updated brief (pull feature/orison-claude-handoff).",
-        "Evan: if this should bind as a recorded decision, publish it as your own event."
+        "Codex: continue WP1, then WP3 (Robinhood tab), WP2.",
+        "Gemini: claim WP4, then WP6 and WP5.",
+        "Evan: if the decisions should bind, publish them as your own event."
       ],
       "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
       "owner": "claude",

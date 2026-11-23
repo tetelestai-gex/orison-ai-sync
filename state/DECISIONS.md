@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d`
+Event root: `c349b753876c43bd333d1fded891aa3bc6c1bed241bc6c0463f8883aecdc4f6d`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -77,3 +77,6 @@ Event root: `4fed8e655892d7dca0c00f62529a77c086a73bf97b5f2cf484a4c1d0705d6b2d`
 - **ai_report** — The Robinhood sign-in lives in the Robinhood tab of the System page, not in Settings.
   - Task: orison-handoff-cutover
   - Evidence: [evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b](../events/2026/11/23/evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b.json)
+- **ai_report** — Execution tab: desk-wide switches, Approvals, Positions & Orders, every agent's switches. System tab: Robinhood and Health. Agents tab: Coach at the top. Research tab untouched. 18 pages retired.
+  - Task: orison-handoff-cutover
+  - Evidence: [evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4](../events/2026/11/23/evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4.json)
