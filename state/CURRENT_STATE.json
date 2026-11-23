@@ -258,6 +258,15 @@
   "recent_handoffs": [
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T16:13:50.000Z",
+      "event_id": "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
+      "event_path": "events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json",
+      "status": "implemented",
+      "summary": "Commit 6d8393d. server/src/orison/baseline.ts (pure): summarizeBaseline records provider states, the Robinhood connection, the desk ceiling and kill state, DEGEN_MAX_MODE's mode word, whether each wallet was genuinely read (never amounts), each agent's stored Robinhood switch and mode with the desk's own robinhoodLive verdict, and environment variable NAMES only. compareBaselines is the connection parity report (any change to a variable name, provider, Robinhood connection, ceiling, or an agent's switch, mode or readiness blocks the release). readiness() lists which agents really send orders and which are switched on but blocked and why. server/scripts/orison-baseline.ts: --url (a reachable desk), --railway (production through the signed-in CLI: railway variables --kv and four GETs inside the container via railway ssh), --compare A B (exit 1 on any difference), --show-commands (prints exactly what would run and runs nothing). A failed read is a missing answer, never an empty desk. Privacy: values are cut at '=' in memory, no provider messages, no balances; tested with a planted fake secret and a stub desk in a real process. The production path (--railway) has NOT been run: production reads need Evan. Evan runs: npm run orison-baseline -w server -- --railway --deployment <id> --out baseline-before.json (add --show-commands first to read what it does).",
+      "task_id": "orison-m0-baseline"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T08:25:47.000Z",
       "event_id": "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
       "event_path": "events/2026/11/23/evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197.json",
@@ -336,20 +345,11 @@
       "status": "merged",
       "summary": "Merged the optional verified bridge between AI Sync and Persistent Memory v1. AI Sync remains the current coordination ledger; Memory remains a local historical evidence index. The bridge imports canonical events from a fresh remote Git commit, verifies stored hashes and indexing, and appends read-only cited historical context without automatic reverse publication.",
       "task_id": "orison-persistent-memory-bridge"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T02:13:30.034Z",
-      "event_id": "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
-      "event_path": "events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json",
-      "status": "merged",
-      "summary": "Reviewed pull request 1, corrected runtime-version validation, Git transport input validation, and lower-authority supersession handling, verified the full suite on Node 26 and Node 22, and merged the ORISON AI Sync MVP into main.",
-      "task_id": "orison-ai-sync-mvp"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 23,
+    "event_count": 24,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -366,6 +366,7 @@
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
+      "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
@@ -375,9 +376,9 @@
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
     ],
-    "event_root": "6a57db64f826736b24cd93b7740517d14035f2e1096f47b4007c2a7454beb6de",
+    "event_root": "d8c6cd3ea55a774dc4bc765435fcc9429cf7d39706ceb4bf249da0e1e7a79aec",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T09:24:48.000Z"
+    "source_watermark": "2026-11-23T16:13:50.000Z"
   },
   "tasks": [
     {
@@ -601,6 +602,24 @@
         "Evan: open http://localhost:5273/orison.html#/flow and use the Platform / AI Sync / Memory / All buttons."
       ],
       "objective": "Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-baseline",
+      "current_commit": "6d8393dadeecfdb7996b260235e55417b6b22007",
+      "id": "orison-m0-baseline",
+      "latest_event_id": "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
+      "latest_event_path": "events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json",
+      "next_steps": [
+        "Evan: run the baseline against production before any release (read-only).",
+        "Claude: M7 release tooling consumes compareBaselines for the parity gate."
+      ],
+      "objective": "M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"

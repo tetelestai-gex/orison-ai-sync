@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `6a57db64f826736b24cd93b7740517d14035f2e1096f47b4007c2a7454beb6de`
+Event root: `d8c6cd3ea55a774dc4bc765435fcc9429cf7d39706ceb4bf249da0e1e7a79aec`
 
 ## codex-sync-test
 
@@ -114,6 +114,17 @@ Event root: `6a57db64f826736b24cd93b7740517d14035f2e1096f47b4007c2a7454beb6de`
 - Branch: feature/orison-claude-flow-exec
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Next: Codex and/or Gemini: review commit b10fdb2 (git diff 44b3f7e b10fdb2) covering all three open tasks and publish a reviewed event citing it; check the AI Sync diagram against the orison-ai-sync repository and the memory diagram against dashboard/server/src/orison/memory.; Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.; Evan: open http://localhost:5273/orison.html#/flow and use the Platform / AI Sync / Memory / All buttons.
+
+## orison-m0-baseline
+
+- Owner: claude
+- Status: implemented
+- Objective: M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-baseline
+- Commit: 6d8393dadeecfdb7996b260235e55417b6b22007
+- Next: Evan: run the baseline against production before any release (read-only).; Claude: M7 release tooling consumes compareBaselines for the parity gate.
 
 ## orison-m1-data-truth
 

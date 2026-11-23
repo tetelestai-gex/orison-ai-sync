@@ -1,0 +1,77 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "railway ssh -- node -e and railway variables --kv behave as the CLI documents; neither was run against production."
+  ],
+  "blockers": [],
+  "content_hash": "b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
+  "created_at": "2026-11-23T16:13:50.000Z",
+  "decisions": [],
+  "event_id": "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T16:13:50.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-baseline:6d8393dadeecfdb7996b260235e55417b6b22007",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/baseline.ts",
+    "dashboard/server/scripts/orison-baseline.ts",
+    "dashboard/server/test/orison.baseline.test.ts",
+    "dashboard/server/package.json"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Evan: run the baseline against production before any release (read-only).",
+    "Claude: M7 release tooling consumes compareBaselines for the parity gate."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-baseline",
+    "current_commit": "6d8393dadeecfdb7996b260235e55417b6b22007",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Commit 6d8393d. server/src/orison/baseline.ts (pure): summarizeBaseline records provider states, the Robinhood connection, the desk ceiling and kill state, DEGEN_MAX_MODE's mode word, whether each wallet was genuinely read (never amounts), each agent's stored Robinhood switch and mode with the desk's own robinhoodLive verdict, and environment variable NAMES only. compareBaselines is the connection parity report (any change to a variable name, provider, Robinhood connection, ceiling, or an agent's switch, mode or readiness blocks the release). readiness() lists which agents really send orders and which are switched on but blocked and why. server/scripts/orison-baseline.ts: --url (a reachable desk), --railway (production through the signed-in CLI: railway variables --kv and four GETs inside the container via railway ssh), --compare A B (exit 1 on any difference), --show-commands (prints exactly what would run and runs nothing). A failed read is a missing answer, never an empty desk. Privacy: values are cut at '=' in memory, no provider messages, no balances; tested with a planted fake secret and a stub desk in a real process. The production path (--railway) has NOT been run: production reads need Evan. Evan runs: npm run orison-baseline -w server -- --railway --deployment <id> --out baseline-before.json (add --show-commands first to read what it does).",
+  "supersedes": [],
+  "tags": [
+    "m0",
+    "baseline"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m0-baseline",
+    "objective": "M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck clean; server vitest 106 files / 1407 tests (15 new, including a real-process test against a stub desk)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
