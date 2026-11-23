@@ -327,10 +327,11 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 20,
+    "event_count": 21,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+      "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
@@ -350,9 +351,9 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "a06cb95e393ab6a7df035b018c4f0b0138f7d33e3dad5db0250af7db2b902c2f",
+    "event_root": "edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T09:05:24.000Z"
+    "source_watermark": "2026-11-23T09:06:39.000Z"
   },
   "tasks": [
     {
@@ -561,6 +562,23 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-data-truth",
+      "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+      "id": "orison-m1-data-truth",
+      "latest_event_id": "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
+      "latest_event_path": "events/2026/11/23/evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26.json",
+      "next_steps": [
+        "Claude implements, verifies and pushes, then publishes a handoff."
+      ],
+      "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,

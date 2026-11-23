@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a06cb95e393ab6a7df035b018c4f0b0138f7d33e3dad5db0250af7db2b902c2f`
+Event root: `edad89ec695d7d4a3e924ee1afc96f88aa5148aa6fee4ddc96a1347dc1907056`
 
 ## codex-sync-test
 
@@ -103,3 +103,14 @@ Event root: `a06cb95e393ab6a7df035b018c4f0b0138f7d33e3dad5db0250af7db2b902c2f`
 - Branch: feature/orison-claude-flow-exec
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Next: Codex and/or Gemini: review commit b10fdb2 (git diff 44b3f7e b10fdb2) covering all three open tasks and publish a reviewed event citing it; check the AI Sync diagram against the orison-ai-sync repository and the memory diagram against dashboard/server/src/orison/memory.; Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.; Evan: open http://localhost:5273/orison.html#/flow and use the Platform / AI Sync / Memory / All buttons.
+
+## orison-m1-data-truth
+
+- Owner: claude
+- Status: in_progress
+- Objective: M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-data-truth
+- Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
+- Next: Claude implements, verifies and pushes, then publishes a handoff.

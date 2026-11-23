@@ -1,0 +1,62 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Built on b10fdb2, which awaits a cross-review; M1 merges after it."
+  ],
+  "blockers": [],
+  "content_hash": "28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
+  "created_at": "2026-11-23T09:06:39.000Z",
+  "decisions": [],
+  "event_id": "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/*",
+    "dashboard/server/scripts/backfill-sim-trades.ts",
+    "dashboard/client/src/orison/*",
+    "dashboard/server/test/orison.*.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/scripts/backfill-sim-trades.ts"
+  ],
+  "next_steps": [
+    "Claude implements, verifies and pushes, then publishes a handoff."
+  ],
+  "parents": [
+    "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713"
+  ],
+  "repository": {
+    "base_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "branch": "feature/orison-claude-data-truth",
+    "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claim: M1. Evan explicitly approved plan v3 through the plan-approval prompt after the earlier ledger event that said so (that statement is now true). New branch feature/orison-claude-data-truth, cut from feature/orison-claude-flow-exec b10fdb2 (stacked: it renames the account scopes that the still-unreviewed Execution tab also uses). Preview-safe: read model, UI and tests only; no production data is touched. Removing simulated rows from the production ledger is track D(b) and needs Evan's separate explicit approval.",
+  "supersedes": [],
+  "tags": [
+    "claim",
+    "m1"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m1-data-truth",
+    "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
+    "owner": "claude"
+  },
+  "tests": []
+}
