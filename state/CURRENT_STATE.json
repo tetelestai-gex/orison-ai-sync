@@ -449,6 +449,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T20:29:23.000Z",
+      "event_id": "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
+      "event_path": "events/2026/11/23/evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691.json",
+      "status": "implemented",
+      "summary": "Exact commit 48d5340942b01cb06e2bdbe550136ed3cd251893 on feature/orison-claude-release-fix, based on the merged WP1 tip 8f3624d. INCIDENT (2026-11-23 ~15:18 ET, Evan ran the real release of 8f3624d): after the local gate passed, railway up uploaded deployment b818abfe, which FAILED at Railway's build: 'directory .../snapshot-target-unpack/dashboard does not exist; Railpack failed to prepare the build'. PRODUCTION WAS NOT CHANGED: Railway's own deployment list (read-only) shows fdbc59db still SUCCESS and b818abfe FAILED; no variable, volume or connection was touched. CAUSE (Claude's bug): the Railway service's Root Directory is /dashboard (recorded on every deployment's meta), and orison-release ran railway up with cwd=dashboard/ in an unlinked checkout, so the snapshot held dashboard's contents, not dashboard/ itself. Claude had called 'railway up of dashboard/' the proven method without confirming how the Nov 21 deploy was uploaded; the old rehearsal test even pinned cwd=dashboard/ and its fake Railway never checked the root directory. The rollback path had the same flaw. FIX: release.ts adds rootDirectoryOf and uploadLayout (pure, unit tested); the tool reads the root directory from the deployment list it already reads, refuses BEFORE any upload if it is neither '/dashboard' nor '/', assumes /dashboard with a printed note if Railway reports none, and uploads a clean git archive export of <commit>:dashboard (or <known-good>:dashboard) placed under that directory, then removes it; only committed files go up; rollback no longer needs a worktree. TESTS: the fake railway now fails like the real service when the app folder is missing; the old script fails the new rehearsal tests with the production error text; new rehearsal tests cover the clean layout, an ignored untracked folder not uploaded, root '/', an unreported root, an unexpected root refused before upload, a failed build reported as UNKNOWN with no second deploy, and the rollback layout. Claude's Node 22 gate (scripts/orison-gate.sh, real exit codes): typecheck OK, server 1549 passed and 6 skipped, client 257 passed. The 6 skips are orison.golden.test.ts (needs the git-ignored local snapshot, absent in this fresh checkout, by design). A second full server run under machine load average 35 timed out 5 tests in agents.recording.test.ts (5000 ms default timeout; the same file passes alone, 14 of 14); that is the pre-existing load sensitivity, not this change. SCOPE: release tooling and RELEASE.md only; no app, desk or trading code. NOT VERIFIED: how the real Railway behaves with the new layout, until a real run. REVIEW NEEDED from a different AI before merging into orison/integration: check uploadLayout/stageExport against the real failure, that no path can upload anything but the commit's dashboard/, and that rollback and release stay refused unless confirmed. Evan may deploy 48d5340 before the review (a wrong layout only fails the build); the merge still needs the review. The deploy candidate is now 48d5340, not 8f3624d.",
+      "task_id": "orison-claude-release-fix"
+    },
+    {
       "actor": "google/Antigravity/ide",
       "created_at": "2026-11-23T20:26:00Z",
       "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
@@ -528,22 +537,14 @@
       "status": "tested",
       "summary": "Superseding exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 closes all six confirmed WP1 blockers and both recorded risks. Execution confirmations now use prospective desk verdicts across the full mode/ceiling table; Light shows its effective SCALES-derived exposure, existing $2,000 step-down and cash cushion, 100-contract ceiling, no ordinary plays cap, 3-loss cutoff and graduation; unsupported VALKYRIE/DEGEN 2/DEGEN 3 Standard and SCALES Light paths are unavailable; Off dialogs default to Auto; Approve states when it cannot send. Kill/flatten/resume wording now distinguishes options from every connected non-option engine, and a desk-level test proves an open VIBES position closes from desk.kill(false). Real --go cannot use --skip-gate, including rollback, and release baselines fail closed until health, provider status, Robinhood, the complete expected roster, every returned agent's trades and flat positions are all proved. Only an additive read-only executionSwitchFacts accessor and behavior-preserving helper extraction touch runtime.ts; no trading behavior, limit, approval, ceiling, cap, production, deployment, main or futures-forge state changed. The branch was pushed normally and the remote head was verified exact.",
       "task_id": "orison-codex-wp1-fixes"
-    },
-    {
-      "actor": "google/Antigravity/ide",
-      "created_at": "2026-11-23T18:17:00Z",
-      "event_id": "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
-      "event_path": "events/2026/11/23/evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98.json",
-      "status": "implemented",
-      "summary": "WP4 Approvals implemented, tested, browser-proved, and pushed to feature/orison-gemini-approvals (640640ccf59081751a1da620044af697fc7beb8e). Ready for Codex cross-review. Zero trading code modified; orison-gate.sh passed on Node 22 (1547 server, 261 client) and drive-approvals.cjs passed all 13 checks against orison:rehearse.",
-      "task_id": "orison-gemini-approvals"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 68,
+    "event_count": 69,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
+      "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -612,9 +613,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "8c60fee7c7fda98a1fe4795f4db520cf0f782b1cc83e5225cef66e61eae3ba02",
+    "event_root": "a75666534ca6496ea7cf91cbcb9c15bfad0896cfc9ede216b4e8fab1b0fbbd72",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:26:00Z"
+    "source_watermark": "2026-11-23T20:29:23.000Z"
   },
   "tasks": [
     {
@@ -733,6 +734,25 @@
         "Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md."
       ],
       "objective": "Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-release-fix",
+      "current_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+      "id": "orison-claude-release-fix",
+      "latest_event_id": "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
+      "latest_event_path": "events/2026/11/23/evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691.json",
+      "next_steps": [
+        "Codex or Gemini: review exact commit 48d5340 (release.ts uploadLayout and orison-release.ts stageExport first) and publish reviewed evidence.",
+        "Codex: still owes the changes-requested follow-up on always-scan; keep orison/integration at 8f3624d until an approved commit exists.",
+        "Evan: rerun the dry run and the real release with --commit 48d5340 in the window."
+      ],
+      "objective": "Fix the release tool's upload layout after the first real deploy attempt failed at Railway's build (production unchanged).",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"

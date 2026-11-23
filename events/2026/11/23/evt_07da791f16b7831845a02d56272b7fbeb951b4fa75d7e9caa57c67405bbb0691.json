@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
+  "created_at": "2026-11-23T20:29:23.000Z",
+  "decisions": [],
+  "event_id": "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T20:29:23.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-release-fix:48d5340942b01cb06e2bdbe550136ed3cd251893",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/orison.release.test.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex or Gemini: review exact commit 48d5340 (release.ts uploadLayout and orison-release.ts stageExport first) and publish reviewed evidence.",
+    "Codex: still owes the changes-requested follow-up on always-scan; keep orison/integration at 8f3624d until an approved commit exists.",
+    "Evan: rerun the dry run and the real release with --commit 48d5340 in the window."
+  ],
+  "parents": [
+    "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-claude-release-fix",
+    "current_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Exact commit 48d5340942b01cb06e2bdbe550136ed3cd251893 on feature/orison-claude-release-fix, based on the merged WP1 tip 8f3624d. INCIDENT (2026-11-23 ~15:18 ET, Evan ran the real release of 8f3624d): after the local gate passed, railway up uploaded deployment b818abfe, which FAILED at Railway's build: 'directory .../snapshot-target-unpack/dashboard does not exist; Railpack failed to prepare the build'. PRODUCTION WAS NOT CHANGED: Railway's own deployment list (read-only) shows fdbc59db still SUCCESS and b818abfe FAILED; no variable, volume or connection was touched. CAUSE (Claude's bug): the Railway service's Root Directory is /dashboard (recorded on every deployment's meta), and orison-release ran railway up with cwd=dashboard/ in an unlinked checkout, so the snapshot held dashboard's contents, not dashboard/ itself. Claude had called 'railway up of dashboard/' the proven method without confirming how the Nov 21 deploy was uploaded; the old rehearsal test even pinned cwd=dashboard/ and its fake Railway never checked the root directory. The rollback path had the same flaw. FIX: release.ts adds rootDirectoryOf and uploadLayout (pure, unit tested); the tool reads the root directory from the deployment list it already reads, refuses BEFORE any upload if it is neither '/dashboard' nor '/', assumes /dashboard with a printed note if Railway reports none, and uploads a clean git archive export of <commit>:dashboard (or <known-good>:dashboard) placed under that directory, then removes it; only committed files go up; rollback no longer needs a worktree. TESTS: the fake railway now fails like the real service when the app folder is missing; the old script fails the new rehearsal tests with the production error text; new rehearsal tests cover the clean layout, an ignored untracked folder not uploaded, root '/', an unreported root, an unexpected root refused before upload, a failed build reported as UNKNOWN with no second deploy, and the rollback layout. Claude's Node 22 gate (scripts/orison-gate.sh, real exit codes): typecheck OK, server 1549 passed and 6 skipped, client 257 passed. The 6 skips are orison.golden.test.ts (needs the git-ignored local snapshot, absent in this fresh checkout, by design). A second full server run under machine load average 35 timed out 5 tests in agents.recording.test.ts (5000 ms default timeout; the same file passes alone, 14 of 14); that is the pre-existing load sensitivity, not this change. SCOPE: release tooling and RELEASE.md only; no app, desk or trading code. NOT VERIFIED: how the real Railway behaves with the new layout, until a real run. REVIEW NEEDED from a different AI before merging into orison/integration: check uploadLayout/stageExport against the real failure, that no path can upload anything but the commit's dashboard/, and that rollback and release stay refused unless confirmed. Evan may deploy 48d5340 before the review (a wrong layout only fails the build); the merge still needs the review. The deploy candidate is now 48d5340, not 8f3624d.",
+  "supersedes": [],
+  "tags": [
+    "release-tooling",
+    "incident",
+    "needs-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-release-fix",
+    "objective": "Fix the release tool's upload layout after the first real deploy attempt failed at Railway's build (production unchanged).",
+    "owner": "claude"
+  },
+  "tests": []
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `8c60fee7c7fda98a1fe4795f4db520cf0f782b1cc83e5225cef66e61eae3ba02`
+Event root: `a75666534ca6496ea7cf91cbcb9c15bfad0896cfc9ede216b4e8fab1b0fbbd72`
 
 ## codex-sync-test
 
@@ -48,6 +48,17 @@ Event root: `8c60fee7c7fda98a1fe4795f4db520cf0f782b1cc83e5225cef66e61eae3ba02`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-claude-release-fix
+
+- Owner: claude
+- Status: implemented
+- Objective: Fix the release tool's upload layout after the first real deploy attempt failed at Railway's build (production unchanged).
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-release-fix
+- Commit: 48d5340942b01cb06e2bdbe550136ed3cd251893
+- Next: Codex or Gemini: review exact commit 48d5340 (release.ts uploadLayout and orison-release.ts stageExport first) and publish reviewed evidence.; Codex: still owes the changes-requested follow-up on always-scan; keep orison/integration at 8f3624d until an approved commit exists.; Evan: rerun the dry run and the real release with --commit 48d5340 in the window.
 
 ## orison-codex-switches
 
