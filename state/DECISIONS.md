@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `440f56ba9ee725267027e47f40edfd8c71b93eb99b9c9ac8b6b0300853a20270`
+Event root: `1b48ad959955ce2eac6044cd1e6915c72cb652a0ab65bdda5066e909f6dfdf11`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -74,3 +74,6 @@ Event root: `440f56ba9ee725267027e47f40edfd8c71b93eb99b9c9ac8b6b0300853a20270`
 - **ai_report** — The AI Sync diagram states authority only as the ledger records it.
   - Task: orison-review-fixes
   - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)
+- **ai_report** — The Robinhood sign-in lives in the Robinhood tab of the System page, not in Settings.
+  - Task: orison-handoff-cutover
+  - Evidence: [evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b](../events/2026/11/23/evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b.json)

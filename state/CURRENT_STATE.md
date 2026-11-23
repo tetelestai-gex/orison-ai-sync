@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `440f56ba9ee725267027e47f40edfd8c71b93eb99b9c9ac8b6b0300853a20270` · Events: 39 · Watermark: 2026-11-23T17:33:12.209Z
+Event root: `1b48ad959955ce2eac6044cd1e6915c72cb652a0ab65bdda5066e909f6dfdf11` · Events: 40 · Watermark: 2026-11-23T17:35:14.000Z
 
 ## Mission
 
@@ -53,8 +53,8 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
   - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - **orison-handoff-cutover** — proposed — owner: claude
-  - Put ORISON on Railway in place: Evan deploys the built, additive release; Codex and Gemini build the remaining cutover work (Settings incl. the Robinhood connection, System Health, Approvals, Coach, Positions & Orders) and review each other, then Codex does the sleep and cutover.
-  - Evidence: [evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806](../events/2026/11/23/evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806.json)
+  - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
+  - Evidence: [evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b](../events/2026/11/23/evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b.json)
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)

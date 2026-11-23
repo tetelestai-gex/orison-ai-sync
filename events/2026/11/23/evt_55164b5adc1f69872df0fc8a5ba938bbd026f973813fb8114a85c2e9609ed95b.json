@@ -1,0 +1,74 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b",
+  "created_at": "2026-11-23T17:35:14.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "The Robinhood sign-in lives in the Robinhood tab of the System page, not in Settings."
+    }
+  ],
+  "event_id": "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T17:35:14.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:f851ac7e956313cdd51c0af5c6a7c4f1006fdb33",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/docs/orison/HANDOFF.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: when you reach WP2/WP3, follow the updated brief (pull feature/orison-claude-handoff).",
+    "Evan: if this should bind as a recorded decision, publish it as your own event."
+  ],
+  "parents": [
+    "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "f851ac7e956313cdd51c0af5c6a7c4f1006fdb33",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "Decision relayed from Evan in chat (2026-11-23, quoted: 'settings (robinhood sign in) goes to robinhoods tab in system'): the Robinhood sign-in is NOT part of Settings; it moves to a Robinhood tab on the System page. Recorded in PARITY.md and HANDOFF.md on feature/orison-claude-handoff. Effect on the assignments: WP2 (Codex) is now Settings with the desk-wide switches only; WP3 (Codex) is the System page with TWO tabs and the Robinhood tab (connection status, sign in / connect via OAuth from /orison.html, disconnect, account selection) is built FIRST because an expired Robinhood token could not be fixed after cutover without it. The hard stops are unchanged: no token or authorize-URL secret is shown or logged, writes go only through the allowlisted deskWrite.ts helper, and the desk's own answer is shown after each action.",
+  "supersedes": [],
+  "tags": [
+    "decision",
+    "parity",
+    "robinhood-tab"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.",
+    "owner": "claude"
+  },
+  "tests": []
+}

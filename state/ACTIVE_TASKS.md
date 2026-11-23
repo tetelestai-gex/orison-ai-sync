@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `440f56ba9ee725267027e47f40edfd8c71b93eb99b9c9ac8b6b0300853a20270`
+Event root: `1b48ad959955ce2eac6044cd1e6915c72cb652a0ab65bdda5066e909f6dfdf11`
 
 ## codex-sync-test
 
@@ -132,12 +132,12 @@ Event root: `440f56ba9ee725267027e47f40edfd8c71b93eb99b9c9ac8b6b0300853a20270`
 
 - Owner: claude
 - Status: proposed
-- Objective: Put ORISON on Railway in place: Evan deploys the built, additive release; Codex and Gemini build the remaining cutover work (Settings incl. the Robinhood connection, System Health, Approvals, Coach, Positions & Orders) and review each other, then Codex does the sleep and cutover.
+- Objective: Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-handoff
-- Commit: b316809de9f2c228847cb47e061bf65c025a0b16
-- Next: Codex: sync, claim WP1, review the stack.; Gemini: sync, claim WP4.; Evan: baseline then deploy in the window; decide the PARITY rows.
+- Commit: f851ac7e956313cdd51c0af5c6a7c4f1006fdb33
+- Next: Codex: when you reach WP2/WP3, follow the updated brief (pull feature/orison-claude-handoff).; Evan: if this should bind as a recorded decision, publish it as your own event.
 
 ## orison-m0-baseline
 
