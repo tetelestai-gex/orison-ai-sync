@@ -280,6 +280,15 @@
   "recent_handoffs": [
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T17:13:10.000Z",
+      "event_id": "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
+      "event_path": "events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json",
+      "status": "implemented",
+      "summary": "STATUS: everything that can be built and verified without a production touch is built; the remainder is blocked on Evan (see blockers). Done and pushed (stacked branches, tip dffdc7a; main, futures-forge and orison/integration untouched): M0 connection baseline and parity report; M1 data truth (three scopes, never-counted, genuine balances); M2 Journal with exactly three P/L calendars; M2b QQQ/SPY/SPX since the open and open positions beside the P/L graph; M3 live data layer mounted read-only on the real server, ORISON built beside the desk's entry, rehearsed on the real server locally in paper mode; M4a the per-agent Robinhood execution switch (Off | Light | Standard, Auto | Approve, default Auto, only Evan's click enables an agent); M4b kill switch, kill-and-flatten, resume; M7 release and rollback tooling (safe by default, rehearsed against a fake Railway, never run against production); M5/M6 groundwork (ORISON self-contained, PARITY.md, SLEEP.md); and the fixes for Codex's changes-requested reviews of b10fdb2 and f7e4ef8. Gate at the tip: typecheck, server 1537, client 257. Hard stops kept: no deploy or production contact, no push or merge to main, no agent's live execution enabled anywhere, no production data deleted, no Railway setting touched. Two process incidents disclosed in the ledger and memory: a commit (3a772e5) was pushed with two failing isolation tests because my gate piped vitest through grep (fixed forward in 284e226, gate script now preserves exit codes); and a crashed headless-Chrome driver left stale browsers that later runs attached to (earlier results re-run in fresh browsers). A correction to the plan: the figures 501 / 28 / 21 trades were stored rows, not closed trades. NOT done: M8 cutover; M5 parity ports (5 of 30 pages ported, 7 partial, 17 not yet); M6 sleep; track D(b) production data removal; track X stage S0 report; the broker's own realized P/L; real-provider exercise of the live strip and balances.",
+      "task_id": "orison-claude-autonomous-run"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T17:12:33.000Z",
       "event_id": "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "event_path": "events/2026/11/23/evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74.json",
@@ -358,20 +367,11 @@
       "status": "implemented",
       "summary": "Commit 6d8393d. server/src/orison/baseline.ts (pure): summarizeBaseline records provider states, the Robinhood connection, the desk ceiling and kill state, DEGEN_MAX_MODE's mode word, whether each wallet was genuinely read (never amounts), each agent's stored Robinhood switch and mode with the desk's own robinhoodLive verdict, and environment variable NAMES only. compareBaselines is the connection parity report (any change to a variable name, provider, Robinhood connection, ceiling, or an agent's switch, mode or readiness blocks the release). readiness() lists which agents really send orders and which are switched on but blocked and why. server/scripts/orison-baseline.ts: --url (a reachable desk), --railway (production through the signed-in CLI: railway variables --kv and four GETs inside the container via railway ssh), --compare A B (exit 1 on any difference), --show-commands (prints exactly what would run and runs nothing). A failed read is a missing answer, never an empty desk. Privacy: values are cut at '=' in memory, no provider messages, no balances; tested with a planted fake secret and a stub desk in a real process. The production path (--railway) has NOT been run: production reads need Evan. Evan runs: npm run orison-baseline -w server -- --railway --deployment <id> --out baseline-before.json (add --show-commands first to read what it does).",
       "task_id": "orison-m0-baseline"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T08:25:47.000Z",
-      "event_id": "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
-      "event_path": "events/2026/11/23/evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197.json",
-      "status": "implemented",
-      "summary": "Two diagrams added to the systems map on the same infinite canvas, with Platform / AI Sync / Memory / All buttons and sidebar links (#/flow/region~sync, #/flow/region~memory). AI Sync workflow: READ, UNDERSTAND, CLAIM, WORK, VERIFY, PUBLISH, HAND OFF with the actors (Claude Code, Codex, Gemini, the not-onboarded ChatGPT, Evan), the Claude context hook, the orison-sync CLI, outbox, publication transaction, the ledger (events, generated state, trust model, validator), the code branches and the hold on main drawn as a barrier. Persistent memory: sources, screening, Layer 1 source archive, Layer 2 knowledge, the seven read-only retrieval operations, consumers (Knowledge UI, HTTP API, MCP adapter, CLAUDE.md pointer), the bridges to AI Sync (memory-sync, MCP, CLI context), and memory drawn as NOT connected to the trading agents. Barriers are dotted links ending in a bar. Tests enforce that the seven operations drawn equal the MCP adapter tools, that no edge joins memory to a trading-platform node, that memory citations exist, and that frames do not overlap. Also fixed two UX defects found in review screenshots: notes now sit above systems, and a new note is brought fully into view. The review target for orison-flow-diagram, orison-execution-tab and this task is now this single head. Display only; no write route, no live change.",
-      "task_id": "orison-flow-sync-memory-diagrams"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 36,
+    "event_count": 37,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -389,6 +389,7 @@
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+      "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
@@ -410,9 +411,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "20e4d8baaf4fe34cb577b0cb2cb2588a259c5041128862403cb25e43dae5c2e9",
+    "event_root": "407a68ce8f8110c3149cca5b238a1db671a897e68d5a772072e2102be5ea5937",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:12:33.000Z"
+    "source_watermark": "2026-11-23T17:13:10.000Z"
   },
   "tasks": [
     {
@@ -491,20 +492,25 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-claude-data-truth",
-      "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
-      "id": "orison-claude-autonomous-run",
-      "latest_event_id": "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
-      "latest_event_path": "events/2026/11/23/evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c.json",
-      "next_steps": [
-        "Claude: M0 baseline tooling, then M2, M2b, M3, M4a, M4b, M6, M7 in that order, publishing a handoff per milestone.",
-        "Codex or Gemini: review the stack; do not duplicate these tasks without a ledger note."
+      "blockers": [
+        "Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.",
+        "Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.",
+        "Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.",
+        "Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps."
       ],
-      "objective": "Evan is asleep and asked Claude to run the rest of plan v3 alone: build every milestone that can be built and verified without a production touch, in plan order, on stacked feature/orison-claude-* branches.",
+      "branch": "feature/orison-claude-review-fixes",
+      "current_commit": "dffdc7a04b069351f3d25234b82915c7b444d9f9",
+      "id": "orison-claude-autonomous-run",
+      "latest_event_id": "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
+      "latest_event_path": "events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json",
+      "next_steps": [
+        "Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).",
+        "Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md."
+      ],
+      "objective": "Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": true,

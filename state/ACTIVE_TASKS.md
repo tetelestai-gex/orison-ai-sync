@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `20e4d8baaf4fe34cb577b0cb2cb2588a259c5041128862403cb25e43dae5c2e9`
+Event root: `407a68ce8f8110c3149cca5b238a1db671a897e68d5a772072e2102be5ea5937`
 
 ## codex-sync-test
 
@@ -28,13 +28,14 @@ Event root: `20e4d8baaf4fe34cb577b0cb2cb2588a259c5041128862403cb25e43dae5c2e9`
 ## orison-claude-autonomous-run
 
 - Owner: claude
-- Status: in_progress
-- Objective: Evan is asleep and asked Claude to run the rest of plan v3 alone: build every milestone that can be built and verified without a production touch, in plan order, on stacked feature/orison-claude-* branches.
+- Status: implemented
+- Objective: Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-claude-data-truth
-- Commit: f7e4ef81e7340e329b35630f16755a4f0f118353
-- Next: Claude: M0 baseline tooling, then M2, M2b, M3, M4a, M4b, M6, M7 in that order, publishing a handoff per milestone.; Codex or Gemini: review the stack; do not duplicate these tasks without a ledger note.
+- Branch: feature/orison-claude-review-fixes
+- Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
+- Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
+- Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
 
 ## orison-collaboration-approval
 
