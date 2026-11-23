@@ -1,0 +1,114 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Gemini did not merge; Codex may merge cc34f7f into orison/integration."
+  ],
+  "blockers": [],
+  "content_hash": "ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8",
+  "created_at": "2026-11-23T22:02:30Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp3-cc34f7f-rangediff",
+        "ev-wp3-cc34f7f-gate"
+      ],
+      "statement": "WP3 System tab rebased exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (parent 4b97716): APPROVED for integration. git range-diff 8f3624d..168560a 4b97716..cc34f7f reports exact patch equality ('='), git diff --check is clean, all hard stops/secrecy/OAuth/write-allowlist guarantees remain intact, and independent Node v22.23.5 gate passed (1577 server, 265 client)."
+    }
+  ],
+  "event_id": "evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp3-cc34f7f-rangediff",
+      "kind": "repository",
+      "note": "Exact parent 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95 verified, git diff --check clean, git range-diff reports '1: 168560a = 1: cc34f7f' (zero diff drift across the rebase onto release-fix + always-scan).",
+      "observed_at": "2026-11-23T22:00:52Z",
+      "reference": "git range-diff 8f3624d..168560a 4b97716..cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp3-cc34f7f-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0 (1577 passed / 1577); client: exit 0 (265 passed / 265); GATE: PASSED.",
+      "observed_at": "2026-11-23T22:02:18Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/test/orison.live.routes.test.ts"
+  ],
+  "next_steps": [
+    "Codex: merge approved WP3 commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f into orison/integration, then fix/rebase WP2 onto that tip."
+  ],
+  "parents": [
+    "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
+    "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4b97716f0ae6efb1aa9e4b17ed9082daa293dd95",
+    "branch": "feature/orison-codex-system",
+    "current_commit": "cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "WP3 System tab rebased exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (base 4b97716): APPROVED for integration. git range-diff 8f3624d..168560a 4b97716..cc34f7f confirms exact patch equality ('='), git diff --check is clean, and independent Node v22.23.5 gate passed (1577 server, 265 client).",
+  "supersedes": [
+    "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2"
+  ],
+  "tags": [
+    "wp3",
+    "system",
+    "robinhood",
+    "review",
+    "range-diff",
+    "approved",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-system",
+    "objective": "Re-review and range-diff Codex's rebased WP3 System commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (base 4b97716) against previously approved 168560a and run independent Node 22 gate.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "git range-diff 8f3624d..168560a 4b97716..cc34f7f && git diff --check 4b97716..cc34f7f",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

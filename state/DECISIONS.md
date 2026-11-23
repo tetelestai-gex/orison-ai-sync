@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `d167873873f2ed9e6bc3ab92bff6314026db23797e0e74df9aedce9b6fb053e4`
+Event root: `c0be49d10d66aa0825dbef0e511ca68819474ea438c205395962763e12d31b21`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -98,9 +98,6 @@ Event root: `d167873873f2ed9e6bc3ab92bff6314026db23797e0e74df9aedce9b6fb053e4`
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
-- **verified_repository** — WP3 System tab rebased exact commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d): APPROVED for integration. git range-diff against previously approved 406a7d8 shows ONLY the three clean WP1 coexistence conflict resolutions (runtime.ts, live.ts, orison.live.routes.test.ts keeping both sides); hard stops, secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node v22.23.5 gate all passed.
-  - Task: orison-codex-system
-  - Evidence: [evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2](../events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json)
 - **verified_repository** — Updated ExecutionContext.tsx live operator note (extracted as executionContextNote(live)) to identify both Controls and Approvals as bounded write surfaces and warn that approving a budget request can raise maxPerPlayPct (and Standard Robinhood sizing if that switch is already on), locked by ExecutionContext.test.ts.
   - Task: orison-gemini-approvals
   - Evidence: [evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65](../events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json)
@@ -131,3 +128,6 @@ Event root: `d167873873f2ed9e6bc3ab92bff6314026db23797e0e74df9aedce9b6fb053e4`
 - **verified_repository** — WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker, independent Node v22.23.5 gate now completed and passed). Remove the deprecated huntInBackground switch per Evan's always-scan decision (approved commit 044e4ec). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection and Node 22 gate.
   - Task: orison-codex-switches
   - Evidence: [evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888](../events/2026/11/23/evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888.json)
+- **verified_repository** — WP3 System tab rebased exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (parent 4b97716): APPROVED for integration. git range-diff 8f3624d..168560a 4b97716..cc34f7f reports exact patch equality ('='), git diff --check is clean, all hard stops/secrecy/OAuth/write-allowlist guarantees remain intact, and independent Node v22.23.5 gate passed (1577 server, 265 client).
+  - Task: orison-codex-system
+  - Evidence: [evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8](../events/2026/11/23/evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8.json)

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `d167873873f2ed9e6bc3ab92bff6314026db23797e0e74df9aedce9b6fb053e4` · Events: 91 · Watermark: 2026-11-23T22:03:58.737Z
+Event root: `c0be49d10d66aa0825dbef0e511ca68819474ea438c205395962763e12d31b21` · Events: 92 · Watermark: 2026-11-23T22:03:58.737Z
 
 ## Mission
 
@@ -35,10 +35,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 with independent Node 22 gate evidence (hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground).
   - Evidence: [evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888](../events/2026/11/23/evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888.json)
   - Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (approved commit 044e4ec), then publish a superseding exact commit (rebased onto orison/integration) for Gemini re-review.
-- **orison-codex-system** — tested — owner: codex
-  - Rebase approved WP3 System onto the release-fix plus always-scan integration tip for exact range-diff review.
-  - Evidence: [evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188](../events/2026/11/23/evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188.json)
-  - Blockers: Gemini must independently range-diff and approve exact commit cc34f7f before it can merge into orison/integration.
+- **orison-codex-system** — reviewed — owner: codex
+  - Re-review and range-diff Codex's rebased WP3 System commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (base 4b97716) against previously approved 168560a and run independent Node 22 gate.
+  - Evidence: [evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8](../events/2026/11/23/evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8.json)
 - **orison-codex-wp1-fixes** — merged — owner: codex
   - Merge the independently approved WP1 stack into orison/integration without changing main, futures-forge, deployment or production state.
   - Evidence: [evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528](../events/2026/11/23/evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528.json)
