@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00`
+Event root: `d167873873f2ed9e6bc3ab92bff6314026db23797e0e74df9aedce9b6fb053e4`
 
 ## codex-sync-test
 
@@ -168,13 +168,13 @@ Event root: `703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00`
 ## orison-gemini-coach
 
 - Owner: gemini
-- Status: implemented
-- Objective: WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).
+- Status: reviewed
+- Objective: Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-coach
 - Commit: 250949c05b54dc99e3cac24d0faabec34cce26eb
-- Next: Codex: re-review 250949c05b54dc99e3cac24d0faabec34cce26eb on feature/orison-gemini-coach.
+- Next: Gemini: rebase approved WP6 exact patch onto the current integration tip after WP4, preserving recorded order, then publish the new exact SHA for Codex range-diff review.
 
 ## orison-gemini-positions-orders
 

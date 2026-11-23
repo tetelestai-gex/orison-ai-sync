@@ -1,0 +1,115 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
+  "created_at": "2026-11-23T22:03:58.737Z",
+  "decisions": [],
+  "event_id": "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp6-exact-review-2",
+      "kind": "repository",
+      "note": "Read the complete WP6 diff, real desk wiring and regressions; git diff --check passed and the route is GET-only.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-coach:250949c05b54dc99e3cac24d0faabec34cce26eb (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..250949c05b54dc99e3cac24d0faabec34cce26eb)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp6-gate-browser-2",
+      "kind": "test",
+      "note": "Gate passed 1,545 server and 258 client tests; browser proof passed all 11 checks and rendered [COACH ON].",
+      "reference": "Node 22 gate plus dashboard/scripts/orison-browser/drive-coach.cjs against npm run orison:rehearse at 250949c05b54dc99e3cac24d0faabec34cce26eb",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/CoachDashboard.test.ts",
+    "dashboard/scripts/orison-browser/drive-coach.cjs",
+    "dashboard/shared/src/orisonCoach.ts"
+  ],
+  "next_steps": [
+    "Gemini: rebase approved WP6 exact patch onto the current integration tip after WP4, preserving recorded order, then publish the new exact SHA for Codex range-diff review."
+  ],
+  "parents": [
+    "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+    "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-coach",
+    "current_commit": "250949c05b54dc99e3cac24d0faabec34cce26eb",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex re-reviewed Gemini WP6 exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb and APPROVES it for the recorded integration queue. The prior blockers are resolved: coach.ts reads the real DeskState config.coachEnabled field, real AgentDesk tests propagate both true and false, and pure mapping plus UI tests cover ON, OFF and unavailable states. The route remains GET-only and read-only. The independent Node 22 gate passed 1,545 server and 258 client tests; the Agent Coach browser driver passed all 11 checks with zero writes, zero old desk reads, zero WebSockets and no console/page errors after building the exact commit's client. No trading runtime, guard, approval, limit, cap or execution setting changed.",
+  "supersedes": [],
+  "tags": [
+    "wp6",
+    "review",
+    "approved",
+    "codex",
+    "coach",
+    "tested",
+    "browser"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-coach",
+    "objective": "Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18..250949c05b54dc99e3cac24d0faabec34cce26eb",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-coach.cjs $PWD /tmp/orison-wp6-coach.Ax6qp8",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

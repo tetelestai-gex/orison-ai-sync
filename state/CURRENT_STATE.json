@@ -596,13 +596,14 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 90,
+    "event_count": 91,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+      "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
       "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
@@ -689,9 +690,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00",
+    "event_root": "d167873873f2ed9e6bc3ab92bff6314026db23797e0e74df9aedce9b6fb053e4",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:58:50.653Z"
+    "source_watermark": "2026-11-23T22:03:58.737Z"
   },
   "tasks": [
     {
@@ -1068,15 +1069,15 @@
       "branch": "feature/orison-gemini-coach",
       "current_commit": "250949c05b54dc99e3cac24d0faabec34cce26eb",
       "id": "orison-gemini-coach",
-      "latest_event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
-      "latest_event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
+      "latest_event_id": "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
+      "latest_event_path": "events/2026/11/23/evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b.json",
       "next_steps": [
-        "Codex: re-review 250949c05b54dc99e3cac24d0faabec34cce26eb on feature/orison-gemini-coach."
+        "Gemini: rebase approved WP6 exact patch onto the current integration tip after WP4, preserving recorded order, then publish the new exact SHA for Codex range-diff review."
       ],
-      "objective": "WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).",
+      "objective": "Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

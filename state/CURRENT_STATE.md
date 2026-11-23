@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `703eab57697161b28a8902a73fbf937eddd47287f19defd63c2607bdffaf8e00` · Events: 90 · Watermark: 2026-11-23T21:58:50.653Z
+Event root: `d167873873f2ed9e6bc3ab92bff6314026db23797e0e74df9aedce9b6fb053e4` · Events: 91 · Watermark: 2026-11-23T22:03:58.737Z
 
 ## Mission
 
@@ -74,9 +74,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Re-review Gemini WP4 Approvals exact commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c.
   - Evidence: [evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e](../events/2026/11/23/evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e.json)
   - Blockers: Bind every decision POST to the exact displayed request version/value, for example expected updatedAt plus fromPct/toPct, and reject a stale request instead of applying a newer budget.; Add a regression that mutates the pending request between read/confirmation and POST, and prove the stale approval cannot change maxPerPlayPct.
-- **orison-gemini-coach** — implemented — owner: gemini
-  - WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).
-  - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
+- **orison-gemini-coach** — reviewed — owner: gemini
+  - Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.
+  - Evidence: [evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b](../events/2026/11/23/evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b.json)
 - **orison-gemini-positions-orders** — reviewed — owner: gemini
   - Re-review Gemini WP5 Positions and Orders exact commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8.
   - Evidence: [evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f](../events/2026/11/23/evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f.json)
