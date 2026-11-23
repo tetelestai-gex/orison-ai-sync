@@ -1,0 +1,82 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
+  "created_at": "2026-11-23T16:29:20.000Z",
+  "decisions": [],
+  "event_id": "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T16:29:20.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-dashboard-strip:284e226c87953951c882d06defd3b067e2292436",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/positions.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/client/src/orison/market/",
+    "dashboard/client/src/orison/fmt.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/pages/Dashboard.tsx"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Claude: M3 live data layer.",
+    "Codex or Gemini: review the stack, and check the preview-isolation rule (orison must not import trading code) in any new module."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-dashboard-strip",
+    "current_commit": "284e226c87953951c882d06defd3b067e2292436",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The strip's live source (the desk's own map reads and Robinhood 09:30 anchors) is not exercised until M3."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Head 284e226, stacked on M2 (2eb7472). market.ts (pure): % since the 09:30 ET open from the desk's own map reads, in Evan's order QQQ, SPY, SPX; the open is the first read at the open or Robinhood's 09:30 price after a late start; where the desk would silently fall back to 'the first read it has' ORISON reports UNAVAILABLE instead; statuses live, stale (over 90 s in an open session), closed, unavailable, each with its reason. positions.ts (pure): open positions and working entry orders per account scope from the desk's ledger; unrealized needs an entry fill and a recorded bid, otherwise null (unknown, never zero) and the total says 'unknown (N without a bid)'. Routes GET /api/orison/market and /api/orison/positions?account= (the preview has no feed: every index N/A with the reason; the snapshot holds no open position). Client: IndexStrip at the top, PositionsPanel in one row with the P/L graph (graph about two thirds, stacked only when the workspace is narrower than about 760 px), old compact panel removed. Verified: gate passes with real exit codes (server 1436, client 245); a 24-check headless-Chrome run twice in fresh browsers using network-level fixtures for live, stale, closed, flat, unavailable and known/unknown-total positions, layout at 1920/1440/1280/900 px, GET-only on a non-empty request log; screenshots read. INCIDENT, disclosed: commit 3a772e5 was pushed with two failing isolation tests (market.ts imported LATE_START_MS from agents/regime, pulling trading code into the preview import graph) because my gate command piped vitest through grep and lost its exit status; fixed forward in 284e226 (private copy of the constant plus a test pinning it equal to the desk's), gate re-run green. Also found and fixed in my own test tooling: a crashed driver had left stale Chrome processes that later runs attached to (earlier M1 and Journal driver results were re-run in fresh browsers: 14/14 and 21/21, request logs non-empty, GET only). Not done here: the live feed (M3 wires the desk's samples through these functions).",
+  "supersedes": [],
+  "tags": [
+    "m2b",
+    "dashboard",
+    "incident-disclosed"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m2b-dashboard-strip",
+    "objective": "M2b: the dashboard shows QQQ, SPY and SPX % change since the open at the top, and the open positions widget next to the P/L graph.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "typecheck clean; server vitest 1436 / client vitest 245 with real exit codes; headless-Chrome m2b driver 24/24 x2 in fresh browsers",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

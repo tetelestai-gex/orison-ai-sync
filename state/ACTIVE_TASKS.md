@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `93d28e4b27b972d160c6599cec35f99fc79620d5b6e17eb739ee9227807ea513`
+Event root: `4395708212f28ed18d86f04b41534053061881a65fb9cc58251fbcff52f3d594`
 
 ## codex-sync-test
 
@@ -147,3 +147,14 @@ Event root: `93d28e4b27b972d160c6599cec35f99fc79620d5b6e17eb739ee9227807ea513`
 - Branch: feature/orison-claude-journal
 - Commit: 2eb7472abd2cae8e3a1d73683cb0a4d2aa324a19
 - Next: Codex or Gemini: cross-review the stack.; Claude: M2b dashboard index strip and open positions, then M3.
+
+## orison-m2b-dashboard-strip
+
+- Owner: claude
+- Status: implemented
+- Objective: M2b: the dashboard shows QQQ, SPY and SPX % change since the open at the top, and the open positions widget next to the P/L graph.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-dashboard-strip
+- Commit: 284e226c87953951c882d06defd3b067e2292436
+- Next: Claude: M3 live data layer.; Codex or Gemini: review the stack, and check the preview-isolation rule (orison must not import trading code) in any new module.

@@ -269,6 +269,15 @@
   "recent_handoffs": [
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T16:29:20.000Z",
+      "event_id": "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
+      "event_path": "events/2026/11/23/evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8.json",
+      "status": "implemented",
+      "summary": "Head 284e226, stacked on M2 (2eb7472). market.ts (pure): % since the 09:30 ET open from the desk's own map reads, in Evan's order QQQ, SPY, SPX; the open is the first read at the open or Robinhood's 09:30 price after a late start; where the desk would silently fall back to 'the first read it has' ORISON reports UNAVAILABLE instead; statuses live, stale (over 90 s in an open session), closed, unavailable, each with its reason. positions.ts (pure): open positions and working entry orders per account scope from the desk's ledger; unrealized needs an entry fill and a recorded bid, otherwise null (unknown, never zero) and the total says 'unknown (N without a bid)'. Routes GET /api/orison/market and /api/orison/positions?account= (the preview has no feed: every index N/A with the reason; the snapshot holds no open position). Client: IndexStrip at the top, PositionsPanel in one row with the P/L graph (graph about two thirds, stacked only when the workspace is narrower than about 760 px), old compact panel removed. Verified: gate passes with real exit codes (server 1436, client 245); a 24-check headless-Chrome run twice in fresh browsers using network-level fixtures for live, stale, closed, flat, unavailable and known/unknown-total positions, layout at 1920/1440/1280/900 px, GET-only on a non-empty request log; screenshots read. INCIDENT, disclosed: commit 3a772e5 was pushed with two failing isolation tests (market.ts imported LATE_START_MS from agents/regime, pulling trading code into the preview import graph) because my gate command piped vitest through grep and lost its exit status; fixed forward in 284e226 (private copy of the constant plus a test pinning it equal to the desk's), gate re-run green. Also found and fixed in my own test tooling: a crashed driver had left stale Chrome processes that later runs attached to (earlier M1 and Journal driver results were re-run in fresh browsers: 14/14 and 21/21, request logs non-empty, GET only). Not done here: the live feed (M3 wires the desk's samples through these functions).",
+      "task_id": "orison-m2b-dashboard-strip"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T16:13:55.000Z",
       "event_id": "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
       "event_path": "events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json",
@@ -347,20 +356,11 @@
       "status": "implemented",
       "summary": "Evan decided that all three AIs may edit the whole ORISON project. Claude created the shared integration branch orison/integration on tetelestai-gex/Tetelestai from feature/orison-memory (aaff993) with a normal non-force push, and wrote Collaboration Protocol v1 (below, as decisions). Claude also found that Railway production is very likely connected to GitHub (railway-app[bot] deployment records for lovely-endurance / production appear seconds after pushes to the repository), so a merge to main may deploy automatically; merges to main are therefore held until Evan confirms auto-deploy is off. No code, trading, broker, risk or production change was made.",
       "task_id": "orison-collaboration-protocol"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T05:05:08.000Z",
-      "event_id": "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
-      "event_path": "events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json",
-      "status": "implemented",
-      "summary": "Pushed branch feature/orison-memory (13 commits over origin/main 840566a; ORISON overhaul v3 at b0d62b4 plus Persistent Memory v1) to tetelestai-gex/Tetelestai with a normal non-force push. origin/main and futures-forge are unchanged. The branch holds the isolated ORISON localhost dashboard (read-only snapshot server, source-tagged ledger, agent registry, Research, Market Intelligence, agent rows) and the memory system (source archive, knowledge claims, seven read-only retrieval operations, read-only MCP adapter, Knowledge UI). Nothing is merged, deployed, or consumed by any trading workflow; memory is advisory. Evan asked that further work be pushed to this branch after each commit (never main). Setup completed under Evan's explicit approval (\"full permission. The checkpoint has passed. set it up\"): the memory service was restarted on Node 22, the read-only orison-memory MCP adapter was registered in Evan's user-level Claude Code config (claude mcp list: Connected; exactly 7 read-only tools; a write-tool call is refused; an off-topic question abstains), and memory-sync confirmed all 3 AI Sync events were already imported into Memory as idempotent orison-record sources (status duplicate, version 1). Nothing was wired into Coach, VAPOR or any trading agent; no merge, deploy, or production change.",
-      "task_id": "orison-dashboard-share"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 25,
+    "event_count": 26,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -374,6 +374,7 @@
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+      "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
@@ -388,9 +389,9 @@
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
     ],
-    "event_root": "93d28e4b27b972d160c6599cec35f99fc79620d5b6e17eb739ee9227807ea513",
+    "event_root": "4395708212f28ed18d86f04b41534053061881a65fb9cc58251fbcff52f3d594",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T16:13:55.000Z"
+    "source_watermark": "2026-11-23T16:29:20.000Z"
   },
   "tasks": [
     {
@@ -669,6 +670,24 @@
         "Claude: M2b dashboard index strip and open positions, then M3."
       ],
       "objective": "M2: the ORISON Journal is exactly three P/L calendars (Nexus, Robinhood, Sandbox) with all the stats, in ORISON's theme.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-dashboard-strip",
+      "current_commit": "284e226c87953951c882d06defd3b067e2292436",
+      "id": "orison-m2b-dashboard-strip",
+      "latest_event_id": "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
+      "latest_event_path": "events/2026/11/23/evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8.json",
+      "next_steps": [
+        "Claude: M3 live data layer.",
+        "Codex or Gemini: review the stack, and check the preview-isolation rule (orison must not import trading code) in any new module."
+      ],
+      "objective": "M2b: the dashboard shows QQQ, SPY and SPX % change since the open at the top, and the open positions widget next to the P/L graph.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
