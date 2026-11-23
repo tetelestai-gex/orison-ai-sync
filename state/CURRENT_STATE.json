@@ -269,6 +269,15 @@
   "recent_handoffs": [
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T17:01:35.000Z",
+      "event_id": "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
+      "event_path": "events/2026/11/23/evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e.json",
+      "status": "implemented",
+      "summary": "Head is the pushed tip of feature/orison-claude-release, stacked on M4b (d4bd4a5). npm run orison:release (dry run by default: prints the plan and every reason a real run would be refused, contacts Railway not at all). A deploy needs ALL of: --go, a typed confirmation naming the exact commit, a clean tree at that commit, Node 22, an explicit Railway project/service/environment (never a linked directory), and a connection baseline from the last hour that is complete and shows the desk FLAT (no open position, no working entry order; an unread desk is not flat). Exactly one step changes production, railway up --ci; then it waits for /api/health, re-reads the baseline, checks ORISON is served at /orison.html and the desk at /, and compares with the baseline taken before (any change to a connection, variable name, ceiling, agent switch or readiness is NOT CLEAN). It never rolls back by itself, never pushes main (it prints the command), never changes a variable, the volume, Tailscale or the GitHub link. Rollback deploys the known-good source (default db166a5, the tree of deployment fdbc59db) from a throwaway worktree, removed afterwards, because railway redeploy only redeploys the latest deployment; it needs its own confirmation. The baseline now also records open positions and working orders (isFlat). The Railway CLI usage was checked against the installed CLI's own --help (up, redeploy, deployment list, variables --kv, ssh). Verified: gate with real exit codes (server 1532, client 253); 20 pure tests; and a 14-test rehearsal that runs the REAL tool as a child process against a FAKE railway that records every call and refuses unexpected ones (dry run makes zero calls; each refusal; a clean release makes exactly one up with the explicit target and leaks no secret; a failing local gate stops before any deploy; an agent-switch / variable / provider change or missing ORISON is NOT CLEAN with no automatic rollback; a failed up reports production state UNKNOWN; rollback uses and removes a throwaway worktree). docs/orison/RELEASE.md is the operator's runbook. The tool has NEVER been run against production.",
+      "task_id": "orison-m7-release-tooling"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T17:01:31.000Z",
       "event_id": "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
       "event_path": "events/2026/11/23/evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532.json",
@@ -347,23 +356,15 @@
       "status": "implemented",
       "summary": "Execution tab (#/execution) and GET /api/orison/execution, read-only, from the stored execution records and order events in the snapshot: order counts and fill rate, venues, venue refusals grouped by the venue's own code with one verbatim message, the setup-to-fill funnel and the gates that stopped setups, every order with its recorded lifecycle, and what each execution control really does (kill, kill+flatten, resume, agent switch, mode ceiling, news halt, and the missing standalone cancel/close), all disabled in the preview. Runtime facts a snapshot cannot give are shown as UNKNOWN. Reading of the stored counts (cause not recorded, paper venues only): across all recorded sessions 468 entry orders were sent for 167 plays and the venue refused 304 (194 duplicate_position, 110 price_outside_market); on the last session 151 orders for 35 plays, 116 refused. docs/orison/EXECUTION_ENGINE.md designs one idempotent order lifecycle for every venue starting in shadow mode (S0 offline replay, S1 in-process shadow, S2 parity, S3 paper cutover, S4 live), with execGuard unchanged and no new order path. Nothing here changes execGuard, the order manager, the live broker, DEGEN_MAX_MODE or any order route.",
       "task_id": "orison-execution-tab"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T06:51:33.000Z",
-      "event_id": "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
-      "event_path": "events/2026/11/23/evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09.json",
-      "status": "merged",
-      "summary": "Merged pull request 2 (feature/orison-claude-gates-node22 at 96ba9c1) into orison/integration; resulting commit 44b3f7e. Gate followed per Collaboration Protocol v1: claim published first; Codex reviewed 5054776 and requested changes; Claude fixed them in 96ba9c1; Gemini (a different AI) reviewed exactly 96ba9c1 and approved with verified evidence (evt_eb4288f0); Claude re-ran typecheck and the full suites on Node 22.23.5 (server 100 files / 1340 tests, client 39 files / 198 tests, all passing) and merged cleanly (fast-forwardable). Docs only. main and futures-forge are unchanged at 840566a and no deployment record was created. This completes the first three-AI exercise.",
-      "task_id": "claude-gates-node22-docs"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 33,
+    "event_count": 34,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+      "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
       "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
       "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
@@ -396,9 +397,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "88cdefd51d70e951269893902deeece9ecff381375a912735a3f15a2ed0e7bc1",
+    "event_root": "9471dade8aa73ee9635e0e4443b919fb12ade17d67701a05aa21da2f7a600cf8",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:01:31.000Z"
+    "source_watermark": "2026-11-23T17:01:35.000Z"
   },
   "tasks": [
     {
@@ -754,6 +755,24 @@
         "Claude: M7 release tooling (done next), then M6 preparation."
       ],
       "objective": "M4b: the kill switch, kill-and-flatten and resume in ORISON, since ORISON must be able to stop the desk once the older screens retire.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-release",
+      "current_commit": "510fa38b7e5e4a79ec90cf7234170136120e5a4a",
+      "id": "orison-m7-release-tooling",
+      "latest_event_id": "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
+      "latest_event_path": "events/2026/11/23/evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e.json",
+      "next_steps": [
+        "Codex: review release.ts and the rehearsal test, in particular the GO guard.",
+        "Evan: run the baseline (read-only) when awake; the release itself only on his explicit go."
+      ],
+      "objective": "M7: a one-step release and rollback that is safe by default, loses no connection and touches nothing in Railway but `railway up`.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"

@@ -1,0 +1,88 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
+  "created_at": "2026-11-23T17:01:35.000Z",
+  "decisions": [],
+  "event_id": "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T17:01:35.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-release:510fa38b7e5e4a79ec90cf7234170136120e5a4a",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/src/orison/baselineRemote.ts",
+    "dashboard/server/src/orison/baseline.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/scripts/orison-baseline.ts",
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: review release.ts and the rehearsal test, in particular the GO guard.",
+    "Evan: run the baseline (read-only) when awake; the release itself only on his explicit go."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-release",
+    "current_commit": "510fa38b7e5e4a79ec90cf7234170136120e5a4a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The railway ssh -- node -e and railway deployment list --json output shapes are verified from --help only, not from a run; the first real baseline is Evan's, read-only.",
+    "Whether Railway's GitHub trigger is active on main is still unverified; step 4 of the runbook says so."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Head is the pushed tip of feature/orison-claude-release, stacked on M4b (d4bd4a5). npm run orison:release (dry run by default: prints the plan and every reason a real run would be refused, contacts Railway not at all). A deploy needs ALL of: --go, a typed confirmation naming the exact commit, a clean tree at that commit, Node 22, an explicit Railway project/service/environment (never a linked directory), and a connection baseline from the last hour that is complete and shows the desk FLAT (no open position, no working entry order; an unread desk is not flat). Exactly one step changes production, railway up --ci; then it waits for /api/health, re-reads the baseline, checks ORISON is served at /orison.html and the desk at /, and compares with the baseline taken before (any change to a connection, variable name, ceiling, agent switch or readiness is NOT CLEAN). It never rolls back by itself, never pushes main (it prints the command), never changes a variable, the volume, Tailscale or the GitHub link. Rollback deploys the known-good source (default db166a5, the tree of deployment fdbc59db) from a throwaway worktree, removed afterwards, because railway redeploy only redeploys the latest deployment; it needs its own confirmation. The baseline now also records open positions and working orders (isFlat). The Railway CLI usage was checked against the installed CLI's own --help (up, redeploy, deployment list, variables --kv, ssh). Verified: gate with real exit codes (server 1532, client 253); 20 pure tests; and a 14-test rehearsal that runs the REAL tool as a child process against a FAKE railway that records every call and refuses unexpected ones (dry run makes zero calls; each refusal; a clean release makes exactly one up with the explicit target and leaks no secret; a failing local gate stops before any deploy; an agent-switch / variable / provider change or missing ORISON is NOT CLEAN with no automatic rollback; a failed up reports production state UNKNOWN; rollback uses and removes a throwaway worktree). docs/orison/RELEASE.md is the operator's runbook. The tool has NEVER been run against production.",
+  "supersedes": [],
+  "tags": [
+    "m7",
+    "release-tooling"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m7-release-tooling",
+    "objective": "M7: a one-step release and rollback that is safe by default, loses no connection and touches nothing in Railway but `railway up`.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "gate: server 1532 / client 253 with real exit codes",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "20 release guard/plan tests and a 14-test fake-railway rehearsal",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

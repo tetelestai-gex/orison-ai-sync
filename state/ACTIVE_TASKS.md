@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `88cdefd51d70e951269893902deeece9ecff381375a912735a3f15a2ed0e7bc1`
+Event root: `9471dade8aa73ee9635e0e4443b919fb12ade17d67701a05aa21da2f7a600cf8`
 
 ## codex-sync-test
 
@@ -193,3 +193,14 @@ Event root: `88cdefd51d70e951269893902deeece9ecff381375a912735a3f15a2ed0e7bc1`
 - Branch: feature/orison-claude-kill-switch
 - Commit: d4bd4a53ba5a727d2fb0eb4abf5a6ae3485b1a38
 - Next: Codex: review deskWrite.ts and the two endpoints it can call.; Claude: M7 release tooling (done next), then M6 preparation.
+
+## orison-m7-release-tooling
+
+- Owner: claude
+- Status: implemented
+- Objective: M7: a one-step release and rollback that is safe by default, loses no connection and touches nothing in Railway but `railway up`.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-release
+- Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
+- Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
