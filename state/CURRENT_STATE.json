@@ -541,7 +541,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 71,
+    "event_count": 72,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -603,6 +603,7 @@
       "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
       "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
+      "evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
@@ -615,9 +616,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "ddd56b6a5b78b9f7752176c38cdda75fba07b798d535768302e5e138ff18c9a3",
+    "event_root": "f51adc809d5dcb519394af7a4796956f70fd71fb1abbde7e51e317e6ae73927f",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:40:46.000Z"
+    "source_watermark": "2026-11-23T20:44:25.000Z"
   },
   "tasks": [
     {
@@ -1244,6 +1245,25 @@
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "merged"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-release-fix",
+      "current_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+      "id": "orison-release-1-additive",
+      "latest_event_id": "evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
+      "latest_event_path": "events/2026/11/23/evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a.json",
+      "next_steps": [
+        "Codex or Gemini: review exact commit 48d5340 (release.ts uploadLayout, orison-release.ts stageExport) and publish reviewed evidence; then merge it into orison/integration so integration contains what production runs.",
+        "Continue the WP2 to WP6 rebases onto the orison/integration tip once 48d5340 is merged, in the order in the integration-order event.",
+        "Do not start WP7 or any further deploy without Evan's explicit go."
+      ],
+      "objective": "Release 1: ORISON served by the existing Railway service beside Classic (additive deploy of the approved WP1 stack).",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "deployed"
     },
     {
       "active": true,

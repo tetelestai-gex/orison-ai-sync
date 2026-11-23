@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ddd56b6a5b78b9f7752176c38cdda75fba07b798d535768302e5e138ff18c9a3` · Events: 71 · Watermark: 2026-11-23T20:40:46.000Z
+Event root: `f51adc809d5dcb519394af7a4796956f70fd71fb1abbde7e51e317e6ae73927f` · Events: 72 · Watermark: 2026-11-23T20:44:25.000Z
 
 ## Mission
 
@@ -117,6 +117,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-persistent-memory-bridge** — merged — owner: codex
   - Combine ORISON AI Sync with Persistent Memory v1 while preserving separate authority and safety boundaries.
   - Evidence: [evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4](../events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json)
+- **orison-release-1-additive** — deployed — owner: claude
+  - Release 1: ORISON served by the existing Railway service beside Classic (additive deploy of the approved WP1 stack).
+  - Evidence: [evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a](../events/2026/11/23/evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a.json)
 - **orison-review-fixes** — implemented — owner: claude
   - Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.
   - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)

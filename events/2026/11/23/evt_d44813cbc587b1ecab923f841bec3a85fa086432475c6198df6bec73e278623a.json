@@ -1,0 +1,64 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
+  "created_at": "2026-11-23T20:44:25.000Z",
+  "decisions": [],
+  "event_id": "evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T20:44:25.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-release-fix:48d5340942b01cb06e2bdbe550136ed3cd251893",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Codex or Gemini: review exact commit 48d5340 (release.ts uploadLayout, orison-release.ts stageExport) and publish reviewed evidence; then merge it into orison/integration so integration contains what production runs.",
+    "Continue the WP2 to WP6 rebases onto the orison/integration tip once 48d5340 is merged, in the order in the integration-order event.",
+    "Do not start WP7 or any further deploy without Evan's explicit go."
+  ],
+  "parents": [
+    "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-claude-release-fix",
+    "current_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "RELEASE 1 DEPLOYED by Evan (he ran the release himself), 2026-11-23 15:32 ET. This is NOT the cutover: the task orison-cutover is NOT deployed, Classic is not asleep, and Evan's standing publish approval (orison-standing-publish-approval) remains in force. WHAT IS LIVE: commit 48d5340942b01cb06e2bdbe550136ed3cd251893 (the approved WP1 stack 8f3624d plus Claude's release-tool upload-layout fix) as Railway deployment 8aa286e4 on service Tetelestai in project lovely-endurance, status SUCCESS at 20:32:21Z per Railway's own deployment list; the previous live deployment fdbc59db is now REMOVED; the rollback source remains db166a5. HISTORY: the first attempt (deployment b818abfe, 8f3624d) failed at Railway's build with production unchanged (fdbc59db stayed live); cause was Claude's release-tool upload layout (service Root Directory is /dashboard); fixed in 48d5340 (event orison-claude-release-fix). VERDICT OF THE TOOL: RELEASE NOT CLEAN. Claude compared ~/baseline-before.json (20:14:39Z) with ~/baseline-after.json (20:33:39Z) locally: exactly ONE difference, the paper wallet read nexus/read:true -> reference/read:false. Claude's explanation, verified in runtime.ts: the desk starts with a placeholder paper wallet and reads Nexus only when reading||active (runtime.ts line 3103), so a restart outside the agents' windows leaves the placeholder until the first in-window tick (about 09:30 ET on the next trading day). Everything else equals the baseline: providers (robinhood ok, skylit ok, alphavantage and massive not_configured as before), Robinhood connected, all 49 variable names, kill off, ceiling auto, desk flat, and every agent switch (ARCHER and SCALES send live orders, INSO3 switched on but blocked) unchanged. No rollback was done. ORISON SERVED: Evan reported in chat that ORISON loads (not independently checked by Claude; the tool's own probe lines were not shared). Classic at / was not independently confirmed by Claude. NOT INCLUDED: the always-scan change (38eb53b, changes requested by Codex), WP2 to WP6 branches (not merged), anything after 8f3624d except the release-tool fix. OPEN: (1) after 09:31 ET on 2026-11-24 someone must confirm the paper wallet reads Nexus again; (2) 48d5340 is NOT on orison/integration yet and has had no independent review: production runs a commit that integration does not contain; (3) the production baseline files are local to Evan's machine.",
+  "supersedes": [],
+  "tags": [
+    "release",
+    "deployed",
+    "additive",
+    "not-cutover"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-1-additive",
+    "objective": "Release 1: ORISON served by the existing Railway service beside Classic (additive deploy of the approved WP1 stack).",
+    "owner": "claude"
+  },
+  "tests": []
+}
