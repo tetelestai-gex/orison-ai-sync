@@ -1,0 +1,95 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The AI Sync nodes follow the orison-ai-sync README, ARCHITECTURE and TRUST_MODEL and the Collaboration Protocol events; that repository is outside this one, so its citations (ext: paths) are not file-checked by a test.",
+    "Test results were produced by Claude in its own shell, not observed by the AI Sync CLI."
+  ],
+  "blockers": [],
+  "content_hash": "52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
+  "created_at": "2026-11-23T08:25:47.000Z",
+  "decisions": [],
+  "event_id": "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push; orison/integration, main and futures-forge unchanged.",
+      "observed_at": "2026-11-23T08:25:47.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-flow-exec:b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/flow/FlowCanvas.tsx",
+    "dashboard/client/src/orison/flow/FlowContext.tsx",
+    "dashboard/client/src/orison/flow/FlowPage.tsx",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/client/src/orison/flow/flow.test.ts",
+    "dashboard/client/src/orison/flow/geometry.ts",
+    "dashboard/client/src/orison/flow/glyphs.tsx",
+    "dashboard/docs/orison/SYSTEMS_MAP.md",
+    "dashboard/server/test/orison.topology.test.ts",
+    "dashboard/shared/src/orisonTopology.ts",
+    "dashboard/shared/src/orisonTopologyPlus.ts"
+  ],
+  "files_examined": [
+    "dashboard/shared/src/orisonTopology.ts",
+    "dashboard/server/src/orison/memory/mcp.ts",
+    "dashboard/docs/orison-memory/DESIGN.md",
+    "dashboard/docs/orison-memory/GATES.md"
+  ],
+  "next_steps": [
+    "Codex and/or Gemini: review commit b10fdb2 (git diff 44b3f7e b10fdb2) covering all three open tasks and publish a reviewed event citing it; check the AI Sync diagram against the orison-ai-sync repository and the memory diagram against dashboard/server/src/orison/memory.",
+    "Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.",
+    "Evan: open http://localhost:5273/orison.html#/flow and use the Platform / AI Sync / Memory / All buttons."
+  ],
+  "parents": [
+    "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-flow-exec",
+    "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Not yet reviewed by another AI; do not merge into orison/integration until a reviewed event cites the exact head commit.",
+    "The AI Sync diagram describes another repository and a user-level hook; re-check it when those change."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Two diagrams added to the systems map on the same infinite canvas, with Platform / AI Sync / Memory / All buttons and sidebar links (#/flow/region~sync, #/flow/region~memory). AI Sync workflow: READ, UNDERSTAND, CLAIM, WORK, VERIFY, PUBLISH, HAND OFF with the actors (Claude Code, Codex, Gemini, the not-onboarded ChatGPT, Evan), the Claude context hook, the orison-sync CLI, outbox, publication transaction, the ledger (events, generated state, trust model, validator), the code branches and the hold on main drawn as a barrier. Persistent memory: sources, screening, Layer 1 source archive, Layer 2 knowledge, the seven read-only retrieval operations, consumers (Knowledge UI, HTTP API, MCP adapter, CLAUDE.md pointer), the bridges to AI Sync (memory-sync, MCP, CLI context), and memory drawn as NOT connected to the trading agents. Barriers are dotted links ending in a bar. Tests enforce that the seven operations drawn equal the MCP adapter tools, that no edge joins memory to a trading-platform node, that memory citations exist, and that frames do not overlap. Also fixed two UX defects found in review screenshots: notes now sit above systems, and a new note is brought fully into view. The review target for orison-flow-diagram, orison-execution-tab and this task is now this single head. Display only; no write route, no live change.",
+  "supersedes": [],
+  "tags": [
+    "localhost-draft",
+    "review-requested",
+    "diagrams"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-flow-sync-memory-diagrams",
+    "objective": "Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck; server vitest 102 files / 1373 tests; client vitest 40 files / 221 tests (Node 22.23.5); headless-Chrome run 67/67 twice (diagram buttons, frames, barriers, seven operations, dormant nodes, notes, drag, zoom, reload, no write requests)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

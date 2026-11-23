@@ -203,6 +203,15 @@
   "recent_handoffs": [
     {
       "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T08:25:47.000Z",
+      "event_id": "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
+      "event_path": "events/2026/11/23/evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197.json",
+      "status": "implemented",
+      "summary": "Two diagrams added to the systems map on the same infinite canvas, with Platform / AI Sync / Memory / All buttons and sidebar links (#/flow/region~sync, #/flow/region~memory). AI Sync workflow: READ, UNDERSTAND, CLAIM, WORK, VERIFY, PUBLISH, HAND OFF with the actors (Claude Code, Codex, Gemini, the not-onboarded ChatGPT, Evan), the Claude context hook, the orison-sync CLI, outbox, publication transaction, the ledger (events, generated state, trust model, validator), the code branches and the hold on main drawn as a barrier. Persistent memory: sources, screening, Layer 1 source archive, Layer 2 knowledge, the seven read-only retrieval operations, consumers (Knowledge UI, HTTP API, MCP adapter, CLAUDE.md pointer), the bridges to AI Sync (memory-sync, MCP, CLI context), and memory drawn as NOT connected to the trading agents. Barriers are dotted links ending in a bar. Tests enforce that the seven operations drawn equal the MCP adapter tools, that no edge joins memory to a trading-platform node, that memory citations exist, and that frames do not overlap. Also fixed two UX defects found in review screenshots: notes now sit above systems, and a new note is brought fully into view. The review target for orison-flow-diagram, orison-execution-tab and this task is now this single head. Display only; no write route, no live change.",
+      "task_id": "orison-flow-sync-memory-diagrams"
+    },
+    {
+      "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T08:03:32.000Z",
       "event_id": "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "event_path": "events/2026/11/23/evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f.json",
@@ -281,26 +290,18 @@
       "status": "merged",
       "summary": "Reviewed pull request 1, corrected runtime-version validation, Git transport input validation, and lower-authority supersession handling, verified the full suite on Node 26 and Node 22, and merged the ORISON AI Sync MVP into main.",
       "task_id": "orison-ai-sync-mvp"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T02:02:26.750Z",
-      "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
-      "event_path": "events/2026/11/23/evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af.json",
-      "status": "tested",
-      "summary": "Implemented the isolated AI Sync MVP with immutable content-addressed events, deterministic generated state, evidence-gated lifecycle statuses, recoverable outbox publication, non-force concurrent Git updates, remote verification, secret rejection, prompt-injection warnings, and trading isolation tests.",
-      "task_id": "orison-ai-sync-mvp"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 18,
+    "event_count": 19,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
+      "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
@@ -315,9 +316,9 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a"
     ],
-    "event_root": "c3dea55c18e32c62ac6c5aa0464272a6ca6e12ca8aa8a53465c06fea518f8d2f",
+    "event_root": "ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T08:07:30.000Z"
+    "source_watermark": "2026-11-23T08:25:47.000Z"
   },
   "tasks": [
     {
@@ -516,17 +517,19 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-flow-exec",
-      "current_commit": "1c72898b93989a61301c30df329668a63058af7d",
+      "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
       "id": "orison-flow-sync-memory-diagrams",
-      "latest_event_id": "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
-      "latest_event_path": "events/2026/11/23/evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74.json",
+      "latest_event_id": "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
+      "latest_event_path": "events/2026/11/23/evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197.json",
       "next_steps": [
-        "Claude builds, verifies and pushes to feature/orison-claude-flow-exec, then publishes an updated handoff naming the new head for cross-review."
+        "Codex and/or Gemini: review commit b10fdb2 (git diff 44b3f7e b10fdb2) covering all three open tasks and publish a reviewed event citing it; check the AI Sync diagram against the orison-ai-sync repository and the memory diagram against dashboard/server/src/orison/memory.",
+        "Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.",
+        "Evan: open http://localhost:5273/orison.html#/flow and use the Platform / AI Sync / Memory / All buttons."
       ],
       "objective": "Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": false,

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c3dea55c18e32c62ac6c5aa0464272a6ca6e12ca8aa8a53465c06fea518f8d2f`
+Event root: `ac55e1e6dc3a7248e329746ecaba430b1367fbb0abe159602da49dde6c3596cb`
 
 ## codex-sync-test
 
@@ -97,10 +97,10 @@ Event root: `c3dea55c18e32c62ac6c5aa0464272a6ca6e12ca8aa8a53465c06fea518f8d2f`
 ## orison-flow-sync-memory-diagrams
 
 - Owner: claude
-- Status: in_progress
+- Status: implemented
 - Objective: Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-flow-exec
-- Commit: 1c72898b93989a61301c30df329668a63058af7d
-- Next: Claude builds, verifies and pushes to feature/orison-claude-flow-exec, then publishes an updated handoff naming the new head for cross-review.
+- Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
+- Next: Codex and/or Gemini: review commit b10fdb2 (git diff 44b3f7e b10fdb2) covering all three open tasks and publish a reviewed event citing it; check the AI Sync diagram against the orison-ai-sync repository and the memory diagram against dashboard/server/src/orison/memory.; Claude: after a review, re-run typecheck and the full suites on Node 22, merge into orison/integration via a pull request, and publish a merged event.; Evan: open http://localhost:5273/orison.html#/flow and use the Platform / AI Sync / Memory / All buttons.
