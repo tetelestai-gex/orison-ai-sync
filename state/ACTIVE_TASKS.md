@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `407a68ce8f8110c3149cca5b238a1db671a897e68d5a772072e2102be5ea5937`
+Event root: `d3290e1a8b715f6cb2fb6dde25dd99b19bde65561751badcfa869fe955eb0b65`
 
 ## codex-sync-test
 
@@ -116,6 +116,17 @@ Event root: `407a68ce8f8110c3149cca5b238a1db671a897e68d5a772072e2102be5ea5937`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
+
+## orison-handoff-cutover
+
+- Owner: claude
+- Status: proposed
+- Objective: Put ORISON on Railway in place: Evan deploys the built, additive release; Codex and Gemini build the remaining cutover work (Settings incl. the Robinhood connection, System Health, Approvals, Coach, Positions & Orders) and review each other, then Codex does the sleep and cutover.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-handoff
+- Commit: b316809de9f2c228847cb47e061bf65c025a0b16
+- Next: Codex: sync, claim WP1, review the stack.; Gemini: sync, claim WP4.; Evan: baseline then deploy in the window; decide the PARITY rows.
 
 ## orison-m0-baseline
 

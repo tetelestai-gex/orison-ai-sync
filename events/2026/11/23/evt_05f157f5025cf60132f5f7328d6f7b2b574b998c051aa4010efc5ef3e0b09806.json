@@ -1,0 +1,75 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
+  "created_at": "2026-11-23T17:26:01.000Z",
+  "decisions": [],
+  "event_id": "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T17:26:01.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-handoff:b316809de9f2c228847cb47e061bf65c025a0b16",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/scripts/orison-gate.sh",
+    "dashboard/scripts/orison-browser/"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: sync, claim WP1, review the stack.",
+    "Gemini: sync, claim WP4.",
+    "Evan: baseline then deploy in the window; decide the PARITY rows."
+  ],
+  "parents": [
+    "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-handoff",
+    "current_commit": "b316809de9f2c228847cb47e061bf65c025a0b16",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "Evan asked for deploy and cutover and is near his weekly limit, so the remaining build is handed to Codex and Gemini. Everything is in dashboard/docs/orison/HANDOFF.md on feature/orison-claude-handoff (base for new work; it sits on the stack tip f676f12). Proposed assignments (each AI claims its own packages in the ledger): CODEX: WP1 review and merge the 11-branch stack into orison/integration (first; gates everything; review ab86aca the execution switch hardest), WP2 Settings (Robinhood connection incl. OAuth from /orison.html, desk-wide switches), WP3 System Health, WP6 sleep and cutover after WP2-WP5 and Evan's PARITY decisions. GEMINI: WP4 Approvals, WP5 Coach, Positions & Orders and any PARITY row Evan marks port. Codex reviews Gemini's packages and Gemini reviews Codex's. Hard stops for everyone: no deploy or production contact, no push or merge to main, never enable live execution or raise DEGEN_MAX_MODE or change approvals or caps, no trading-code changes beyond an additive read-only accessor, ORISON opens no WebSocket and calls no old desk read endpoint. The additive deploy (ORISON at /orison, the desk's own screens still at /) is Evan's to run in the window after the 16:00 ET close and before INSOMNIAC at 16:45 ET: his steps and the real Railway IDs are in HANDOFF.md section 4. The cutover itself is blocked until the PARITY pages are ported or retired by Evan.",
+  "supersedes": [],
+  "tags": [
+    "handoff",
+    "cutover"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Put ORISON on Railway in place: Evan deploys the built, additive release; Codex and Gemini build the remaining cutover work (Settings incl. the Robinhood connection, System Health, Approvals, Coach, Positions & Orders) and review each other, then Codex does the sleep and cutover.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "scripts/orison-gate.sh: typecheck clean, server 1537, client 257 with real exit codes",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
