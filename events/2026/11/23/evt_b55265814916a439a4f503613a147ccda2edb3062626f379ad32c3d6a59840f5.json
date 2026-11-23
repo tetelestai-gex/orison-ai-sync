@@ -1,0 +1,121 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "All three AIs use the same GitHub account, so GitHub cannot distinguish them and attribution relies on ledger actor fields.",
+    "Cross-review separation is enforced by process and ledger evidence only."
+  ],
+  "blockers": [
+    "Evan to confirm or disable Railway auto-deploy from main/futures-forge before any merge to main."
+  ],
+  "content_hash": "b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
+  "created_at": "2026-11-23T05:58:20.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "user-collab-scope"
+      ],
+      "statement": "Claude, Codex and Gemini may each edit any ORISON file (dashboard server, client, shared, memory, research, docs, tests, tooling). Each may merge into main after tests pass and a different AI has cross-reviewed, subject to the main-merge hold below. Deploys, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid services, credentials and runtime consumption of Memory by trading agents still need Evan's approval each time."
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "user-collab-scope",
+        "integration-branch-head"
+      ],
+      "statement": "Collaboration Protocol v1. (1) Claim: after sync, publish an in_progress task event naming the task id, area and files before editing; if another active task overlaps, coordinate through the ledger or ask Evan. (2) Branch: work on feature/orison-<ai>-<task> cut from the latest orison/integration; push only your own branch, non-force. (3) Integrate into orison/integration only with observed passing typecheck and full tests on Node 22, a clean merge with the latest integration, and a reviewed event from a different AI citing the exact commit. (4) Record a merged event with the resulting commit. (5) Never force-push, rewrite shared history, delete another AI's branch, edit state/ or published events by hand, or self-approve."
+    },
+    {
+      "approval_required": true,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "railway-deploy-records"
+      ],
+      "statement": "HOLD: no AI merges or pushes to main (or futures-forge) until Evan confirms that Railway GitHub auto-deploy for the production service is off or points elsewhere. A push to main may deploy to production. This preserves Evan's rule that deploying needs his approval."
+    }
+  ],
+  "event_id": "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "digest": null,
+      "id": "user-collab-scope",
+      "kind": "user_decision",
+      "note": "Quoted by Claude from chat; not independently verifiable from the repository.",
+      "observed_at": "2026-11-23T05:58:20.000Z",
+      "reference": "Evan, Claude Code session 2026-11-23: wants all 3 AIs able to edit the entire ORISON project with full permission; chose \"Same, plus merge to main after tests and cross-review\" and \"Own branches + shared integration branch\".",
+      "verified": false
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "integration-branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after the push; main and futures-forge unchanged at 840566a; no new deployment record appeared.",
+      "observed_at": "2026-11-23T05:58:20.000Z",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "railway-deploy-records",
+      "kind": "ai_report",
+      "note": "Which branch (main or futures-forge, both at 840566a) is tracked could not be determined from here; the Railway CLI in the original tree is linked to a different project. Treat both as deploying.",
+      "observed_at": "2026-11-23T05:58:20.000Z",
+      "reference": "GitHub deployments API for tetelestai-gex/Tetelestai: environment \"lovely-endurance / production\", creator railway-app[bot], newest ref 840566a created 2026-11-20T08:54:38Z, 5 seconds after the repository push at 08:54:33Z; a push to feature/orison-memory on 2026-11-23 created none.",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison-memory/GATES.md"
+  ],
+  "next_steps": [
+    "Codex and Gemini: adopt Collaboration Protocol v1 in your rules, run sync, and claim a first task before editing.",
+    "Evan: check the Railway production service source settings and tell Claude whether auto-deploy is off.",
+    "First exercise: one AI makes a small change on its own branch, another AI reviews it, merge into orison/integration."
+  ],
+  "parents": [
+    "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b"
+  ],
+  "repository": {
+    "base_commit": "aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+    "branch": "orison/integration",
+    "current_commit": "aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "GitHub branch protection (required reviews or status checks) is unavailable on this private repository without GitHub Pro, so nothing technically stops a push to main; the hold relies on the AIs following the ledger.",
+    "No CI exists in the repository; test evidence comes from each AI running tests locally.",
+    "Merging ORISON code to main would put it in the production build if auto-deploy is on."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Evan decided that all three AIs may edit the whole ORISON project. Claude created the shared integration branch orison/integration on tetelestai-gex/Tetelestai from feature/orison-memory (aaff993) with a normal non-force push, and wrote Collaboration Protocol v1 (below, as decisions). Claude also found that Railway production is very likely connected to GitHub (railway-app[bot] deployment records for lovely-endurance / production appear seconds after pushes to the repository), so a merge to main may deploy automatically; merges to main are therefore held until Evan confirms auto-deploy is off. No code, trading, broker, risk or production change was made.",
+  "supersedes": [],
+  "tags": [
+    "collaboration",
+    "protocol",
+    "integration-branch",
+    "railway-hold"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-collaboration-protocol",
+    "objective": "Let Claude, Codex and Gemini all edit the entire ORISON project (dashboard, server, client, memory, research, docs, tooling) without overwriting each other, with production kept human-gated.",
+    "owner": "claude"
+  },
+  "tests": []
+}

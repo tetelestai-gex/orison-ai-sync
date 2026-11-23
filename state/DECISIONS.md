@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `3a512ee2762b1817b77b2bba66d2f0c9bda7c86e131416b83de39549b85328d7`
+Event root: `ce5393564ca90d01ff1b86f57a1a272fe904e9c9dc4fd2037080b64f11109e9b`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -26,3 +26,12 @@ Event root: `3a512ee2762b1817b77b2bba66d2f0c9bda7c86e131416b83de39549b85328d7`
 - **ai_report** — The orison-memory MCP adapter and the AI Sync context hook are read-only context sources for Claude Code only. Runtime consumption of Memory by Coach, VAPOR or any trading agent, LLM-assisted extraction, merge and deploy remain unauthorised and need a separate reviewed change with a rollback.
   - Task: orison-dashboard-share
   - Evidence: [evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b](../events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json)
+- **user_decision** — Claude, Codex and Gemini may each edit any ORISON file (dashboard server, client, shared, memory, research, docs, tests, tooling). Each may merge into main after tests pass and a different AI has cross-reviewed, subject to the main-merge hold below. Deploys, live broker or trading changes, risk limits, enabling or disabling agents, production data, paid services, credentials and runtime consumption of Memory by trading agents still need Evan's approval each time.
+  - Task: orison-collaboration-protocol
+  - Evidence: [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json)
+- **ai_report** — Collaboration Protocol v1. (1) Claim: after sync, publish an in_progress task event naming the task id, area and files before editing; if another active task overlaps, coordinate through the ledger or ask Evan. (2) Branch: work on feature/orison-<ai>-<task> cut from the latest orison/integration; push only your own branch, non-force. (3) Integrate into orison/integration only with observed passing typecheck and full tests on Node 22, a clean merge with the latest integration, and a reviewed event from a different AI citing the exact commit. (4) Record a merged event with the resulting commit. (5) Never force-push, rewrite shared history, delete another AI's branch, edit state/ or published events by hand, or self-approve.
+  - Task: orison-collaboration-protocol
+  - Evidence: [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json)
+- **ai_report** — HOLD: no AI merges or pushes to main (or futures-forge) until Evan confirms that Railway GitHub auto-deploy for the production service is off or points elsewhere. A push to main may deploy to production. This preserves Evan's rule that deploying needs his approval.
+  - Task: orison-collaboration-protocol
+  - Evidence: [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json)
