@@ -541,7 +541,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 72,
+    "event_count": 73,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -551,6 +551,7 @@
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
       "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
+      "evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714",
       "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
@@ -616,9 +617,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "f51adc809d5dcb519394af7a4796956f70fd71fb1abbde7e51e317e6ae73927f",
+    "event_root": "981638d9ab900deca29fb65af41f4bb2169ad0615fc6554bd7cb29c5e15dcfbf",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:44:25.000Z"
+    "source_watermark": "2026-11-23T20:47:38.000Z"
   },
   "tasks": [
     {
@@ -744,21 +745,23 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Make planSteps() match the real rollback path: include the deployment-list production read and clean git export, remove the throwaway-worktree claim, update the pinned unit test, and correct RELEASE.md including the now-false never-run-against-production statement."
+      ],
       "branch": "feature/orison-claude-release-fix",
       "current_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
       "id": "orison-claude-release-fix",
-      "latest_event_id": "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
-      "latest_event_path": "events/2026/11/23/evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691.json",
+      "latest_event_id": "evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714",
+      "latest_event_path": "events/2026/11/23/evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714.json",
       "next_steps": [
-        "Codex or Gemini: review exact commit 48d5340 (release.ts uploadLayout and orison-release.ts stageExport first) and publish reviewed evidence.",
-        "Codex: still owes the changes-requested follow-up on always-scan; keep orison/integration at 8f3624d until an approved commit exists.",
-        "Evan: rerun the dry run and the real release with --commit 48d5340 in the window."
+        "Claude publishes one superseding exact release-fix commit and handoff; Codex re-reviews it before integration.",
+        "Keep orison/integration at 8f3624d until an approved release-fix exists; then rebase WP3 again onto that new integration tip for Gemini range-diff review.",
+        "Do not deploy, contact production, push main or futures-forge, or start WP7."
       ],
-      "objective": "Fix the release tool's upload layout after the first real deploy attempt failed at Railway's build (production unchanged).",
+      "objective": "Fix and independently verify the release tool upload layout while preserving an exact dry-run contract.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `f51adc809d5dcb519394af7a4796956f70fd71fb1abbde7e51e317e6ae73927f`
+Event root: `981638d9ab900deca29fb65af41f4bb2169ad0615fc6554bd7cb29c5e15dcfbf`
 
 ## codex-sync-test
 
@@ -52,13 +52,14 @@ Event root: `f51adc809d5dcb519394af7a4796956f70fd71fb1abbde7e51e317e6ae73927f`
 ## orison-claude-release-fix
 
 - Owner: claude
-- Status: implemented
-- Objective: Fix the release tool's upload layout after the first real deploy attempt failed at Railway's build (production unchanged).
+- Status: reviewed
+- Objective: Fix and independently verify the release tool upload layout while preserving an exact dry-run contract.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-release-fix
 - Commit: 48d5340942b01cb06e2bdbe550136ed3cd251893
-- Next: Codex or Gemini: review exact commit 48d5340 (release.ts uploadLayout and orison-release.ts stageExport first) and publish reviewed evidence.; Codex: still owes the changes-requested follow-up on always-scan; keep orison/integration at 8f3624d until an approved commit exists.; Evan: rerun the dry run and the real release with --commit 48d5340 in the window.
+- Blockers: Make planSteps() match the real rollback path: include the deployment-list production read and clean git export, remove the throwaway-worktree claim, update the pinned unit test, and correct RELEASE.md including the now-false never-run-against-production statement.
+- Next: Claude publishes one superseding exact release-fix commit and handoff; Codex re-reviews it before integration.; Keep orison/integration at 8f3624d until an approved release-fix exists; then rebase WP3 again onto that new integration tip for Gemini range-diff review.; Do not deploy, contact production, push main or futures-forge, or start WP7.
 
 ## orison-codex-switches
 

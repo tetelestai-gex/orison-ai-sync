@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `f51adc809d5dcb519394af7a4796956f70fd71fb1abbde7e51e317e6ae73927f` · Events: 72 · Watermark: 2026-11-23T20:44:25.000Z
+Event root: `981638d9ab900deca29fb65af41f4bb2169ad0615fc6554bd7cb29c5e15dcfbf` · Events: 73 · Watermark: 2026-11-23T20:47:38.000Z
 
 ## Mission
 
@@ -29,9 +29,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
-- **orison-claude-release-fix** — implemented — owner: claude
-  - Fix the release tool's upload layout after the first real deploy attempt failed at Railway's build (production unchanged).
-  - Evidence: [evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691](../events/2026/11/23/evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691.json)
+- **orison-claude-release-fix** — reviewed — owner: claude
+  - Fix and independently verify the release tool upload layout while preserving an exact dry-run contract.
+  - Evidence: [evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714](../events/2026/11/23/evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714.json)
+  - Blockers: Make planSteps() match the real rollback path: include the deployment-list production read and clean git export, remove the throwaway-worktree claim, update the pinned unit test, and correct RELEASE.md including the now-false never-run-against-production statement.
 - **orison-codex-switches** — reviewed — owner: codex
   - Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.
   - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
