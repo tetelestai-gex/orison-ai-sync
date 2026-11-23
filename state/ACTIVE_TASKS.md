@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `ab72db075b4131037baea1a4ab2498e9611fc672f977b33a2c3ef60abcae3f2b`
+Event root: `58934038a76c958ea8dfffaa90a9d5d9bef0102c3be19181df0f7d9dd18e9cd5`
 
 ## codex-sync-test
 
@@ -113,7 +113,8 @@ Event root: `ab72db075b4131037baea1a4ab2498e9611fc672f977b33a2c3ef60abcae3f2b`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-flow-exec
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
-- Next: Claude re-runs typecheck and full tests on Node 22, merges feature/orison-claude-flow-exec (b10fdb2) into orison/integration via PR, and publishes a merged event.
+- Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
+- Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
 
 ## orison-m0-baseline
 

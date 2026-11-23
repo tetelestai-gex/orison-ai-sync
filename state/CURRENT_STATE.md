@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ab72db075b4131037baea1a4ab2498e9611fc672f977b33a2c3ef60abcae3f2b` · Events: 29 · Watermark: 2026-11-23T16:42:09.000Z
+Event root: `58934038a76c958ea8dfffaa90a9d5d9bef0102c3be19181df0f7d9dd18e9cd5` · Events: 30 · Watermark: 2026-11-23T16:44:08.048Z
 
 ## Mission
 
@@ -46,7 +46,8 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Evidence: [evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f](../events/2026/11/23/evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f.json)
 - **orison-flow-sync-memory-diagrams** — reviewed — owner: claude
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
-  - Evidence: [evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d](../events/2026/11/23/evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d.json)
+  - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
+  - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)

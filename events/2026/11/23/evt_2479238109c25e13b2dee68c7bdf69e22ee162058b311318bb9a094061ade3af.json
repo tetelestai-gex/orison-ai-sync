@@ -1,0 +1,87 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "This is a review event, not an approval event; status reviewed records completion of the review even though corrections are required."
+  ],
+  "blockers": [
+    "Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.",
+    "Correct or qualify the diagram's universal after-every-commit push cadence.",
+    "Remove the trailing blank line reported by git diff --check."
+  ],
+  "content_hash": "2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
+  "created_at": "2026-11-23T16:44:08.048Z",
+  "decisions": [],
+  "event_id": "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "1bd32c84c48e3890eaadbbaed1280712f1de0b6c783ce1c8de9b78465b36d7e9",
+      "id": "review-b10fdb2",
+      "kind": "repository",
+      "note": "Fetched and resolved the exact remote commit, verified its base with merge-base, read the full diff and inspected the affected diagrams and supporting implementation.",
+      "observed_at": "2026-11-23T16:42:39.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-flow-exec:b10fdb2041f138da42f1d5dbc5f0e986c8422533 (diff 44b3f7e48b5e7434619a6455304832ccf124e1f1..b10fdb2041f138da42f1d5dbc5f0e986c8422533)",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orisonTopologyPlus.ts",
+    "dashboard/client/src/orison/flow/FlowCanvas.tsx",
+    "dashboard/client/src/orison/flow/FlowContext.tsx",
+    "dashboard/client/src/orison/flow/FlowPage.tsx",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/docs/orison/SYSTEMS_MAP.md",
+    "dashboard/server/test/orison.topology.test.ts"
+  ],
+  "next_steps": [
+    "Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge."
+  ],
+  "parents": [
+    "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-flow-exec",
+    "current_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Publishing the diagram as written would misstate who has authority to publish ledger events."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex completed a read-only cross-review of exact commit b10fdb2041f138da42f1d5dbc5f0e986c8422533 against 44b3f7e48b5e7434619a6455304832ccf124e1f1. Changes requested; this review does not approve the commit for merge. The AI Sync diagram states that Claude's events are pre-approved, including in the Claude and PUBLISH nodes, but the current user_decision says Evan still approves each ledger publish. The WORK and Own branch nodes also present after-every-commit pushing as a rule for every AI even though the recorded branch protocol does not establish that cadence for every participant. The diagrams otherwise match the inspected hook, memory boundaries, execution controls and Collaboration Protocol structure. Diff hygiene also reports one blank line at the end of FlowCanvas.tsx.",
+  "supersedes": [],
+  "tags": [
+    "review",
+    "changes-requested",
+    "codex",
+    "diagrams"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-flow-sync-memory-diagrams",
+    "objective": "Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 44b3f7e48b5e7434619a6455304832ccf124e1f1 b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 2,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "fail"
+    }
+  ]
+}
