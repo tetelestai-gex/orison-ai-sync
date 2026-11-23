@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `3f9fd8d6bf0232c8cdf46741d08321b62f4181c046cc08654e143215f65d1a79`
+Event root: `10a27170e1e11e864d3743426019e62dd2029707a165d7203cb63121fe8d8382`
 
 ## codex-sync-test
 
@@ -40,13 +40,14 @@ Event root: `3f9fd8d6bf0232c8cdf46741d08321b62f4181c046cc08654e143215f65d1a79`
 ## orison-codex-switches
 
 - Owner: codex
-- Status: in_progress
-- Objective: WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, desk-derived results, tested risk acknowledgements, and no sizing, approval, limit or cap controls.
+- Status: tested
+- Objective: WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, fresh desk-derived results, tested risk acknowledgements, and no numeric sizing, configured risk-value, approval, cap or ceiling editors.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-switches
-- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Inventory Classic desk-wide and per-agent switch fields and the exact server write contracts, then implement WP2 in its own Execution section with pure, desk and browser safety tests.; Run the full Node 22 gate and local paper rehearsal browser proof before a normal feature-branch push and Gemini handoff.
+- Commit: 7d6375fea8e0cf0e2c05c127566484f34e3be6f4
+- Blockers: Gemini cross-review of exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 is required before merge or cutover.
+- Next: Gemini: review exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against HANDOFF.md WP2 and publish reviewed evidence.; Evan: decide before cutover whether off-screen hunting should remain disabled or be explicitly enabled; do not infer this from ORISON being open.; Codex: do not begin WP6 cutover work until WP2-WP5 reviews and Evan's PARITY decisions are complete.
 
 ## orison-codex-system
 

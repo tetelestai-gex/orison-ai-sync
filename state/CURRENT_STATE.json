@@ -426,6 +426,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-23T19:38:22.638Z",
+      "event_id": "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
+      "event_path": "events/2026/11/23/evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0.json",
+      "status": "tested",
+      "summary": "Exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 implements WP2 as a separate Execution / Switches surface. It reads a strict, complete 15-agent allowlist from the running desk and exposes desk switches, news halt, stored Coach powers, roster overrides, only runtime-supported Synth and Algo paths, DEGEN 2/3 rules, and PULSE setups; ARCHER and every numeric size, configured risk value, cap, approval, live-mode and ceiling field are excluded. Every transition is confirmed from a pure fail-closed model; consequential transitions require explicit acknowledgement with truthful provider-cost, effective-limit, Algo, Coach, live-mirroring and exit effects. Every apply performs a fresh pre-write desk read, cancels on target drift, derives PULSE's full-list replacement from that fresh state, sends one exact allowlisted write through deskWrite.ts, and reports DONE only after a fresh desk-confirmed reread. Interrupted write responses and failed verification reads remain CHECK and never claim that nothing changed. The only server addition is a read-only ORISON accessor and GET route over structural desk state; no trading source or behavior, live execution, ceiling, approvals, caps, configured limits, deployment, production contact, main or futures-forge state changed. The full Node 22 gate passed 1,555 server and 271 client tests. The local paper rehearsal browser passed 70 checks, accounted for every HTTP write, opened no WebSocket, contacted no remote provider, and covered drift cancellation, PULSE concurrency, ambiguous write response and failed verification read. The branch was pushed normally and its remote head was verified exact.",
+      "task_id": "orison-codex-switches"
+    },
+    {
       "actor": "google/Antigravity/ide",
       "created_at": "2026-11-23T19:19:00Z",
       "event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
@@ -505,20 +514,11 @@
       "status": "implemented",
       "summary": "Head is the pushed tip of feature/orison-claude-release, stacked on M4b (d4bd4a5). npm run orison:release (dry run by default: prints the plan and every reason a real run would be refused, contacts Railway not at all). A deploy needs ALL of: --go, a typed confirmation naming the exact commit, a clean tree at that commit, Node 22, an explicit Railway project/service/environment (never a linked directory), and a connection baseline from the last hour that is complete and shows the desk FLAT (no open position, no working entry order; an unread desk is not flat). Exactly one step changes production, railway up --ci; then it waits for /api/health, re-reads the baseline, checks ORISON is served at /orison.html and the desk at /, and compares with the baseline taken before (any change to a connection, variable name, ceiling, agent switch or readiness is NOT CLEAN). It never rolls back by itself, never pushes main (it prints the command), never changes a variable, the volume, Tailscale or the GitHub link. Rollback deploys the known-good source (default db166a5, the tree of deployment fdbc59db) from a throwaway worktree, removed afterwards, because railway redeploy only redeploys the latest deployment; it needs its own confirmation. The baseline now also records open positions and working orders (isFlat). The Railway CLI usage was checked against the installed CLI's own --help (up, redeploy, deployment list, variables --kv, ssh). Verified: gate with real exit codes (server 1532, client 253); 20 pure tests; and a 14-test rehearsal that runs the REAL tool as a child process against a FAKE railway that records every call and refuses unexpected ones (dry run makes zero calls; each refusal; a clean release makes exactly one up with the explicit target and leaks no secret; a failing local gate stops before any deploy; an agent-switch / variable / provider change or missing ORISON is NOT CLEAN with no automatic rollback; a failed up reports production state UNKNOWN; rollback uses and removes a throwaway worktree). docs/orison/RELEASE.md is the operator's runbook. The tool has NEVER been run against production.",
       "task_id": "orison-m7-release-tooling"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T17:01:31.000Z",
-      "event_id": "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
-      "event_path": "events/2026/11/23/evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532.json",
-      "status": "implemented",
-      "summary": "Head d4bd4a5, stacked on M4a (ab86aca). These controls only REDUCE risk and call the desk's existing endpoints with exact bodies: POST /api/agents/kill {flatten:false|true} and POST /api/agents/resume {}. Shared pure rules (orisonKillSwitch.ts): the three actions, isKillKind (own properties only), killedAfter, killConfirmLines worded from what the desk's own code does (Kill cancels unfilled entries and leaves open positions managed; Flatten also places a limit sell at the last bid for every open options play, is not guaranteed to fill and is not retried, and mentions real orders only when the ceiling allows them). Client: deskWrite.postKill refuses anything else before a request exists; KillSwitch.tsx shows the desk's own state ([RUNNING]/[KILLED]), a confirm per action (Flatten needs an acknowledgement), and reports the result from the DESK'S killed flag after the action, never from the click. Verified: gate with real exit codes; desk behaviour on the REAL desk with the fake Robinhood (Kill stops new entries and a killed agent shows KILLED not READY; Resume restores entries; Flatten with nothing open sets the flag and places no order); real-server rehearsal (paper mode, copy of the snapshot), headless Chrome, 17 checks: exactly four writes (kill, resume, kill+flatten, resume) with exact bodies, Flatten's Send disabled until acknowledged, Cancel sends nothing. Not touched: production, Railway, any real order.",
-      "task_id": "orison-m4b-kill-switch"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 57,
+    "event_count": 58,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -549,6 +549,7 @@
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
+      "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
       "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
@@ -578,9 +579,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "3f9fd8d6bf0232c8cdf46741d08321b62f4181c046cc08654e143215f65d1a79",
+    "event_root": "10a27170e1e11e864d3743426019e62dd2029707a165d7203cb63121fe8d8382",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T19:19:00Z"
+    "source_watermark": "2026-11-23T19:38:22.638Z"
   },
   "tasks": [
     {
@@ -682,20 +683,23 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-codex-switches",
-      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
-      "id": "orison-codex-switches",
-      "latest_event_id": "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
-      "latest_event_path": "events/2026/11/23/evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c.json",
-      "next_steps": [
-        "Inventory Classic desk-wide and per-agent switch fields and the exact server write contracts, then implement WP2 in its own Execution section with pure, desk and browser safety tests.",
-        "Run the full Node 22 gate and local paper rehearsal browser proof before a normal feature-branch push and Gemini handoff."
+      "blockers": [
+        "Gemini cross-review of exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 is required before merge or cutover."
       ],
-      "objective": "WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, desk-derived results, tested risk acknowledgements, and no sizing, approval, limit or cap controls.",
+      "branch": "feature/orison-codex-switches",
+      "current_commit": "7d6375fea8e0cf0e2c05c127566484f34e3be6f4",
+      "id": "orison-codex-switches",
+      "latest_event_id": "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
+      "latest_event_path": "events/2026/11/23/evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0.json",
+      "next_steps": [
+        "Gemini: review exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against HANDOFF.md WP2 and publish reviewed evidence.",
+        "Evan: decide before cutover whether off-screen hunting should remain disabled or be explicitly enabled; do not infer this from ORISON being open.",
+        "Codex: do not begin WP6 cutover work until WP2-WP5 reviews and Evan's PARITY decisions are complete."
+      ],
+      "objective": "WP2: Add desk-wide and per-agent switch controls to ORISON Execution with exact allowlisted writes, fresh desk-derived results, tested risk acknowledgements, and no numeric sizing, configured risk-value, approval, cap or ceiling editors.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "tested"
     },
     {
       "active": true,
