@@ -247,6 +247,17 @@
       ],
       "statement": "Hard stops listed in the summary stay with Evan until he says otherwise.",
       "task_id": "orison-claude-autonomous-run"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "event_path": "events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "The Journal ignores the top-bar scope and always shows all three calendars; correlation between calendars is informational and never a sum.",
+      "task_id": "orison-m2-journal"
     }
   ],
   "generator_version": "0.1.0",
@@ -256,6 +267,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-11-23T16:13:55.000Z",
+      "event_id": "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "event_path": "events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json",
+      "status": "implemented",
+      "summary": "Commit 2eb7472, stacked on M0 (6d8393d) and M1 (f7e4ef8). Server: buildJournal and GET /api/orison/journal?account= return one scope's closed trades as complete daily totals plus a compact trade list (capped at 5000, flagged when truncated); the Robinhood scope carries a broker slot for the broker's own realized P/L (unavailable in the preview, with the reason). Client: ported the Classic/Next calendar math and stats into orison/journal (same definitions, no import from next/), plus a month grid with weekly winning/losing days, KPIs, agent filter, day drill-in, Sharpe, Sortino, max drawdown, weekday and hour breakdowns, streaks, correlation with the other two calendars (nothing is summed), cumulative curve and a per-agent table. P/L is a glyph plus a signed number; tint is extra. Deep links stay pinned while the layout loads. Verified: server 1416 / client 242 tests; a 20-check headless-Chrome run (3 times) that cross-checks the page against the API's own daily totals (Nexus November +25,298 over 10 days, Sandbox +1,074, Robinhood an honest empty state), screenshots read. Not done here: the broker's own realized P/L (needs the live desk, M3), and the old Journal's session viewer, Exit Lab and trade tags (not part of 'three calendars'; a parity decision for Evan).",
+      "task_id": "orison-m2-journal"
+    },
     {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-23T16:13:50.000Z",
@@ -336,20 +356,11 @@
       "status": "implemented",
       "summary": "Pushed branch feature/orison-memory (13 commits over origin/main 840566a; ORISON overhaul v3 at b0d62b4 plus Persistent Memory v1) to tetelestai-gex/Tetelestai with a normal non-force push. origin/main and futures-forge are unchanged. The branch holds the isolated ORISON localhost dashboard (read-only snapshot server, source-tagged ledger, agent registry, Research, Market Intelligence, agent rows) and the memory system (source archive, knowledge claims, seven read-only retrieval operations, read-only MCP adapter, Knowledge UI). Nothing is merged, deployed, or consumed by any trading workflow; memory is advisory. Evan asked that further work be pushed to this branch after each commit (never main). Setup completed under Evan's explicit approval (\"full permission. The checkpoint has passed. set it up\"): the memory service was restarted on Node 22, the read-only orison-memory MCP adapter was registered in Evan's user-level Claude Code config (claude mcp list: Connected; exactly 7 read-only tools; a write-tool call is refused; an off-topic question abstains), and memory-sync confirmed all 3 AI Sync events were already imported into Memory as idempotent orison-record sources (status duplicate, version 1). Nothing was wired into Coach, VAPOR or any trading agent; no merge, deploy, or production change.",
       "task_id": "orison-dashboard-share"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T03:16:10.386Z",
-      "event_id": "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
-      "event_path": "events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json",
-      "status": "merged",
-      "summary": "Merged the optional verified bridge between AI Sync and Persistent Memory v1. AI Sync remains the current coordination ledger; Memory remains a local historical evidence index. The bridge imports canonical events from a fresh remote Git commit, verifies stored hashes and indexing, and appends read-only cited historical context without automatic reverse publication.",
-      "task_id": "orison-persistent-memory-bridge"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 24,
+    "event_count": 25,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -371,14 +382,15 @@
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
+      "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
     ],
-    "event_root": "d8c6cd3ea55a774dc4bc765435fcc9429cf7d39706ceb4bf249da0e1e7a79aec",
+    "event_root": "93d28e4b27b972d160c6599cec35f99fc79620d5b6e17eb739ee9227807ea513",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T16:13:50.000Z"
+    "source_watermark": "2026-11-23T16:13:55.000Z"
   },
   "tasks": [
     {
@@ -639,6 +651,24 @@
         "Claude: M0 production baseline script for Evan to run read-only; then M3 live data layer (must pass the desk wallets through balancesFrom)."
       ],
       "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-journal",
+      "current_commit": "2eb7472abd2cae8e3a1d73683cb0a4d2aa324a19",
+      "id": "orison-m2-journal",
+      "latest_event_id": "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "latest_event_path": "events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json",
+      "next_steps": [
+        "Codex or Gemini: cross-review the stack.",
+        "Claude: M2b dashboard index strip and open positions, then M3."
+      ],
+      "objective": "M2: the ORISON Journal is exactly three P/L calendars (Nexus, Robinhood, Sandbox) with all the stats, in ORISON's theme.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"

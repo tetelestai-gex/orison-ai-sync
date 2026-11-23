@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `d8c6cd3ea55a774dc4bc765435fcc9429cf7d39706ceb4bf249da0e1e7a79aec`
+Event root: `93d28e4b27b972d160c6599cec35f99fc79620d5b6e17eb739ee9227807ea513`
 
 ## codex-sync-test
 
@@ -136,3 +136,14 @@ Event root: `d8c6cd3ea55a774dc4bc765435fcc9429cf7d39706ceb4bf249da0e1e7a79aec`
 - Branch: feature/orison-claude-data-truth
 - Commit: f7e4ef81e7340e329b35630f16755a4f0f118353
 - Next: Codex or Gemini: cross-review b10fdb2 (systems map, Execution tab) and f7e4ef8 (M1); neither merges before a different AI has reviewed it.; Gemini: M2 Journal (three calendars) builds on these scope names and on notCounted from /api/orison/agents.; Claude: M0 production baseline script for Evan to run read-only; then M3 live data layer (must pass the desk wallets through balancesFrom).
+
+## orison-m2-journal
+
+- Owner: claude
+- Status: implemented
+- Objective: M2: the ORISON Journal is exactly three P/L calendars (Nexus, Robinhood, Sandbox) with all the stats, in ORISON's theme.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-journal
+- Commit: 2eb7472abd2cae8e3a1d73683cb0a4d2aa324a19
+- Next: Codex or Gemini: cross-review the stack.; Claude: M2b dashboard index strip and open positions, then M3.

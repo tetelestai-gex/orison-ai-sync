@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `d8c6cd3ea55a774dc4bc765435fcc9429cf7d39706ceb4bf249da0e1e7a79aec`
+Event root: `93d28e4b27b972d160c6599cec35f99fc79620d5b6e17eb739ee9227807ea513`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -68,3 +68,6 @@ Event root: `d8c6cd3ea55a774dc4bc765435fcc9429cf7d39706ceb4bf249da0e1e7a79aec`
 - **ai_report** — Hard stops listed in the summary stay with Evan until he says otherwise.
   - Task: orison-claude-autonomous-run
   - Evidence: [evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c](../events/2026/11/23/evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c.json)
+- **ai_report** — The Journal ignores the top-bar scope and always shows all three calendars; correlation between calendars is informational and never a sum.
+  - Task: orison-m2-journal
+  - Evidence: [evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac](../events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json)

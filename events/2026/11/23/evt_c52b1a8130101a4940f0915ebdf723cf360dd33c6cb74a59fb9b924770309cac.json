@@ -1,0 +1,92 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+  "created_at": "2026-11-23T16:13:55.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "The Journal ignores the top-bar scope and always shows all three calendars; correlation between calendars is informational and never a sum."
+    }
+  ],
+  "event_id": "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-23T16:13:55.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-journal:2eb7472abd2cae8e3a1d73683cb0a4d2aa324a19",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/client/src/orison/journal/",
+    "dashboard/client/src/orison/scopeText.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Placeholder.tsx"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex or Gemini: cross-review the stack.",
+    "Claude: M2b dashboard index strip and open positions, then M3."
+  ],
+  "parents": [
+    "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
+  ],
+  "repository": {
+    "base_commit": "44b3f7e48b5e7434619a6455304832ccf124e1f1",
+    "branch": "feature/orison-claude-journal",
+    "current_commit": "2eb7472abd2cae8e3a1d73683cb0a4d2aa324a19",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Open positions P/L (unrealized) is not in the Journal calendars: they are closed trades only; the Dashboard carries unrealized."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Commit 2eb7472, stacked on M0 (6d8393d) and M1 (f7e4ef8). Server: buildJournal and GET /api/orison/journal?account= return one scope's closed trades as complete daily totals plus a compact trade list (capped at 5000, flagged when truncated); the Robinhood scope carries a broker slot for the broker's own realized P/L (unavailable in the preview, with the reason). Client: ported the Classic/Next calendar math and stats into orison/journal (same definitions, no import from next/), plus a month grid with weekly winning/losing days, KPIs, agent filter, day drill-in, Sharpe, Sortino, max drawdown, weekday and hour breakdowns, streaks, correlation with the other two calendars (nothing is summed), cumulative curve and a per-agent table. P/L is a glyph plus a signed number; tint is extra. Deep links stay pinned while the layout loads. Verified: server 1416 / client 242 tests; a 20-check headless-Chrome run (3 times) that cross-checks the page against the API's own daily totals (Nexus November +25,298 over 10 days, Sandbox +1,074, Robinhood an honest empty state), screenshots read. Not done here: the broker's own realized P/L (needs the live desk, M3), and the old Journal's session viewer, Exit Lab and trade tags (not part of 'three calendars'; a parity decision for Evan).",
+  "supersedes": [],
+  "tags": [
+    "m2",
+    "journal"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m2-journal",
+    "objective": "M2: the ORISON Journal is exactly three P/L calendars (Nexus, Robinhood, Sandbox) with all the stats, in ORISON's theme.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck clean; server vitest 107 files / 1416 tests; client vitest 41 files / 242 tests; headless-Chrome journal driver 20/20 x3",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
