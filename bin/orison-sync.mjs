@@ -190,9 +190,10 @@ async function doctorCommand(args) {
     freshness(repoRoot, options),
     validateEventSet(repoRoot),
   ]);
-  const major = Number(process.versions.node.split(".")[0]);
+  const [major, minor] = process.versions.node.split(".").map(Number);
+  const supportedNode = major > 22 || (major === 22 && minor >= 12);
   const checks = [
-    { name: "node", ok: major >= 22, detail: process.version },
+    { name: "node", ok: supportedNode, detail: process.version },
     { name: "git", ok: gitVersion.code === 0, detail: gitVersion.stdout || gitVersion.stderr },
     { name: "repository", ok: Boolean(meta.commit), detail: repoRoot },
     { name: "remote", ok: Boolean(meta.remote), detail: meta.remote ?? "origin is not configured" },
@@ -224,4 +225,3 @@ try {
   stderr.write(`ERROR: ${error.message}\n`);
   exit(1);
 }
-

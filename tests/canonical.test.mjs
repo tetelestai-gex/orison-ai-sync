@@ -19,4 +19,3 @@ test("event IDs are deterministic and content-addressed", async () => {
   const changed = finalizeEvent({ ...draft, summary: `${draft.summary} Changed.` });
   assert.notEqual(first.event_id, changed.event_id);
 });
-

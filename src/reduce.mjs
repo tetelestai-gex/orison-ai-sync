@@ -64,12 +64,14 @@ export async function buildState(repoRoot, inputEvents, { taskId = null } = {}) 
   const ids = events.map((event) => event.event_id).sort();
   const eventsById = new Map(events.map((event) => [event.event_id, event]));
   const superseded = new Set();
+  const rejectedSupersessions = new Set();
   const authorityConflicts = [];
   for (const event of events) {
     for (const targetId of event.supersedes) {
       const target = eventsById.get(targetId);
       if (!target || eventAuthority(event) >= eventAuthority(target)) superseded.add(targetId);
       else {
+        rejectedSupersessions.add(event.event_id);
         authorityConflicts.push({
           event_id: event.event_id,
           task_id: event.task.id,
@@ -80,10 +82,14 @@ export async function buildState(repoRoot, inputEvents, { taskId = null } = {}) 
     }
   }
   const byTask = new Map();
-  for (const event of visible) byTask.set(event.task.id, event);
+  for (const event of visible) {
+    if (!superseded.has(event.event_id) && !rejectedSupersessions.has(event.event_id)) {
+      byTask.set(event.task.id, event);
+    }
+  }
 
   const decisions = visible
-    .filter((event) => !superseded.has(event.event_id))
+    .filter((event) => !superseded.has(event.event_id) && !rejectedSupersessions.has(event.event_id))
     .flatMap((event) =>
       event.decisions.map((decision) => ({
         ...decision,
@@ -210,4 +216,3 @@ export async function writeState(repoRoot, state) {
   }
   return [...outputs.keys()];
 }
-

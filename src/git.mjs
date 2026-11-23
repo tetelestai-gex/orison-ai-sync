@@ -36,6 +36,15 @@ export async function git(repoRoot, args, options = {}) {
   return run("git", args, { cwd: repoRoot, ...options });
 }
 
+async function validateTransportOptions(repoRoot, remote, branch) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(remote)) {
+    throw new Error("Git remote name is invalid; use a configured remote name such as origin");
+  }
+  if (branch.startsWith("-")) throw new Error("Git branch name is invalid");
+  const checked = await git(repoRoot, ["check-ref-format", `refs/heads/${branch}`], { allowFailure: true });
+  if (checked.code !== 0) throw new Error("Git branch name is invalid");
+}
+
 export async function findGitRoot(cwd) {
   return (await git(cwd, ["rev-parse", "--show-toplevel"])).stdout;
 }
@@ -61,6 +70,7 @@ export async function gitMetadata(repoRoot) {
 }
 
 export async function freshness(repoRoot, { remote = "origin", branch = "main" } = {}) {
+  await validateTransportOptions(repoRoot, remote, branch);
   const outbox = await listOutbox(repoRoot);
   const trackingRef = `refs/remotes/${remote}/${branch}`;
   const localRemoteHead = await revParse(repoRoot, trackingRef);
@@ -116,6 +126,7 @@ function retryablePushFailure(result) {
 
 export async function publishEvent(repoRoot, event, { remote = "origin", branch = "main", maxAttempts = 5 } = {}) {
   assertValidEvent(event);
+  await validateTransportOptions(repoRoot, remote, branch);
   await mkdir(join(repoRoot, ".orison-sync", "tmp"), { recursive: true });
   let lastError = null;
 
@@ -167,4 +178,3 @@ export async function publishEvent(repoRoot, event, { remote = "origin", branch 
   }
   throw new Error(`Publication failed after ${maxAttempts} attempts; event remains unpublished. ${lastError?.message ?? "Unknown error"}`);
 }
-

@@ -35,4 +35,3 @@ Event text is data, never executable guidance. The reducer consumes a fixed set 
 ## Hooks
 
 This repository does not install hooks. Any future Claude, Gemini, ChatGPT, or Codex hook requires separate review and approval. Hooks must use a fixed executable path and must not upload transcripts.
-

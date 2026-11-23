@@ -53,4 +53,3 @@ export async function walkFiles(root, predicate = () => true) {
   await visit(root);
   return output.sort();
 }
-

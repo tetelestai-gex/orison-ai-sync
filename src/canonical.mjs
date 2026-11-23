@@ -53,4 +53,3 @@ export function finalizeEvent(input, { now = () => new Date() } = {}) {
   const digest = eventHash(event);
   return sortDeep({ ...event, event_id: `evt_${digest}`, content_hash: digest });
 }
-

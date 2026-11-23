@@ -23,4 +23,3 @@ test("runtime dependencies remain minimal and non-trading", async () => {
   const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   assert.deepEqual(Object.keys(pkg.dependencies).sort(), ["ajv", "ajv-formats"]);
 });
-

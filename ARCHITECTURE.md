@@ -61,4 +61,3 @@ No network result is ever interpreted as fresh.
 ## Scope
 
 The repository contains no hosted service, database, watcher, scheduler, vector store, semantic model, or paid inference. A future MCP adapter may wrap the same read and publish operations, but it must not create a second protocol.
-

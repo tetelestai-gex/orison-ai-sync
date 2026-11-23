@@ -19,4 +19,3 @@ Rules:
 - `tested`, `reviewed`, `approved`, `merged`, and `deployed` require their own evidence.
 - Generated context cites event IDs and never becomes more authoritative than its sources.
 - Broker or live operational state is always a reference to an external authority, never current merely because it appears in Sync.
-

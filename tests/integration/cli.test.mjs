@@ -36,4 +36,3 @@ test("CLI prepares a handoff and reports unpublished state", async (t) => {
   assert.equal(statusResult.sync.state, "unpublished");
   assert.deepEqual(statusResult.outbox, [result.event_id]);
 });
-

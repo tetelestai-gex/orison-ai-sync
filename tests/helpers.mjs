@@ -17,4 +17,3 @@ function merge(base, overrides) {
   }
   return result;
 }
-

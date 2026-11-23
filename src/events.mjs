@@ -104,4 +104,3 @@ export async function recordReceipt(repoRoot, event, receipt) {
     stableJson({ event_id: event.event_id, content_hash: event.content_hash, ...receipt }),
   );
 }
-

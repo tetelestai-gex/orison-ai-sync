@@ -97,3 +97,8 @@ test("failed publication remains in the outbox and reports failure", async (t) =
   assert.deepEqual((await listOutbox(repo)).map((event) => event.event_id), [prepared.event.event_id]);
 });
 
+test("Git transport rejects option-like remote and invalid branch names", async () => {
+  await assert.rejects(() => freshness(process.cwd(), { remote: "--upload-pack=malicious" }), /remote name is invalid/);
+  await assert.rejects(() => freshness(process.cwd(), { branch: "--upload-pack=malicious" }), /branch name is invalid/);
+  await assert.rejects(() => freshness(process.cwd(), { branch: "bad..branch" }), /branch name is invalid/);
+});

@@ -101,4 +101,3 @@ export function assertValidEvent(event) {
 export function schemaInfo() {
   return { id: schema.$id, title: schema.title, version: "1.0.0" };
 }
-

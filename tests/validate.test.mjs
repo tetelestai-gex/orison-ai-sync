@@ -42,4 +42,3 @@ test("approved and merged states require their own authority evidence", async ()
   const merged = finalizeEvent(await validDraft({ status: "merged" }));
   assert.match(validateEvent(merged).errors.join("\n"), /repository evidence/);
 });
-

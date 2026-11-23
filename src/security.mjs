@@ -43,4 +43,3 @@ export function scanText(text) {
 export function formatFindings(items) {
   return items.map((item) => `${item.type} at line ${item.line}`);
 }
-

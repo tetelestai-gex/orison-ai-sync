@@ -53,7 +53,7 @@ test("lower-authority events cannot supersede user decisions", async (t) => {
     }),
   );
   const state = await buildState(root, [user, ai]);
+  assert.equal(state.tasks[0].latest_event_id, user.event_id);
   assert.equal(state.decisions[0].statement, "Keep hooks disabled.");
   assert.match(state.conflicts[0].summary, /Lower-authority/);
 });
-

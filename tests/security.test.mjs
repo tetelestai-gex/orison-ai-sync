@@ -16,4 +16,3 @@ test("instruction-like content is a warning, not executable authority", () => {
   assert.equal(result.errors.length, 0);
   assert.ok(result.warnings.some((item) => item.type === "instruction-like-content"));
 });
-
