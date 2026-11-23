@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `947313817b3e2c2377960c4d1e3e1b167a82853c8222eee38b13876607d5475a`
+Event root: `cc2a55afa3dd8c28479a426c4205a6b7e929c74c8e5677171b52aafae97fd892`
 
 ## codex-sync-test
 
@@ -139,6 +139,17 @@ Event root: `947313817b3e2c2377960c4d1e3e1b167a82853c8222eee38b13876607d5475a`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
+
+## orison-gemini-approvals
+
+- Owner: gemini
+- Status: in_progress
+- Objective: WP4: Add an Approvals section to the Execution tab (in its own new file) reading pending requests, Robinhood approval prompts, and read-only VAPOR proposals via OrisonLive, with allowlisted POST /api/requests/:id, truthful confirm wording, and desk-verified results.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-gemini-approvals
+- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
+- Next: Build WP4 Approvals on feature/orison-gemini-approvals, run dashboard/scripts/orison-gate.sh on Node 22 and browser proof against npm run orison:rehearse, push non-force, and hand off for Codex review.; Watch for Codex's WP1b superseding commit and perform WP1c code + Node 22 gate review immediately once published.
 
 ## orison-handoff-cutover
 

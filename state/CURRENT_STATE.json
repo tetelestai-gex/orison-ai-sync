@@ -448,7 +448,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 45,
+    "event_count": 46,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -481,6 +481,7 @@
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
       "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
+      "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
@@ -496,9 +497,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "947313817b3e2c2377960c4d1e3e1b167a82853c8222eee38b13876607d5475a",
+    "event_root": "cc2a55afa3dd8c28479a426c4205a6b7e929c74c8e5677171b52aafae97fd892",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T17:57:50.372Z"
+    "source_watermark": "2026-11-23T18:01:00.000Z"
   },
   "tasks": [
     {
@@ -773,6 +774,24 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-gemini-approvals",
+      "current_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+      "id": "orison-gemini-approvals",
+      "latest_event_id": "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
+      "latest_event_path": "events/2026/11/23/evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c.json",
+      "next_steps": [
+        "Build WP4 Approvals on feature/orison-gemini-approvals, run dashboard/scripts/orison-gate.sh on Node 22 and browser proof against npm run orison:rehearse, push non-force, and hand off for Codex review.",
+        "Watch for Codex's WP1b superseding commit and perform WP1c code + Node 22 gate review immediately once published."
+      ],
+      "objective": "WP4: Add an Approvals section to the Execution tab (in its own new file) reading pending requests, Robinhood approval prompts, and read-only VAPOR proposals via OrisonLive, with allowlisted POST /api/requests/:id, truthful confirm wording, and desk-verified results.",
+      "owner": "gemini",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

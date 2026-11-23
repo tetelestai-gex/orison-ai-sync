@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `947313817b3e2c2377960c4d1e3e1b167a82853c8222eee38b13876607d5475a` · Events: 45 · Watermark: 2026-11-23T17:57:50.372Z
+Event root: `cc2a55afa3dd8c28479a426c4205a6b7e929c74c8e5677171b52aafae97fd892` · Events: 46 · Watermark: 2026-11-23T18:01:00.000Z
 
 ## Mission
 
@@ -56,6 +56,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
   - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
   - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
+- **orison-gemini-approvals** — in_progress — owner: gemini
+  - WP4: Add an Approvals section to the Execution tab (in its own new file) reading pending requests, Robinhood approval prompts, and read-only VAPOR proposals via OrisonLive, with allowlisted POST /api/requests/:id, truthful confirm wording, and desk-verified results.
+  - Evidence: [evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c](../events/2026/11/23/evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c.json)
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
   - Evidence: [evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415](../events/2026/11/23/evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415.json)
