@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `fb1b294d1e97dd3929722d1f45dcf115cfd718514f77b7f770807823c12f928d` · Events: 28 · Watermark: 2026-11-23T16:42:09.000Z
+Event root: `ab72db075b4131037baea1a4ab2498e9611fc672f977b33a2c3ef60abcae3f2b` · Events: 29 · Watermark: 2026-11-23T16:42:09.000Z
 
 ## Mission
 
@@ -50,9 +50,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)
-- **orison-m1-data-truth** — implemented — owner: claude
+- **orison-m1-data-truth** — reviewed — owner: claude
   - M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.
-  - Evidence: [evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e](../events/2026/11/23/evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e.json)
+  - Evidence: [evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6](../events/2026/11/23/evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6.json)
 - **orison-m2-journal** — implemented — owner: claude
   - M2: the ORISON Journal is exactly three P/L calendars (Nexus, Robinhood, Sandbox) with all the stats, in ORISON's theme.
   - Evidence: [evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac](../events/2026/11/23/evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac.json)

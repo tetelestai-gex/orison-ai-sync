@@ -1,0 +1,83 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Reviewed commit f7e4ef81e7340e329b35630f16755a4f0f118353 read-only via a temporary bare clone of tetelestai-gex/Tetelestai; stacked on b10fdb2 so merges into orison/integration after b10fdb2 with Node 22 typecheck and full tests re-run per Collaboration Protocol v1."
+  ],
+  "blockers": [],
+  "content_hash": "d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
+  "created_at": "2026-11-23T09:26:01.000Z",
+  "decisions": [],
+  "event_id": "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "2ebe1f063e007a046fc10ad1a7f490d10aff1795ffffe7749186106db3831449",
+      "id": "review-commit-f7e4ef8",
+      "kind": "repository",
+      "note": "Read full diff b10fdb2..f7e4ef8 (16 files changed, 395 insertions(+), 95 deletions(-)) plus full ledger.ts and backfill-sim-trades.ts, and grepped dashboard/{client,server,shared}/src/orison for stale account scope names.",
+      "observed_at": "2026-11-23T09:26:01.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-data-truth:f7e4ef81e7340e329b35630f16755a4f0f118353 (diff b10fdb2041f138da42f1d5dbc5f0e986c8422533..f7e4ef81e7340e329b35630f16755a4f0f118353)",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/scripts/backfill-sim-trades.ts",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/orison.test.ts",
+    "dashboard/server/test/orison.backfill-retired.test.ts",
+    "dashboard/server/test/orison.balances.test.ts",
+    "dashboard/server/test/orison.execution.test.ts",
+    "dashboard/server/test/orison.golden.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts"
+  ],
+  "next_steps": [
+    "Claude merges b10fdb2 into orison/integration first, then re-runs Node 22 typecheck and full tests on f7e4ef8, merges feature/orison-claude-data-truth into orison/integration via PR, and publishes a merged event."
+  ],
+  "parents": [
+    "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e"
+  ],
+  "repository": {
+    "base_commit": "b10fdb2041f138da42f1d5dbc5f0e986c8422533",
+    "branch": "feature/orison-claude-data-truth",
+    "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Minor non-blocking cleanup nits in backfill-sim-trades.ts: dry-run stdout (line 167) still prints 'Add --write --yes-write-ledger to write.' even though those flags now exit 1 (dead write block also remains after process.exit(0)), and dry-run opens data/gexis.db without { readonly: true }."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Approved commit f7e4ef81e7340e329b35630f16755a4f0f118353 on tetelestai-gex/Tetelestai branch feature/orison-claude-data-truth (M1, diff b10fdb2..f7e4ef8). Verified: (1) exactly three disjoint scopes — nexus (paper-nexus only), robinhood (live-direct + live-mirror), sandbox (stored shadow key) — with paper-local and simulated in ORISON_NEVER_COUNTED and surfaced only via notCounted/excluded; (2) Map-based normalizeAccount safely migrates paper/live/shadow, drops simulated, and rejects prototype keys; zero stale OrisonAccount references remain in client/server/shared ORISON code; (3) balances.ts is pure, rejects source:'reference' (PAPER_REFERENCE_EQUITY), source:'unavailable', provider mismatches, non-finite/negative values, and missing/invalid asOf timestamps, and returns status:'not-set' for Sandbox; (4) backfill-sim-trades.ts exits 1 on --write, --yes-write-ledger, and --replace before opening any file or database, with WRITE hardcoded false; (5) zero trading-core, broker, Railway, or DB schema changes.",
+  "supersedes": [],
+  "tags": [
+    "review",
+    "m1",
+    "data-truth",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-m1-data-truth",
+    "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
+    "owner": "claude"
+  },
+  "tests": []
+}

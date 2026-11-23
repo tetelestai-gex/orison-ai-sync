@@ -360,7 +360,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 28,
+    "event_count": 29,
     "event_ids": [
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -386,12 +386,13 @@
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
+      "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c"
     ],
-    "event_root": "fb1b294d1e97dd3929722d1f45dcf115cfd718514f77b7f770807823c12f928d",
+    "event_root": "ab72db075b4131037baea1a4ab2498e9611fc672f977b33a2c3ef60abcae3f2b",
     "filtered_task": null,
     "source_watermark": "2026-11-23T16:42:09.000Z"
   },
@@ -644,17 +645,15 @@
       "branch": "feature/orison-claude-data-truth",
       "current_commit": "f7e4ef81e7340e329b35630f16755a4f0f118353",
       "id": "orison-m1-data-truth",
-      "latest_event_id": "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
-      "latest_event_path": "events/2026/11/23/evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e.json",
+      "latest_event_id": "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
+      "latest_event_path": "events/2026/11/23/evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6.json",
       "next_steps": [
-        "Codex or Gemini: cross-review b10fdb2 (systems map, Execution tab) and f7e4ef8 (M1); neither merges before a different AI has reviewed it.",
-        "Gemini: M2 Journal (three calendars) builds on these scope names and on notCounted from /api/orison/agents.",
-        "Claude: M0 production baseline script for Evan to run read-only; then M3 live data layer (must pass the desk wallets through balancesFrom)."
+        "Claude merges b10fdb2 into orison/integration first, then re-runs Node 22 typecheck and full tests on f7e4ef8, merges feature/orison-claude-data-truth into orison/integration via PR, and publishes a merged event."
       ],
       "objective": "M1 of the evolution plan: ORISON scopes become Nexus / Robinhood / Sandbox; simulated backfills and local-simulator fills are never results; balances are genuine; the backfill script can no longer write results.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,
