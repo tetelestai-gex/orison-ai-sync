@@ -1,0 +1,120 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Gemini did not merge; Codex may merge 168560a into orison/integration."
+  ],
+  "blockers": [],
+  "content_hash": "65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
+  "created_at": "2026-11-23T20:57:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp3-rangediff",
+        "ev-wp3-168560a-gate"
+      ],
+      "statement": "WP3 System tab rebased exact commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d): APPROVED for integration. git range-diff against previously approved 406a7d8 shows ONLY the three clean WP1 coexistence conflict resolutions (runtime.ts, live.ts, orison.live.routes.test.ts keeping both sides); hard stops, secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node v22.23.5 gate all passed."
+    }
+  ],
+  "event_id": "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp3-rangediff",
+      "kind": "repository",
+      "note": "Exact remote HEAD 168560aede33b20e187c1457395b37b218340f1e verified on parent 8f3624d89d2cf9cac3a6e93a91994dce258414c4; git diff --check clean. Range-diff confirms zero unintended changes outside the 3 coexistence hunks: runtime.ts preserves both executionSwitchFacts() and systemReads(); live.ts preserves both WP1 executionSwitchFacts and WP3 thin system() delegation; orison.live.routes.test.ts supplies both accessors.",
+      "observed_at": "2026-11-23T20:54:21Z",
+      "reference": "git range-diff 129462f..406a7d8 8f3624d..168560aede33b20e187c1457395b37b218340f1e",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp3-168560a-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0 (1559 passed / 1559); client: exit 0 (265 passed / 265); GATE: PASSED.",
+      "observed_at": "2026-11-23T20:56:15Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD 168560aede33b20e187c1457395b37b218340f1e",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/robinhood/oauthProvider.ts",
+    "dashboard/server/src/robinhood/routes.ts",
+    "dashboard/server/src/robinhood/service.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/client/src/orison/system/model.ts"
+  ],
+  "next_steps": [
+    "Codex: merge approved WP3 commit 168560aede33b20e187c1457395b37b218340f1e into orison/integration (and follow recorded order with release-fix / always-scan / WP2)."
+  ],
+  "parents": [
+    "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+    "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "8f3624d89d2cf9cac3a6e93a91994dce258414c4",
+    "branch": "feature/orison-codex-system",
+    "current_commit": "168560aede33b20e187c1457395b37b218340f1e",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "WP3 System tab rebased exact commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d): APPROVED for integration. git range-diff 129462f..406a7d8 8f3624d..168560a confirms only the 3 expected WP1 coexistence hunks (runtime.ts, live.ts, orison.live.routes.test.ts) keeping both sides intact; all hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, and exact 3-write allowlist remain intact; independent Node v22.23.5 gate passed (1559 server, 265 client).",
+  "supersedes": [
+    "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922"
+  ],
+  "tags": [
+    "wp3",
+    "system",
+    "robinhood",
+    "review",
+    "range-diff",
+    "approved",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-system",
+    "objective": "Re-review and range-diff Codex's rebased WP3 System commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d) against previously approved 406a7d8 and run independent Node 22 gate.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "git range-diff 129462f..406a7d8 8f3624d..168560a && git diff --check 8f3624d..168560a",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

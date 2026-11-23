@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `1db7d4c655fa0e2f935442b3b400ca28e71876cf5e6ec37a4b39ee109e1cc4ef` · Events: 75 · Watermark: 2026-11-23T20:50:53.000Z
+Event root: `c1a729302906c236f4476900e63030831ac5a58d12dfd58b24bc0b3204621fd8` · Events: 76 · Watermark: 2026-11-23T20:57:00Z
 
 ## Mission
 
@@ -36,9 +36,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Cross-review Codex's WP2 Switches commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 against hard stops, field allowlist, truthful confirms, fresh pre-write reads, desk-confirmed rereads, and Evan's removal of huntInBackground.
   - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
   - Blockers: Remove huntInBackground ('Hunt in background') from ORISON_DESK_SWITCH_KEYS, OrisonDeskSwitches, server/src/orison/switches.ts, client/src/orison/execution/Switches.tsx, deskWrite allowlist, and tests/browser driver per Evan's removal of the switch (38eb53b), then publish a superseding exact commit for re-review.
-- **orison-codex-system** — tested — owner: codex
-  - Rebase the independently approved WP3 System package onto the current orison/integration tip, preserve WP1 and WP3 behavior through the known collisions, and hand the exact result to Gemini for range-diff verification.
-  - Evidence: [evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e](../events/2026/11/23/evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e.json)
+- **orison-codex-system** — reviewed — owner: codex
+  - Re-review and range-diff Codex's rebased WP3 System commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d) against previously approved 406a7d8 and run independent Node 22 gate.
+  - Evidence: [evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2](../events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json)
 - **orison-codex-wp1-fixes** — merged — owner: codex
   - Merge the independently approved WP1 stack into orison/integration without changing main, futures-forge, deployment or production state.
   - Evidence: [evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528](../events/2026/11/23/evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528.json)

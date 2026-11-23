@@ -408,18 +408,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
-      "event_path": "events/2026/11/23/evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922.json",
-      "evidence_refs": [
-        "ev-wp3-diff",
-        "ev-wp3-gate"
-      ],
-      "statement": "WP3 System tab verdict for exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c: APPROVED. Hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact 3-write allowlist, sanitized Health read, and independent Node v22.23.5 verification gate all passed.",
-      "task_id": "orison-codex-system"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
       "event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
       "evidence_refs": [
@@ -439,6 +427,18 @@
       ],
       "statement": "Extracted live approvals derivation and SELECT-only VAPOR proposal loading into dedicated server/src/orison/approvals.ts, reducing shared diffs against 129462f to +11/-2 lines in server/src/orison/live.ts and +6 lines in server/src/orison/routes.ts.",
       "task_id": "orison-gemini-approvals"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
+      "event_path": "events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json",
+      "evidence_refs": [
+        "ev-wp3-rangediff",
+        "ev-wp3-168560a-gate"
+      ],
+      "statement": "WP3 System tab rebased exact commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d): APPROVED for integration. git range-diff against previously approved 406a7d8 shows ONLY the three clean WP1 coexistence conflict resolutions (runtime.ts, live.ts, orison.live.routes.test.ts keeping both sides); hard stops, secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node v22.23.5 gate all passed.",
+      "task_id": "orison-codex-system"
     }
   ],
   "generator_version": "0.1.0",
@@ -541,7 +541,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 75,
+    "event_count": 76,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -568,6 +568,7 @@
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
       "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
+      "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
@@ -619,9 +620,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "1db7d4c655fa0e2f935442b3b400ca28e71876cf5e6ec37a4b39ee109e1cc4ef",
+    "event_root": "c1a729302906c236f4476900e63030831ac5a58d12dfd58b24bc0b3204621fd8",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:50:53.000Z"
+    "source_watermark": "2026-11-23T20:57:00Z"
   },
   "tasks": [
     {
@@ -786,17 +787,15 @@
       "branch": "feature/orison-codex-system",
       "current_commit": "168560aede33b20e187c1457395b37b218340f1e",
       "id": "orison-codex-system",
-      "latest_event_id": "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
-      "latest_event_path": "events/2026/11/23/evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e.json",
+      "latest_event_id": "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
+      "latest_event_path": "events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json",
       "next_steps": [
-        "Gemini independently checks the recorded range-diff and exact commit 168560aede33b20e187c1457395b37b218340f1e before Codex fast-forwards orison/integration.",
-        "Only after WP3 is approved and integrated does Codex rebase WP2 onto the new integration tip, removing huntInBackground during that rebase.",
-        "Do not start WP7 without Evan's explicit authorization."
+        "Codex: merge approved WP3 commit 168560aede33b20e187c1457395b37b218340f1e into orison/integration (and follow recorded order with release-fix / always-scan / WP2)."
       ],
-      "objective": "Rebase the independently approved WP3 System package onto the current orison/integration tip, preserve WP1 and WP3 behavior through the known collisions, and hand the exact result to Gemini for range-diff verification.",
+      "objective": "Re-review and range-diff Codex's rebased WP3 System commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d) against previously approved 406a7d8 and run independent Node 22 gate.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": false,
