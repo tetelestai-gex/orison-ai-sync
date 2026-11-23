@@ -481,6 +481,18 @@
       ],
       "statement": "Release-fix superseding exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340, full branch 8f3624d..000f596): APPROVED for integration. planSteps() matches the real rollback path in orison-release.ts line-for-line (explicit deploymentListArgs production read, clean git archive export, single railway up write, health+baseline read, optional baseline comparison; no throwaway worktree or /orison.html probe claim), release plan uses explicit deploymentListArgs flags, unit tests pin both flows, RELEASE.md accurately describes the clean export and Evan's 2026-11-23 production run, zero trading or app runtime code touched, and independent Node v22.23.5 gate passed.",
       "task_id": "orison-claude-release-fix"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
+      "event_path": "events/2026/11/23/evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4.json",
+      "evidence_refs": [
+        "ev-always-scan-diff",
+        "ev-always-scan-gate"
+      ],
+      "statement": "Always-scan superseding exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (range 8f3624d..044e4ec): APPROVED for integration. Verified archived futures configs are excluded from both anyAgentOn() and windows() via activeFuturesConfigs(), mayScan() preserves legacy viewer-gated replay via versioned scan:'always' marker while scanning automatically for live enabled agents inside their windows, first-subscriber desk.tick() wake-up is removed with a route-source guard test, kill/window/Record-session/execution-mode/approval/limit/cap/execGuard paths are untouched, old Hunt in background UI toggles are removed while deprecated config keys remain readable, and independent Node v22.23.5 gate passed.",
+      "task_id": "orison-claude-always-scan"
     }
   ],
   "generator_version": "0.1.0",
@@ -583,7 +595,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 82,
+    "event_count": 83,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -660,6 +672,7 @@
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+      "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
@@ -668,9 +681,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff",
+    "event_root": "41e12f10d469a5fb588e169a1acc65cebd8bbc8e2d5edb23afe23b6d1015c4af",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:30:00Z"
+    "source_watermark": "2026-11-23T21:36:30Z"
   },
   "tasks": [
     {
@@ -753,17 +766,15 @@
       "branch": "feature/orison-claude-always-scan",
       "current_commit": "044e4ec0e783025c5ab0661629af2d4abf2c419b",
       "id": "orison-claude-always-scan",
-      "latest_event_id": "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
-      "latest_event_path": "events/2026/11/23/evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1.json",
+      "latest_event_id": "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
+      "latest_event_path": "events/2026/11/23/evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4.json",
       "next_steps": [
-        "Gemini independently reviews exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b, including the range 8f3624d..044e4ec and publishes a verification event.",
-        "After the release fix is approved and merged, Codex rebases this approved always-scan commit onto the current integration tip if necessary, gates and integrates it before WP3.",
-        "Do not deploy, contact production, change live execution/approvals/limits/caps, or start WP7."
+        "Codex: integrate approved always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b after release-fix per recorded integration order."
       ],
-      "objective": "Make the desk scan automatically inside runnable agents' windows while preserving kill, window, recording, replay and every trading guard.",
+      "objective": "Independently review superseding always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (full range 8f3624d..044e4ec) and run independent Node 22 gate.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

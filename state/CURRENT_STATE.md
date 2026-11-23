@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff` · Events: 82 · Watermark: 2026-11-23T21:30:00Z
+Event root: `41e12f10d469a5fb588e169a1acc65cebd8bbc8e2d5edb23afe23b6d1015c4af` · Events: 83 · Watermark: 2026-11-23T21:36:30Z
 
 ## Mission
 
@@ -21,9 +21,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-ai-sync-mvp** — merged — owner: codex
   - Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.
   - Evidence: [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json)
-- **orison-claude-always-scan** — implemented — owner: codex
-  - Make the desk scan automatically inside runnable agents' windows while preserving kill, window, recording, replay and every trading guard.
-  - Evidence: [evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1](../events/2026/11/23/evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1.json)
+- **orison-claude-always-scan** — reviewed — owner: codex
+  - Independently review superseding always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (full range 8f3624d..044e4ec) and run independent Node 22 gate.
+  - Evidence: [evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4](../events/2026/11/23/evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4.json)
 - **orison-claude-autonomous-run** — implemented — owner: claude
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)

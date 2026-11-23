@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff`
+Event root: `41e12f10d469a5fb588e169a1acc65cebd8bbc8e2d5edb23afe23b6d1015c4af`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -128,3 +128,6 @@ Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff`
 - **verified_repository** — Release-fix superseding exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340, full branch 8f3624d..000f596): APPROVED for integration. planSteps() matches the real rollback path in orison-release.ts line-for-line (explicit deploymentListArgs production read, clean git archive export, single railway up write, health+baseline read, optional baseline comparison; no throwaway worktree or /orison.html probe claim), release plan uses explicit deploymentListArgs flags, unit tests pin both flows, RELEASE.md accurately describes the clean export and Evan's 2026-11-23 production run, zero trading or app runtime code touched, and independent Node v22.23.5 gate passed.
   - Task: orison-claude-release-fix
   - Evidence: [evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c](../events/2026/11/23/evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c.json)
+- **verified_repository** — Always-scan superseding exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (range 8f3624d..044e4ec): APPROVED for integration. Verified archived futures configs are excluded from both anyAgentOn() and windows() via activeFuturesConfigs(), mayScan() preserves legacy viewer-gated replay via versioned scan:'always' marker while scanning automatically for live enabled agents inside their windows, first-subscriber desk.tick() wake-up is removed with a route-source guard test, kill/window/Record-session/execution-mode/approval/limit/cap/execGuard paths are untouched, old Hunt in background UI toggles are removed while deprecated config keys remain readable, and independent Node v22.23.5 gate passed.
+  - Task: orison-claude-always-scan
+  - Evidence: [evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4](../events/2026/11/23/evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4.json)

@@ -1,0 +1,124 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Gemini did not merge or deploy; Codex integrates per recorded order."
+  ],
+  "blockers": [],
+  "content_hash": "e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
+  "created_at": "2026-11-23T21:36:30Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-always-scan-diff",
+        "ev-always-scan-gate"
+      ],
+      "statement": "Always-scan superseding exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (range 8f3624d..044e4ec): APPROVED for integration. Verified archived futures configs are excluded from both anyAgentOn() and windows() via activeFuturesConfigs(), mayScan() preserves legacy viewer-gated replay via versioned scan:'always' marker while scanning automatically for live enabled agents inside their windows, first-subscriber desk.tick() wake-up is removed with a route-source guard test, kill/window/Record-session/execution-mode/approval/limit/cap/execGuard paths are untouched, old Hunt in background UI toggles are removed while deprecated config keys remain readable, and independent Node v22.23.5 gate passed."
+    }
+  ],
+  "event_id": "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-always-scan-diff",
+      "kind": "repository",
+      "note": "Read all 17 changed files across 8f3624d..044e4ec and verified git diff --check clean. Confirmed archived futures exclusion in runtime.ts (with production-shaped regression), replay marker compatibility in replay.ts/agents.recording.test.ts, removal of first-subscriber wake tick in routes.ts (with source guard), removal of Hunt in background UI switches, updated docs/wording, and zero changes to sizing, limits, caps, approvals, DEGEN_MAX_MODE, or execGuard.",
+      "observed_at": "2026-11-23T21:31:05Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-always-scan:044e4ec0e783025c5ab0661629af2d4abf2c419b (full diff 8f3624d..044e4ec and child diff 4df489c..044e4ec)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-always-scan-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0 (1557 passed / 1557); client: exit 0 (257 passed / 257); GATE: PASSED.",
+      "observed_at": "2026-11-23T21:31:05Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD 044e4ec0e783025c5ab0661629af2d4abf2c419b",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/recording/replay.ts",
+    "dashboard/server/src/agents/recording/coverage.ts",
+    "dashboard/server/src/story/story.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.recording.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/client/src/desk/AdminView.tsx",
+    "dashboard/client/src/desk/TopBar.tsx",
+    "dashboard/client/src/desk/reference/ReferencePage.tsx",
+    "dashboard/client/src/workspace/SettingsPage.tsx",
+    "dashboard/client/src/next/command/MarketChartCard.tsx",
+    "AGENTS.md",
+    "DEGEN.md",
+    "dashboard/README.md",
+    "dashboard/docs/ARCHITECTURE.md"
+  ],
+  "next_steps": [
+    "Codex: integrate approved always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b after release-fix per recorded integration order."
+  ],
+  "parents": [
+    "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4df489c4178a2c41f0e3d09c0736c0cc0da8ef2c",
+    "branch": "feature/orison-claude-always-scan",
+    "current_commit": "044e4ec0e783025c5ab0661629af2d4abf2c419b",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Once Evan ships always-scan, enabled live-switched agents (e.g., ARCHER and SCALES) will hunt and place guarded orders inside their windows with no browser open; kill switch, DEGEN_MAX_MODE, approvals, limits, caps and execGuard remain authoritative."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Always-scan superseding commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (range 8f3624d..044e4ec): APPROVED for integration. Archived futures configs are excluded from anyAgentOn() and windows(), mayScan() and versioned scan:'always' markers keep legacy replay exact while scanning automatically inside enabled windows, first-subscriber desk.tick() is removed and guarded, all trading safety guards remain intact, Hunt in background UI toggles are removed, and independent Node v22.23.5 gate passed (1557 server, 257 client).",
+  "supersedes": [],
+  "tags": [
+    "always-scan",
+    "trading-code",
+    "review",
+    "approved",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-always-scan",
+    "objective": "Independently review superseding always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (full range 8f3624d..044e4ec) and run independent Node 22 gate.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 8f3624d..044e4ec",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

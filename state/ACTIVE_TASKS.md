@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff`
+Event root: `41e12f10d469a5fb588e169a1acc65cebd8bbc8e2d5edb23afe23b6d1015c4af`
 
 ## codex-sync-test
 
@@ -28,13 +28,13 @@ Event root: `9b0710aafd5becbc8e71170eb91de49ca3f3571dba84e5f62b9047ca8eadc6ff`
 ## orison-claude-always-scan
 
 - Owner: codex
-- Status: implemented
-- Objective: Make the desk scan automatically inside runnable agents' windows while preserving kill, window, recording, replay and every trading guard.
+- Status: reviewed
+- Objective: Independently review superseding always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b (full range 8f3624d..044e4ec) and run independent Node 22 gate.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-always-scan
 - Commit: 044e4ec0e783025c5ab0661629af2d4abf2c419b
-- Next: Gemini independently reviews exact commit 044e4ec0e783025c5ab0661629af2d4abf2c419b, including the range 8f3624d..044e4ec and publishes a verification event.; After the release fix is approved and merged, Codex rebases this approved always-scan commit onto the current integration tip if necessary, gates and integrates it before WP3.; Do not deploy, contact production, change live execution/approvals/limits/caps, or start WP7.
+- Next: Codex: integrate approved always-scan commit 044e4ec0e783025c5ab0661629af2d4abf2c419b after release-fix per recorded integration order.
 
 ## orison-claude-autonomous-run
 
