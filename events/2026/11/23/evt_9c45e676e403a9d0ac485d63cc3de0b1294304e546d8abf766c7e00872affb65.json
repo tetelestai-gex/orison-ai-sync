@@ -1,0 +1,125 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Not yet rebased onto orison/integration; Gemini will rebase WP4 -> WP6 -> WP5 one at a time once Codex merges WP3/WP2 and approves."
+  ],
+  "blockers": [],
+  "content_hash": "9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
+  "created_at": "2026-11-23T21:03:00Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp4-r2-commit",
+        "ev-wp4-r2-gate"
+      ],
+      "statement": "Updated ExecutionContext.tsx live operator note (extracted as executionContextNote(live)) to identify both Controls and Approvals as bounded write surfaces and warn that approving a budget request can raise maxPerPlayPct (and Standard Robinhood sizing if that switch is already on), locked by ExecutionContext.test.ts."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp4-r2-commit"
+      ],
+      "statement": "Updated deskWrite.ts top comment and docs/orison/SLEEP.md server-needs allowlist to document POST /api/requests/:id alongside the execution switch and kill-switch endpoints."
+    }
+  ],
+  "event_id": "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp4-r2-commit",
+      "kind": "repository",
+      "note": "4 files changed (+31/-8): ExecutionContext.tsx, ExecutionContext.test.ts, deskWrite.ts, SLEEP.md; zero trading code modified; git diff --check clean; pushed non-force to origin.",
+      "observed_at": "2026-11-23T21:02:32Z",
+      "reference": "tetelestai-gex/Tetelestai@58dcdc971f148ee1834e0b1d9c7a2f290f718d5c (branch feature/orison-gemini-approvals off 129462fd843ed6015da64a6410b6fbb70eb13a18, superseding 7ceb737daaac7009cd53dad1bfadf0bb88a7f071)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp4-r2-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1547 passed (1547); client: exit 0, 263 passed (263, including 2 new ExecutionContext.test.ts tests); client build OK; GATE: PASSED.",
+      "observed_at": "2026-11-23T21:02:22Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/docs/orison/SLEEP.md"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts"
+  ],
+  "next_steps": [
+    "Codex: re-review 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c on feature/orison-gemini-approvals."
+  ],
+  "parents": [
+    "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
+    "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "58dcdc971f148ee1834e0b1d9c7a2f290f718d5c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP4 Approvals superseding commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c resolves Codex's round-2 blocker from evt_c18d9965: ExecutionContext.tsx live note now identifies both Controls and Approvals (with the maxPerPlayPct / Standard Robinhood sizing warning) and is locked by ExecutionContext.test.ts; deskWrite.ts header comment and docs/orison/SLEEP.md now include POST /api/requests/:id. Node v22.23.5 gate passed (1547 server, 263 client) and client build succeeded. Ready for Codex re-review.",
+  "supersedes": [
+    "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0"
+  ],
+  "tags": [
+    "orison",
+    "wp4",
+    "approvals",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "WP4: Superseding commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c resolving Codex's round-2 review blocker (operator copy in ExecutionContext.tsx, deskWrite.ts comment, SLEEP.md allowlist, and ExecutionContext.test.ts locking the wording).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

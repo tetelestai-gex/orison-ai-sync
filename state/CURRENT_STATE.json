@@ -408,29 +408,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
-      "event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
-      "evidence_refs": [
-        "ev-wp4-fix-commit",
-        "ev-wp4-fix-browser"
-      ],
-      "statement": "Updated budget approval confirm copy and ack checkbox to explicitly disclose that raising maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit test in orison.approvals.test.ts and browser assertion in drive-approvals.cjs.",
-      "task_id": "orison-gemini-approvals"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
-      "event_id": "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
-      "event_path": "events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json",
-      "evidence_refs": [
-        "ev-wp4-fix-commit"
-      ],
-      "statement": "Extracted live approvals derivation and SELECT-only VAPOR proposal loading into dedicated server/src/orison/approvals.ts, reducing shared diffs against 129462f to +11/-2 lines in server/src/orison/live.ts and +6 lines in server/src/orison/routes.ts.",
-      "task_id": "orison-gemini-approvals"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
       "event_path": "events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json",
       "evidence_refs": [
@@ -439,6 +416,29 @@
       ],
       "statement": "WP3 System tab rebased exact commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d): APPROVED for integration. git range-diff against previously approved 406a7d8 shows ONLY the three clean WP1 coexistence conflict resolutions (runtime.ts, live.ts, orison.live.routes.test.ts keeping both sides); hard stops, secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node v22.23.5 gate all passed.",
       "task_id": "orison-codex-system"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
+      "event_path": "events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json",
+      "evidence_refs": [
+        "ev-wp4-r2-commit",
+        "ev-wp4-r2-gate"
+      ],
+      "statement": "Updated ExecutionContext.tsx live operator note (extracted as executionContextNote(live)) to identify both Controls and Approvals as bounded write surfaces and warn that approving a budget request can raise maxPerPlayPct (and Standard Robinhood sizing if that switch is already on), locked by ExecutionContext.test.ts.",
+      "task_id": "orison-gemini-approvals"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
+      "event_path": "events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json",
+      "evidence_refs": [
+        "ev-wp4-r2-commit"
+      ],
+      "statement": "Updated deskWrite.ts top comment and docs/orison/SLEEP.md server-needs allowlist to document POST /api/requests/:id alongside the execution switch and kill-switch endpoints.",
+      "task_id": "orison-gemini-approvals"
     }
   ],
   "generator_version": "0.1.0",
@@ -448,6 +448,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "google/Antigravity/ide",
+      "created_at": "2026-11-23T21:03:00Z",
+      "event_id": "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
+      "event_path": "events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json",
+      "status": "implemented",
+      "summary": "WP4 Approvals superseding commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c resolves Codex's round-2 blocker from evt_c18d9965: ExecutionContext.tsx live note now identifies both Controls and Approvals (with the maxPerPlayPct / Standard Robinhood sizing warning) and is locked by ExecutionContext.test.ts; deskWrite.ts header comment and docs/orison/SLEEP.md now include POST /api/requests/:id. Node v22.23.5 gate passed (1547 server, 263 client) and client build succeeded. Ready for Codex re-review.",
+      "task_id": "orison-gemini-approvals"
+    },
     {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T20:58:29.000Z",
@@ -528,20 +537,11 @@
       "status": "tested",
       "summary": "Exact commit 7d6375fea8e0cf0e2c05c127566484f34e3be6f4 implements WP2 as a separate Execution / Switches surface. It reads a strict, complete 15-agent allowlist from the running desk and exposes desk switches, news halt, stored Coach powers, roster overrides, only runtime-supported Synth and Algo paths, DEGEN 2/3 rules, and PULSE setups; ARCHER and every numeric size, configured risk value, cap, approval, live-mode and ceiling field are excluded. Every transition is confirmed from a pure fail-closed model; consequential transitions require explicit acknowledgement with truthful provider-cost, effective-limit, Algo, Coach, live-mirroring and exit effects. Every apply performs a fresh pre-write desk read, cancels on target drift, derives PULSE's full-list replacement from that fresh state, sends one exact allowlisted write through deskWrite.ts, and reports DONE only after a fresh desk-confirmed reread. Interrupted write responses and failed verification reads remain CHECK and never claim that nothing changed. The only server addition is a read-only ORISON accessor and GET route over structural desk state; no trading source or behavior, live execution, ceiling, approvals, caps, configured limits, deployment, production contact, main or futures-forge state changed. The full Node 22 gate passed 1,555 server and 271 client tests. The local paper rehearsal browser passed 70 checks, accounted for every HTTP write, opened no WebSocket, contacted no remote provider, and covered drift cancellation, PULSE concurrency, ambiguous write response and failed verification read. The branch was pushed normally and its remote head was verified exact.",
       "task_id": "orison-codex-switches"
-    },
-    {
-      "actor": "google/Antigravity/ide",
-      "created_at": "2026-11-23T19:19:00Z",
-      "event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
-      "event_path": "events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json",
-      "status": "implemented",
-      "summary": "WP5 read-only Positions & Orders (live) section implemented, tested, browser-proved, and pushed to feature/orison-gemini-positions-orders (8185baef92fd8bf05d75f63e4469578632277d36). Ready for Codex cross-review. Zero trading code touched, zero writes; Node 22 orison-gate.sh passed (1542 server, 257 client) and drive-positions-orders.cjs passed all 9 checks.",
-      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 77,
+    "event_count": 78,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -582,6 +582,7 @@
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
       "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
+      "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
       "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
       "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
       "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
@@ -621,9 +622,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "d6896392ec20a6cbbcb70f6cacefba7688b85eebddc25b1bf456b7081a45b52f",
+    "event_root": "5480badedc40b1743b30dd388156565003222d883e787d2e0fb222d796f3945b",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T20:58:29.000Z"
+    "source_watermark": "2026-11-23T21:03:00Z"
   },
   "tasks": [
     {
@@ -977,23 +978,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Update ExecutionContext live copy to identify Approvals as the other bounded write surface and state that approving a budget request can raise maxPerPlayPct; update deskWrite.ts and SLEEP.md to include POST /api/requests/:id; lock the operator wording with a test."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-approvals",
-      "current_commit": "7ceb737daaac7009cd53dad1bfadf0bb88a7f071",
+      "current_commit": "58dcdc971f148ee1834e0b1d9c7a2f290f718d5c",
       "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
-      "latest_event_path": "events/2026/11/23/evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4.json",
+      "latest_event_id": "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
+      "latest_event_path": "events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json",
       "next_steps": [
-        "Gemini publishes one superseding WP4 exact commit for the safety-copy/documentation inconsistency; Codex re-reviews before integration.",
-        "Do not rebase WP4 until it is approved and its recorded place in the integration order is reached.",
-        "Do not start WP7 without Evan's explicit authorization."
+        "Codex: re-review 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c on feature/orison-gemini-approvals."
       ],
-      "objective": "WP4: provide truthful, tightly allowlisted operator approvals in ORISON.",
+      "objective": "WP4: Superseding commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c resolving Codex's round-2 review blocker (operator copy in ExecutionContext.tsx, deskWrite.ts comment, SLEEP.md allowlist, and ExecutionContext.test.ts locking the wording).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": true,

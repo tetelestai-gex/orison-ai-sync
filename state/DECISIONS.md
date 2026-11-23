@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `d6896392ec20a6cbbcb70f6cacefba7688b85eebddc25b1bf456b7081a45b52f`
+Event root: `5480badedc40b1743b30dd388156565003222d883e787d2e0fb222d796f3945b`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -110,12 +110,12 @@ Event root: `d6896392ec20a6cbbcb70f6cacefba7688b85eebddc25b1bf456b7081a45b52f`
 - **verified_repository** — WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker). Remove the deprecated huntInBackground switch per Evan's always-scan decision (38eb53b). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection.
   - Task: orison-codex-switches
   - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
-- **verified_repository** — Updated budget approval confirm copy and ack checkbox to explicitly disclose that raising maxPerPlayPct also raises Standard Robinhood sizing if that switch is already on, locked by unit test in orison.approvals.test.ts and browser assertion in drive-approvals.cjs.
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0](../events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json)
-- **verified_repository** — Extracted live approvals derivation and SELECT-only VAPOR proposal loading into dedicated server/src/orison/approvals.ts, reducing shared diffs against 129462f to +11/-2 lines in server/src/orison/live.ts and +6 lines in server/src/orison/routes.ts.
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0](../events/2026/11/23/evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0.json)
 - **verified_repository** — WP3 System tab rebased exact commit 168560aede33b20e187c1457395b37b218340f1e (parent 8f3624d): APPROVED for integration. git range-diff against previously approved 406a7d8 shows ONLY the three clean WP1 coexistence conflict resolutions (runtime.ts, live.ts, orison.live.routes.test.ts keeping both sides); hard stops, secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node v22.23.5 gate all passed.
   - Task: orison-codex-system
   - Evidence: [evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2](../events/2026/11/23/evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2.json)
+- **verified_repository** — Updated ExecutionContext.tsx live operator note (extracted as executionContextNote(live)) to identify both Controls and Approvals as bounded write surfaces and warn that approving a budget request can raise maxPerPlayPct (and Standard Robinhood sizing if that switch is already on), locked by ExecutionContext.test.ts.
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65](../events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json)
+- **verified_repository** — Updated deskWrite.ts top comment and docs/orison/SLEEP.md server-needs allowlist to document POST /api/requests/:id alongside the execution switch and kill-switch endpoints.
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65](../events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json)

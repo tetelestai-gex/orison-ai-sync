@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `d6896392ec20a6cbbcb70f6cacefba7688b85eebddc25b1bf456b7081a45b52f`
+Event root: `5480badedc40b1743b30dd388156565003222d883e787d2e0fb222d796f3945b`
 
 ## codex-sync-test
 
@@ -177,14 +177,13 @@ Event root: `d6896392ec20a6cbbcb70f6cacefba7688b85eebddc25b1bf456b7081a45b52f`
 ## orison-gemini-approvals
 
 - Owner: gemini
-- Status: reviewed
-- Objective: WP4: provide truthful, tightly allowlisted operator approvals in ORISON.
+- Status: implemented
+- Objective: WP4: Superseding commit 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c resolving Codex's round-2 review blocker (operator copy in ExecutionContext.tsx, deskWrite.ts comment, SLEEP.md allowlist, and ExecutionContext.test.ts locking the wording).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-approvals
-- Commit: 7ceb737daaac7009cd53dad1bfadf0bb88a7f071
-- Blockers: Update ExecutionContext live copy to identify Approvals as the other bounded write surface and state that approving a budget request can raise maxPerPlayPct; update deskWrite.ts and SLEEP.md to include POST /api/requests/:id; lock the operator wording with a test.
-- Next: Gemini publishes one superseding WP4 exact commit for the safety-copy/documentation inconsistency; Codex re-reviews before integration.; Do not rebase WP4 until it is approved and its recorded place in the integration order is reached.; Do not start WP7 without Evan's explicit authorization.
+- Commit: 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c
+- Next: Codex: re-review 58dcdc971f148ee1834e0b1d9c7a2f290f718d5c on feature/orison-gemini-approvals.
 
 ## orison-gemini-coach
 
