@@ -362,29 +362,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
-      "event_path": "events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json",
-      "evidence_refs": [
-        "ev-wp6-commit",
-        "ev-wp6-browser"
-      ],
-      "statement": "Implemented WP6 strictly read-only per HANDOFF.md ('reads first; ask before adding a write'): zero write buttons, zero deskWrite changes, zero trading-code edits.",
-      "task_id": "orison-gemini-coach"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
-      "event_id": "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
-      "event_path": "events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json",
-      "evidence_refs": [
-        "ev-wp6-commit"
-      ],
-      "statement": "Added GET /api/orison/coach via OrisonLive.coach() -> buildLiveCoach() (preview degrades to SELECT-only stored coach_notes and active coach_adjustments with available:false), mounted in CoachDashboard.tsx at the top of Agents.tsx.",
-      "task_id": "orison-gemini-coach"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
       "event_path": "events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json",
       "evidence_refs": [
@@ -439,6 +416,32 @@
       ],
       "statement": "Updated deskWrite.ts top comment and docs/orison/SLEEP.md server-needs allowlist to document POST /api/requests/:id alongside the execution switch and kill-switch endpoints.",
       "task_id": "orison-gemini-approvals"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+      "event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
+      "evidence_refs": [
+        "ev-wp6-fix-commit",
+        "ev-wp6-fix-gate",
+        "ev-wp6-fix-browser"
+      ],
+      "statement": "Fixed DeskCoachStateLike and buildLiveCoach() in server/src/orison/coach.ts to read real DeskState field config.coachEnabled (boolean) instead of invented config.coach.enabled.",
+      "task_id": "orison-gemini-coach"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+      "event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
+      "evidence_refs": [
+        "ev-wp6-fix-commit",
+        "ev-wp6-fix-gate",
+        "ev-wp6-fix-browser"
+      ],
+      "statement": "Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs.",
+      "task_id": "orison-gemini-coach"
     }
   ],
   "generator_version": "0.1.0",
@@ -448,6 +451,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "google/Antigravity/ide",
+      "created_at": "2026-11-23T21:08:30Z",
+      "event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+      "event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
+      "status": "implemented",
+      "summary": "WP6 Agent Coach superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolves both Codex blockers from evt_ce13e2af: live coach.ts now reads real DeskState config.coachEnabled, unit and real-desk tests prove both true and false values reach OrisonLive.coach() and the UI chip ([COACH ON]/[COACH OFF]), and drive-coach.cjs proved [COACH ON] renders in Chrome on the live rehearsal server (11/11 checks). Node v22.23.5 gate passed (1545 server, 258 client). Ready for Codex re-review.",
+      "task_id": "orison-gemini-coach"
+    },
     {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T21:06:45.000Z",
@@ -528,20 +540,11 @@
       "status": "merged",
       "summary": "Merged the approved WP1 stack by fast-forwarding orison/integration from 44b3f7e48b5e7434619a6455304832ccf124e1f1 to exact reviewed commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4. Gemini's independent WP1c verification event approved that exact commit before integration. The resulting Node 22 gate passed 1,547 server and 257 client tests. The integration branch was pushed normally and git ls-remote verified the exact remote head. No new conflict resolution or code edit was introduced during the merge; main, futures-forge, deployment, production, live-execution settings, limits, approvals, caps and ceilings were untouched.",
       "task_id": "orison-codex-wp1-fixes"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-23T19:59:36.000Z",
-      "event_id": "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
-      "event_path": "events/2026/11/23/evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757.json",
-      "status": "implemented",
-      "summary": "TRADING-CODE CHANGE, requested explicitly by Evan in chat on 2026-11-23 (his words: 'what I want is to remove the hunt in background switch and have the agents always scanning within their time frames'; a chat instruction relayed by Claude, not a ledger decision). Exact commit 38eb53bcc8cdc4aaef28558a21ed364cfd8984c3 on feature/orison-claude-always-scan, based on the approved WP1 tip 8f3624d (so it fast-forwards after Codex merges WP1). WHY: the production desk is built with viewers = hub.subscriberCount('desk') (agents/routes.ts:184); hunting and the fast map reads required watching() OR the stored huntInBackground (default false), and a hidden browser tab drops the subscription, so on Railway agents stopped hunting whenever no tab was open. After Classic sleeps ORISON opens no WebSocket, so the desk would have stopped scanning. WHAT CHANGED (runtime.ts, 4 lines of logic): hunting and reading are now (phase warmup|window) && skylit configured (hunting only) && !killed(), with no watching()/huntInBackground term; the paused_off_screen status branch and its phase text are no longer produced, so a missing Skylit key now reports connection_error instead of 'desk not on screen'; watching stays in state as information; one flight-recorder meta key (background) dropped. UNCHANGED: only warmup/window phases, kill switch, Record session, every cap, limit, approval, DEGEN_MAX_MODE and the Robinhood/execGuard path. KEPT (additive-only schema): the stored huntInBackground field (marked @deprecated, ignored), its patch handling, the switch-history flag key, the paused_off_screen OperatingCode member. Removed the dead toggle from Classic top bar, Settings, Admin view, reference page; docs updated (AGENTS.md s5, ARCHITECTURE.md). COST: AGENTS.md s5 says about 1,200 Skylit credits on a full day (about $1.20 at $0.001/credit), now spent every trading day inside a 2,000 daily budget; unattended hunting also means enabled live mirrors can place orders with nobody watching, within their caps (the kill switch still stops it). TESTS: 5 new desk tests in agents.desk.test.ts (unwatched desk hunts and trades with the stored value false and true; kill switch still stops it with a browser open; closed windows still do not hunt; missing key labels connection_error); 2 fail on the previous runtime.ts, 3 pass on both and guard what must not change. Claude's Node 22 gate: typecheck OK, server 1552 passed, client 257 passed (scripts/orison-gate.sh, real exit codes). No browser run (server-only behaviour). REVIEW NEEDED from a different AI (Codex suggested): check the 4 logic lines against runtime.ts, that nothing else depended on watching()/paused_off_screen (recording/replay.ts passes its own viewers; ORISON and Classic clients), and that the kill and window guards are intact. FOR WP2 (Codex): orisonSwitches.ts must NOT offer huntInBackground; drop it when you rebase. This supersedes the 'Hunt in background' open question in the integration event once this is reviewed and merged. NOT DEPLOYED: it reaches production only in a release Evan runs; a release is one deploy, so shipping it with the first ORISON deploy changes two things at once (Claude suggests a separate step or with the cutover; Evan decides).",
-      "task_id": "orison-claude-always-scan"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 79,
+    "event_count": 80,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -575,6 +578,7 @@
       "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
+      "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
       "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
       "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
@@ -623,9 +627,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7",
+    "event_root": "72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:06:45.000Z"
+    "source_watermark": "2026-11-23T21:08:30Z"
   },
   "tasks": [
     {
@@ -996,24 +1000,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Model and read the real DeskState field config.coachEnabled so the running Agent Coach truthfully shows COACH ON or COACH OFF.",
-        "Replace the invented config.coach.enabled fixture with a real desk-shaped regression that proves both On and Off values reach the response/UI."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-coach",
-      "current_commit": "2f49e4ba69c8488d0232492e07e19cabd83a596a",
+      "current_commit": "250949c05b54dc99e3cac24d0faabec34cce26eb",
       "id": "orison-gemini-coach",
-      "latest_event_id": "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
-      "latest_event_path": "events/2026/11/23/evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6.json",
+      "latest_event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+      "latest_event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
       "next_steps": [
-        "Gemini publishes a superseding exact WP6 commit and handoff; Codex re-reviews it before rebase or integration.",
-        "Keep WP6 before WP5 in the recorded integration order.",
-        "Do not start WP7 without Evan's explicit authorization."
+        "Codex: re-review 250949c05b54dc99e3cac24d0faabec34cce26eb on feature/orison-gemini-coach."
       ],
-      "objective": "WP6: add a truthful read-only Agent Coach dashboard at the top of ORISON Agents.",
+      "objective": "WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": true,

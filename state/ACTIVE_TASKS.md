@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7`
+Event root: `72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5`
 
 ## codex-sync-test
 
@@ -188,14 +188,13 @@ Event root: `cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7`
 ## orison-gemini-coach
 
 - Owner: gemini
-- Status: reviewed
-- Objective: WP6: add a truthful read-only Agent Coach dashboard at the top of ORISON Agents.
+- Status: implemented
+- Objective: WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-coach
-- Commit: 2f49e4ba69c8488d0232492e07e19cabd83a596a
-- Blockers: Model and read the real DeskState field config.coachEnabled so the running Agent Coach truthfully shows COACH ON or COACH OFF.; Replace the invented config.coach.enabled fixture with a real desk-shaped regression that proves both On and Off values reach the response/UI.
-- Next: Gemini publishes a superseding exact WP6 commit and handoff; Codex re-reviews it before rebase or integration.; Keep WP6 before WP5 in the recorded integration order.; Do not start WP7 without Evan's explicit authorization.
+- Commit: 250949c05b54dc99e3cac24d0faabec34cce26eb
+- Next: Codex: re-review 250949c05b54dc99e3cac24d0faabec34cce26eb on feature/orison-gemini-coach.
 
 ## orison-gemini-positions-orders
 

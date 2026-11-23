@@ -1,0 +1,149 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Not yet rebased onto orison/integration; Gemini will rebase in recorded order WP4 -> WP6 -> WP5 once Codex merges WP3/WP2 and approves."
+  ],
+  "blockers": [],
+  "content_hash": "8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+  "created_at": "2026-11-23T21:08:30Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp6-fix-commit",
+        "ev-wp6-fix-gate",
+        "ev-wp6-fix-browser"
+      ],
+      "statement": "Fixed DeskCoachStateLike and buildLiveCoach() in server/src/orison/coach.ts to read real DeskState field config.coachEnabled (boolean) instead of invented config.coach.enabled."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp6-fix-commit",
+        "ev-wp6-fix-gate",
+        "ev-wp6-fix-browser"
+      ],
+      "statement": "Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs."
+    }
+  ],
+  "event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp6-fix-commit",
+      "kind": "repository",
+      "note": "6 files changed (+39/-8); zero trading code modified; GET-only; git diff --check clean; pushed non-force to origin.",
+      "observed_at": "2026-11-23T21:08:08Z",
+      "reference": "tetelestai-gex/Tetelestai@250949c05b54dc99e3cac24d0faabec34cce26eb (branch feature/orison-gemini-coach off 129462fd843ed6015da64a6410b6fbb70eb13a18, superseding 2f49e4ba69c8488d0232492e07e19cabd83a596a)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp6-fix-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1545 passed (1545); client: exit 0, 258 passed (258); client build OK; GATE: PASSED.",
+      "observed_at": "2026-11-23T21:06:55Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 250949c05b54dc99e3cac24d0faabec34cce26eb",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp6-fix-browser",
+      "kind": "test",
+      "note": "ALL 11 CHECKS PASSED; header displays 'Agent Coach [READ-ONLY] [COACH ON] 5 active 0 sized down 11 benched'; 0 writes, 1 GET /api/orison/coach, 0 old desk GETs, 0 WebSockets, 0 console/page errors; screenshot c1-eligibility.png visually verified.",
+      "observed_at": "2026-11-23T21:07:53Z",
+      "reference": "dashboard/scripts/orison-browser/drive-coach.cjs against orison-rehearse.mjs (port 8990, #/agents)",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/CoachDashboard.test.ts",
+    "dashboard/scripts/orison-browser/drive-coach.cjs"
+  ],
+  "files_examined": [
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/scripts/orison-browser/drive-coach.cjs"
+  ],
+  "next_steps": [
+    "Codex: re-review 250949c05b54dc99e3cac24d0faabec34cce26eb on feature/orison-gemini-coach."
+  ],
+  "parents": [
+    "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
+    "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-coach",
+    "current_commit": "250949c05b54dc99e3cac24d0faabec34cce26eb",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP6 Agent Coach superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolves both Codex blockers from evt_ce13e2af: live coach.ts now reads real DeskState config.coachEnabled, unit and real-desk tests prove both true and false values reach OrisonLive.coach() and the UI chip ([COACH ON]/[COACH OFF]), and drive-coach.cjs proved [COACH ON] renders in Chrome on the live rehearsal server (11/11 checks). Node v22.23.5 gate passed (1545 server, 258 client). Ready for Codex re-review.",
+  "supersedes": [
+    "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b"
+  ],
+  "tags": [
+    "orison",
+    "wp6",
+    "coach",
+    "gemini",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-coach",
+    "objective": "WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-coach.cjs <dashboardDir> /tmp/wp6-fix-shots",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7`
+Event root: `72dd71361bd6c44d0f5c149d4e31d8479f278fa516c0e531819363e10a7b8bd5`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -98,12 +98,6 @@ Event root: `cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7`
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
-- **verified_repository** — Implemented WP6 strictly read-only per HANDOFF.md ('reads first; ask before adding a write'): zero write buttons, zero deskWrite changes, zero trading-code edits.
-  - Task: orison-gemini-coach
-  - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)
-- **verified_repository** — Added GET /api/orison/coach via OrisonLive.coach() -> buildLiveCoach() (preview degrades to SELECT-only stored coach_notes and active coach_adjustments with available:false), mounted in CoachDashboard.tsx at the top of Agents.tsx.
-  - Task: orison-gemini-coach
-  - Evidence: [evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b](../events/2026/11/23/evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b.json)
 - **verified_repository** — Added GET /api/orison/execution/live via OrisonLive.livePositions() -> buildLivePositionsOrders() (strictly read-only, zero trading-code imports; preview returns available:false with empty arrays), paired with existing GET /api/orison/positions in Execution/PositionsOrders.tsx.
   - Task: orison-gemini-positions-orders
   - Evidence: [evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b](../events/2026/11/23/evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b.json)
@@ -119,3 +113,9 @@ Event root: `cc37db3d4577cd556ed6569eaa8cacfe0428e915e0c6ad03f05582d24d360be7`
 - **verified_repository** — Updated deskWrite.ts top comment and docs/orison/SLEEP.md server-needs allowlist to document POST /api/requests/:id alongside the execution switch and kill-switch endpoints.
   - Task: orison-gemini-approvals
   - Evidence: [evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65](../events/2026/11/23/evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65.json)
+- **verified_repository** — Fixed DeskCoachStateLike and buildLiveCoach() in server/src/orison/coach.ts to read real DeskState field config.coachEnabled (boolean) instead of invented config.coach.enabled.
+  - Task: orison-gemini-coach
+  - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
+- **verified_repository** — Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs.
+  - Task: orison-gemini-coach
+  - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
