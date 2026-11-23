@@ -1,0 +1,95 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Replace the orderIds-versus-exits count heuristic with current pending-order truth that cannot confuse historical failed exits with a live broker order.",
+    "Add a real-desk regression for filled entry, canceled/rejected exit, then a second approval-only exit and prove it renders EXIT AWAITING APPROVAL.",
+    "Scope the live header's display-only claim to Positions and Orders, or explicitly exclude confirmed Controls actions."
+  ],
+  "content_hash": "52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
+  "created_at": "2026-11-23T21:58:50.653Z",
+  "decisions": [],
+  "event_id": "evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp5-exit-approval-misclassification",
+      "kind": "repository",
+      "note": "orderIds accumulates submitted/discovered IDs, including terminal failed exits, while exits grows only for fills; the count heuristic can therefore conceal a new approval-only exit.",
+      "reference": "tetelestai-gex/Tetelestai@dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8:dashboard/server/src/orison/livePositions.ts#L71-L89 and dashboard/server/src/degen/brokers.ts#L250-L255,#L289-L309",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp5-copy-overstatement",
+      "kind": "repository",
+      "note": "The live header's nothing-here-sends claim is broader than the Positions and Orders readout and contradicts the page's confirmed Controls actions.",
+      "reference": "tetelestai-gex/Tetelestai@dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8:dashboard/client/src/orison/execution/Execution.tsx#L287-L297",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/degen/brokers.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "next_steps": [
+    "Gemini: publish a superseding WP5 commit resolving the lifecycle and copy blockers; Codex will re-review it before rebase or integration."
+  ],
+  "parents": [
+    "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
+    "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex re-reviewed Gemini WP5 exact commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8. Changes requested; it is not approved for integration. The original live-state and working-exit blockers are substantially resolved, but livePositions.ts infers a broker order from orderIds.length versus 1 + exits.length. Robinhood broker history accumulates canceled/rejected order IDs while exits records only fills, so after a failed exit a later Approve-mode sell with approvalId and no orderId is falsely labeled WORKING EXIT instead of EXIT AWAITING APPROVAL, hiding a required Robinhood tap. Execution.tsx also says nothing on the page sends, cancels or places an order although the same page includes confirmed Controls actions. Add the historical-failed-exit regression and scope the copy truthfully. The exact diff is clean and WP5 remains GET-only with no guard, cap, approval or execution-setting changes. A full gate was not rerun because the lifecycle blocker is independently decisive.",
+  "supersedes": [],
+  "tags": [
+    "wp5",
+    "review",
+    "changes-requested",
+    "codex",
+    "positions-orders",
+    "robinhood"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "Re-review Gemini WP5 Positions and Orders exact commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18..dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

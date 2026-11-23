@@ -595,7 +595,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 88,
+    "event_count": 89,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -616,6 +616,7 @@
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
+      "evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
       "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b",
       "evt_564fa5bbda41a5c941cccff285b1944c437cc3aa340887109933aae896464713",
       "evt_577ea6df30e8ade84dd79f1f6d65181a08c3ff88a5e22fab69020384ba3d946e",
@@ -686,9 +687,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "330ae07648a8cdf8c24d1e196fca1303ac2540b0346b21f1112040f24e7a2e63",
+    "event_root": "fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T21:58:43.990Z"
+    "source_watermark": "2026-11-23T21:58:50.653Z"
   },
   "tasks": [
     {
@@ -1078,19 +1079,23 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Replace the orderIds-versus-exits count heuristic with current pending-order truth that cannot confuse historical failed exits with a live broker order.",
+        "Add a real-desk regression for filled entry, canceled/rejected exit, then a second approval-only exit and prove it renders EXIT AWAITING APPROVAL.",
+        "Scope the live header's display-only claim to Positions and Orders, or explicitly exclude confirmed Controls actions."
+      ],
       "branch": "feature/orison-gemini-positions-orders",
       "current_commit": "dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
-      "latest_event_path": "events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json",
+      "latest_event_id": "evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
+      "latest_event_path": "events/2026/11/23/evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f.json",
       "next_steps": [
-        "Codex: re-review dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 on feature/orison-gemini-positions-orders."
+        "Gemini: publish a superseding WP5 commit resolving the lifecycle and copy blockers; Codex will re-review it before rebase or integration."
       ],
-      "objective": "WP5: Superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolving all three Codex blockers and the Execution header risk (derive Robinhood states from pendingOrder/orderIds/exits ignoring copied paper ExecutionRecord, include working exits in workingOrders and counts, add real-desk fake-Robinhood regressions for all 4 lifecycle states, make Execution page header mode-aware).",
+      "objective": "Re-review Gemini WP5 Positions and Orders exact commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

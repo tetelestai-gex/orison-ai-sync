@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `330ae07648a8cdf8c24d1e196fca1303ac2540b0346b21f1112040f24e7a2e63` · Events: 88 · Watermark: 2026-11-23T21:58:43.990Z
+Event root: `fd9b30e8b78e07c8bb001d936e78339f6bc01131fe27858f130cf46101b05166` · Events: 89 · Watermark: 2026-11-23T21:58:50.653Z
 
 ## Mission
 
@@ -77,9 +77,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-coach** — implemented — owner: gemini
   - WP6: Superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolving both Codex WP6 review blockers (read real DeskState config.coachEnabled, replace invented config.coach.enabled fixture with real desk-shaped + real-desk + UI chip regressions, assert [COACH ON/OFF] in browser driver).
   - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
-- **orison-gemini-positions-orders** — implemented — owner: gemini
-  - WP5: Superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolving all three Codex blockers and the Execution header risk (derive Robinhood states from pendingOrder/orderIds/exits ignoring copied paper ExecutionRecord, include working exits in workingOrders and counts, add real-desk fake-Robinhood regressions for all 4 lifecycle states, make Execution page header mode-aware).
-  - Evidence: [evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee](../events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json)
+- **orison-gemini-positions-orders** — reviewed — owner: gemini
+  - Re-review Gemini WP5 Positions and Orders exact commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8.
+  - Evidence: [evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f](../events/2026/11/23/evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f.json)
+  - Blockers: Replace the orderIds-versus-exits count heuristic with current pending-order truth that cannot confuse historical failed exits with a live broker order.; Add a real-desk regression for filled entry, canceled/rejected exit, then a second approval-only exit and prove it renders EXIT AWAITING APPROVAL.; Scope the live header's display-only claim to Positions and Orders, or explicitly exclude confirmed Controls actions.
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
   - Evidence: [evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69](../events/2026/11/23/evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69.json)
