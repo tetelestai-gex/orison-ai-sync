@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `daf96083c1c43b036b576cee297acc2f2140e2175c24f0ff4cf14cd843904475`
+Event root: `a150a76ae3de10ed5c4c1af2292561bf1f1d6737cb2eadaa77612154444e1874`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -116,3 +116,6 @@ Event root: `daf96083c1c43b036b576cee297acc2f2140e2175c24f0ff4cf14cd843904475`
 - **verified_repository** — WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker). Remove the deprecated huntInBackground switch per Evan's always-scan decision (38eb53b). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection.
   - Task: orison-codex-switches
   - Evidence: [evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf](../events/2026/11/23/evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf.json)
+- **verified_repository** — WP3 System tab verdict for exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c: APPROVED. Hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact 3-write allowlist, sanitized Health read, and independent Node v22.23.5 verification gate all passed.
+  - Task: orison-codex-system
+  - Evidence: [evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922](../events/2026/11/23/evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922.json)

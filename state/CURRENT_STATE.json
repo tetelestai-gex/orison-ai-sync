@@ -427,6 +427,18 @@
       ],
       "statement": "WP2 review verdict for 7d6375fea8e0cf0e2c05c127566484f34e3be6f4: CHANGES REQUESTED (1 blocker). Remove the deprecated huntInBackground switch per Evan's always-scan decision (38eb53b). All other WP2 safety requirements (no sizing/limit/cap/approval/live-mode/ceiling fields, truthful confirms, fresh pre-write read with drift cancellation, desk-confirmed reread before DONE, zero trading-code changes, thin shared-file wiring) passed direct code inspection.",
       "task_id": "orison-codex-switches"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
+      "event_path": "events/2026/11/23/evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922.json",
+      "evidence_refs": [
+        "ev-wp3-diff",
+        "ev-wp3-gate"
+      ],
+      "statement": "WP3 System tab verdict for exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c: APPROVED. Hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact 3-write allowlist, sanitized Health read, and independent Node v22.23.5 verification gate all passed.",
+      "task_id": "orison-codex-system"
     }
   ],
   "generator_version": "0.1.0",
@@ -529,7 +541,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 64,
+    "event_count": 65,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -566,6 +578,7 @@
       "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
       "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
       "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
+      "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
       "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
@@ -596,7 +609,7 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "daf96083c1c43b036b576cee297acc2f2140e2175c24f0ff4cf14cd843904475",
+    "event_root": "a150a76ae3de10ed5c4c1af2292561bf1f1d6737cb2eadaa77612154444e1874",
     "filtered_task": null,
     "source_watermark": "2026-11-23T20:16:25.234Z"
   },
@@ -743,22 +756,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Gemini cross-review of exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c is required before merge or cutover."
-      ],
+      "blockers": [],
       "branch": "feature/orison-codex-system",
       "current_commit": "406a7d80add69af15a62cfd06fcae5cb22358f3c",
       "id": "orison-codex-system",
-      "latest_event_id": "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
-      "latest_event_path": "events/2026/11/23/evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f.json",
+      "latest_event_id": "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
+      "latest_event_path": "events/2026/11/23/evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922.json",
       "next_steps": [
-        "Gemini: review exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against HANDOFF.md WP3 and publish reviewed evidence.",
-        "Codex: continue with WP2 Settings and switches on its own feature branch while all deploy/main/live-execution hard stops remain in force."
+        "Codex: merge WP1 (8f3624d) into orison/integration, then rebase WP3 onto orison/integration (resolving live.ts/runtime.ts by keeping both sides), re-run gate, and publish for range-diff check."
       ],
-      "objective": "WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.",
+      "objective": "Cross-review Codex's WP3 System tab commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node 22 gate.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": false,

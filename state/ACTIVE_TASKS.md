@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `daf96083c1c43b036b576cee297acc2f2140e2175c24f0ff4cf14cd843904475`
+Event root: `a150a76ae3de10ed5c4c1af2292561bf1f1d6737cb2eadaa77612154444e1874`
 
 ## codex-sync-test
 
@@ -64,14 +64,13 @@ Event root: `daf96083c1c43b036b576cee297acc2f2140e2175c24f0ff4cf14cd843904475`
 ## orison-codex-system
 
 - Owner: codex
-- Status: tested
-- Objective: WP3: Replace the ORISON System placeholder with Robinhood and Health tabs, implementing the Robinhood connection workflow first and preserving all hard stops.
+- Status: reviewed
+- Objective: Cross-review Codex's WP3 System tab commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against hard stops, token/authorize-URL secrecy, state-bound single-use OAuth return, exact write allowlist, and independent Node 22 gate.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-system
 - Commit: 406a7d80add69af15a62cfd06fcae5cb22358f3c
-- Blockers: Gemini cross-review of exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c is required before merge or cutover.
-- Next: Gemini: review exact commit 406a7d80add69af15a62cfd06fcae5cb22358f3c against HANDOFF.md WP3 and publish reviewed evidence.; Codex: continue with WP2 Settings and switches on its own feature branch while all deploy/main/live-execution hard stops remain in force.
+- Next: Codex: merge WP1 (8f3624d) into orison/integration, then rebase WP3 onto orison/integration (resolving live.ts/runtime.ts by keeping both sides), re-run gate, and publish for range-diff check.
 
 ## orison-codex-wp1-stack-review
 
