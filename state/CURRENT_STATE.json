@@ -245,22 +245,42 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 8,
+    "event_count": 9,
     "event_ids": [
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b"
     ],
-    "event_root": "1a6fc650ac7cebe50083fe9e7734c84e6623a8074c420e4de362f42066accb88",
+    "event_root": "b6001799ed7e1b57f4a784c3c83ab0bed955131ebf48871b205d5a69214aa7f6",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T06:26:27.000Z"
+    "source_watermark": "2026-11-23T06:27:04.000Z"
   },
   "tasks": [
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-gates-node22",
+      "current_commit": "50547764c7d2285f25f64caba3a48c49c6741e04",
+      "id": "claude-gates-node22-docs",
+      "latest_event_id": "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+      "latest_event_path": "events/2026/11/23/evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264.json",
+      "next_steps": [
+        "Claude pushes the branch after this claim is published.",
+        "Codex or Gemini reviews the exact commit and publishes a reviewed event.",
+        "Claude re-runs typecheck and full tests on Node 22, merges into orison/integration, and publishes a merged event."
+      ],
+      "objective": "First Collaboration Protocol exercise: fix stale Node 22 statements in the ORISON memory docs on an own branch, have a different AI review it, then merge into orison/integration.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
+    },
     {
       "active": true,
       "approval_required": true,

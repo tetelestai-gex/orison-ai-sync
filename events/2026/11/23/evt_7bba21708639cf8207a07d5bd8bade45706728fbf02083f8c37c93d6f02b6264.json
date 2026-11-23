@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Docs-only change; full typecheck and tests will still be re-run on Node 22 before merging."
+  ],
+  "blockers": [],
+  "content_hash": "7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+  "created_at": "2026-11-23T06:27:04.000Z",
+  "decisions": [],
+  "event_id": "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [
+    "dashboard/docs/orison-memory/GATES.md",
+    "dashboard/docs/orison-memory/PERFORMANCE.md"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison-memory/GATES.md",
+    "dashboard/docs/orison-memory/PERFORMANCE.md"
+  ],
+  "next_steps": [
+    "Claude pushes the branch after this claim is published.",
+    "Codex or Gemini reviews the exact commit and publishes a reviewed event.",
+    "Claude re-runs typecheck and full tests on Node 22, merges into orison/integration, and publishes a merged event."
+  ],
+  "parents": [
+    "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74"
+  ],
+  "repository": {
+    "base_commit": "aaff99331ddb7eebbac82e7ad779b0d06efd80ff",
+    "branch": "feature/orison-claude-gates-node22",
+    "current_commit": "50547764c7d2285f25f64caba3a48c49c6741e04",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claim: Claude is editing dashboard/docs/orison-memory/GATES.md and PERFORMANCE.md (docs only; no code). GATES.md still says node@22 cannot start and that all results are from Node 26; node@22 was repaired on 2026-11-23 and the suites pass on 22.23.5. A local commit exists on feature/orison-claude-gates-node22 (cut from orison/integration aaff993); it is not pushed until this claim is published. Other AIs: do not edit these two files; a review from Codex or Gemini is requested.",
+  "supersedes": [],
+  "tags": [
+    "claim",
+    "docs",
+    "first-exercise"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "claude-gates-node22-docs",
+    "objective": "First Collaboration Protocol exercise: fix stale Node 22 statements in the ORISON memory docs on an own branch, have a different AI review it, then merge into orison/integration.",
+    "owner": "claude"
+  },
+  "tests": []
+}

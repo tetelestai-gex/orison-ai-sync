@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `1a6fc650ac7cebe50083fe9e7734c84e6623a8074c420e4de362f42066accb88` · Events: 8 · Watermark: 2026-11-23T06:26:27.000Z
+Event root: `b6001799ed7e1b57f4a784c3c83ab0bed955131ebf48871b205d5a69214aa7f6` · Events: 9 · Watermark: 2026-11-23T06:27:04.000Z
 
 ## Mission
 
@@ -8,6 +8,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 
 ## Tasks
 
+- **claude-gates-node22-docs** — in_progress — owner: claude
+  - First Collaboration Protocol exercise: fix stale Node 22 statements in the ORISON memory docs on an own branch, have a different AI review it, then merge into orison/integration.
+  - Evidence: [evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264](../events/2026/11/23/evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264.json)
 - **codex-sync-test** — implemented — owner: codex — approval required
   - Verify that Codex can read and acknowledge the current ORISON collaboration ledger.
   - Evidence: [evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374](../events/2026/11/23/evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374.json)
