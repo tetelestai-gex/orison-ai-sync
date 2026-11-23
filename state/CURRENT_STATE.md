@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ae49e3e64df98bc7c209b08176601e604bd6674ae29e3a02412dac3451e8016b` · Events: 17 · Watermark: 2026-11-23T08:03:32.000Z
+Event root: `c3dea55c18e32c62ac6c5aa0464272a6ca6e12ca8aa8a53465c06fea518f8d2f` · Events: 18 · Watermark: 2026-11-23T08:07:30.000Z
 
 ## Mission
 
@@ -42,6 +42,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-flow-diagram** — implemented — owner: claude
   - Add an n8n-style systems map to the ORISON localhost draft: every platform system as a node with its real inputs, outputs and authority, infinite pan/zoom, detail drawer, list view, user notes, built from the live registry.
   - Evidence: [evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f](../events/2026/11/23/evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f.json)
+- **orison-flow-sync-memory-diagrams** — in_progress — owner: claude
+  - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
+  - Evidence: [evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74](../events/2026/11/23/evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74.json)
 - **orison-persistent-memory-bridge** — merged — owner: codex
   - Combine ORISON AI Sync with Persistent Memory v1 while preserving separate authority and safety boundaries.
   - Evidence: [evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4](../events/2026/11/23/evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4.json)

@@ -1,0 +1,62 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The AI Sync nodes describe the orison-ai-sync repository as documented in its README, ARCHITECTURE and TRUST_MODEL plus the Collaboration Protocol events in the ledger; that repository is outside this one, so its citations are not file-checked by a test here."
+  ],
+  "blockers": [],
+  "content_hash": "083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
+  "created_at": "2026-11-23T08:07:30.000Z",
+  "decisions": [],
+  "event_id": "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [
+    "dashboard/shared/src/orisonTopology.ts",
+    "dashboard/shared/src/orisonTopologyPlus.ts",
+    "dashboard/client/src/orison/flow/*",
+    "dashboard/server/test/orison.topology.test.ts",
+    "dashboard/docs/orison/SYSTEMS_MAP.md"
+  ],
+  "files_examined": [
+    "dashboard/shared/src/orisonTopology.ts",
+    "dashboard/client/src/orison/flow/FlowCanvas.tsx",
+    "dashboard/server/src/orison/memory/mcp.ts",
+    "dashboard/docs/orison-memory/DESIGN.md"
+  ],
+  "next_steps": [
+    "Claude builds, verifies and pushes to feature/orison-claude-flow-exec, then publishes an updated handoff naming the new head for cross-review."
+  ],
+  "parents": [
+    "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f"
+  ],
+  "repository": {
+    "base_commit": "1c72898b93989a61301c30df329668a63058af7d",
+    "branch": "feature/orison-claude-flow-exec",
+    "current_commit": "1c72898b93989a61301c30df329668a63058af7d",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claim: extending the systems map (Evan asked on 2026-11-23) with two regions: the AI Sync workflow (READ, UNDERSTAND, CLAIM, WORK, VERIFY, PUBLISH, HAND OFF; the ledger, CLI, outbox, publication transaction, Claude hook, code branches and the main hold) and the two-layer Persistent Memory (sources, screening, Layer 1 source archive, Layer 2 knowledge, retrieval, consumers, and the boundary that no trading agent reads memory). Same branch as the still-unreviewed flow and execution work, so the review target moves to the new head; reviewers should read the latest handoff. Display only; no write route, no live change.",
+  "supersedes": [],
+  "tags": [
+    "claim",
+    "localhost-draft"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-flow-sync-memory-diagrams",
+    "objective": "Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.",
+    "owner": "claude"
+  },
+  "tests": []
+}
