@@ -1,0 +1,135 @@
+{
+  "actor": {
+    "client_version": "codex-cli 0.167.0-alpha.3.2",
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Draft pull request review and approval are required before merge."
+  ],
+  "content_hash": "684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+  "created_at": "2026-11-23T02:02:26.750Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "reviewed_document",
+      "evidence_refs": [
+        "ARCHITECTURE.md",
+        "SECURITY.md"
+      ],
+      "statement": "Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched."
+    },
+    {
+      "approval_required": true,
+      "authority": "reviewed_document",
+      "evidence_refs": [
+        "SECURITY.md",
+        "integrations/"
+      ],
+      "statement": "Keep all environment hooks and MCP adapters uninstalled until the explicit-workflow review checkpoint."
+    }
+  ],
+  "event_id": "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "implementation-commit",
+      "kind": "repository",
+      "note": "Remote feature branch matched the local implementation commit before this handoff.",
+      "observed_at": null,
+      "reference": "tetelestai-gex/orison-ai-sync@1917286dca372c20a51270131fab182f1403f8c6",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "test-suite",
+      "kind": "test",
+      "note": "All 17 synthetic unit and integration tests passed.",
+      "observed_at": null,
+      "reference": "npm test",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "bin/orison-sync.mjs",
+    "schemas/event.v1.schema.json",
+    "src/canonical.mjs",
+    "src/events.mjs",
+    "src/git.mjs",
+    "src/reduce.mjs",
+    "src/security.mjs",
+    "src/validate.mjs",
+    "tests/integration/git-transport.test.mjs"
+  ],
+  "files_examined": [
+    "PROJECT_MISSION.md",
+    "ARCHITECTURE.md",
+    "SECURITY.md",
+    "TRUST_MODEL.md"
+  ],
+  "next_steps": [
+    "Review pull request 1.",
+    "After merge approval, run the four-environment synthetic acceptance sequence.",
+    "Review each environment adapter separately before installing hooks or MCP configuration."
+  ],
+  "parents": [],
+  "repository": {
+    "base_commit": "cadd831ff468d352e42fa479ca93aa265b6600b3",
+    "branch": "feature/codex-ai-sync",
+    "current_commit": "1917286dca372c20a51270131fab182f1403f8c6",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [
+    "The system is not active for any AI environment until its explicit adapters are reviewed and configured.",
+    "The system Homebrew Node 22 installation remains broken, although the suite passed using an isolated Node 22.22.0 runner."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Implemented the isolated AI Sync MVP with immutable content-addressed events, deterministic generated state, evidence-gated lifecycle statuses, recoverable outbox publication, non-force concurrent Git updates, remote verification, secret rejection, prompt-injection warnings, and trading isolation tests.",
+  "supersedes": [],
+  "tags": [
+    "mvp",
+    "tested",
+    "handoff"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-ai-sync-mvp",
+    "objective": "Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "npm test",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npx --yes node@22.22.0 --test --test-reporter=spec",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npm audit --omit=dev --json",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
