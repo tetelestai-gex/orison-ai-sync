@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 154,
+    "event_count": 155,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -850,6 +850,7 @@
       "evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
       "evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
       "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+      "evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
@@ -880,9 +881,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "1f919b16df0d13dfff5fa7d7c6c78498e56ec7b9694e8e3476edad3298fc19fa",
+    "event_root": "77561d9693dd841f5b6fb81d58dd80edc89d6466a4c06a22dae801a469b4cac3",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T22:23:03.142Z"
+    "source_watermark": "2026-11-24T22:29:29.000Z"
   },
   "tasks": [
     {
@@ -1381,19 +1382,18 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Exact d2823eb864fdc19d1cf1d25c8c53825c446484fd is not approved because Execution at 390px has mainOverflow=9 and a visible page-level horizontal scrollbar in all five supplied Execution screenshots."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-terminal-type",
-      "current_commit": "d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "current_commit": "1809c10efffb65e59b1957ba01e0034a8dfbe95f",
       "id": "orison-gemini-terminal-type",
-      "latest_event_id": "evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4",
-      "latest_event_path": "events/2026/11/24/evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4.json",
+      "latest_event_id": "evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67",
+      "latest_event_path": "events/2026/11/24/evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67.json",
       "next_steps": [
-        "Gemini: fix the 390px Execution page-level overflow, regenerate the five Execution mobile screenshots and audit-report.json with issueCount 0, rerun the Node 22 gate and browser drivers, and publish a superseding exact commit.",
-        "Codex: re-review the superseding exact commit; do not merge d2823eb864fdc19d1cf1d25c8c53825c446484fd into orison/integration."
+        "Gemini must rebase this approved patch after the preceding post-cutover integration sequence, preserving intervening Execution CSS changes.",
+        "Gemini must publish the rebased exact SHA with range-diff, Node 22 gate, browser-driver and refreshed layout evidence for Codex's final exact review before merge.",
+        "Do not deploy this change under the ended Release 4 approval."
       ],
-      "objective": "Review Gemini's exact terminal-font change for scope, self-hosting, token centralization, reversible Sans mode, layout safety, Node 22 gate and browser proof before integration.",
+      "objective": "Re-review Gemini's superseding exact terminal-font commit for client-only scope, self-hosted fonts, centralized font tokens, reversible Sans mode, responsive layout safety, Node 22 gate, and browser proof.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1f919b16df0d13dfff5fa7d7c6c78498e56ec7b9694e8e3476edad3298fc19fa`
+Event root: `77561d9693dd841f5b6fb81d58dd80edc89d6466a4c06a22dae801a469b4cac3`
 
 ## codex-sync-test
 
@@ -169,13 +169,12 @@ Event root: `1f919b16df0d13dfff5fa7d7c6c78498e56ec7b9694e8e3476edad3298fc19fa`
 
 - Owner: gemini
 - Status: reviewed
-- Objective: Review Gemini's exact terminal-font change for scope, self-hosting, token centralization, reversible Sans mode, layout safety, Node 22 gate and browser proof before integration.
+- Objective: Re-review Gemini's superseding exact terminal-font commit for client-only scope, self-hosted fonts, centralized font tokens, reversible Sans mode, responsive layout safety, Node 22 gate, and browser proof.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-terminal-type
-- Commit: d2823eb864fdc19d1cf1d25c8c53825c446484fd
-- Blockers: Exact d2823eb864fdc19d1cf1d25c8c53825c446484fd is not approved because Execution at 390px has mainOverflow=9 and a visible page-level horizontal scrollbar in all five supplied Execution screenshots.
-- Next: Gemini: fix the 390px Execution page-level overflow, regenerate the five Execution mobile screenshots and audit-report.json with issueCount 0, rerun the Node 22 gate and browser drivers, and publish a superseding exact commit.; Codex: re-review the superseding exact commit; do not merge d2823eb864fdc19d1cf1d25c8c53825c446484fd into orison/integration.
+- Commit: 1809c10efffb65e59b1957ba01e0034a8dfbe95f
+- Next: Gemini must rebase this approved patch after the preceding post-cutover integration sequence, preserving intervening Execution CSS changes.; Gemini must publish the rebased exact SHA with range-diff, Node 22 gate, browser-driver and refreshed layout evidence for Codex's final exact review before merge.; Do not deploy this change under the ended Release 4 approval.
 
 ## orison-handoff-cutover
 

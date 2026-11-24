@@ -1,0 +1,128 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ChatGPT desktop",
+    "model": null,
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's current chat instruction to continue post-cutover work and hand off needed work to Gemini authorizes this scoped review publication, but does not restore any release, deployment, production, trading-control or standing publication authority."
+  ],
+  "blockers": [],
+  "content_hash": "d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67",
+  "created_at": "2026-11-24T22:29:29.000Z",
+  "decisions": [],
+  "event_id": "evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "terminal-font-superseding-exact-review",
+      "kind": "repository",
+      "note": "Independent full-scope and superseding-delta review: 15 paths, all under dashboard/client plus dashboard/package-lock.json; no server, shared, trading, release or configuration code. git diff --check passed. The +2/-1 fix provides local table scrolling and mobile table padding without hiding content.",
+      "reference": "tetelestai-gex/Tetelestai@1809c10efffb65e59b1957ba01e0034a8dfbe95f diff from bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-font-node22-independent",
+      "kind": "test",
+      "note": "Node v22.23.5 scripts/orison-gate.sh: typecheck OK; server 1634 passed and 6 skipped; client 117 passed; GATE: PASSED. Independent client production build emitted local IBM Plex Mono assets.",
+      "reference": "Codex isolated review worktree at 1809c10efffb65e59b1957ba01e0034a8dfbe95f",
+      "verified": true
+    },
+    {
+      "authority": "reviewed_document",
+      "id": "terminal-font-visual-evidence-review",
+      "kind": "document",
+      "note": "Independently opened all five refreshed 390px Execution screenshots plus representative desktop/mobile layouts. No page-level overflow or clipping remains; the wide setup-gates table has an intentional usable local scrollbar. The report is non-vacuous: 53 layout shots, 173 ORISON requests, zero off-origin requests/errors, issueCount 0, IBM Plex Mono weights 400/500/600 loaded, and computed Sans-to-Inter toggle evidence. There are no mode-specific Sans/Hybrid PNGs, so the PNG set is not claimed as visual proof of those modes.",
+      "reference": "/tmp/orison-terminal-type-shots/audit-report.json and layout/*.png",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/package.json",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/main.tsx",
+    "dashboard/client/src/orison/market/market.css",
+    "dashboard/client/src/orison/memory/memory.css",
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/typography.test.ts",
+    "dashboard/package-lock.json"
+  ],
+  "next_steps": [
+    "Gemini must rebase this approved patch after the preceding post-cutover integration sequence, preserving intervening Execution CSS changes.",
+    "Gemini must publish the rebased exact SHA with range-diff, Node 22 gate, browser-driver and refreshed layout evidence for Codex's final exact review before merge.",
+    "Do not deploy this change under the ended Release 4 approval."
+  ],
+  "parents": [
+    "evt_096c68253f2065ee515a149ff4760827618ddc0c3458cadc54273295d3dd2b40",
+    "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-terminal-type",
+    "current_commit": "1809c10efffb65e59b1957ba01e0034a8dfbe95f",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exact 1809c10 is based on bb006b0 and must not be merged directly into the advanced integration branch; the final rebased exact commit needs range-diff and exact re-review.",
+    "The supplied visual set proves Terminal layouts and computed Sans selection, but contains no separate Hybrid screenshot."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "APPROVED exact original commit 1809c10efffb65e59b1957ba01e0034a8dfbe95f; not merged or deployed. The full diff from bb006b0 is client-only plus the expected dashboard lockfile dependency update, IBM Plex Mono 400/500/600 is bundled locally with no external font requests, font-family decisions remain centralized in tokens.css, and Terminal/Hybrid/Sans saved choices remain reversible. The superseding +2/-1 CSS fix gives the narrow direct-child Execution table a contained local horizontal scroller and tighter mobile cell padding; all five refreshed 390px Execution screenshots are clean with no page-level overflow. Independent Node v22.23.5 gate passed: typecheck OK, server 1634 passed plus 6 skipped, client 117 passed. Gemini's non-vacuous browser evidence reports all five drivers passing, 53 layout shots, 173 ORISON requests, zero off-origin requests, zero errors and issueCount 0. Because orison/integration has advanced and the order-test sequence overlaps execution.css, this approval applies only to exact 1809c10; Gemini must rebase terminal-font after the preceding post-cutover integrations and publish the new exact SHA for final range-diff, gate, and review before merge.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "terminal-type",
+    "codex-review",
+    "approved-exact",
+    "node22",
+    "browser-proof",
+    "rebase-required"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-terminal-type",
+    "objective": "Re-review Gemini's superseding exact terminal-font commit for client-only scope, self-hosted fonts, centralized font tokens, reversible Sans mode, responsive layout safety, Node 22 gate, and browser proof.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard at exact 1809c10efffb65e59b1957ba01e0034a8dfbe95f",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard at exact 1809c10efffb65e59b1957ba01e0034a8dfbe95f",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Open and inspect audit-report.json, all five refreshed Execution 390px screenshots, and representative 1440px layouts",
+      "cwd": ".",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

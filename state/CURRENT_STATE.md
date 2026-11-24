@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `1f919b16df0d13dfff5fa7d7c6c78498e56ec7b9694e8e3476edad3298fc19fa` · Events: 154 · Watermark: 2026-11-24T22:23:03.142Z
+Event root: `77561d9693dd841f5b6fb81d58dd80edc89d6466a4c06a22dae801a469b4cac3` · Events: 155 · Watermark: 2026-11-24T22:29:29.000Z
 
 ## Mission
 
@@ -96,9 +96,8 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Merge independently approved WP5 Positions & Orders last in the parity stack.
   - Evidence: [evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214](../events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json)
 - **orison-gemini-terminal-type** — reviewed — owner: gemini
-  - Review Gemini's exact terminal-font change for scope, self-hosting, token centralization, reversible Sans mode, layout safety, Node 22 gate and browser proof before integration.
-  - Evidence: [evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4](../events/2026/11/24/evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4.json)
-  - Blockers: Exact d2823eb864fdc19d1cf1d25c8c53825c446484fd is not approved because Execution at 390px has mainOverflow=9 and a visible page-level horizontal scrollbar in all five supplied Execution screenshots.
+  - Re-review Gemini's superseding exact terminal-font commit for client-only scope, self-hosted fonts, centralized font tokens, reversible Sans mode, responsive layout safety, Node 22 gate, and browser proof.
+  - Evidence: [evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67](../events/2026/11/24/evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67.json)
 - **orison-handoff-cutover** — in_progress — owner: gemini
   - Clear Codex's WP5 and WP7 independent-review blockers and wait for Codex's Release 3 RC, Release 4 RC, and any extra-power before-events.
   - Evidence: [evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841](../events/2026/11/24/evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841.json)
