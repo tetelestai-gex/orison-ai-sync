@@ -1,0 +1,157 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [
+    "WP4, WP6 and WP5 must finish their independent-review and integration queue before the final WP7 rebase and proof.",
+    "Gemini must review the final rebased WP7 exact commit.",
+    "Evan must explicitly approve merging WP7, pushing archive/gexis-classic-next-mobile and any deployment."
+  ],
+  "content_hash": "a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
+  "created_at": "2026-11-24T04:11:57.278Z",
+  "decisions": [],
+  "event_id": "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp7-draft-exact",
+      "kind": "repository",
+      "note": "Remote feature head matches local exact draft commit; this branch is not integration and not deployed.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-wp7:ec2981f04a569848855eb1c422fd4b9e4ac828eb (base 2f2119d98fb612840bf731eb1a6beb0aef904179)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-local-archive-tag",
+      "kind": "repository",
+      "note": "The recoverability tag exists locally only, as required.",
+      "reference": "local tag archive/gexis-classic-next-mobile -> 2f2119d98fb612840bf731eb1a6beb0aef904179; git ls-remote found no remote tag",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-cutover-browser",
+      "kind": "test",
+      "note": "All four browser aliases rendered ORISON; the sample recorded non-vacuous ORISON GETs and zero legacy API/assets, WebSockets, writes or page errors.",
+      "reference": "/tmp/orison-wp7-current.0gmTL0/cutover-after.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "dashboard/README.md",
+    "dashboard/client/orison.html",
+    "dashboard/client/package.json",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/route.ts",
+    "dashboard/client/src/orison/standalone.test.ts",
+    "dashboard/client/vite.config.ts",
+    "dashboard/client/vite.orison.config.ts",
+    "dashboard/docs/ARCHITECTURE.md",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/package-lock.json",
+    "dashboard/scripts/orison-browser/drive-cutover.cjs",
+    "dashboard/server/src/index.ts"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/vite.config.ts",
+    "dashboard/client/vite.orison.config.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/scripts/orison-browser/drive-cutover.cjs",
+    "dashboard/package-lock.json"
+  ],
+  "next_steps": [
+    "Codex: after WP4-WP6/WP5 finish, rebase this draft onto the final integration tip and retarget the local-only archive tag to that exact parent.",
+    "Codex: refresh before and after measurements; run the Node 22 gate, exact build, cutover driver and System/Switches/Approvals/Coach/Positions package browser regressions.",
+    "Gemini: review the final exact WP7 draft. Do not merge, push the tag or deploy without Evan's explicit go."
+  ],
+  "parents": [
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+    "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+    "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "feature/orison-codex-wp7",
+    "current_commit": "ec2981f04a569848855eb1c422fd4b9e4ac828eb",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The current measurements and exact SHA are provisional because WP4, WP6 and WP5 are not yet on orison/integration."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "DRAFT ONLY: rebased WP7 onto the current orison/integration tip 2f2119d, preserving WP2 Switches and WP3's real System context while removing only the retired Settings placeholder and old Classic/Next/Workspace/Meet/Mobile client entries. ORISON is the sole client entry for /, /index.html, /orison and /orison.html; server routes remain intact. The local-only archive/gexis-classic-next-mobile tag was retargeted to exact parent 2f2119d and verified absent remotely. Node 22 gate passed 1,607 server and 100 client tests, exact client build passed, cutover browser proof passed 14/14 with non-vacuous ORISON traffic and zero old-interface requests/assets, writes, WebSockets or page errors; surviving System and Switches proofs passed 22/22 and 71/71. Current after sample: 48 files, 1,429,401 bytes, 676,280 JS bytes, 70,671 CSS bytes, 23.986 requests/min, zero WebSocket bytes/sec, 0.807% browser CPU, 2.579% server CPU and 10.001-second desk tick. This is an early-review draft only: final WP4-WP6 integration rebase, both measurement columns, package regressions and Gemini exact review remain required. Nothing was merged, deployed or production-contacted, and the archive tag was not pushed.",
+  "supersedes": [],
+  "tags": [
+    "wp7",
+    "cutover",
+    "draft",
+    "tested",
+    "codex",
+    "browser",
+    "do-not-merge"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp7",
+    "objective": "Prepare the ORISON-only WP7 cutover as a reviewed draft without merging, deploying, or pushing the archive tag.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-cutover.cjs $PWD /tmp/orison-wp7-current.0gmTL0 after",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-system.cjs $PWD /tmp/orison-wp7-regressions.qUxDZs",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switches.cjs $PWD /tmp/orison-wp7-regressions.qUxDZs",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

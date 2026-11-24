@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `0c201aabb8cd303497760a6f370e2abd1ec6e2334f379a343f29a8d0d382483f`
+Event root: `b98455f802da8639fb3db82662b01c542614a8f6fd2b6d2c3f05a3a35da85279`
 
 ## codex-sync-test
 
@@ -48,6 +48,18 @@ Event root: `0c201aabb8cd303497760a6f370e2abd1ec6e2334f379a343f29a8d0d382483f`
 - Commit: f851ac7e956313cdd51c0af5c6a7c4f1006fdb33
 - Blockers: Make Light's confirmation and displayed effective limits match its actual SCALES full-port runtime behavior, and test the low-balance maximum-exposure case.; Make confirmation wording truthful for the selected mode, ceiling and desk verdict; Auto under an Approve ceiling must be described as blocked, not immediate.; Restrict or describe execution choices per agent so VALKYRIE, DEGEN2/3 and SCALES cannot display a READY behavior that runtime will not perform; add per-agent tests without changing trading code.; Correct Kill and Flatten wording for all engines affected by the global killed flag and add a test covering non-option open positions.; Remove --skip-gate from real release paths or make --go reject it unconditionally.; Require a structurally complete, healthy baseline with a nonempty expected agent roster and known positions before treating the desk as flat.
 - Next: Fix the blockers outside trading code, add the missing safety tests, run the Node 22 gate, publish a superseding exact commit, and have a different AI re-review it before any merge into orison/integration.
+
+## orison-codex-wp7
+
+- Owner: codex
+- Status: tested
+- Objective: Prepare the ORISON-only WP7 cutover as a reviewed draft without merging, deploying, or pushing the archive tag.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-wp7
+- Commit: ec2981f04a569848855eb1c422fd4b9e4ac828eb
+- Blockers: WP4, WP6 and WP5 must finish their independent-review and integration queue before the final WP7 rebase and proof.; Gemini must review the final rebased WP7 exact commit.; Evan must explicitly approve merging WP7, pushing archive/gexis-classic-next-mobile and any deployment.
+- Next: Codex: after WP4-WP6/WP5 finish, rebase this draft onto the final integration tip and retarget the local-only archive tag to that exact parent.; Codex: refresh before and after measurements; run the Node 22 gate, exact build, cutover driver and System/Switches/Approvals/Coach/Positions package browser regressions.; Gemini: review the final exact WP7 draft. Do not merge, push the tag or deploy without Evan's explicit go.
 
 ## orison-collaboration-approval
 

@@ -453,6 +453,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T04:11:57.278Z",
+      "event_id": "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
+      "event_path": "events/2026/11/24/evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74.json",
+      "status": "tested",
+      "summary": "DRAFT ONLY: rebased WP7 onto the current orison/integration tip 2f2119d, preserving WP2 Switches and WP3's real System context while removing only the retired Settings placeholder and old Classic/Next/Workspace/Meet/Mobile client entries. ORISON is the sole client entry for /, /index.html, /orison and /orison.html; server routes remain intact. The local-only archive/gexis-classic-next-mobile tag was retargeted to exact parent 2f2119d and verified absent remotely. Node 22 gate passed 1,607 server and 100 client tests, exact client build passed, cutover browser proof passed 14/14 with non-vacuous ORISON traffic and zero old-interface requests/assets, writes, WebSockets or page errors; surviving System and Switches proofs passed 22/22 and 71/71. Current after sample: 48 files, 1,429,401 bytes, 676,280 JS bytes, 70,671 CSS bytes, 23.986 requests/min, zero WebSocket bytes/sec, 0.807% browser CPU, 2.579% server CPU and 10.001-second desk tick. This is an early-review draft only: final WP4-WP6 integration rebase, both measurement columns, package regressions and Gemini exact review remain required. Nothing was merged, deployed or production-contacted, and the archive tag was not pushed.",
+      "task_id": "orison-codex-wp7"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T03:44:30.094Z",
       "event_id": "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
       "event_path": "events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json",
@@ -531,20 +540,11 @@
       "status": "merged",
       "summary": "Merged independently approved exact always-scan tip 044e4ec0e783025c5ab0661629af2d4abf2c419b into orison/integration after release-fix 000f596 using a conflict-free no-ff merge. Integration commit 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95 has those exact commits as its two parents, preserving Gemini's reviewed SHA without a rewrite. The Node 22 gate passed 1,565 server and 257 client tests. Local HEAD, origin/orison/integration and git ls-remote match. No manual resolution, deployment, production contact, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
       "task_id": "orison-claude-always-scan"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T21:50:36.123Z",
-      "event_id": "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
-      "event_path": "events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json",
-      "status": "merged",
-      "summary": "Fast-forwarded orison/integration from 8f3624d89d2cf9cac3a6e93a91994dce258414c4 to independently approved exact commit 000f59656e18dc7d627c90469fe5dc12e297d085. The final Node 22 gate passed 1,555 server and 257 client tests; two earlier full attempts exposed isolated 5-second test timeouts, and the affected 28 focused tests plus the complete clean rerun passed before push. Local HEAD, origin/orison/integration and git ls-remote all match 000f596. No manual conflict resolution, deployment, production contact, trading-code change, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
-      "task_id": "orison-claude-release-fix"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 102,
+    "event_count": 103,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -606,6 +606,7 @@
       "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
+      "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
@@ -649,9 +650,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "0c201aabb8cd303497760a6f370e2abd1ec6e2334f379a343f29a8d0d382483f",
+    "event_root": "b98455f802da8639fb3db82662b01c542614a8f6fd2b6d2c3f05a3a35da85279",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T03:44:30.094Z"
+    "source_watermark": "2026-11-24T04:11:57.278Z"
   },
   "tasks": [
     {
@@ -859,6 +860,29 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [
+        "WP4, WP6 and WP5 must finish their independent-review and integration queue before the final WP7 rebase and proof.",
+        "Gemini must review the final rebased WP7 exact commit.",
+        "Evan must explicitly approve merging WP7, pushing archive/gexis-classic-next-mobile and any deployment."
+      ],
+      "branch": "feature/orison-codex-wp7",
+      "current_commit": "ec2981f04a569848855eb1c422fd4b9e4ac828eb",
+      "id": "orison-codex-wp7",
+      "latest_event_id": "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
+      "latest_event_path": "events/2026/11/24/evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74.json",
+      "next_steps": [
+        "Codex: after WP4-WP6/WP5 finish, rebase this draft onto the final integration tip and retarget the local-only archive tag to that exact parent.",
+        "Codex: refresh before and after measurements; run the Node 22 gate, exact build, cutover driver and System/Switches/Approvals/Coach/Positions package browser regressions.",
+        "Gemini: review the final exact WP7 draft. Do not merge, push the tag or deploy without Evan's explicit go."
+      ],
+      "objective": "Prepare the ORISON-only WP7 cutover as a reviewed draft without merging, deploying, or pushing the archive tag.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "tested"
     },
     {
       "active": true,
