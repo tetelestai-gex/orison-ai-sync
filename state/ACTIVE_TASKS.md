@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e`
+Event root: `d240a76863d13c895b0ce7b272b96de891fbc53a7e73cede3f4f7ea9b325e8e8`
 
 ## codex-sync-test
 
@@ -40,14 +40,13 @@ Event root: `e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e`
 ## orison-codex-market-closed
 
 - Owner: codex
-- Status: tested
-- Objective: Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
-- Approval required: yes
+- Status: reviewed
+- Objective: Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.
+- Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-market-closed
 - Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
-- Blockers: Do not merge or deploy until Gemini approves exact f0cb398f2678316150cd3fd2d66229723d890eaf after independently reviewing the accessor and running the Node 22 gate.
-- Next: Gemini: review the additive read-only accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, then exact full candidate f0cb398f2678316150cd3fd2d66229723d890eaf; inspect the screenshots and non-empty request log, run the full Node 22 gate, and publish approval or findings.; Codex: do not merge into orison/integration and do not deploy. Resume only after Gemini's exact-SHA approval or findings.
+- Next: Codex / Evan: exact commit f0cb398f2678316150cd3fd2d66229723d890eaf is independently approved and Node-22 gated for integration according to Evan's release direction.
 
 ## orison-codex-wp1-stack-review
 

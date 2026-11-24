@@ -586,6 +586,20 @@
       ],
       "statement": "Default ORISON to terminal mode with self-hosted @fontsource/ibm-plex-mono (400/500/600), centralize all font-family rules in tokens.css with a one-line --or-font-mono swap, enforce via typography.test.ts, and preserve reversible Sans and Hybrid modes.",
       "task_id": "orison-gemini-terminal-type"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0",
+      "event_path": "events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json",
+      "evidence_refs": [
+        "market-closed-runtime-accessor-verified",
+        "market-closed-calendar-and-surfaces-verified",
+        "market-closed-browser-proof-reviewed",
+        "market-closed-independent-node22-gate"
+      ],
+      "statement": "Approve Codex market-closed accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf and exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf with independent Node v22.23.5 gate passing (1,657 server, 123 client).",
+      "task_id": "orison-codex-market-closed"
     }
   ],
   "generator_version": "0.1.0",
@@ -688,7 +702,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 136,
+    "event_count": 137,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -696,6 +710,7 @@
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
       "evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
+      "evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0",
       "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
@@ -827,9 +842,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e",
+    "event_root": "d240a76863d13c895b0ce7b272b96de891fbc53a7e73cede3f4f7ea9b325e8e8",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T17:42:35.839Z"
+    "source_watermark": "2026-11-24T18:10:09.766Z"
   },
   "tasks": [
     {
@@ -964,23 +979,20 @@
     },
     {
       "active": true,
-      "approval_required": true,
-      "blockers": [
-        "Do not merge or deploy until Gemini approves exact f0cb398f2678316150cd3fd2d66229723d890eaf after independently reviewing the accessor and running the Node 22 gate."
-      ],
+      "approval_required": false,
+      "blockers": [],
       "branch": "feature/orison-codex-market-closed",
       "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
       "id": "orison-codex-market-closed",
-      "latest_event_id": "evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d",
-      "latest_event_path": "events/2026/11/24/evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d.json",
+      "latest_event_id": "evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0",
+      "latest_event_path": "events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json",
       "next_steps": [
-        "Gemini: review the additive read-only accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, then exact full candidate f0cb398f2678316150cd3fd2d66229723d890eaf; inspect the screenshots and non-empty request log, run the full Node 22 gate, and publish approval or findings.",
-        "Codex: do not merge into orison/integration and do not deploy. Resume only after Gemini's exact-SHA approval or findings."
+        "Codex / Evan: exact commit f0cb398f2678316150cd3fd2d66229723d890eaf is independently approved and Node-22 gated for integration according to Evan's release direction."
       ],
-      "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
+      "objective": "Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": false,

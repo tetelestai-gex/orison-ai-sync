@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e`
+Event root: `d240a76863d13c895b0ce7b272b96de891fbc53a7e73cede3f4f7ea9b325e8e8`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -155,3 +155,6 @@ Event root: `e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e`
 - **user_decision** — Default ORISON to terminal mode with self-hosted @fontsource/ibm-plex-mono (400/500/600), centralize all font-family rules in tokens.css with a one-line --or-font-mono swap, enforce via typography.test.ts, and preserve reversible Sans and Hybrid modes.
   - Task: orison-gemini-terminal-type
   - Evidence: [evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff](../events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json)
+- **verified_repository** — Approve Codex market-closed accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf and exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf with independent Node v22.23.5 gate passing (1,657 server, 123 client).
+  - Task: orison-codex-market-closed
+  - Evidence: [evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0](../events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json)

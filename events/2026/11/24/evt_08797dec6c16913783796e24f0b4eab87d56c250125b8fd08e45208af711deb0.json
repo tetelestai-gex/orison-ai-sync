@@ -1,0 +1,143 @@
+{
+  "actor": {
+    "environment": "macOS",
+    "product": "Antigravity IDE",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Gemini did not merge or deploy; Evan runs any release himself."
+  ],
+  "blockers": [],
+  "content_hash": "08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0",
+  "created_at": "2026-11-24T18:10:09.766Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "market-closed-runtime-accessor-verified",
+        "market-closed-calendar-and-surfaces-verified",
+        "market-closed-browser-proof-reviewed",
+        "market-closed-independent-node22-gate"
+      ],
+      "statement": "Approve Codex market-closed accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf and exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf with independent Node v22.23.5 gate passing (1,657 server, 123 client)."
+    }
+  ],
+  "event_id": "evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-runtime-accessor-verified",
+      "kind": "repository",
+      "note": "runtime.ts diff is additive and read-only inside marketReads() only; zero trading logic touched; server/src/orison imports no trading code.",
+      "reference": "git diff bb006b0..f0cb398 -- dashboard/server/src/agents/runtime.ts dashboard/server/src/orison/",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-calendar-and-surfaces-verified",
+      "kind": "repository",
+      "note": "09:30 ET inclusive / close exclusive with 2026-2027 holidays and 2026-11-27 13:00 ET early close; single server-session provider across all surfaces; SHOW_CLOSED_STRIP_PERCENT_CHANGE=false; etSession removed; 10s market poll suppressed while closed (60s slow heartbeat).",
+      "reference": "vapor/calendar.ts, vapor.test.ts, agents.desk.test.ts, MarketSession.tsx, policy.ts, closedSurfaces.test.ts",
+      "verified": true
+    },
+    {
+      "authority": "reviewed_document",
+      "id": "market-closed-browser-proof-reviewed",
+      "kind": "document",
+      "note": "Non-vacuous 38-request log verified (60,011 ms closed gap -> 10,022 ms regular gap); screenshots inspected confirming closed strip has no percentage and no live styling, then transitions cleanly to live on regular.",
+      "reference": "/tmp/orison-market-browser/session/market-session-requests.json ; market-closed.png ; market-open.png ; drive-market-session.cjs",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-independent-node22-gate",
+      "kind": "test",
+      "note": "Independent Node v22.23.5 gate at detached f0cb398 passed: typecheck OK, 1,657/1,657 server tests, 123/123 client tests (GATE: PASSED); git diff --check clean.",
+      "reference": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh at f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/marketHistory.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/test/vapor.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.market.test.ts",
+    "dashboard/server/test/orison.marketHistory.test.ts",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/fetch.ts",
+    "dashboard/client/src/orison/market/MarketSession.tsx",
+    "dashboard/client/src/orison/market/policy.ts",
+    "dashboard/client/src/orison/market/IndexStrip.tsx",
+    "dashboard/client/src/orison/market/PositionsPanel.tsx",
+    "dashboard/client/src/orison/market/closedSurfaces.test.ts",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/scripts/orison-browser/drive-market-session.cjs"
+  ],
+  "next_steps": [
+    "Codex / Evan: exact commit f0cb398f2678316150cd3fd2d66229723d890eaf is independently approved and Node-22 gated for integration according to Evan's release direction."
+  ],
+  "parents": [
+    "evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d",
+    "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
+    "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-market-closed",
+    "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Minor non-blocking visual note: at 1920px in market-closed.png, the PAPER ONLY chip in .or-status clips slightly on the right edge ('PAPER ONL') alongside the wider 'MARKET CLOSED · NEXT Nov 27, 09:30 ET' chip."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "APPROVED: independently reviewed accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf and exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf on feature/orison-codex-market-closed (base bb006b0665aba1c034b9c9be75c5aa64080e5ba6). Verified: (1) runtime.ts diff is strictly additive and read-only inside AgentDesk.marketReads() (returns marketSessionAt(t) and derives marketOpen from session.state === 'regular'); zero tick, strategy, phase, guard, limit, approval, cap, order, or release logic touched; server/src/orison imports no trading code (live.ts, market.ts, marketHistory.ts, routes.ts remain isolated, with marketHistory.ts read-only over SQLite feed_events); (2) vapor/calendar.ts marketSessionAt(nowMs) enforces 09:30 ET inclusive to close exclusive with verified 2026-2027 NYSE holidays and early closes (including Thanksgiving 2026-11-26, Good Friday 2026-04-03, weekends, and 2026-11-27 13:00 ET early close), covered by vapor.test.ts (11 boundary cases) and fake-clock agents.desk.test.ts; (3) single MarketProvider in OrisonApp.tsx + policy.ts enforce one server-session closed rule across all ORISON surfaces (TopBar, IntelPanel, IndexStrip, Dashboard, PositionsPanel, Agents, AgentDetail, CoachDashboard, Execution, PositionsOrders, Intelligence, System Health), failing closed on error/missing session, removing browser-clock etSession(), keeping SHOW_CLOSED_STRIP_PERCENT_CHANGE = false (no percentage while closed), and suppressing 10s /api/orison/market polling while closed (60s slow heartbeat to detect open, resuming 10s on regular); (4) inspected drive-market-session.cjs, non-empty 38-request log (60,011 ms closed gap -> 10,022 ms regular gap), and saved screenshots market-closed.png / market-open.png (minor non-blocking note: at 1920px market-closed.png, PAPER ONLY clips to PAPER ONL in .or-status alongside the wide NEXT chip); (5) git diff --check clean and independent Node v22.23.5 gate at detached f0cb398 passed: typecheck OK, 1,657/1,657 server tests, 123/123 client tests (GATE: PASSED). No merge or deploy performed.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "market-closed",
+    "approved",
+    "node22",
+    "gemini-review",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-market-closed",
+    "objective": "Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e` · Events: 136 · Watermark: 2026-11-24T17:42:35.839Z
+Event root: `d240a76863d13c895b0ce7b272b96de891fbc53a7e73cede3f4f7ea9b325e8e8` · Events: 137 · Watermark: 2026-11-24T18:10:09.766Z
 
 ## Mission
 
@@ -31,10 +31,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
-- **orison-codex-market-closed** — tested — owner: codex — approval required
-  - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
-  - Evidence: [evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d](../events/2026/11/24/evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d.json)
-  - Blockers: Do not merge or deploy until Gemini approves exact f0cb398f2678316150cd3fd2d66229723d890eaf after independently reviewing the accessor and running the Node 22 gate.
+- **orison-codex-market-closed** — reviewed — owner: codex
+  - Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.
+  - Evidence: [evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0](../events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json)
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)
