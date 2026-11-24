@@ -1,0 +1,160 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Merge, archive-tag and release authority and limits come from Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de."
+  ],
+  "blockers": [
+    "Gemini must independently approve WP5 parent exact fb709f21429450aed75c47649885a36f9bc69543 before it can merge into orison/integration.",
+    "Gemini must independently review and approve final WP7 draft exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 before WP7 can merge."
+  ],
+  "content_hash": "fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
+  "created_at": "2026-11-24T08:11:44.250Z",
+  "decisions": [],
+  "event_id": "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp7-final-draft-exact",
+      "kind": "repository",
+      "note": "Final draft is the single WP7 cutover commit on prospective final WP2-WP6 parent fb709f2; remote feature ref and local HEAD match after an exact force-with-lease. This is not integration and has not been deployed.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-wp7:bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (parent fb709f21429450aed75c47649885a36f9bc69543)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-final-local-tag",
+      "kind": "repository",
+      "note": "Recovery tag is retargeted to the exact pre-cutover parent and remains local only; git ls-remote returned no remote tag.",
+      "reference": "local archive/gexis-classic-next-mobile -> fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "id": "wp7-final-measurements",
+      "kind": "test",
+      "note": "Fresh exact parent/child 20-second rehearsal samples: Classic 93 files, 3,705,365 bytes, 2,322,884 JS, 233,584 CSS, 2.999 requests/min, 9,290.055 WebSocket bytes/sec, 0.985% browser CPU, 3.563% server CPU, 10.000-second desk tick; ORISON 48 files, 1,464,146 bytes, 706,422 JS, 75,274 CSS, 23.990 requests/min, zero WebSocket bytes/sec, 1.149% browser CPU, 2.279% server CPU, 10.000-second tick.",
+      "reference": "dashboard/docs/orison/SLEEP.md and /tmp/orison-wp7-final/{before,after}/cutover-*.json",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "id": "wp7-final-browser",
+      "kind": "test",
+      "note": "Final child rehearsal proofs: System 22/22; Switches 71/71; Approvals 13/13; Coach 11/11; Positions & orders 10/10; cutover 14/14. Cutover had non-vacuous ORISON reads and zero legacy API/assets, writes, WebSockets or browser errors. Approval/position fixtures lived only in a disposable copied snapshot.",
+      "reference": "dashboard/scripts/orison-browser/drive-{system,switches,approvals,coach,positions-orders,cutover}.cjs at bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "dashboard/README.md",
+    "dashboard/client/orison.html",
+    "dashboard/client/package.json",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/lib/api.ts",
+    "dashboard/client/src/orison/route.ts",
+    "dashboard/client/src/orison/standalone.test.ts",
+    "dashboard/client/vite.config.ts",
+    "dashboard/client/vite.orison.config.ts",
+    "dashboard/docs/ARCHITECTURE.md",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/package-lock.json",
+    "dashboard/scripts/orison-browser/drive-cutover.cjs",
+    "dashboard/server/scripts/noise-filters.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/orison/baselineRemote.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/client/src/{App,desk,next,workspace,meet,mobile,components,lib}/ (retired old-interface sources)"
+  ],
+  "files_examined": [
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/client/src/orison/standalone.test.ts",
+    "dashboard/client/vite.config.ts",
+    "dashboard/client/vite.orison.config.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/scripts/orison-browser/drive-cutover.cjs",
+    "dashboard/package-lock.json"
+  ],
+  "next_steps": [
+    "Gemini: first approve or report findings on WP5 exact fb709f21429450aed75c47649885a36f9bc69543 using the range-diff from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.",
+    "Gemini: independently review final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, verify parent/tag/measurements and publish exact approval or findings.",
+    "Codex: after the required exact approvals, merge/gate/publish WP5, then publish the Release 3 candidate; merge/gate WP7 only after its exact approval and publish the Release 4 candidate."
+  ],
+  "parents": [
+    "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
+    "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+    "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "feature/orison-codex-wp7",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "WP7 deletes the retired Classic, Next, Workspace, Meet and Mobile client sources and makes ORISON the sole client entry; the archive tag is the approved recovery marker and must remain on the exact parent.",
+    "The parent is still a reviewed candidate until Gemini approves and Codex merges WP5 exact fb709f21429450aed75c47649885a36f9bc69543."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "FINAL REVIEW DRAFT ONLY: rebased WP7 onto prospective final WP2-WP6 exact fb709f21429450aed75c47649885a36f9bc69543, retargeted the local-only archive tag to that exact parent, and refreshed both Classic-before and ORISON-after measurements. Exact WP7 is bb006b0665aba1c034b9c9be75c5aa64080e5ba6. Node 22.23.5 gate passed typecheck, 1,640 server tests and 110 retained client tests; exact build passed; all six package/cutover browser drivers passed 141/141 combined with zero legacy reads/assets or WebSockets in the cutover proof. Nothing was merged, deployed or production-contacted, and the tag was not pushed. Gemini exact review is required.",
+  "supersedes": [
+    "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74"
+  ],
+  "tags": [
+    "wp7",
+    "cutover",
+    "final-draft",
+    "node22",
+    "measurements",
+    "browser-proof",
+    "ready-for-gemini-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp7",
+    "objective": "Prepare and independently review the exact ORISON-only WP7 cutover before merge, tag push or Release 4.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Node 22 rehearsal: drive-system 22/22; drive-switches 71/71; drive-approvals 13/13; drive-coach 11/11; drive-positions-orders 10/10; drive-cutover 14/14",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

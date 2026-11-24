@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `15965a768d923071b679673fa5a1bba63bf4d06d3eaf998d75572e569023330b`
+Event root: `c26422ec45ae441ac4a0f33fcc667da8b517986fd35755427a73342f168b2bb4`
 
 ## codex-sync-test
 
@@ -53,13 +53,13 @@ Event root: `15965a768d923071b679673fa5a1bba63bf4d06d3eaf998d75572e569023330b`
 
 - Owner: codex
 - Status: tested
-- Objective: Prepare the ORISON-only WP7 cutover as a reviewed draft without merging, deploying, or pushing the archive tag.
+- Objective: Prepare and independently review the exact ORISON-only WP7 cutover before merge, tag push or Release 4.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-wp7
-- Commit: ec2981f04a569848855eb1c422fd4b9e4ac828eb
-- Blockers: WP4, WP6 and WP5 must finish their independent-review and integration queue before the final WP7 rebase and proof.; Gemini must review the final rebased WP7 exact commit.; Evan must explicitly approve merging WP7, pushing archive/gexis-classic-next-mobile and any deployment.
-- Next: Codex: after WP4-WP6/WP5 finish, rebase this draft onto the final integration tip and retarget the local-only archive tag to that exact parent.; Codex: refresh before and after measurements; run the Node 22 gate, exact build, cutover driver and System/Switches/Approvals/Coach/Positions package browser regressions.; Gemini: review the final exact WP7 draft. Do not merge, push the tag or deploy without Evan's explicit go.
+- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
+- Blockers: Gemini must independently approve WP5 parent exact fb709f21429450aed75c47649885a36f9bc69543 before it can merge into orison/integration.; Gemini must independently review and approve final WP7 draft exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 before WP7 can merge.
+- Next: Gemini: first approve or report findings on WP5 exact fb709f21429450aed75c47649885a36f9bc69543 using the range-diff from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.; Gemini: independently review final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, verify parent/tag/measurements and publish exact approval or findings.; Codex: after the required exact approvals, merge/gate/publish WP5, then publish the Release 3 candidate; merge/gate WP7 only after its exact approval and publish the Release 4 candidate.
 
 ## orison-collaboration-approval
 
