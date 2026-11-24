@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `183700675274c5e016dbdef41efe6dfc7445e89ec45b9ddf73a0a3168c1de907` · Events: 105 · Watermark: 2026-11-24T04:35:27.634Z
+Event root: `fb1d0b57b2e5386cd4827b707ac6037f98dd5e565530d084a04ce849b2382ca5` · Events: 106 · Watermark: 2026-11-24T04:57:50.000Z
 
 ## Mission
 
@@ -123,10 +123,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-1-additive** — deployed — owner: claude
   - Release 1: ORISON served by the existing Railway service beside Classic (additive deploy of the approved WP1 stack).
   - Evidence: [evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a](../events/2026/11/23/evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a.json)
-- **orison-release-2-additive** — tested — owner: codex
-  - Record the exact additive ORISON integration tip as a tested release candidate and describe its production delta without authorizing deployment.
-  - Evidence: [evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469](../events/2026/11/24/evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469.json)
-  - Blockers: Deployment requires a fresh complete baseline less than one hour old, a clean exact checkout, a flat Robinhood desk with no working entry, the documented dry run and safe release window.; Evan must explicitly perform/approve the documented --go deployment step; this event does not authorize Codex or another AI to contact production.
+- **orison-release-2-additive** — deployed — owner: claude
+  - Release 2: the approved integration tip 2f2119d deployed to the existing Railway service, additive (Classic stays at /).
+  - Evidence: [evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324](../events/2026/11/24/evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324.json)
 - **orison-review-fixes** — implemented — owner: claude
   - Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.
   - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)

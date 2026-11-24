@@ -544,7 +544,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 105,
+    "event_count": 106,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -588,6 +588,7 @@
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
+      "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
       "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
@@ -652,9 +653,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "183700675274c5e016dbdef41efe6dfc7445e89ec45b9ddf73a0a3168c1de907",
+    "event_root": "fb1d0b57b2e5386cd4827b707ac6037f98dd5e565530d084a04ce849b2382ca5",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T04:35:27.634Z"
+    "source_watermark": "2026-11-24T04:57:50.000Z"
   },
   "tasks": [
     {
@@ -1314,26 +1315,22 @@
       "status": "deployed"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
-      "blockers": [
-        "Deployment requires a fresh complete baseline less than one hour old, a clean exact checkout, a flat Robinhood desk with no working entry, the documented dry run and safe release window.",
-        "Evan must explicitly perform/approve the documented --go deployment step; this event does not authorize Codex or another AI to contact production."
-      ],
+      "blockers": [],
       "branch": "orison/integration",
       "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
       "id": "orison-release-2-additive",
-      "latest_event_id": "evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469",
-      "latest_event_path": "events/2026/11/24/evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469.json",
+      "latest_event_id": "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
+      "latest_event_path": "events/2026/11/24/evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324.json",
       "next_steps": [
-        "If Evan wants this additive Release 2, use the exact candidate 2f2119d, take the fresh baseline, confirm the desk is flat, run the dry run and review its plan.",
-        "Evan alone supplies the explicit go in the documented safe window. Publish a deployed or failed release event afterward with the actual Railway evidence and baseline comparison.",
-        "Continue WP4, WP6, WP5 and final WP7 review separately; none is implied by this candidate."
+        "Evan: after 09:31 ET on 2026-11-24 confirm the Nexus balance reads in ORISON and the agents show scanning; tell an AI if not.",
+        "Gemini: WP4 range-diff, WP6 review, WP5 fix; Codex: merge in order then the final WP7 draft; no WP7 merge, tag push or deploy without Evan's explicit go."
       ],
-      "objective": "Record the exact additive ORISON integration tip as a tested release candidate and describe its production delta without authorizing deployment.",
-      "owner": "codex",
+      "objective": "Release 2: the approved integration tip 2f2119d deployed to the existing Railway service, additive (Classic stays at /).",
+      "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "deployed"
     },
     {
       "active": true,

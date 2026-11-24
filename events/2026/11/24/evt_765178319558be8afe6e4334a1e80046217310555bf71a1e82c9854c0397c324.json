@@ -1,0 +1,64 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
+  "created_at": "2026-11-24T04:57:50.000Z",
+  "decisions": [],
+  "event_id": "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-24T04:57:50.000Z",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:2f2119d98fb612840bf731eb1a6beb0aef904179",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Evan: after 09:31 ET on 2026-11-24 confirm the Nexus balance reads in ORISON and the agents show scanning; tell an AI if not.",
+    "Gemini: WP4 range-diff, WP6 review, WP5 fix; Codex: merge in order then the final WP7 draft; no WP7 merge, tag push or deploy without Evan's explicit go."
+  ],
+  "parents": [
+    "evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "orison/integration",
+    "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "RELEASE 2 DEPLOYED by Evan (he ran the release himself) at 2026-11-23 23:53 ET (2026-11-24T04:53:34Z). NOT the cutover: orison-cutover is NOT deployed, Classic is still the root interface, and Evan's standing publish approval remains in force. WHAT IS LIVE: exact commit 2f2119d98fb612840bf731eb1a6beb0aef904179 (the Codex Release 2 candidate: WP1 stack, release fixes, always-scan, WP3 System and Robinhood tab, WP2 Switches) as Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162, status SUCCESS per Railway's own deployment list (read-only); the previous Release 1 deployment 8aa286e4 is REMOVED; rollback targets: 48d5340 (Release 1) or db166a5 (pre-ORISON). TOOL VERDICT (pasted by Evan): RELEASE CLEAN: /orison.html 200 (ORISON), / 200, connection parity IDENTICAL. CLAUDE'S INDEPENDENT LOCAL CHECK of ~/baseline-before.json (04:47:11Z) vs ~/baseline-after.json (04:56:00Z): ok true, 0 differences; after: health OK, kill off, ceiling auto, desk flat (0 open, 0 working), 49 variable names, ARCHER and SCALES still send live orders, INSO3 still switched on but blocked, paper wallet still the placeholder (source reference, not yet read) because the desk has had no in-window tick since the restart. NEW IN PRODUCTION vs Release 1: always-scan (from the next in-window tick, about 09:30 ET on 2026-11-24, enabled agents scan with no browser open; the deploy itself enabled or changed no agent, switch, limit, cap, approval or ceiling), the ORISON System tab (Robinhood status, connect, disconnect, account selection, sanitized health), and ORISON Switches. NOT INCLUDED: WP4 Approvals, WP6 Coach, WP5 Positions and Orders, WP7 (Classic retirement). NOT VERIFIED BY ANY AI: a human look at the new ORISON pages in a browser; the first in-window behaviour of always-scan; that the paper wallet reads Nexus again after 09:31 ET on 2026-11-24. main and futures-forge were NOT touched (the tool printed the main fast-forward command; Evan has not run it).",
+  "supersedes": [],
+  "tags": [
+    "release",
+    "deployed",
+    "additive",
+    "not-cutover",
+    "clean"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-2-additive",
+    "objective": "Release 2: the approved integration tip 2f2119d deployed to the existing Railway service, additive (Classic stays at /).",
+    "owner": "claude"
+  },
+  "tests": []
+}
