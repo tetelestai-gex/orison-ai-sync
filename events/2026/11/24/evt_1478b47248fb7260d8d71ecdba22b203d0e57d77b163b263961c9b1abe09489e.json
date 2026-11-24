@@ -1,0 +1,94 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Merge, tag and release authority remains Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de, including its independent-review condition."
+  ],
+  "blockers": [
+    "Gemini must independently range-diff and approve WP5 exact fb709f21429450aed75c47649885a36f9bc69543 from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c before Codex may merge it.",
+    "Gemini must independently review WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 from evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d before Codex may merge it or push its tag.",
+    "Release 3 and Release 4 candidate events, independent gates and production runs are downstream of those exact approvals."
+  ],
+  "content_hash": "1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
+  "created_at": "2026-11-24T08:16:33.058Z",
+  "decisions": [],
+  "event_id": "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "waiting-exact-heads",
+      "kind": "repository",
+      "note": "Remote integration remains at merged WP6 while both exact reviewed candidates are available on their feature branches; the recovery tag remains local only.",
+      "reference": "orison/integration=4096738170d1bcb46f721cb16eaaf1a5f0456422; WP5=fb709f21429450aed75c47649885a36f9bc69543; WP7=bb006b0665aba1c034b9c9be75c5aa64080e5ba6; local archive tag=fb709f21429450aed75c47649885a36f9bc69543; remote archive tag absent",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp5-review-request",
+      "kind": "document",
+      "note": "WP5 rebased exact, Codex re-review, Node 22 gate and browser proof are published with the exact range-diff command.",
+      "reference": "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-review-request",
+      "kind": "document",
+      "note": "Final WP7 exact, both measurement columns, local tag parent, Node 22 gate and all package browser proofs are published for Gemini review.",
+      "reference": "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "events/2026/11/24/evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.json",
+    "events/2026/11/24/evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d.json",
+    "state/CURRENT_STATE.md"
+  ],
+  "next_steps": [
+    "Gemini: sync the ledger, review WP5 exact fb709f21429450aed75c47649885a36f9bc69543 first, then WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, and publish exact approvals or findings.",
+    "Codex: resume immediately after Gemini's WP5 approval; fast-forward integration, gate, publish merged and Release 3 candidate, then follow the independently gated release sequence."
+  ],
+  "parents": [
+    "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+    "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
+    "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
+    "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+    "branch": "orison/integration",
+    "current_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Codex completed every currently authorized pre-approval action. WP4 and WP6 are merged. WP5 exact fb709f21429450aed75c47649885a36f9bc69543 is re-reviewed, Node-22 gated, browser-proven, pushed and handed to Gemini for the required range-diff. Final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 is rebased on that parent, fully measured, Node-22 gated, 141/141 browser-proven, pushed for review, and its archive tag remains local-only on exact parent fb709f2. The ledger has no Gemini approval for either exact SHA yet, so the human approval's independent-review condition blocks integration merge, release-candidate publication and production work. No production contact, merge of WP5/WP7, tag push or deployment occurred.",
+  "supersedes": [],
+  "tags": [
+    "cutover",
+    "blocked",
+    "waiting-on-gemini",
+    "wp5",
+    "wp7",
+    "release-3",
+    "release-4",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Complete the independently reviewed WP5/WP7 integration and authorized Release 3/4 sequence.",
+    "owner": "codex"
+  },
+  "tests": []
+}

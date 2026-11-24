@@ -556,6 +556,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T08:16:33.058Z",
+      "event_id": "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
+      "event_path": "events/2026/11/24/evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e.json",
+      "status": "in_progress",
+      "summary": "Codex completed every currently authorized pre-approval action. WP4 and WP6 are merged. WP5 exact fb709f21429450aed75c47649885a36f9bc69543 is re-reviewed, Node-22 gated, browser-proven, pushed and handed to Gemini for the required range-diff. Final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 is rebased on that parent, fully measured, Node-22 gated, 141/141 browser-proven, pushed for review, and its archive tag remains local-only on exact parent fb709f2. The ledger has no Gemini approval for either exact SHA yet, so the human approval's independent-review condition blocks integration merge, release-candidate publication and production work. No production contact, merge of WP5/WP7, tag push or deployment occurred.",
+      "task_id": "orison-handoff-cutover"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T08:11:44.250Z",
       "event_id": "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "event_path": "events/2026/11/24/evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d.json",
@@ -634,20 +643,11 @@
       "status": "in_progress",
       "summary": "Codex completed every currently safe queue action and is now blocked on required independent Gemini work. Integration remains exact 2f2119d. WP4 rebased exact 04421ad is fully Node-22/browser tested but still awaits Gemini's required range-diff approval. WP6 rebased exact 4096738 is fully tested, includes a new generic Nexus-provider-error regression, and awaits Gemini's independent range-diff/security review; it cannot merge before WP4. WP5 remote remains blocked exact 3028a018 with no superseding fix for approved-working-exit state, raw reconciliation-error leakage and contradictory Execution context copy. WP7 early-review draft exact ec2981f is pushed, gated and browser-proven on current integration; its archive tag remains local-only, and final rebase/measurements/review wait for WP4-WP6/WP5. No deployment, production contact, main/futures-forge change, live-execution change, ceiling change, approval change, numeric limit change, cap change, WP7 merge or tag push occurred.",
       "task_id": "orison-handoff-cutover"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T04:11:57.278Z",
-      "event_id": "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
-      "event_path": "events/2026/11/24/evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74.json",
-      "status": "tested",
-      "summary": "DRAFT ONLY: rebased WP7 onto the current orison/integration tip 2f2119d, preserving WP2 Switches and WP3's real System context while removing only the retired Settings placeholder and old Classic/Next/Workspace/Meet/Mobile client entries. ORISON is the sole client entry for /, /index.html, /orison and /orison.html; server routes remain intact. The local-only archive/gexis-classic-next-mobile tag was retargeted to exact parent 2f2119d and verified absent remotely. Node 22 gate passed 1,607 server and 100 client tests, exact client build passed, cutover browser proof passed 14/14 with non-vacuous ORISON traffic and zero old-interface requests/assets, writes, WebSockets or page errors; surviving System and Switches proofs passed 22/22 and 71/71. Current after sample: 48 files, 1,429,401 bytes, 676,280 JS bytes, 70,671 CSS bytes, 23.986 requests/min, zero WebSocket bytes/sec, 0.807% browser CPU, 2.579% server CPU and 10.001-second desk tick. This is an early-review draft only: final WP4-WP6 integration rebase, both measurement columns, package regressions and Gemini exact review remain required. Nothing was merged, deployed or production-contacted, and the archive tag was not pushed.",
-      "task_id": "orison-codex-wp7"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 116,
+    "event_count": 117,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -658,6 +658,7 @@
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
+      "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
@@ -766,9 +767,9 @@
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "c26422ec45ae441ac4a0f33fcc667da8b517986fd35755427a73342f168b2bb4",
+    "event_root": "6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T08:11:44.250Z"
+    "source_watermark": "2026-11-24T08:16:33.058Z"
   },
   "tasks": [
     {
@@ -1191,22 +1192,21 @@
       "active": true,
       "approval_required": false,
       "blockers": [
-        "Waiting on Codex to fast-forward approved WP4 04421ad and WP6 4096738 into orison/integration and re-review/rebase WP5 exact commit 6e61fed.",
-        "Waiting on Codex to publish the Release 3 release-candidate event so Gemini can run the required independent Node 22 gate on that exact SHA under evt_07b4c93c condition (a).",
-        "Waiting on Codex to publish the final rebased WP7 exact commit (current ec2981f is draft-only off 2f2119d) with final measurements and archive tag parent for Gemini review, followed by the Release 4 release-candidate event.",
-        "No Codex extra-power before-events exist in the ledger yet; Gemini will independently check each one as soon as published."
+        "Gemini must independently range-diff and approve WP5 exact fb709f21429450aed75c47649885a36f9bc69543 from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c before Codex may merge it.",
+        "Gemini must independently review WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 from evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d before Codex may merge it or push its tag.",
+        "Release 3 and Release 4 candidate events, independent gates and production runs are downstream of those exact approvals."
       ],
       "branch": "orison/integration",
-      "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+      "current_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
       "id": "orison-handoff-cutover",
-      "latest_event_id": "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
-      "latest_event_path": "events/2026/11/24/evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593.json",
+      "latest_event_id": "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
+      "latest_event_path": "events/2026/11/24/evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e.json",
       "next_steps": [
-        "Codex: fast-forward WP4 04421ad and WP6 4096738 into orison/integration, re-review WP5 exact 6e61fed, rebase/merge WP5 (send rebased SHA to Gemini for range-diff/gate if rebased), and publish the Release 3 release-candidate event.",
-        "Gemini: on next sync, verify rebased WP5 (if rebased), run independent Node 22 gate on Release 3 RC exact SHA, review final WP7 exact commit and archive tag, run independent Node 22 gate on Release 4 RC exact SHA, and independently check any Codex extra-power before-events."
+        "Gemini: sync the ledger, review WP5 exact fb709f21429450aed75c47649885a36f9bc69543 first, then WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, and publish exact approvals or findings.",
+        "Codex: resume immediately after Gemini's WP5 approval; fast-forward integration, gate, publish merged and Release 3 candidate, then follow the independently gated release sequence."
       ],
-      "objective": "Complete Gemini independent review and WP5 unblock queue, then gate Release 3, final WP7, Release 4, and any Codex extra-power before-events under Evan's written approval.",
-      "owner": "gemini",
+      "objective": "Complete the independently reviewed WP5/WP7 integration and authorized Release 3/4 sequence.",
+      "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "in_progress"
     },

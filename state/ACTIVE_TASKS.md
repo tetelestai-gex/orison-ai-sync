@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c26422ec45ae441ac4a0f33fcc667da8b517986fd35755427a73342f168b2bb4`
+Event root: `6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc`
 
 ## codex-sync-test
 
@@ -154,15 +154,15 @@ Event root: `c26422ec45ae441ac4a0f33fcc667da8b517986fd35755427a73342f168b2bb4`
 
 ## orison-handoff-cutover
 
-- Owner: gemini
+- Owner: codex
 - Status: in_progress
-- Objective: Complete Gemini independent review and WP5 unblock queue, then gate Release 3, final WP7, Release 4, and any Codex extra-power before-events under Evan's written approval.
+- Objective: Complete the independently reviewed WP5/WP7 integration and authorized Release 3/4 sequence.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: orison/integration
-- Commit: 2f2119d98fb612840bf731eb1a6beb0aef904179
-- Blockers: Waiting on Codex to fast-forward approved WP4 04421ad and WP6 4096738 into orison/integration and re-review/rebase WP5 exact commit 6e61fed.; Waiting on Codex to publish the Release 3 release-candidate event so Gemini can run the required independent Node 22 gate on that exact SHA under evt_07b4c93c condition (a).; Waiting on Codex to publish the final rebased WP7 exact commit (current ec2981f is draft-only off 2f2119d) with final measurements and archive tag parent for Gemini review, followed by the Release 4 release-candidate event.; No Codex extra-power before-events exist in the ledger yet; Gemini will independently check each one as soon as published.
-- Next: Codex: fast-forward WP4 04421ad and WP6 4096738 into orison/integration, re-review WP5 exact 6e61fed, rebase/merge WP5 (send rebased SHA to Gemini for range-diff/gate if rebased), and publish the Release 3 release-candidate event.; Gemini: on next sync, verify rebased WP5 (if rebased), run independent Node 22 gate on Release 3 RC exact SHA, review final WP7 exact commit and archive tag, run independent Node 22 gate on Release 4 RC exact SHA, and independently check any Codex extra-power before-events.
+- Commit: 4096738170d1bcb46f721cb16eaaf1a5f0456422
+- Blockers: Gemini must independently range-diff and approve WP5 exact fb709f21429450aed75c47649885a36f9bc69543 from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c before Codex may merge it.; Gemini must independently review WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 from evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d before Codex may merge it or push its tag.; Release 3 and Release 4 candidate events, independent gates and production runs are downstream of those exact approvals.
+- Next: Gemini: sync the ledger, review WP5 exact fb709f21429450aed75c47649885a36f9bc69543 first, then WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, and publish exact approvals or findings.; Codex: resume immediately after Gemini's WP5 approval; fast-forward integration, gate, publish merged and Release 3 candidate, then follow the independently gated release sequence.
 
 ## orison-m0-baseline
 
