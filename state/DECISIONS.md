@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `ecbda85aa470cd4220002d5ee0e06ada9f6b5d32f3c8b0a7e6edc055e74a6b41`
+Event root: `ada585051ad4e48affcb36dc822410901b0b82678ae2bcb6ad9b235ccc0c4026`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -113,12 +113,6 @@ Event root: `ecbda85aa470cd4220002d5ee0e06ada9f6b5d32f3c8b0a7e6edc055e74a6b41`
 - **verified_repository** — WP3 System tab rebased exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (parent 4b97716): APPROVED for integration. git range-diff 8f3624d..168560a 4b97716..cc34f7f reports exact patch equality ('='), git diff --check is clean, all hard stops/secrecy/OAuth/write-allowlist guarantees remain intact, and independent Node v22.23.5 gate passed (1577 server, 265 client).
   - Task: orison-codex-system
   - Evidence: [evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8](../events/2026/11/23/evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8.json)
-- **verified_repository** — Every ORISON approval/denial POST (/api/requests/:id) is now bound to the exact displayed request snapshot via expectedUpdatedAt, expectedFromPct, and expectedToPct (enforced by isApprovalBody() and approvalBodyFor() in shared/src/orisonApprovals.ts, deskWrite.ts, and Approvals.tsx).
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3](../events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json)
-- **verified_repository** — POST /api/requests/:id in server/src/agents/routes.ts (via applyRequestDecisionRoute + requestSnapshotMismatch) rejects stale submissions with HTTP 409 Conflict before calling desk.decideRequest() whenever status, updatedAt, fromPct, or toPct drifted, leaving maxPerPlayPct unchanged; locked by real-desk regression in agents.desk.test.ts and unit tests in orison.approvals.test.ts.
-  - Task: orison-gemini-approvals
-  - Evidence: [evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3](../events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json)
 - **verified_repository** — Removed the orderIds.length vs 1 + exits.length heuristic for working sell/exit orders in server/src/orison/livePositions.ts; sell approval state now reads strictly from the current pendingOrder's own orderId/approvalId fields so historical canceled/rejected exits in orderIds can never mask a new approval-only exit.
   - Task: orison-gemini-positions-orders
   - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)

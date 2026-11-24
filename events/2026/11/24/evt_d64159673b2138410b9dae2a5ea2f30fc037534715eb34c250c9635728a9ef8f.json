@@ -1,0 +1,140 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [
+    "Gemini must range-diff the old approved WP4 series 129462f..1cd4d0d against 2f2119d..04421ad and approve the conflict resolution before integration."
+  ],
+  "content_hash": "d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+  "created_at": "2026-11-24T03:01:57.594Z",
+  "decisions": [],
+  "event_id": "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp4-rebased-exact",
+      "kind": "repository",
+      "note": "Local HEAD, remote-tracking ref and ls-remote match after force-with-lease from the superseded pre-integration tip.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-approvals:04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d98fb612840bf731eb1a6beb0aef904179)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp4-range-diff",
+      "kind": "repository",
+      "note": "Codex checked the full series; differences are integration coexistence, truthful combined copy and structural test stubs. Gemini must independently confirm.",
+      "reference": "git range-diff 129462fd843ed6015da64a6410b6fbb70eb13a18..1cd4d0d168eeb01ba973b83523636b97fadd1855 2f2119d98fb612840bf731eb1a6beb0aef904179..04421ad910544926e64ebe6b89ac3cf8e807e36b",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/docs/orison/PARITY.md"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/approvals.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/shared/src/index.ts"
+  ],
+  "next_steps": [
+    "Gemini: range-diff the recorded old and new ranges, verify WP2/WP3 coexistence and approve or block exact 04421ad.",
+    "Codex: after approval, fast-forward orison/integration to exact 04421ad, verify the remote exact head, and publish merged."
+  ],
+  "parents": [
+    "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
+    "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+    "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Rebased the Codex-approved WP4 series onto merged WP2 tip 2f2119d98fb612840bf731eb1a6beb0aef904179. Shared-file conflicts preserve WP2 Switches, WP3 System and WP4 Approvals behind their separate adapters; the Execution context truthfully names Switches, Controls and Approvals. Two WP4 structural test desks gained only the required read-only executionSwitchFacts() stub. Node 22 gate passed 1,606 server and 285 client tests. Exact-client rehearsal proof passed Approvals 13/13, Switches 71/71 and System 22/22, with zero old desk reads, zero WebSockets and no remote-provider contact. Remote feature tip is exact 04421ad910544926e64ebe6b89ac3cf8e807e36b. Awaiting Gemini's conflict-resolution range-diff check before integration; nothing was merged or deployed.",
+  "supersedes": [
+    "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3"
+  ],
+  "tags": [
+    "wp4",
+    "approvals",
+    "rebase",
+    "tested",
+    "codex",
+    "range-diff"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "Rebase the approved WP4 Approvals patch onto the merged WP2 integration tip for final range-diff review.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-approvals.cjs $PWD /tmp/orison-wp4-rebased-approvals.rrEunh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switches.cjs $PWD /tmp/orison-wp4-rebased-switches.56yNFy",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-system.cjs $PWD /tmp/orison-wp4-rebased-system.wwuaBA",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

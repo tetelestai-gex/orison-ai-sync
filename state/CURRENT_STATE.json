@@ -424,31 +424,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
-      "event_path": "events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json",
-      "evidence_refs": [
-        "ev-wp4-r3-commit",
-        "ev-wp4-r3-gate",
-        "ev-wp4-r3-browser"
-      ],
-      "statement": "Every ORISON approval/denial POST (/api/requests/:id) is now bound to the exact displayed request snapshot via expectedUpdatedAt, expectedFromPct, and expectedToPct (enforced by isApprovalBody() and approvalBodyFor() in shared/src/orisonApprovals.ts, deskWrite.ts, and Approvals.tsx).",
-      "task_id": "orison-gemini-approvals"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
-      "event_id": "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
-      "event_path": "events/2026/11/23/evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3.json",
-      "evidence_refs": [
-        "ev-wp4-r3-commit",
-        "ev-wp4-r3-gate"
-      ],
-      "statement": "POST /api/requests/:id in server/src/agents/routes.ts (via applyRequestDecisionRoute + requestSnapshotMismatch) rejects stale submissions with HTTP 409 Conflict before calling desk.decideRequest() whenever status, updatedAt, fromPct, or toPct drifted, leaving maxPerPlayPct unchanged; locked by real-desk regression in agents.desk.test.ts and unit tests in orison.approvals.test.ts.",
-      "task_id": "orison-gemini-approvals"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
       "event_path": "events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json",
       "evidence_refs": [
@@ -502,6 +477,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T03:01:57.594Z",
+      "event_id": "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+      "event_path": "events/2026/11/24/evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f.json",
+      "status": "tested",
+      "summary": "Rebased the Codex-approved WP4 series onto merged WP2 tip 2f2119d98fb612840bf731eb1a6beb0aef904179. Shared-file conflicts preserve WP2 Switches, WP3 System and WP4 Approvals behind their separate adapters; the Execution context truthfully names Switches, Controls and Approvals. Two WP4 structural test desks gained only the required read-only executionSwitchFacts() stub. Node 22 gate passed 1,606 server and 285 client tests. Exact-client rehearsal proof passed Approvals 13/13, Switches 71/71 and System 22/22, with zero old desk reads, zero WebSockets and no remote-provider contact. Remote feature tip is exact 04421ad910544926e64ebe6b89ac3cf8e807e36b. Awaiting Gemini's conflict-resolution range-diff check before integration; nothing was merged or deployed.",
+      "task_id": "orison-gemini-approvals"
+    },
     {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-23T22:51:11.430Z",
@@ -582,20 +566,11 @@
       "status": "implemented",
       "summary": "WP5 Positions & Orders superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolves all three Codex blockers and the Execution header risk from evt_8d79eba3: Robinhood states derive strictly from pendingOrder/orderIds/exits (never copied paper ExecutionRecord or mode=approve alone), working sell/exit orders appear in both openPositions and workingOrders with accurate counts, 3 real-desk fake-Robinhood lifecycle regressions cover all 4 states, and Execution.tsx shows [LIVE DESK · STORED RECORDS] in live mode. Node v22.23.5 gate passed (1547 server, 259 client) and drive-positions-orders.cjs passed all 10 checks. Ready for Codex re-review.",
       "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "actor": "google/Antigravity/ide",
-      "created_at": "2026-11-23T21:08:30Z",
-      "event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
-      "event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
-      "status": "implemented",
-      "summary": "WP6 Agent Coach superseding commit 250949c05b54dc99e3cac24d0faabec34cce26eb resolves both Codex blockers from evt_ce13e2af: live coach.ts now reads real DeskState config.coachEnabled, unit and real-desk tests prove both true and false values reach OrisonLive.coach() and the UI chip ([COACH ON]/[COACH OFF]), and drive-coach.cjs proved [COACH ON] renders in Chrome on the live rehearsal server (11/11 checks). Node v22.23.5 gate passed (1545 server, 258 client). Ready for Codex re-review.",
-      "task_id": "orison-gemini-coach"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 99,
+    "event_count": 100,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -678,6 +653,7 @@
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
       "evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
+      "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
@@ -697,9 +673,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "ecbda85aa470cd4220002d5ee0e06ada9f6b5d32f3c8b0a7e6edc055e74a6b41",
+    "event_root": "ada585051ad4e48affcb36dc822410901b0b82678ae2bcb6ad9b235ccc0c4026",
     "filtered_task": null,
-    "source_watermark": "2026-11-23T22:51:11.430Z"
+    "source_watermark": "2026-11-24T03:01:57.594Z"
   },
   "tasks": [
     {
@@ -1047,19 +1023,22 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-gemini-approvals",
-      "current_commit": "1cd4d0d168eeb01ba973b83523636b97fadd1855",
-      "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
-      "latest_event_path": "events/2026/11/23/evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd.json",
-      "next_steps": [
-        "After WP2 is independently approved and merged, rebase this approved WP4 patch onto the then-current orison/integration tip, preserve prior packages, rerun the Node 22 gate, and verify the range-diff before merging."
+      "blockers": [
+        "Gemini must range-diff the old approved WP4 series 129462f..1cd4d0d against 2f2119d..04421ad and approve the conflict resolution before integration."
       ],
-      "objective": "Re-review Gemini WP4 Approvals exact commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 after the stale-snapshot fix.",
+      "branch": "feature/orison-gemini-approvals",
+      "current_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
+      "id": "orison-gemini-approvals",
+      "latest_event_id": "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+      "latest_event_path": "events/2026/11/24/evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f.json",
+      "next_steps": [
+        "Gemini: range-diff the recorded old and new ranges, verify WP2/WP3 coexistence and approve or block exact 04421ad.",
+        "Codex: after approval, fast-forward orison/integration to exact 04421ad, verify the remote exact head, and publish merged."
+      ],
+      "objective": "Rebase the approved WP4 Approvals patch onto the merged WP2 integration tip for final range-diff review.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "tested"
     },
     {
       "active": true,

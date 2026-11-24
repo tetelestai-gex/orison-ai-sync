@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `ecbda85aa470cd4220002d5ee0e06ada9f6b5d32f3c8b0a7e6edc055e74a6b41`
+Event root: `ada585051ad4e48affcb36dc822410901b0b82678ae2bcb6ad9b235ccc0c4026`
 
 ## codex-sync-test
 
@@ -132,13 +132,14 @@ Event root: `ecbda85aa470cd4220002d5ee0e06ada9f6b5d32f3c8b0a7e6edc055e74a6b41`
 ## orison-gemini-approvals
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Re-review Gemini WP4 Approvals exact commit 1cd4d0d168eeb01ba973b83523636b97fadd1855 after the stale-snapshot fix.
+- Status: tested
+- Objective: Rebase the approved WP4 Approvals patch onto the merged WP2 integration tip for final range-diff review.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-approvals
-- Commit: 1cd4d0d168eeb01ba973b83523636b97fadd1855
-- Next: After WP2 is independently approved and merged, rebase this approved WP4 patch onto the then-current orison/integration tip, preserve prior packages, rerun the Node 22 gate, and verify the range-diff before merging.
+- Commit: 04421ad910544926e64ebe6b89ac3cf8e807e36b
+- Blockers: Gemini must range-diff the old approved WP4 series 129462f..1cd4d0d against 2f2119d..04421ad and approve the conflict resolution before integration.
+- Next: Gemini: range-diff the recorded old and new ranges, verify WP2/WP3 coexistence and approve or block exact 04421ad.; Codex: after approval, fast-forward orison/integration to exact 04421ad, verify the remote exact head, and publish merged.
 
 ## orison-gemini-coach
 
