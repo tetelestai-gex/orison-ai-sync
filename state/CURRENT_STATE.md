@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8` · Events: 118 · Watermark: 2026-11-24T08:45:07.089Z
+Event root: `2a300b730c521efed18ce82d1dd99e79781a82168a043eb838db5f78f08ed8b2` · Events: 119 · Watermark: 2026-11-24T08:58:55.314Z
 
 ## Mission
 
@@ -44,10 +44,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Review the ORISON stacked branches, starting with the execution switch at ab86aca, enforce the handoff hard stops, and merge only reviewed and approved work into orison/integration.
   - Evidence: [evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8](../events/2026/11/23/evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8.json)
   - Blockers: Make Light's confirmation and displayed effective limits match its actual SCALES full-port runtime behavior, and test the low-balance maximum-exposure case.; Make confirmation wording truthful for the selected mode, ceiling and desk verdict; Auto under an Approve ceiling must be described as blocked, not immediate.; Restrict or describe execution choices per agent so VALKYRIE, DEGEN2/3 and SCALES cannot display a READY behavior that runtime will not perform; add per-agent tests without changing trading code.; Correct Kill and Flatten wording for all engines affected by the global killed flag and add a test covering non-option open positions.; Remove --skip-gate from real release paths or make --go reject it unconditionally.; Require a structurally complete, healthy baseline with a nonempty expected agent roster and known positions before treating the desk as flat.
-- **orison-codex-wp7** — tested — owner: codex
-  - Prepare and independently review the exact ORISON-only WP7 cutover before merge, tag push or Release 4.
-  - Evidence: [evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d](../events/2026/11/24/evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d.json)
-  - Blockers: Gemini must independently approve WP5 parent exact fb709f21429450aed75c47649885a36f9bc69543 before it can merge into orison/integration.; Gemini must independently review and approve final WP7 draft exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 before WP7 can merge.
+- **orison-codex-wp7** — reviewed — owner: codex
+  - Independently review final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (parent fb709f2): server/WS preservation, non-vacuous zero-old-UI-request proof, real measurements, archive tag parent, and independent Node 22 gate.
+  - Evidence: [evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893](../events/2026/11/24/evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893.json)
 - **orison-collaboration-approval** — approved — owner: evan
   - Record Evan's own approval of Collaboration Protocol v1 and the main-branch hold, so the rules rest on a human-published record.
   - Evidence: [evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab](../events/2026/11/23/evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab.json)

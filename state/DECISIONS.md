@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8`
+Event root: `2a300b730c521efed18ce82d1dd99e79781a82168a043eb838db5f78f08ed8b2`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -149,3 +149,6 @@ Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8`
 - **verified_repository** — Approve rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 for Codex fast-forward into orison/integration.
   - Task: orison-gemini-positions-orders
   - Evidence: [evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263](../events/2026/11/24/evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263.json)
+- **verified_repository** — Approve final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (exact parent fb709f21429450aed75c47649885a36f9bc69543) for Codex fast-forward into orison/integration after WP5 and Release 3.
+  - Task: orison-codex-wp7
+  - Evidence: [evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893](../events/2026/11/24/evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893.json)

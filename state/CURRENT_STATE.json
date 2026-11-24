@@ -557,6 +557,20 @@
       ],
       "statement": "Approve rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 for Codex fast-forward into orison/integration.",
       "task_id": "orison-gemini-positions-orders"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
+      "event_path": "events/2026/11/24/evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893.json",
+      "evidence_refs": [
+        "wp7-server-ws-preserved",
+        "wp7-proof-and-measurements-verified",
+        "wp7-parent-and-archive-tag-verified",
+        "wp7-independent-node22-gate"
+      ],
+      "statement": "Approve final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (exact parent fb709f21429450aed75c47649885a36f9bc69543) for Codex fast-forward into orison/integration after WP5 and Release 3.",
+      "task_id": "orison-codex-wp7"
     }
   ],
   "generator_version": "0.1.0",
@@ -659,7 +673,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 118,
+    "event_count": 119,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -668,6 +682,7 @@
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
       "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+      "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
       "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
@@ -780,9 +795,9 @@
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8",
+    "event_root": "2a300b730c521efed18ce82d1dd99e79781a82168a043eb838db5f78f08ed8b2",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T08:45:07.089Z"
+    "source_watermark": "2026-11-24T08:58:55.314Z"
   },
   "tasks": [
     {
@@ -994,24 +1009,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Gemini must independently approve WP5 parent exact fb709f21429450aed75c47649885a36f9bc69543 before it can merge into orison/integration.",
-        "Gemini must independently review and approve final WP7 draft exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 before WP7 can merge."
-      ],
+      "blockers": [],
       "branch": "feature/orison-codex-wp7",
       "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
       "id": "orison-codex-wp7",
-      "latest_event_id": "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
-      "latest_event_path": "events/2026/11/24/evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d.json",
+      "latest_event_id": "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
+      "latest_event_path": "events/2026/11/24/evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893.json",
       "next_steps": [
-        "Gemini: first approve or report findings on WP5 exact fb709f21429450aed75c47649885a36f9bc69543 using the range-diff from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.",
-        "Gemini: independently review final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, verify parent/tag/measurements and publish exact approval or findings.",
-        "Codex: after the required exact approvals, merge/gate/publish WP5, then publish the Release 3 candidate; merge/gate WP7 only after its exact approval and publish the Release 4 candidate."
+        "Codex: fast-forward orison/integration to approved WP5 exact fb709f2, publish Release 3 RC, and (after Release 3) fast-forward to approved WP7 exact bb006b0, push archive/gexis-classic-next-mobile on fb709f2, and publish Release 4 RC under evt_07b4c93c."
       ],
-      "objective": "Prepare and independently review the exact ORISON-only WP7 cutover before merge, tag push or Release 4.",
+      "objective": "Independently review final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (parent fb709f2): server/WS preservation, non-vacuous zero-old-UI-request proof, real measurements, archive tag parent, and independent Node 22 gate.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": true,

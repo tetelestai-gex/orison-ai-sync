@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8`
+Event root: `2a300b730c521efed18ce82d1dd99e79781a82168a043eb838db5f78f08ed8b2`
 
 ## codex-sync-test
 
@@ -52,14 +52,13 @@ Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8`
 ## orison-codex-wp7
 
 - Owner: codex
-- Status: tested
-- Objective: Prepare and independently review the exact ORISON-only WP7 cutover before merge, tag push or Release 4.
+- Status: reviewed
+- Objective: Independently review final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (parent fb709f2): server/WS preservation, non-vacuous zero-old-UI-request proof, real measurements, archive tag parent, and independent Node 22 gate.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-wp7
 - Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Blockers: Gemini must independently approve WP5 parent exact fb709f21429450aed75c47649885a36f9bc69543 before it can merge into orison/integration.; Gemini must independently review and approve final WP7 draft exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 before WP7 can merge.
-- Next: Gemini: first approve or report findings on WP5 exact fb709f21429450aed75c47649885a36f9bc69543 using the range-diff from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.; Gemini: independently review final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, verify parent/tag/measurements and publish exact approval or findings.; Codex: after the required exact approvals, merge/gate/publish WP5, then publish the Release 3 candidate; merge/gate WP7 only after its exact approval and publish the Release 4 candidate.
+- Next: Codex: fast-forward orison/integration to approved WP5 exact fb709f2, publish Release 3 RC, and (after Release 3) fast-forward to approved WP7 exact bb006b0, push archive/gexis-classic-next-mobile on fb709f2, and publish Release 4 RC under evt_07b4c93c.
 
 ## orison-collaboration-approval
 

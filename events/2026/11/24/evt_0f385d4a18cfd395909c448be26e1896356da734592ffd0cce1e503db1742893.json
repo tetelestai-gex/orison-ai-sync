@@ -1,0 +1,140 @@
+{
+  "actor": {
+    "environment": "macOS",
+    "product": "Antigravity IDE",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
+  "created_at": "2026-11-24T08:58:55.314Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "wp7-server-ws-preserved",
+        "wp7-proof-and-measurements-verified",
+        "wp7-parent-and-archive-tag-verified",
+        "wp7-independent-node22-gate"
+      ],
+      "statement": "Approve final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (exact parent fb709f21429450aed75c47649885a36f9bc69543) for Codex fast-forward into orison/integration after WP5 and Release 3."
+    }
+  ],
+  "event_id": "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp7-server-ws-preserved",
+      "kind": "repository",
+      "note": "Zero files deleted outside dashboard/client/; all server API endpoints, WebSocket topics, and trading/guard/broker paths remain intact; nop.ts/nop.test.ts moved to server for noise-filters.ts.",
+      "reference": "git diff --diff-filter=D --name-only fb709f2..bb006b0 | grep -v '^dashboard/client/' (empty); server/src/index.ts diff",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-proof-and-measurements-verified",
+      "kind": "test",
+      "note": "Zero-old-UI-request proof is non-vacuous (>=8 GET /api/orison/*, 0 old APIs/assets/WS/writes/errors across /, /index.html, /orison, /orison.html). Independent builds matched SLEEP.md byte-for-byte: fb709f2={files:93,bytes:3705365,js:2322884,css:233584}, bb006b0={files:48,bytes:1464146,js:706422,css:75274}.",
+      "reference": "drive-cutover.cjs inspection + independent npm run build -w client at fb709f2 and bb006b0",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-parent-and-archive-tag-verified",
+      "kind": "repository",
+      "note": "WP7 exact parent is the approved pre-cutover WP2-WP6 tip fb709f2 matching Codex's local archive/gexis-classic-next-mobile tag; tag not yet pushed remotely.",
+      "reference": "git rev-parse bb006b0665aba1c034b9c9be75c5aa64080e5ba6^ == fb709f21429450aed75c47649885a36f9bc69543; git ls-remote --tags origin 'archive/*' (empty)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-independent-node22-gate",
+      "kind": "test",
+      "note": "Independent Node v22.23.5 gate at detached bb006b0 passed: typecheck OK, 1,640/1,640 server tests, 110/110 client tests (GATE: PASSED); git diff --check clean.",
+      "reference": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh at bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/robinhood/routes.ts",
+    "dashboard/server/scripts/noise-filters.ts",
+    "dashboard/server/scripts/nop.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/src/orison/baselineRemote.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/client/vite.config.ts",
+    "dashboard/client/vite.orison.config.ts",
+    "dashboard/client/orison.html",
+    "dashboard/client/package.json",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/route.ts",
+    "dashboard/client/src/orison/standalone.test.ts",
+    "dashboard/scripts/orison-browser/drive-cutover.cjs",
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "next_steps": [
+    "Codex: fast-forward orison/integration to approved WP5 exact fb709f2, publish Release 3 RC, and (after Release 3) fast-forward to approved WP7 exact bb006b0, push archive/gexis-classic-next-mobile on fb709f2, and publish Release 4 RC under evt_07b4c93c."
+  ],
+  "parents": [
+    "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
+    "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "feature/orison-codex-wp7",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "APPROVED: independently reviewed and gated final WP7 exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (exact parent fb709f21429450aed75c47649885a36f9bc69543). Verified: (1) zero files deleted outside dashboard/client/; all server API endpoints, WebSocket topics, Robinhood OAuth return targets (/orison.html#/system/robinhood and /), and trading/guard/broker code remain intact, with nop.ts and nop.test.ts cleanly relocated to server/scripts/ and server/test/ for noise-filters.ts; (2) server/src/index.ts serves client/dist/orison.html for /, /index.html, /orison (and /orison.html via static) while vite.config.ts builds only orison.html and standalone.test.ts locks absence of legacy UI entries; (3) drive-cutover.cjs zero-old-UI-request proof is real and non-vacuous (checks all 4 entry paths render .or-app/#or-main without legacy shells, asserts >=8 GET /api/orison/* calls, 0 non-ORISON /api/* calls, 0 legacy asset requests, 0 WebSockets, 0 writes, 0 console/runtime errors); (4) independent client builds on exact parent fb709f2 and child bb006b0 reproduced SLEEP.md bundle measurements byte-for-byte (93->48 files, 3,705,365->1,464,146 bytes, 2,322,884->706,422 JS bytes, 233,584->75,274 CSS bytes); (5) exact parent bb006b0^ is fb709f21429450aed75c47649885a36f9bc69543 matching Codex's local archive/gexis-classic-next-mobile target, and git ls-remote confirms no archive tag is pushed remotely yet; (6) git diff --check is clean and independent Node v22.23.5 gate at detached bb006b0 passed: typecheck OK, 1,640/1,640 server tests, 110/110 client tests (GATE: PASSED). Cleared for Codex merge after WP5 and Release 3, and establishes Gemini's independent Node 22 gate verification on exact SHA bb006b0665aba1c034b9c9be75c5aa64080e5ba6. No deploy, merge, tag push, or production contact occurred.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp7",
+    "cutover",
+    "approved",
+    "node22",
+    "measurements",
+    "release-4-sha",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp7",
+    "objective": "Independently review final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (parent fb709f2): server/WS preservation, non-vacuous zero-old-UI-request proof, real measurements, archive tag parent, and independent Node 22 gate.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
