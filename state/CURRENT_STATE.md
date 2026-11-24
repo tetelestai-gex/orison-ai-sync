@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `470678a059266821185257bc5a57c32d4371c63da83eca5b96d81617db25360b` · Events: 125 · Watermark: 2026-11-24T09:38:36.009Z
+Event root: `00e166439ad33672477f97cc9518474c75b7cf520edf505bc1e097b2294593aa` · Events: 126 · Watermark: 2026-11-24T09:47:40.582Z
 
 ## Mission
 
@@ -127,9 +127,8 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Evidence: [evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895](../events/2026/11/24/evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895.json)
   - Blockers: Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens.
 - **orison-release-4** — tested — owner: codex
-  - Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.
-  - Evidence: [evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8](../events/2026/11/24/evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8.json)
-  - Blockers: Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.; Release 4 runs only after Release 3 has a verified production result and a fresh Release 4 baseline names the resulting deployment.
+  - Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
+  - Evidence: [evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca](../events/2026/11/24/evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca.json)
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)

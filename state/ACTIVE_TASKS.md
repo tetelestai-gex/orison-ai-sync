@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `470678a059266821185257bc5a57c32d4371c63da83eca5b96d81617db25360b`
+Event root: `00e166439ad33672477f97cc9518474c75b7cf520edf505bc1e097b2294593aa`
 
 ## codex-sync-test
 
@@ -258,13 +258,12 @@ Event root: `470678a059266821185257bc5a57c32d4371c63da83eca5b96d81617db25360b`
 
 - Owner: codex
 - Status: tested
-- Objective: Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.
+- Objective: Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
-- Branch: orison/integration
+- Branch: detached-release-worktree
 - Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Blockers: Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.; Release 4 runs only after Release 3 has a verified production result and a fresh Release 4 baseline names the resulting deployment.
-- Next: Codex: during 16:00-16:40 ET, complete Release 3 first under its baseline/dry-run/go/result ledger sequence.; Codex: after Release 3 is verified, detach the clean release worktree at bb006b0665aba1c034b9c9be75c5aa64080e5ba6, install under Node 22, take a fresh complete baseline against the new Release 3 deployment, verify flat, publish baseline and dry-run events, and run --go only if every condition remains satisfied.
+- Next: Codex: run the documented release dry run for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 against this baseline and publish the exact plan before any write.; Proceed to --go only if the dry run exits 0 and lists no blocker other than the typed confirmation.
 
 ## orison-release-approval
 

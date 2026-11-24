@@ -673,7 +673,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 125,
+    "event_count": 126,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -762,6 +762,7 @@
       "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
+      "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
       "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
       "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
@@ -801,9 +802,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "470678a059266821185257bc5a57c32d4371c63da83eca5b96d81617db25360b",
+    "event_root": "00e166439ad33672477f97cc9518474c75b7cf520edf505bc1e097b2294593aa",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T09:38:36.009Z"
+    "source_watermark": "2026-11-24T09:47:40.582Z"
   },
   "tasks": [
     {
@@ -1485,20 +1486,17 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.",
-        "Release 4 runs only after Release 3 has a verified production result and a fresh Release 4 baseline names the resulting deployment."
-      ],
-      "branch": "orison/integration",
+      "blockers": [],
+      "branch": "detached-release-worktree",
       "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
       "id": "orison-release-4",
-      "latest_event_id": "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
-      "latest_event_path": "events/2026/11/24/evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8.json",
+      "latest_event_id": "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
+      "latest_event_path": "events/2026/11/24/evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca.json",
       "next_steps": [
-        "Codex: during 16:00-16:40 ET, complete Release 3 first under its baseline/dry-run/go/result ledger sequence.",
-        "Codex: after Release 3 is verified, detach the clean release worktree at bb006b0665aba1c034b9c9be75c5aa64080e5ba6, install under Node 22, take a fresh complete baseline against the new Release 3 deployment, verify flat, publish baseline and dry-run events, and run --go only if every condition remains satisfied."
+        "Codex: run the documented release dry run for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 against this baseline and publish the exact plan before any write.",
+        "Proceed to --go only if the dry run exits 0 and lists no blocker other than the typed confirmation."
       ],
-      "objective": "Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.",
+      "objective": "Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "tested"

@@ -1,0 +1,90 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan confirmed in chat that the Nov 23 INSOMNIAC run finished and explicitly opened the pre-market release window for this combined release."
+  ],
+  "blockers": [],
+  "content_hash": "c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
+  "created_at": "2026-11-24T09:47:40.582Z",
+  "decisions": [],
+  "event_id": "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "authoritative_record",
+      "digest": "51681066634bee4a5e6a4333f8c8c2c280ea6b4aecd88d793000a8c62c2fce55",
+      "id": "combined-baseline-before",
+      "kind": "broker_record",
+      "note": "Fresh Railway baseline from current deployment: health OK; four providers present; Robinhood connected/ok; kill off; ceiling auto; DEGEN_MAX_MODE auto; 49 variable names; all 16 expected agents present with tradesRead=true; 0 open and 0 pending positions. Paper wallet is the documented reference/read=false placeholder; live wallet read=true. No secret values or balances are stored in the event.",
+      "observed_at": "2026-11-24T09:45:56.950Z",
+      "reference": "Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162; /tmp/orison-combined-release.UwC76g/combined-baseline-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "combined-release-worktree",
+      "kind": "repository",
+      "note": "Designated release worktree is clean, detached at the approved combined exact commit, with dependencies installed under Node 22.23.5.",
+      "reference": "/Users/evanreiner/Developer/Tetelestai-orison-release@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "next_steps": [
+    "Codex: run the documented release dry run for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 against this baseline and publish the exact plan before any write.",
+    "Proceed to --go only if the dry run exits 0 and lists no blocker other than the typed confirmation."
+  ],
+  "parents": [
+    "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
+    "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "detached-release-worktree",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "ARCHER and SCALES currently send real Robinhood orders under existing settings; the desk is flat and this release changes no live-trading control."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "COMBINED RELEASE BASELINE PASSED for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6. At 2026-11-24T09:45:56.950Z, authoritative Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162 was healthy and complete: four provider records, Robinhood connected/ok, kill off, ceiling auto, DEGEN_MAX_MODE auto, 49 variable names, all 16 expected agents with trade reads, and a flat desk (0 open, 0 pending). The paper wallet remained the explicitly allowed reference/read=false placeholder; the live wallet read succeeded. This step was read-only and changed nothing in production.",
+  "supersedes": [],
+  "tags": [
+    "release-3",
+    "release-4",
+    "combined-release",
+    "baseline",
+    "flat",
+    "production-read",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-4",
+    "objective": "Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run orison:baseline -- --railway --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162 --out /tmp/orison-combined-release.UwC76g/combined-baseline-before.json",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "51681066634bee4a5e6a4333f8c8c2c280ea6b4aecd88d793000a8c62c2fce55",
+      "result": "pass"
+    }
+  ]
+}
