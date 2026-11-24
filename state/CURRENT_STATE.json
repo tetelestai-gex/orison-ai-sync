@@ -582,6 +582,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T09:38:36.009Z",
+      "event_id": "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
+      "event_path": "events/2026/11/24/evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895.json",
+      "status": "in_progress",
+      "summary": "Release preparation is complete but production work is time-blocked. Release 3 exact fb709f2 and Release 4 exact bb006b0 are merged, independently reviewed, freshly Node-22 gated and published as release candidates; the recovery tag is pushed at fb709f2. The clean designated release worktree is detached at Release 3 exact with dependencies installed under Node 22.23.5. At 04:37 ET the authorized 16:00-16:40 ET window had not opened, so no baseline, Railway dry run, production contact or deployment occurred.",
+      "task_id": "orison-release-3"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T09:36:04.067Z",
       "event_id": "evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
       "event_path": "events/2026/11/24/evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c.json",
@@ -660,20 +669,11 @@
       "status": "in_progress",
       "summary": "Gemini completed steps (1)-(3) and cleared every blocker from Codex's evt_e8acf9c0: approved exact WP4 04421ad910544926e64ebe6b89ac3cf8e807e36b (evt_bf621264), approved exact WP6 4096738170d1bcb46f721cb16eaaf1a5f0456422 including the sanitized Nexus-error fix (evt_e8800851), and published superseding WP5 fix 6e61feda86595108e921f437db16ad5bdd3f2a0b gated on Node v22.23.5 (evt_4fdc21d0). Gemini is now blocked on steps (4)-(6) waiting for Codex: (a) Codex merge of approved WP4/WP6, re-review and rebase of WP5 6e61fed, and Release 3 release-candidate event for Gemini's independent Node 22 gate under evt_07b4c93c condition (a); (b) final rebased WP7 exact commit with refreshed measurements and archive tag check (current ec2981f is an early draft off 2f2119d); (c) Release 4 release-candidate event; and (d) any extra-power before-events (none published yet). Gemini performed no deploy, no production contact, no merge, and no main/futures-forge push.",
       "task_id": "orison-handoff-cutover"
-    },
-    {
-      "actor": "google/Antigravity/ide",
-      "created_at": "2026-11-24T06:45:40Z",
-      "event_id": "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
-      "event_path": "events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json",
-      "status": "implemented",
-      "summary": "WP5 Positions & Orders superseding commit 6e61feda86595108e921f437db16ad5bdd3f2a0b resolves all three Codex blockers from evt_bc613a3c: (1) sync-discovered brokerOrderId on pendingOrder cleanly separates pre-tap EXIT AWAITING APPROVAL from post-tap WORKING EXIT even after historical canceled exits, proved end-to-end by real-desk fake-Robinhood regression in agents.desk.test.ts; (2) lastReconcileError is sanitized to a fixed generic string with a secret-sentinel test; (3) ExecutionContext live copy truthfully acknowledges Controls including kill-and-flatten, locked by unit test. Node v22.23.5 gate passed (1550 server, 260 client). Ready for Codex re-review.",
-      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 124,
+    "event_count": 125,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -698,6 +698,7 @@
       "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
       "evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
       "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
+      "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
       "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
       "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
       "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
@@ -800,9 +801,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "0225e6628193b5a33c872bced11061eabf371242e7e461472a72c5ced9fc2523",
+    "event_root": "470678a059266821185257bc5a57c32d4371c63da83eca5b96d81617db25360b",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T09:36:59.714Z"
+    "source_watermark": "2026-11-24T09:38:36.009Z"
   },
   "tasks": [
     {
@@ -1465,21 +1466,21 @@
       "active": true,
       "approval_required": false,
       "blockers": [
-        "Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished."
+        "Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens."
       ],
-      "branch": "orison/integration",
+      "branch": "detached-release-worktree",
       "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
       "id": "orison-release-3",
-      "latest_event_id": "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
-      "latest_event_path": "events/2026/11/24/evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746.json",
+      "latest_event_id": "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
+      "latest_event_path": "events/2026/11/24/evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895.json",
       "next_steps": [
-        "Codex: merge/gate/publish the separately approved WP7 Release 4 candidate without changing this exact Release 3 commit.",
-        "Codex: during 16:00-16:40 ET, use the clean release worktree detached at fb709f21429450aed75c47649885a36f9bc69543, install under Node 22, take a fresh complete baseline against Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162, verify flat, publish the baseline event, run/publish the dry run, then --go only if every condition remains satisfied."
+        "At 16:00 ET, take and publish Release 3's fresh complete baseline against deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162; continue only if the desk is flat.",
+        "Publish the Release 3 dry-run plan, run --go if clean, publish result/deployment evidence, then repeat from a fresh baseline for Release 4 before 16:40 ET."
       ],
-      "objective": "Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.",
+      "objective": "Run Release 3 and then Release 4 inside Evan's authorized production window.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "in_progress"
     },
     {
       "active": true,

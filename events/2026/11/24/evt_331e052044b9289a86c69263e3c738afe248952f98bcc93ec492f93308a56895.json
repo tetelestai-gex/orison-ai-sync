@@ -1,0 +1,76 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The user explicitly restricted both releases to 16:00-16:40 ET today unless Evan later states that INSOMNIAC has finished."
+  ],
+  "blockers": [
+    "Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens."
+  ],
+  "content_hash": "331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
+  "created_at": "2026-11-24T09:38:36.009Z",
+  "decisions": [],
+  "event_id": "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "release-worktree-ready",
+      "kind": "repository",
+      "note": "Designated release worktree is clean, detached at exact Release 3, and dependencies were installed with Node 22.23.5. No Railway or production command was run.",
+      "reference": "/Users/evanreiner/Developer/Tetelestai-orison-release@fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "both-release-candidates",
+      "kind": "document",
+      "note": "Both exact candidate events are published and both commits are on orison/integration with independent reviews and fresh Node 22 gates.",
+      "reference": "Release 3 evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746; Release 4 evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "next_steps": [
+    "At 16:00 ET, take and publish Release 3's fresh complete baseline against deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162; continue only if the desk is flat.",
+    "Publish the Release 3 dry-run plan, run --go if clean, publish result/deployment evidence, then repeat from a fresh baseline for Release 4 before 16:40 ET."
+  ],
+  "parents": [
+    "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
+    "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "detached-release-worktree",
+    "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Release preparation is complete but production work is time-blocked. Release 3 exact fb709f2 and Release 4 exact bb006b0 are merged, independently reviewed, freshly Node-22 gated and published as release candidates; the recovery tag is pushed at fb709f2. The clean designated release worktree is detached at Release 3 exact with dependencies installed under Node 22.23.5. At 04:37 ET the authorized 16:00-16:40 ET window had not opened, so no baseline, Railway dry run, production contact or deployment occurred.",
+  "supersedes": [],
+  "tags": [
+    "release-3",
+    "release-4",
+    "waiting-window",
+    "no-production-contact",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-3",
+    "objective": "Run Release 3 and then Release 4 inside Evan's authorized production window.",
+    "owner": "codex"
+  },
+  "tests": []
+}
