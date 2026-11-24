@@ -1,0 +1,85 @@
+{
+  "actor": {
+    "environment": "terminal",
+    "product": "Evan",
+    "provider": "human"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
+  "created_at": "2026-11-24T21:13:19.936Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "cutover-railway-deployment",
+        "cutover-fresh-baseline"
+      ],
+      "statement": "ORISON is the deployed production interface at all four human browser entry paths on exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6."
+    }
+  ],
+  "event_id": "evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "authoritative_record",
+      "id": "cutover-railway-deployment",
+      "kind": "ci",
+      "note": "SUCCESS; rootDirectory /dashboard; fresh probes show ORISON 200 on all four human entry aliases.",
+      "observed_at": "2026-11-24T21:08:13.309Z",
+      "reference": "Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "95a867172dc8b6210eaf209a55939c79859760446689328a743274425f487586",
+      "id": "cutover-fresh-baseline",
+      "kind": "broker_record",
+      "note": "Complete, warning-free, flat, with live Robinhood and paper Nexus wallet reads both recovered.",
+      "observed_at": "2026-11-24T21:08:13.309Z",
+      "reference": "/tmp/orison-release4-closeout.bh1QLW/baseline.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Treat any later production release, live-trading-control change or AI ledger publication as requiring its own current authority after this event ends the release standing approval."
+  ],
+  "parents": [
+    "evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168",
+    "evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a",
+    "evt_229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "detached-release-worktree",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "I confirm the ORISON production cutover as deployed and verified. Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d runs exact independently approved commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6, containing Release 3 exact parent fb709f21429450aed75c47649885a36f9bc69543 and Release 4 WP7. Railway reports SUCCESS. A fresh read-only production baseline shows Robinhood connected/ok, Skylit ok, live wallet robinhood/read=true, paper wallet nexus/read=true, kill off, ceiling and DEGEN_MAX_MODE auto, the same 49 variable names, all 16 agent records readable, and a flat desk with 0 open positions and 0 working entries. Fresh probes show /, /index.html, /orison and /orison.html all return ORISON 200. The earlier NOT CLEAN result was the temporary post-restart live-wallet read; it has recovered, and the strict comparison now reports only improvements in wallet-read availability. Publishing this human event records my cutover decision and ends the standing AI event-publication approval associated with the release program.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "cutover",
+    "deployed",
+    "human-confirmation",
+    "release-3",
+    "release-4",
+    "railway"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-cutover",
+    "objective": "Confirm the completed ORISON-only production cutover after the combined Release 3 and Release 4 deployment and fresh clean verification.",
+    "owner": "evan"
+  },
+  "tests": []
+}

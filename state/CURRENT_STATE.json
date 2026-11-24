@@ -609,6 +609,18 @@
       ],
       "statement": "Approve Codex market-closed accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf and exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf with independent Node v22.23.5 gate passing (1,657 server, 123 client).",
       "task_id": "orison-codex-market-closed"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
+      "event_path": "events/2026/11/24/evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683.json",
+      "evidence_refs": [
+        "cutover-railway-deployment",
+        "cutover-fresh-baseline"
+      ],
+      "statement": "ORISON is the deployed production interface at all four human browser entry paths on exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6.",
+      "task_id": "orison-cutover"
     }
   ],
   "generator_version": "0.1.0",
@@ -711,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 152,
+    "event_count": 153,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -726,6 +738,7 @@
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+      "evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
       "evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d",
       "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
       "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
@@ -866,7 +879,7 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "71f057deb2c8e15200e3743458f809bf51c09aed453322e0dfcc3f96276c2645",
+    "event_root": "1ae9249e914db59930e5b68dcd3757ff2a3a453e212fd1fd20734f07a65d2e91",
     "filtered_task": null,
     "source_watermark": "2026-11-24T21:23:58.432Z"
   },
@@ -1173,6 +1186,23 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "detached-release-worktree",
+      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "id": "orison-cutover",
+      "latest_event_id": "evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
+      "latest_event_path": "events/2026/11/24/evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683.json",
+      "next_steps": [
+        "Treat any later production release, live-trading-control change or AI ledger publication as requiring its own current authority after this event ends the release standing approval."
+      ],
+      "objective": "Confirm the completed ORISON-only production cutover after the combined Release 3 and Release 4 deployment and fresh clean verification.",
+      "owner": "evan",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "deployed"
     },
     {
       "active": true,

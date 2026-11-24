@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `71f057deb2c8e15200e3743458f809bf51c09aed453322e0dfcc3f96276c2645`
+Event root: `1ae9249e914db59930e5b68dcd3757ff2a3a453e212fd1fd20734f07a65d2e91`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -158,3 +158,6 @@ Event root: `71f057deb2c8e15200e3743458f809bf51c09aed453322e0dfcc3f96276c2645`
 - **verified_repository** — Approve Codex market-closed accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf and exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf with independent Node v22.23.5 gate passing (1,657 server, 123 client).
   - Task: orison-codex-market-closed
   - Evidence: [evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0](../events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json)
+- **user_decision** — ORISON is the deployed production interface at all four human browser entry paths on exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6.
+  - Task: orison-cutover
+  - Evidence: [evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683](../events/2026/11/24/evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683.json)

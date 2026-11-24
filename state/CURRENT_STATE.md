@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `71f057deb2c8e15200e3743458f809bf51c09aed453322e0dfcc3f96276c2645` · Events: 152 · Watermark: 2026-11-24T21:23:58.432Z
+Event root: `1ae9249e914db59930e5b68dcd3757ff2a3a453e212fd1fd20734f07a65d2e91` · Events: 153 · Watermark: 2026-11-24T21:23:58.432Z
 
 ## Mission
 
@@ -63,6 +63,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Let Claude, Codex and Gemini all edit the entire ORISON project (dashboard, server, client, memory, research, docs, tooling) without overwriting each other, with production kept human-gated.
   - Evidence: [evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5](../events/2026/11/23/evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5.json)
   - Blockers: Evan to confirm or disable Railway auto-deploy from main/futures-forge before any merge to main.
+- **orison-cutover** — deployed — owner: evan
+  - Confirm the completed ORISON-only production cutover after the combined Release 3 and Release 4 deployment and fresh clean verification.
+  - Evidence: [evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683](../events/2026/11/24/evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683.json)
 - **orison-dashboard-share** — implemented — owner: claude
   - Share the complete ORISON trading dashboard (UI overhaul v3 plus Persistent Memory v1) on a reviewable branch so Codex and Gemini can build on it.
   - Evidence: [evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b](../events/2026/11/23/evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b.json)
