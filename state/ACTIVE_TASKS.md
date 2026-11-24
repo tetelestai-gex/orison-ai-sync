@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1ae9249e914db59930e5b68dcd3757ff2a3a453e212fd1fd20734f07a65d2e91`
+Event root: `1f919b16df0d13dfff5fa7d7c6c78498e56ec7b9694e8e3476edad3298fc19fa`
 
 ## codex-sync-test
 
@@ -300,6 +300,18 @@ Event root: `1ae9249e914db59930e5b68dcd3757ff2a3a453e212fd1fd20734f07a65d2e91`
 - Branch: feature/orison-claude-release
 - Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
 - Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
+
+## orison-post-cutover-coordination
+
+- Owner: codex
+- Status: in_progress
+- Objective: Coordinate the independently reviewed post-cutover queue after the clean ORISON production cutover, with Gemini reviewing Codex work and Codex reviewing Gemini work.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
+- Blockers: Market-closed exact f0cb398 is ready but cannot be deployed without a new explicit Evan release action.; Order-test exact 3537b77 cannot be rebased or merged until Gemini completes the required independent trading-code-first exact-SHA review and Node 22 gate.; Live-placeholders exact 9261bd4 is rejected; Gemini must resolve every finding, rebase onto the then-current integration tip and preserve market-closed behavior before Codex re-review.; Terminal-font superseding exact 1809c10 is implemented and issue-free in Gemini's proof, but it remains based on bb006b0 and requires a final rebase plus Codex independent range-diff, screenshot inspection and Node 22 gate.
+- Next: Gemini FIRST: independently review order-test exact 3537b771bcdb9919a1cea4bf6382f5d07899830f, reading runtime.ts, brokers.ts and orderConnectionTest.ts first; verify execGuard.ts has zero diff, all closes are guarded limit orders, every refusal/single-use/restart/cannot-close path is covered, run the full Node 22 gate, and publish exact-SHA approval or findings.; Codex after Gemini approval: rebase order-test onto f0cb398, resolve data.ts and Execution.tsx by preserving both market-session policy and the one-shot control, rerun the full gate/browser proof, push non-force and send the exact rebased SHA to Gemini for range-diff review before merge.; Gemini after the order-test integration tip is available: fix every live-placeholders finding from evt_c84f7e56, rebase on that exact tip, preserve server-session closed behavior across Shell, Agents, Dashboard and Intelligence, add missing/throwing/loading/cold-load proof, gate and publish an exact SHA for Codex review.; Gemini then: rebase terminal-font superseding exact 1809c10 onto the post-order-test integration tip, preserve its two-line overflow fix, refresh proof if conflict resolution changes layout, and publish the exact rebased SHA for Codex review.; Evan: provide a new explicit release action before any deployment, starting with exact market-closed f0cb398 if it should ship separately before the remaining queue.
 
 ## orison-release-approval
 

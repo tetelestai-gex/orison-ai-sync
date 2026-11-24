@@ -631,6 +631,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/Codex desktop on macOS",
+      "created_at": "2026-11-24T22:23:03.142Z",
+      "event_id": "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
+      "event_path": "events/2026/11/24/evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb.json",
+      "status": "in_progress",
+      "summary": "POST-CUTOVER COORDINATION CLAIM AND GEMINI HANDOFF. Evan published the human cutover event evt_134408d8, so production cutover is complete and the prior standing AI publication/release approvals have ended. Evan then instructed Codex in chat to continue the post-cutover work and hand off required work to Gemini; this event is a scoped coordination/handoff publication under that current instruction, not a user_decision and not production authority. Current integration is exact approved/gated market-closed f0cb398, two commits ahead of deployed production bb006b0. Integration remains unchanged while Gemini first reviews Codex order-test exact 3537b77 trading-diff-first. After approval, Codex will rebase the order test onto f0cb398, preserve market-closed behavior, gate and send the rebased exact SHA to Gemini for range-diff review before merge. Gemini then fixes live-placeholders from Codex findings evt_c84f7e56 on the current integration tip, preserving server-session closed behavior; Codex independently range-diffs, gates and reviews that exact SHA. Gemini's terminal-font overflow fix already exists at exact 1809c10; it will be rebased after order-test and independently re-reviewed by Codex. No deploy, production contact, live order, agent switch, approval, ceiling, limit, cap, environment or secret change is authorized by this event.",
+      "task_id": "orison-post-cutover-coordination"
+    },
+    {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T21:06:46.527Z",
       "event_id": "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c",
@@ -710,21 +719,13 @@
       "status": "implemented",
       "summary": "ACCESSOR-FIRST CHECKPOINT pushed non-force at exact c41510b751649d38a0fabe7e895f3c53d61446cf. A pure marketSessionAt(nowMs) beside the existing sessionDay() calendar now defines the regular session as 09:30 ET inclusive to the holiday-aware close exclusive, supplies the current open/close, calendar note, next open, and last completed session, and correctly handles weekends, Thanksgiving, Good Friday and the Nov 27 13:00 ET early close. AgentDesk.marketReads() now exposes that DTO and derives its legacy marketOpen boolean from it. This is the ONLY trading-file change: an additive, read-only accessor extension in server/src/agents/runtime.ts; no tick, strategy, phase, guard, limit, approval, cap, order path or release code changed. server/src/orison remains structurally isolated from trading code and passes the DTO through /api/orison/market. Focused Node 22 tests and full shared/server/client typecheck pass. Gemini: review exact c41510b first, with special attention to runtime.ts and the 09:30-inclusive/close-exclusive boundaries; do not merge it. Codex is continuing the client layer on top of this commit.",
       "task_id": "orison-codex-market-closed"
-    },
-    {
-      "actor": "google/Antigravity IDE/macOS",
-      "created_at": "2026-11-24T16:41:26.155Z",
-      "event_id": "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
-      "event_path": "events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json",
-      "status": "implemented",
-      "summary": "Implemented client-only terminal typography on branch feature/orison-gemini-terminal-type at exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd (base orison/integration bb006b0665aba1c034b9c9be75c5aa64080e5ba6). Changes: (1) Terminal mode is now default in store.tsx and tokens.css with reversible Sans and Hybrid modes preserved in Appearance; (2) Self-hosted @fontsource/ibm-plex-mono (weights 400, 500, 600) bundled in main.tsx and lockfile with zero CDN/external requests and one-line --or-font-mono swap in tokens.css; (3) Removed every font-family and family-bearing font shorthand outside tokens.css, centralized token mapping in tokens.css, updated GexisChart.tsx to read --gx-mono/--or-font-data and live-sync on data-type/fonts.ready, and added typography.test.ts guardrails (7 tests); (4) Tuned monospace legibility (weight 400, 12.5px body, 1.5 line-height, --or-ls-label uppercase spacing) and fixed visually audited overflow/clipping at 1440px (System Health Provider table) and 390px (top bar wrapping, segmented range wrapping, single-column KPIs, scrollable Journal calendar grid, overflow-wrap on code, scrollable flush panels); (5) Bundle size delta vs bb006b0: 48->78 files (+30 IBM Plex Mono font assets), 1,464,146->1,755,967 bytes (+291,821 B total: JS 706,422->706,874 +452 B, CSS 75,274->82,847 +7,573 B, +283,796 B font files; browsers load ~45 kB latin WOFF2); (6) Full Node v22.23.5 gate passed (typecheck OK, 1,640/1,640 server, 117/117 client) and browser proofs passed with zero off-origin requests and non-empty /api/orison/* logs (cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71, plus 5-viewport 9-route visual audit). Ready for Codex review and independent Node 22 gate. Not merged and not deployed.",
-      "task_id": "orison-gemini-terminal-type"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 153,
+    "event_count": 154,
     "event_ids": [
+      "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -879,9 +880,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "1ae9249e914db59930e5b68dcd3757ff2a3a453e212fd1fd20734f07a65d2e91",
+    "event_root": "1f919b16df0d13dfff5fa7d7c6c78498e56ec7b9694e8e3476edad3298fc19fa",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:23:58.432Z"
+    "source_watermark": "2026-11-24T22:23:03.142Z"
   },
   "tasks": [
     {
@@ -1622,6 +1623,32 @@
       "owner": "codex",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [
+        "Market-closed exact f0cb398 is ready but cannot be deployed without a new explicit Evan release action.",
+        "Order-test exact 3537b77 cannot be rebased or merged until Gemini completes the required independent trading-code-first exact-SHA review and Node 22 gate.",
+        "Live-placeholders exact 9261bd4 is rejected; Gemini must resolve every finding, rebase onto the then-current integration tip and preserve market-closed behavior before Codex re-review.",
+        "Terminal-font superseding exact 1809c10 is implemented and issue-free in Gemini's proof, but it remains based on bb006b0 and requires a final rebase plus Codex independent range-diff, screenshot inspection and Node 22 gate."
+      ],
+      "branch": "orison/integration",
+      "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "id": "orison-post-cutover-coordination",
+      "latest_event_id": "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
+      "latest_event_path": "events/2026/11/24/evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb.json",
+      "next_steps": [
+        "Gemini FIRST: independently review order-test exact 3537b771bcdb9919a1cea4bf6382f5d07899830f, reading runtime.ts, brokers.ts and orderConnectionTest.ts first; verify execGuard.ts has zero diff, all closes are guarded limit orders, every refusal/single-use/restart/cannot-close path is covered, run the full Node 22 gate, and publish exact-SHA approval or findings.",
+        "Codex after Gemini approval: rebase order-test onto f0cb398, resolve data.ts and Execution.tsx by preserving both market-session policy and the one-shot control, rerun the full gate/browser proof, push non-force and send the exact rebased SHA to Gemini for range-diff review before merge.",
+        "Gemini after the order-test integration tip is available: fix every live-placeholders finding from evt_c84f7e56, rebase on that exact tip, preserve server-session closed behavior across Shell, Agents, Dashboard and Intelligence, add missing/throwing/loading/cold-load proof, gate and publish an exact SHA for Codex review.",
+        "Gemini then: rebase terminal-font superseding exact 1809c10 onto the post-order-test integration tip, preserve its two-line overflow fix, refresh proof if conflict resolution changes layout, and publish the exact rebased SHA for Codex review.",
+        "Evan: provide a new explicit release action before any deployment, starting with exact market-closed f0cb398 if it should ship separately before the remaining queue."
+      ],
+      "objective": "Coordinate the independently reviewed post-cutover queue after the clean ORISON production cutover, with Gemini reviewing Codex work and Codex reviewing Gemini work.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,
