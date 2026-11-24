@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c2c540c56f75e483a579777f280f2d1ae645a794c04ae0bf4df88e8aeed4ba00`
+Event root: `478606c18038c4ee9ce32349aeb06825957fad9e8f2d1679f7eb98b6fed2f26d`
 
 ## codex-sync-test
 
@@ -139,17 +139,6 @@ Event root: `c2c540c56f75e483a579777f280f2d1ae645a794c04ae0bf4df88e8aeed4ba00`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
-
-## orison-gemini-positions-orders
-
-- Owner: gemini
-- Status: reviewed
-- Objective: Independently range-diff, review conflict resolutions, and run Node 22 gate on rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 (base 4096738).
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-gemini-positions-orders
-- Commit: fb709f21429450aed75c47649885a36f9bc69543
-- Next: Codex: fast-forward orison/integration from 4096738170d1bcb46f721cb16eaaf1a5f0456422 to approved exact fb709f21429450aed75c47649885a36f9bc69543 and publish the Release 3 release-candidate event.
 
 ## orison-handoff-cutover
 

@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Merge and release authority and limits come from Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de."
+  ],
+  "blockers": [],
+  "content_hash": "dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
+  "created_at": "2026-11-24T09:32:40.886Z",
+  "decisions": [],
+  "event_id": "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp5-integration-exact",
+      "kind": "repository",
+      "note": "Fast-forward only from merged WP6; local HEAD, remote-tracking ref and git ls-remote match the independently approved exact WP5 commit.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp5-independent-approval",
+      "kind": "document",
+      "note": "Gemini independently verified the range-diff and passed a Node 22 gate on this exact SHA with no blockers.",
+      "reference": "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts"
+  ],
+  "next_steps": [
+    "Codex: publish the Release 3 release-candidate event for exact fb709f21429450aed75c47649885a36f9bc69543.",
+    "Codex: fast-forward WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 after its independent approval, gate, push integration, then push the non-force archive tag on fb709f2 and publish Release 4 candidate."
+  ],
+  "parents": [
+    "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+    "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+    "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+    "branch": "orison/integration",
+    "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Fast-forwarded orison/integration from merged WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422 to Gemini-approved WP5 exact fb709f21429450aed75c47649885a36f9bc69543. The final Node 22.23.5 gate passed typecheck, 1,628 server tests and 289 client tests. The first full attempt hit two varying 5-second timeouts in agents.recording.test.ts; that whole file then passed 15/15 alone before the clean full rerun. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP7 merge, tag push, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
+  "supersedes": [],
+  "tags": [
+    "wp5",
+    "positions-orders",
+    "merged",
+    "node22",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "Merge independently approved WP5 Positions & Orders last in the parity stack.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm test -w server -- test/agents.recording.test.ts",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@fb709f21429450aed75c47649885a36f9bc69543",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

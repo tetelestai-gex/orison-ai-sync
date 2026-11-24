@@ -581,6 +581,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T09:32:40.886Z",
+      "event_id": "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
+      "event_path": "events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json",
+      "status": "merged",
+      "summary": "Fast-forwarded orison/integration from merged WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422 to Gemini-approved WP5 exact fb709f21429450aed75c47649885a36f9bc69543. The final Node 22.23.5 gate passed typecheck, 1,628 server tests and 289 client tests. The first full attempt hit two varying 5-second timeouts in agents.recording.test.ts; that whole file then passed 15/15 alone before the clean full rerun. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP7 merge, tag push, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
+      "task_id": "orison-gemini-positions-orders"
+    },
+    {
       "actor": "google/Antigravity IDE/macOS",
       "created_at": "2026-11-24T09:01:45.802Z",
       "event_id": "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
@@ -660,20 +669,11 @@
       "status": "in_progress",
       "summary": "BLOCKED BEFORE STEP 1; no merge or release action was taken. Codex verified and read in full Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de (human actor, task orison-release-approval, status approved); its conditions require each exact commit to have independent review. The fresh 107-event ledger contains no Gemini approval for WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b and no Gemini approval for WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. WP5 remains blocked exact 3028a018d8854eaf7d3e67078230e48874921d24 with no superseding fix for Codex's three findings. Remote heads are unchanged: integration 2f2119d, WP4 04421ad, WP6 4096738, WP5 3028a018, WP7 ec2981f. WP4 and then WP6 would be strict fast-forwards when approved; WP5 still needs a fixed rebase; WP7 still needs the final rebase. Release 2 is clean at 2f2119d / Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162 per evt_7651783. Because independent review is condition (a), Codex did not merge, gate a new integration tip, alter WP7, prepare a release candidate, contact production, or run Release 3/4.",
       "task_id": "orison-handoff-cutover"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T04:35:27.634Z",
-      "event_id": "evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469",
-      "event_path": "events/2026/11/24/evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469.json",
-      "status": "tested",
-      "summary": "RELEASE CANDIDATE ONLY; NOT DEPLOYMENT AUTHORIZATION. Exact orison/integration tip 2f2119d98fb612840bf731eb1a6beb0aef904179 is clean locally, matches origin by git ls-remote, and passes the fresh full gate on Node 22.23.5: typecheck OK, 1,595/1,595 server tests and 279/279 client tests. It contains the WP1 safety stack 8f3624d; deployed clean-export/root-directory release fix 48d5340; release rollback-plan/docs alignment 000f596; Evan-approved always-scan series 38eb53b -> 4df489c -> 044e4ec merged as 4b97716; WP3 System/Robinhood/sanitized health cc34f7f; and WP2 confirmed desk/agent switches 2f2119d. Relative to currently deployed Release 1 commit 48d5340, production would gain: (1) always-scan behavior, so at least one runnable On agent scans inside its configured windows without a browser viewer or Hunt-in-background switch, while kill, all-Off, provider, window, Record-session, approval, limit, cap and execution-mode guards remain; already enabled/live-authorized agents may therefore discover and act on setups unattended inside those windows, but the deploy itself turns on no agent or execution setting; (2) ORISON System with Robinhood status/connect/disconnect/account selection and sanitized provider/Nexus/recorder/reconciliation health, with no write performed merely by deployment; (3) ORISON Execution Switches with confirmations and narrow allowlists, excluding numeric sizing, limits, caps, approvals, ceiling and Hunt-in-background, with no stored switch changed merely by deployment; and (4) corrected release rollback planning/docs with no running-desk behavior change. WP4 Approvals 04421ad, WP6 Coach 4096738, WP5 Positions & Orders 3028a018 and WP7 cutover ec2981f are not included. Classic remains the primary root interface and ORISON remains additive; no old UI is removed. Publishing this event performs no deployment, production contact, environment/secret change, provider reconnection, live-execution enablement, ceiling increase, approval toggle, limit/cap change, main/futures-forge change or archive-tag push.",
-      "task_id": "orison-release-2-additive"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 120,
+    "event_count": 121,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -775,6 +775,7 @@
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
+      "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
       "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
       "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
@@ -796,9 +797,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "c2c540c56f75e483a579777f280f2d1ae645a794c04ae0bf4df88e8aeed4ba00",
+    "event_root": "478606c18038c4ee9ce32349aeb06825957fad9e8f2d1679f7eb98b6fed2f26d",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T09:01:45.802Z"
+    "source_watermark": "2026-11-24T09:32:40.886Z"
   },
   "tasks": [
     {
@@ -1195,21 +1196,22 @@
       "status": "merged"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
       "blockers": [],
-      "branch": "feature/orison-gemini-positions-orders",
+      "branch": "orison/integration",
       "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
-      "latest_event_path": "events/2026/11/24/evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263.json",
+      "latest_event_id": "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
+      "latest_event_path": "events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json",
       "next_steps": [
-        "Codex: fast-forward orison/integration from 4096738170d1bcb46f721cb16eaaf1a5f0456422 to approved exact fb709f21429450aed75c47649885a36f9bc69543 and publish the Release 3 release-candidate event."
+        "Codex: publish the Release 3 release-candidate event for exact fb709f21429450aed75c47649885a36f9bc69543.",
+        "Codex: fast-forward WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 after its independent approval, gate, push integration, then push the non-force archive tag on fb709f2 and publish Release 4 candidate."
       ],
-      "objective": "Independently range-diff, review conflict resolutions, and run Node 22 gate on rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 (base 4096738).",
+      "objective": "Merge independently approved WP5 Positions & Orders last in the parity stack.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "merged"
     },
     {
       "active": true,
