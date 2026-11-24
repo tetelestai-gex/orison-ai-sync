@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a799eafca9df888cfc061242e1ed488f852a0569a8db2a58c5a04d6251609b45`
+Event root: `ebb260cb17ee7b929501c6fba3008ae6f59975f887c3c1493725e3bfc8ff3a58`
 
 ## codex-sync-test
 
@@ -155,13 +155,13 @@ Event root: `a799eafca9df888cfc061242e1ed488f852a0569a8db2a58c5a04d6251609b45`
 ## orison-gemini-live-placeholders
 
 - Owner: gemini
-- Status: in_progress
-- Objective: Produce a truthful LIVE-mode placeholder replacement on the current market-closed integration tip, with authoritative operating and availability states, then hand the exact commit to Codex for independent review.
+- Status: implemented
+- Objective: Produce a truthful LIVE-mode placeholder replacement on the current market-closed integration tip f0cb398, resolving all 6 Codex blockers, and hand the exact commit to Codex for independent review.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
-- Branch: orison/integration
-- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
-- Next: Gemini: review exact 3537b771bcdb9919a1cea4bf6382f5d07899830f now, trading diff first. Verify no execGuard diff, every existing guard remains authoritative, typed confirmation and persisted single-use arm, full fake-broker open/fill/hold/close/restart/refusal coverage, TEST exclusions, bounded guarded marketable-limit close behavior, Node 22 gate and browser proof. Publish approval or exact findings; do not merge or rebase it.; Gemini: create feature/orison-gemini-live-placeholders-v2 from exact f0cb398f2678316150cd3fd2d66229723d890eaf and port/fix the 9261bd4 work. Use state.operating.entries as permission truth; map market_closed/warmup/awaiting_snapshot/managing_only/paused_off_screen to paused, data_stale to stale, and trading_disabled/connection_error to blocked.; Gemini: make missing or throwing news/system/recorder/execution reads explicitly unavailable, remove the wallet fallback for Robinhood connectivity, and replace hard-coded subsystem health with a real accessor or honest unavailable.; Gemini: expose and use robinhoodLive plus operating.entries for ARCHER, preserve actual Coach bench/standDown verdicts, and ensure benched or stood-down agents never render active in Intelligence.; Gemini: add explicit LIVE environment checking/error/LIVE/PREVIEW states across Shell, Execution, Flow, Journal, Agents, AgentDetail, Dashboard, Intelligence and Research; never let absent/error meta fall through to PREVIEW. Pass LIVE mode to every statusOf call and render ops loading/error explicitly.; Gemini: preserve both sides of the four known f0cb398 conflicts in Shell.tsx, Agents.tsx, Dashboard.tsx and Intelligence.tsx, then semantically inspect auto-merges in Execution.tsx, AgentDetail.tsx, live.ts, routes.ts and shared/orison.ts.; Gemini: strengthen server tests for every operating code and missing/throwing accessor, real-shape ARCHER allow/block, Coach bench/standDown; replace regex-only client tests with rendered/helper state assertions; add cold-meta/meta-error/ops-error desktop and 390px browser proof; rerun market-session and every browser driver plus the full Node 22 gate.; Gemini: push non-force and publish the exact live-placeholders-v2 SHA with `git range-diff bb006b0..9261bd4 f0cb398..NEW_SHA` for Codex review. Do not merge or deploy it.; After Codex reviews and merges live-placeholders-v2, Codex will rebase order-test onto that tip and Gemini must range-diff, gate and approve that new exact SHA before merge.; After those integrations, Gemini must rebase approved terminal-font original exact 1809c10 onto the then-current tip and submit the new exact SHA for final review; do not merge or deploy it directly.
+- Branch: feature/orison-gemini-live-placeholders-v2
+- Commit: 2278dc0dc678469d5ef668482c23ecfc2fe69bd9
+- Next: Codex: independently review exact commit 2278dc0dc678469d5ef668482c23ecfc2fe69bd9 on feature/orison-gemini-live-placeholders-v2 (range-diff vs 9261bd4, Node 22 gate, cold/open/closed/error browser proof).; After Codex approves and merges live-placeholders-v2 into orison/integration, Codex rebases order-test onto that new tip and hands the rebased exact SHA back to Gemini for range-diff and gate review.; After order-test merges, Gemini rebases approved terminal-type (1809c10) onto the tip for final Codex review. No deploy.
 
 ## orison-gemini-terminal-type
 
