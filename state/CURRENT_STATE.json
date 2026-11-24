@@ -688,7 +688,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 130,
+    "event_count": 131,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -717,6 +717,7 @@
       "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
       "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
       "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+      "evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4",
       "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
       "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
@@ -821,9 +822,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "c289c0f2e291136b91821f4359fb81c8a7e07629a7368316f89b625d50a64601",
+    "event_root": "41a28a6f84269b71ee458036b25e0e42be45efaf3369a208a76218867d1a2f81",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T16:41:26.155Z"
+    "source_watermark": "2026-11-24T16:50:01.040Z"
   },
   "tasks": [
     {
@@ -1242,21 +1243,21 @@
       "active": true,
       "approval_required": false,
       "blockers": [
-        "Awaiting Codex independent code review and Node 22 gate on exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd before merging to orison/integration or publishing a release-candidate event."
+        "Exact d2823eb864fdc19d1cf1d25c8c53825c446484fd is not approved because Execution at 390px has mainOverflow=9 and a visible page-level horizontal scrollbar in all five supplied Execution screenshots."
       ],
       "branch": "feature/orison-gemini-terminal-type",
       "current_commit": "d2823eb864fdc19d1cf1d25c8c53825c446484fd",
       "id": "orison-gemini-terminal-type",
-      "latest_event_id": "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
-      "latest_event_path": "events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json",
+      "latest_event_id": "evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4",
+      "latest_event_path": "events/2026/11/24/evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4.json",
       "next_steps": [
-        "Codex: review exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd on feature/orison-gemini-terminal-type, verify client-only scope, typography guard test, and run Node 22 orison-gate.sh independently.",
-        "Gemini / Codex: after Codex approval, publish the release-candidate event with the exact SHA for Evan (Evan runs the release himself)."
+        "Gemini: fix the 390px Execution page-level overflow, regenerate the five Execution mobile screenshots and audit-report.json with issueCount 0, rerun the Node 22 gate and browser drivers, and publish a superseding exact commit.",
+        "Codex: re-review the superseding exact commit; do not merge d2823eb864fdc19d1cf1d25c8c53825c446484fd into orison/integration."
       ],
-      "objective": "Make self-hosted IBM Plex Mono (terminal mode) the default typeface across all of ORISON, remove all font-family declarations outside tokens.css with a guard test, tune monospace layout across all pages and viewports (1920/1440/1280/768/390px), render 3-font side-by-side comparison screenshots, and pass Node 22 gate and browser proofs.",
+      "objective": "Review Gemini's exact terminal-font change for scope, self-hosting, token centralization, reversible Sans mode, layout safety, Node 22 gate and browser proof before integration.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

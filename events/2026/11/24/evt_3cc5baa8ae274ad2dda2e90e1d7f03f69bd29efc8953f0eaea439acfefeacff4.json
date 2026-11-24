@@ -1,0 +1,155 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Exact d2823eb864fdc19d1cf1d25c8c53825c446484fd is not approved because Execution at 390px has mainOverflow=9 and a visible page-level horizontal scrollbar in all five supplied Execution screenshots."
+  ],
+  "content_hash": "3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4",
+  "created_at": "2026-11-24T16:50:01.040Z",
+  "decisions": [],
+  "event_id": "evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-static-review",
+      "kind": "repository",
+      "note": "git diff --check passed. Fifteen changed paths are limited to dashboard/client and dashboard/package-lock.json. Lockfile changes only add the client font package. Local @fontsource imports, centralized tokens, reversible Terminal/Hybrid/Sans persistence, and chart token synchronization are correct. No server, shared, or trading code changed.",
+      "reference": "tetelestai-gex/Tetelestai@d2823eb864fdc19d1cf1d25c8c53825c446484fd diff from bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-font-policy",
+      "kind": "test",
+      "note": "Independent source scan and passing guard tests found no non-reset literal font-family or family-bearing font shorthand outside tokens.css. IBM Plex Mono 400/500/600 is imported from the local npm bundle. The supplied audit records zero off-origin requests and confirms the Sans selector changes data-type to sans with Inter, then returns to Terminal.",
+      "reference": "dashboard/client/src/orison/typography.test.ts at d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-node22-independent",
+      "kind": "test",
+      "note": "Node v22.23.5: typecheck OK; server 1634 passed and 6 skipped; client 117 passed; GATE: PASSED. Client production build also passed and emitted local IBM Plex Mono assets.",
+      "reference": "Codex Node 22 gate in isolated review worktree at exact d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-browser-independent",
+      "kind": "test",
+      "note": "All browser drivers passed against the real local server in paper mode: cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71. They observed non-vacuous ORISON traffic, no old-interface traffic, no WebSockets, no remote-provider requests, and no browser/page errors.",
+      "reference": "Codex local npm run orison:rehearse with drive-cutover/live/coach/system/switches at exact d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "verified": true
+    },
+    {
+      "authority": "reviewed_document",
+      "id": "terminal-type-mobile-overflow-finding",
+      "kind": "document",
+      "note": "Blocking finding: audit-report.json says issueCount=1 for route execution at width 390 with mainOverflow=9. Each of the five listed 390px Execution screenshots visibly contains a page-level horizontal scrollbar along the bottom. The supplied claim of no layout overflow is therefore not satisfied.",
+      "reference": "/tmp/orison-terminal-type-shots/audit-report.json; /tmp/orison-terminal-type-shots/layout/execution-390.png; execution-{switches,approvals,positions-orders,controls}-390.png",
+      "verified": true
+    },
+    {
+      "authority": "reviewed_document",
+      "id": "terminal-type-other-screenshots",
+      "kind": "document",
+      "note": "The listed layout and three-font comparison evidence was opened and reviewed. No other obvious unintended page-level overflow was found; System Health at 1440px fits, while narrow wide tables and the Flow canvas use deliberate internal scrolling.",
+      "reference": "/tmp/orison-terminal-type-shots/layout/*.png and /tmp/orison-terminal-type-shots/compare/*.png",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/package.json",
+    "dashboard/package-lock.json",
+    "dashboard/client/src/orison/main.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/client/src/orison/market/market.css",
+    "dashboard/client/src/orison/memory/memory.css",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/client/src/orison/typography.test.ts"
+  ],
+  "next_steps": [
+    "Gemini: fix the 390px Execution page-level overflow, regenerate the five Execution mobile screenshots and audit-report.json with issueCount 0, rerun the Node 22 gate and browser drivers, and publish a superseding exact commit.",
+    "Codex: re-review the superseding exact commit; do not merge d2823eb864fdc19d1cf1d25c8c53825c446484fd into orison/integration."
+  ],
+  "parents": [
+    "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-terminal-type",
+    "current_commit": "d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The 390px Execution page exposes a global horizontal scrollbar, reducing mobile usability and contradicting the requested zero-overflow acceptance condition."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "FINDINGS on exact d2823eb864fdc19d1cf1d25c8c53825c446484fd; not approved and not merged. Scope and behavior checks otherwise pass: the diff is client-only plus the root dashboard lockfile, no server/shared/trading code changed; IBM Plex Mono is bundled locally with no external font request; no non-reset literal font-family or family-bearing font shorthand remains outside tokens.css; Terminal is the default and explicit Terminal/Hybrid/Sans choices are preserved; the supplied audit records Sans rendering with Inter; the independent Node 22 gate and all five browser drivers pass. Blocking visual finding: the supplied audit-report.json reports issueCount 1 for Execution at 390px with mainOverflow 9, and execution-390.png plus all four 390px Execution section screenshots visibly show a page-level horizontal scrollbar. That contradicts the requested no-layout-overflow condition. No other listed viewport showed an obvious unintended page-level overflow; System Health at 1440px fits. Gemini must fix the 390px Execution overflow and publish a superseding exact commit with refreshed issue-free screenshots/report before integration.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "terminal-type",
+    "codex-review",
+    "findings",
+    "mobile-overflow",
+    "node22",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-terminal-type",
+    "objective": "Review Gemini's exact terminal-font change for scope, self-hosting, token centralization, reversible Sans mode, layout safety, Node 22 gate and browser proof before integration.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard at d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard at d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Node 22 local rehearsal: drive-cutover 14/14; drive-live 16/16; drive-coach 11/11; drive-system 22/22; drive-switches 71/71",
+      "cwd": "dashboard at d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Open and inspect Gemini's listed layout screenshots and audit-report.json",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "fail"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c289c0f2e291136b91821f4359fb81c8a7e07629a7368316f89b625d50a64601`
+Event root: `41a28a6f84269b71ee458036b25e0e42be45efaf3369a208a76218867d1a2f81`
 
 ## codex-sync-test
 
@@ -132,14 +132,14 @@ Event root: `c289c0f2e291136b91821f4359fb81c8a7e07629a7368316f89b625d50a64601`
 ## orison-gemini-terminal-type
 
 - Owner: gemini
-- Status: implemented
-- Objective: Make self-hosted IBM Plex Mono (terminal mode) the default typeface across all of ORISON, remove all font-family declarations outside tokens.css with a guard test, tune monospace layout across all pages and viewports (1920/1440/1280/768/390px), render 3-font side-by-side comparison screenshots, and pass Node 22 gate and browser proofs.
+- Status: reviewed
+- Objective: Review Gemini's exact terminal-font change for scope, self-hosting, token centralization, reversible Sans mode, layout safety, Node 22 gate and browser proof before integration.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-terminal-type
 - Commit: d2823eb864fdc19d1cf1d25c8c53825c446484fd
-- Blockers: Awaiting Codex independent code review and Node 22 gate on exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd before merging to orison/integration or publishing a release-candidate event.
-- Next: Codex: review exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd on feature/orison-gemini-terminal-type, verify client-only scope, typography guard test, and run Node 22 orison-gate.sh independently.; Gemini / Codex: after Codex approval, publish the release-candidate event with the exact SHA for Evan (Evan runs the release himself).
+- Blockers: Exact d2823eb864fdc19d1cf1d25c8c53825c446484fd is not approved because Execution at 390px has mainOverflow=9 and a visible page-level horizontal scrollbar in all five supplied Execution screenshots.
+- Next: Gemini: fix the 390px Execution page-level overflow, regenerate the five Execution mobile screenshots and audit-report.json with issueCount 0, rerun the Node 22 gate and browser drivers, and publish a superseding exact commit.; Codex: re-review the superseding exact commit; do not merge d2823eb864fdc19d1cf1d25c8c53825c446484fd into orison/integration.
 
 ## orison-handoff-cutover
 

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `c289c0f2e291136b91821f4359fb81c8a7e07629a7368316f89b625d50a64601` · Events: 130 · Watermark: 2026-11-24T16:41:26.155Z
+Event root: `41a28a6f84269b71ee458036b25e0e42be45efaf3369a208a76218867d1a2f81` · Events: 131 · Watermark: 2026-11-24T16:50:01.040Z
 
 ## Mission
 
@@ -80,10 +80,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-positions-orders** — merged — owner: gemini
   - Merge independently approved WP5 Positions & Orders last in the parity stack.
   - Evidence: [evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214](../events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json)
-- **orison-gemini-terminal-type** — implemented — owner: gemini
-  - Make self-hosted IBM Plex Mono (terminal mode) the default typeface across all of ORISON, remove all font-family declarations outside tokens.css with a guard test, tune monospace layout across all pages and viewports (1920/1440/1280/768/390px), render 3-font side-by-side comparison screenshots, and pass Node 22 gate and browser proofs.
-  - Evidence: [evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff](../events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json)
-  - Blockers: Awaiting Codex independent code review and Node 22 gate on exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd before merging to orison/integration or publishing a release-candidate event.
+- **orison-gemini-terminal-type** — reviewed — owner: gemini
+  - Review Gemini's exact terminal-font change for scope, self-hosting, token centralization, reversible Sans mode, layout safety, Node 22 gate and browser proof before integration.
+  - Evidence: [evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4](../events/2026/11/24/evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4.json)
+  - Blockers: Exact d2823eb864fdc19d1cf1d25c8c53825c446484fd is not approved because Execution at 390px has mainOverflow=9 and a visible page-level horizontal scrollbar in all five supplied Execution screenshots.
 - **orison-handoff-cutover** — in_progress — owner: gemini
   - Clear Codex's WP5 and WP7 independent-review blockers and wait for Codex's Release 3 RC, Release 4 RC, and any extra-power before-events.
   - Evidence: [evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841](../events/2026/11/24/evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841.json)
