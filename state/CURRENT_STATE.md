@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `00e166439ad33672477f97cc9518474c75b7cf520edf505bc1e097b2294593aa` · Events: 126 · Watermark: 2026-11-24T09:47:40.582Z
+Event root: `85f5cc13ba3149d5dac56bde8cb3bd41115fab59d66171438dc97879e50d87fb` · Events: 127 · Watermark: 2026-11-24T09:48:42.885Z
 
 ## Mission
 
@@ -128,7 +128,7 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Blockers: Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens.
 - **orison-release-4** — tested — owner: codex
   - Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
-  - Evidence: [evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca](../events/2026/11/24/evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca.json)
+  - Evidence: [evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e](../events/2026/11/24/evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e.json)
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)

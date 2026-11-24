@@ -673,7 +673,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 126,
+    "event_count": 127,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -729,6 +729,7 @@
       "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
+      "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
       "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
       "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
@@ -802,9 +803,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "00e166439ad33672477f97cc9518474c75b7cf520edf505bc1e097b2294593aa",
+    "event_root": "85f5cc13ba3149d5dac56bde8cb3bd41115fab59d66171438dc97879e50d87fb",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T09:47:40.582Z"
+    "source_watermark": "2026-11-24T09:48:42.885Z"
   },
   "tasks": [
     {
@@ -1490,11 +1491,11 @@
       "branch": "detached-release-worktree",
       "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
       "id": "orison-release-4",
-      "latest_event_id": "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
-      "latest_event_path": "events/2026/11/24/evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca.json",
+      "latest_event_id": "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
+      "latest_event_path": "events/2026/11/24/evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e.json",
       "next_steps": [
-        "Codex: run the documented release dry run for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 against this baseline and publish the exact plan before any write.",
-        "Proceed to --go only if the dry run exits 0 and lists no blocker other than the typed confirmation."
+        "Codex: run the documented real command once with --go --confirm \"DEPLOY bb006b0\" from the clean detached release worktree.",
+        "If the command fails, ends RELEASE NOT CLEAN beyond the allowed paper-wallet placeholder, or any root alias does not serve ORISON, stop, publish exact evidence and do not roll back."
       ],
       "objective": "Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.",
       "owner": "codex",

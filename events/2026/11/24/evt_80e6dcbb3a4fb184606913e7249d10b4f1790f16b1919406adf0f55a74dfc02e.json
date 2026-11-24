@@ -1,0 +1,91 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan explicitly authorized the exact typed confirmation for one combined bb006b0 release and confirmed INSOMNIAC finished."
+  ],
+  "blockers": [],
+  "content_hash": "80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
+  "created_at": "2026-11-24T09:48:42.885Z",
+  "decisions": [],
+  "event_id": "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "ai_report",
+      "id": "combined-release-dry-run",
+      "kind": "test",
+      "note": "Exit 0. The plan runs the local gate, reads the current deployment/root directory, performs exactly one production write (railway up --ci of a clean dashboard export), rereads health/connections/variable names, probes /, /index.html, /orison and /orison.html, compares baselines, and prints next steps. It stated: 'DRY RUN: nothing was contacted and nothing was changed.' The only listed blocker was typing --confirm \"DEPLOY bb006b0\".",
+      "observed_at": "2026-11-24T09:48:00Z",
+      "reference": "orison-release dry run for bb006b0665aba1c034b9c9be75c5aa64080e5ba6 using combined-baseline-before.json",
+      "verified": false
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "51681066634bee4a5e6a4333f8c8c2c280ea6b4aecd88d793000a8c62c2fce55",
+      "id": "dry-run-baseline",
+      "kind": "broker_record",
+      "note": "The dry run references the fresh complete and flat baseline captured immediately before it.",
+      "reference": "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/src/orison/release.ts"
+  ],
+  "next_steps": [
+    "Codex: run the documented real command once with --go --confirm \"DEPLOY bb006b0\" from the clean detached release worktree.",
+    "If the command fails, ends RELEASE NOT CLEAN beyond the allowed paper-wallet placeholder, or any root alias does not serve ORISON, stop, publish exact evidence and do not roll back."
+  ],
+  "parents": [
+    "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
+    "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
+    "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "detached-release-worktree",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The next command is the sole production write and deploys the ORISON-only cutover; rollback remains reserved to Evan."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "COMBINED RELEASE DRY RUN PASSED for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6. It exited 0, contacted nothing and changed nothing. The plan contains exactly one production write: railway up --ci of a clean git export of dashboard/. It will record the rollback point/root directory, run the local gate, deploy, wait for health, capture the after baseline, probe all four browser aliases for ORISON, compare every connection/variable name/agent switch, and print next steps. The only listed blocker was the intentionally required typed confirmation DEPLOY bb006b0; Evan already authorized that exact command.",
+  "supersedes": [],
+  "tags": [
+    "release-3",
+    "release-4",
+    "combined-release",
+    "dry-run",
+    "go-ready",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-4",
+    "objective": "Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run orison:release -- --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 --baseline-before /tmp/orison-combined-release.UwC76g/combined-baseline-before.json",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

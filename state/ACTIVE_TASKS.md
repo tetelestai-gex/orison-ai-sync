@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `00e166439ad33672477f97cc9518474c75b7cf520edf505bc1e097b2294593aa`
+Event root: `85f5cc13ba3149d5dac56bde8cb3bd41115fab59d66171438dc97879e50d87fb`
 
 ## codex-sync-test
 
@@ -263,7 +263,7 @@ Event root: `00e166439ad33672477f97cc9518474c75b7cf520edf505bc1e097b2294593aa`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: detached-release-worktree
 - Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Codex: run the documented release dry run for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 against this baseline and publish the exact plan before any write.; Proceed to --go only if the dry run exits 0 and lists no blocker other than the typed confirmation.
+- Next: Codex: run the documented real command once with --go --confirm "DEPLOY bb006b0" from the clean detached release worktree.; If the command fails, ends RELEASE NOT CLEAN beyond the allowed paper-wallet placeholder, or any root alias does not serve ORISON, stop, publish exact evidence and do not roll back.
 
 ## orison-release-approval
 
