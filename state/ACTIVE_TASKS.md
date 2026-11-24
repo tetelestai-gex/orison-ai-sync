@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `85f5cc13ba3149d5dac56bde8cb3bd41115fab59d66171438dc97879e50d87fb`
+Event root: `80a63fae33118e9c19579035dad0abc01104529f5063005bd3b845688fbcda6f`
 
 ## codex-sync-test
 
@@ -257,13 +257,14 @@ Event root: `85f5cc13ba3149d5dac56bde8cb3bd41115fab59d66171438dc97879e50d87fb`
 ## orison-release-4
 
 - Owner: codex
-- Status: tested
+- Status: in_progress
 - Objective: Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
-- Approval required: no
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: detached-release-worktree
 - Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Codex: run the documented real command once with --go --confirm "DEPLOY bb006b0" from the clean detached release worktree.; If the command fails, ends RELEASE NOT CLEAN beyond the allowed paper-wallet placeholder, or any root alias does not serve ORISON, stop, publish exact evidence and do not roll back.
+- Blockers: The live-wallet parity difference is outside the only allowed paper-wallet placeholder exception, so the guarded release cannot be declared clean.; Rollback is reserved to Evan; Codex has stopped without rollback and needs Evan's decision on recovery or rollback.
+- Next: Evan: decide whether to wait for or restore the live-wallet connection and authorize a fresh verification, or explicitly direct the documented rollback.; Do not publish deployed events for orison-release-3, orison-release-4, or orison-cutover unless a clean verification succeeds.
 
 ## orison-release-approval
 

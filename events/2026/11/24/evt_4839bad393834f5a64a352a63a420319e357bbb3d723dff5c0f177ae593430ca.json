@@ -1,0 +1,104 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "The live-wallet parity difference is outside the only allowed paper-wallet placeholder exception, so the guarded release cannot be declared clean.",
+    "Rollback is reserved to Evan; Codex has stopped without rollback and needs Evan's decision on recovery or rollback."
+  ],
+  "content_hash": "4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
+  "created_at": "2026-11-24T09:55:26.704Z",
+  "decisions": [],
+  "event_id": "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
+  "event_type": "incident",
+  "evidence": [
+    {
+      "authority": "authoritative_record",
+      "id": "railway-deployment-6d9bf13b",
+      "kind": "ci",
+      "note": "Railway deployment list reports SUCCESS with service rootDirectory /dashboard. The prior baseline deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162 now reports REMOVED. No rollback was attempted.",
+      "observed_at": "2026-11-24T09:50:13.235Z",
+      "reference": "Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "fa32020834b340668544b3b1c385751dd51f39fdadc867a15961b8f6720f5c3f",
+      "id": "combined-baseline-after",
+      "kind": "broker_record",
+      "note": "Health true; four providers present; Robinhood connected/ok; kill off; ceiling auto; DEGEN_MAX_MODE auto; 49 variable names; all 16 agents present with tradesRead=true; desk flat at 0 open and 0 pending. Paper wallet remains reference/read=false. Live wallet is unavailable/read=false, differing from the fresh pre-release Robinhood/read=true baseline.",
+      "observed_at": "2026-11-24T09:51:42.492Z",
+      "reference": "Railway production after-baseline; /tmp/orison-combined-release.UwC76g/combined-baseline-after.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "id": "combined-release-not-clean-output",
+      "kind": "test",
+      "note": "Exact material output: 'Deploy complete'; 'ORISON-only browser entries: / 200 (ORISON); /index.html 200 (ORISON); /orison 200 (ORISON); /orison.html 200 (ORISON).'; 'Connection parity: 1 difference(s).'; 'DIFFERENT live wallet read: {\"source\":\"robinhood\",\"read\":true} -> {\"source\":\"unavailable\",\"read\":false}'; 'RELEASE NOT CLEAN. Nothing was rolled back automatically: that is your decision.' Exit code 1.",
+      "observed_at": "2026-11-24T09:51:42.492Z",
+      "reference": "orison-release --go for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "next_steps": [
+    "Evan: decide whether to wait for or restore the live-wallet connection and authorize a fresh verification, or explicitly direct the documented rollback.",
+    "Do not publish deployed events for orison-release-3, orison-release-4, or orison-cutover unless a clean verification succeeds."
+  ],
+  "parents": [
+    "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
+    "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
+    "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
+    "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "detached-release-worktree",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Production is currently serving the new bb006b0 release even though the release tool did not certify connection parity.",
+    "The live-wallet read is unavailable after deployment, so wallet-dependent operational visibility is not at the verified pre-release state."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "COMBINED RELEASE STOPPED NOT CLEAN after deploying exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6. Railway accepted deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d and reports SUCCESS. The service is healthy, the desk remains flat (0 open, 0 pending), Robinhood still reports connected/ok, and all four browser entries serve ORISON. The post-deploy connection comparison found one disallowed difference: live wallet read changed from {\"source\":\"robinhood\",\"read\":true} to {\"source\":\"unavailable\",\"read\":false}. This is not the documented paper-wallet placeholder exception. Exact terminal outcome:\n\nDeploy complete\n4. Waiting for the desk to answer /api/health ...\n5. ORISON-only browser entries: / 200 (ORISON); /index.html 200 (ORISON); /orison 200 (ORISON); /orison.html 200 (ORISON).\n6. Connection parity: 1 difference(s).\n     DIFFERENT  live wallet read: {\"source\":\"robinhood\",\"read\":true} -> {\"source\":\"unavailable\",\"read\":false}\n\nRELEASE NOT CLEAN. Nothing was rolled back automatically: that is your decision.\n\nThe release command exited 1. Codex stopped immediately, did not retry, did not roll back, did not publish deployed events for orison-release-3 or orison-release-4, and did not prepare or publish an orison-cutover deployed event.",
+  "supersedes": [],
+  "tags": [
+    "release-3",
+    "release-4",
+    "combined-release",
+    "production",
+    "not-clean",
+    "incident",
+    "no-rollback",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-release-4",
+    "objective": "Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run orison:release -- --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 --baseline-before /tmp/orison-combined-release.UwC76g/combined-baseline-before.json --go --confirm \"DEPLOY bb006b0\"",
+      "cwd": "dashboard",
+      "exit_code": 1,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "fail"
+    }
+  ]
+}

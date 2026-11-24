@@ -673,7 +673,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 127,
+    "event_count": 128,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -706,6 +706,7 @@
       "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
+      "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
       "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
@@ -803,9 +804,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "85f5cc13ba3149d5dac56bde8cb3bd41115fab59d66171438dc97879e50d87fb",
+    "event_root": "80a63fae33118e9c19579035dad0abc01104529f5063005bd3b845688fbcda6f",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T09:48:42.885Z"
+    "source_watermark": "2026-11-24T09:55:26.704Z"
   },
   "tasks": [
     {
@@ -1486,21 +1487,24 @@
     },
     {
       "active": true,
-      "approval_required": false,
-      "blockers": [],
+      "approval_required": true,
+      "blockers": [
+        "The live-wallet parity difference is outside the only allowed paper-wallet placeholder exception, so the guarded release cannot be declared clean.",
+        "Rollback is reserved to Evan; Codex has stopped without rollback and needs Evan's decision on recovery or rollback."
+      ],
       "branch": "detached-release-worktree",
       "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
       "id": "orison-release-4",
-      "latest_event_id": "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
-      "latest_event_path": "events/2026/11/24/evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e.json",
+      "latest_event_id": "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
+      "latest_event_path": "events/2026/11/24/evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca.json",
       "next_steps": [
-        "Codex: run the documented real command once with --go --confirm \"DEPLOY bb006b0\" from the clean detached release worktree.",
-        "If the command fails, ends RELEASE NOT CLEAN beyond the allowed paper-wallet placeholder, or any root alias does not serve ORISON, stop, publish exact evidence and do not roll back."
+        "Evan: decide whether to wait for or restore the live-wallet connection and authorize a fresh verification, or explicitly direct the documented rollback.",
+        "Do not publish deployed events for orison-release-3, orison-release-4, or orison-cutover unless a clean verification succeeds."
       ],
       "objective": "Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "in_progress"
     },
     {
       "active": true,
