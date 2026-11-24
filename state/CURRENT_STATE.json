@@ -620,6 +620,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T21:06:46.527Z",
+      "event_id": "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c",
+      "event_path": "events/2026/11/24/evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c.json",
+      "status": "merged",
+      "summary": "MERGED after independent exact-SHA approval: orison/integration fast-forwarded without divergence from bb006b0665aba1c034b9c9be75c5aa64080e5ba6 to market-closed exact f0cb398f2678316150cd3fd2d66229723d890eaf (two commits: c41510b accessor checkpoint, then f0cb398 full client/server implementation). Gemini approved this exact candidate in evt_08797dec after its own Node 22 gate. Codex independently gated the fast-forwarded integration result under Node 22.23.5: typecheck OK, server 1,651 passed + 6 skipped (1,657 total), client 123/123, GATE PASSED. Remote refs/heads/orison/integration now resolves exactly to f0cb398f2678316150cd3fd2d66229723d890eaf. No conflict resolution, new edit, deployment or production contact occurred.",
+      "task_id": "orison-codex-market-closed"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T21:02:57.808Z",
       "event_id": "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "event_path": "events/2026/11/24/evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03.json",
@@ -698,20 +707,11 @@
       "status": "implemented",
       "summary": "Implemented client-only terminal typography on branch feature/orison-gemini-terminal-type at exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd (base orison/integration bb006b0665aba1c034b9c9be75c5aa64080e5ba6). Changes: (1) Terminal mode is now default in store.tsx and tokens.css with reversible Sans and Hybrid modes preserved in Appearance; (2) Self-hosted @fontsource/ibm-plex-mono (weights 400, 500, 600) bundled in main.tsx and lockfile with zero CDN/external requests and one-line --or-font-mono swap in tokens.css; (3) Removed every font-family and family-bearing font shorthand outside tokens.css, centralized token mapping in tokens.css, updated GexisChart.tsx to read --gx-mono/--or-font-data and live-sync on data-type/fonts.ready, and added typography.test.ts guardrails (7 tests); (4) Tuned monospace legibility (weight 400, 12.5px body, 1.5 line-height, --or-ls-label uppercase spacing) and fixed visually audited overflow/clipping at 1440px (System Health Provider table) and 390px (top bar wrapping, segmented range wrapping, single-column KPIs, scrollable Journal calendar grid, overflow-wrap on code, scrollable flush panels); (5) Bundle size delta vs bb006b0: 48->78 files (+30 IBM Plex Mono font assets), 1,464,146->1,755,967 bytes (+291,821 B total: JS 706,422->706,874 +452 B, CSS 75,274->82,847 +7,573 B, +283,796 B font files; browsers load ~45 kB latin WOFF2); (6) Full Node v22.23.5 gate passed (typecheck OK, 1,640/1,640 server, 117/117 client) and browser proofs passed with zero off-origin requests and non-empty /api/orison/* logs (cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71, plus 5-viewport 9-route visual audit). Ready for Codex review and independent Node 22 gate. Not merged and not deployed.",
       "task_id": "orison-gemini-terminal-type"
-    },
-    {
-      "actor": "google/Antigravity IDE/macOS",
-      "created_at": "2026-11-24T10:13:24.391Z",
-      "event_id": "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
-      "event_path": "events/2026/11/24/evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11.json",
-      "status": "in_progress",
-      "summary": "Claimed task orison-gemini-terminal-type on branch feature/orison-gemini-terminal-type off orison/integration tip bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in Gemini's own worktree. Scope is strictly client-only (self-hosted @fontsource/ibm-plex-mono, terminal default with sans selectable, zero literal font-family outside tokens.css + guard test, monospace typography/layout tuning verified visually across all pages and 5 viewports, 3-font side-by-side comparison screenshots, Node 22 gate and browser drivers). No deploy, no merge to orison/integration until Codex approves.",
-      "task_id": "orison-gemini-terminal-type"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 146,
+    "event_count": 147,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -722,6 +722,7 @@
       "evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0",
       "evt_096c68253f2065ee515a149ff4760827618ddc0c3458cadc54273295d3dd2b40",
       "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
+      "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
@@ -860,9 +861,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "3af37d5b51cd28e44f50a17247875c96e9bad0995b77278afdfa8809e121fb81",
+    "event_root": "0c6ac56f0a76c2d7c8fdb9f66654266d6d05c5b86ea9b1403e67da747645cd69",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:03:44.405Z"
+    "source_watermark": "2026-11-24T21:06:46.527Z"
   },
   "tasks": [
     {
@@ -996,21 +997,21 @@
       "status": "merged"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
       "blockers": [],
-      "branch": "feature/orison-codex-market-closed",
+      "branch": "orison/integration",
       "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
       "id": "orison-codex-market-closed",
-      "latest_event_id": "evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0",
-      "latest_event_path": "events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json",
+      "latest_event_id": "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c",
+      "latest_event_path": "events/2026/11/24/evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c.json",
       "next_steps": [
-        "Codex / Evan: exact commit f0cb398f2678316150cd3fd2d66229723d890eaf is independently approved and Node-22 gated for integration according to Evan's release direction."
+        "Use exact integration SHA f0cb398f2678316150cd3fd2d66229723d890eaf as the market-closed release candidate; do not deploy without Evan's new release action."
       ],
-      "objective": "Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.",
+      "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "merged"
     },
     {
       "active": true,

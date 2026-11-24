@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `3af37d5b51cd28e44f50a17247875c96e9bad0995b77278afdfa8809e121fb81`
+Event root: `0c6ac56f0a76c2d7c8fdb9f66654266d6d05c5b86ea9b1403e67da747645cd69`
 
 ## codex-sync-test
 
@@ -36,17 +36,6 @@ Event root: `3af37d5b51cd28e44f50a17247875c96e9bad0995b77278afdfa8809e121fb81`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
-
-## orison-codex-market-closed
-
-- Owner: codex
-- Status: reviewed
-- Objective: Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-codex-market-closed
-- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
-- Next: Codex / Evan: exact commit f0cb398f2678316150cd3fd2d66229723d890eaf is independently approved and Node-22 gated for integration according to Evan's release direction.
 
 ## orison-codex-order-test
 
