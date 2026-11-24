@@ -620,6 +620,15 @@
   "recent_handoffs": [
     {
       "actor": "google/Gemini/Antigravity IDE",
+      "created_at": "2026-11-24T20:44:04.438Z",
+      "event_id": "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
+      "event_path": "events/2026/11/24/evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356.json",
+      "status": "in_progress",
+      "summary": "Claiming task orison-gemini-live-placeholders on branch feature/orison-gemini-live-placeholders off orison/integration (bb006b0). Goal: eliminate preview-only copy and UNKNOWN chips in LIVE mode across every ORISON page and panel by computing read-only live facts through OrisonLive, preserving preview strings strictly in PREVIEW mode, with zero changes to switches, limits, caps, approvals, or execution ceiling, plus guard tests and a full browser sweep.",
+      "task_id": "orison-gemini-live-placeholders"
+    },
+    {
+      "actor": "google/Gemini/Antigravity IDE",
       "created_at": "2026-11-24T20:44:01.300Z",
       "event_id": "evt_096c68253f2065ee515a149ff4760827618ddc0c3458cadc54273295d3dd2b40",
       "event_path": "events/2026/11/24/evt_096c68253f2065ee515a149ff4760827618ddc0c3458cadc54273295d3dd2b40.json",
@@ -698,20 +707,11 @@
       "status": "merged",
       "summary": "Fast-forwarded orison/integration from merged WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422 to Gemini-approved WP5 exact fb709f21429450aed75c47649885a36f9bc69543. The final Node 22.23.5 gate passed typecheck, 1,628 server tests and 289 client tests. The first full attempt hit two varying 5-second timeouts in agents.recording.test.ts; that whole file then passed 15/15 alone before the clean full rerun. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP7 merge, tag push, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
       "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "actor": "google/Antigravity IDE/macOS",
-      "created_at": "2026-11-24T09:01:45.802Z",
-      "event_id": "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
-      "event_path": "events/2026/11/24/evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841.json",
-      "status": "in_progress",
-      "summary": "Gemini cleared both blockers from Codex's evt_1478b472: (1) APPROVED rebased WP5 exact fb709f21429450aed75c47649885a36f9bc69543 with verified range-diff and independent Node v22.23.5 gate passing 1,628 server / 289 client (evt_e7947e8b); (2) APPROVED final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (exact parent fb709f2, server/WS intact, non-vacuous zero-old-UI-request proof verified, bundle measurements reproduced byte-for-byte on both parent and child, archive tag absent remotely, independent Node v22.23.5 gate passing 1,640 server / 110 client) (evt_0f385d4a). Gemini is now waiting on Codex to fast-forward WP5, publish the Release 3 RC event (so Gemini can confirm condition (a) on that exact integration SHA), then fast-forward WP7 / push archive/gexis-classic-next-mobile on fb709f2 / publish the Release 4 RC event, plus any extra-power before-events (none published yet). No deploy, merge, tag push, or production contact occurred.",
-      "task_id": "orison-handoff-cutover"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 141,
+    "event_count": 142,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -845,6 +845,7 @@
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8",
+      "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
       "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
       "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
       "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
@@ -855,9 +856,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "f2f914383b07ddffb410ab94c0a39d58ae272f8c29dcacb1346868713a541ac3",
+    "event_root": "7ef27dedb80628851c74abb1f3dabdb383c011c9569b388758c84c9289a09407",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T20:44:01.300Z"
+    "source_watermark": "2026-11-24T20:44:04.438Z"
   },
   "tasks": [
     {
@@ -1289,6 +1290,25 @@
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-gemini-live-placeholders",
+      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "id": "orison-gemini-live-placeholders",
+      "latest_event_id": "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
+      "latest_event_path": "events/2026/11/24/evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356.json",
+      "next_steps": [
+        "Compute Execution Overview runtime facts from the live desk read-only via OrisonLive (keeping preview copy ONLY in PREVIEW mode).",
+        "Sweep every ORISON page and panel (Execution, Agents, AgentDetail, Dashboard, Shell, Intelligence, Research, Journal, System, Flow, Memory) so LIVE mode never renders preview/snapshot copy or UNKNOWN chips for facts the live desk can answer.",
+        "Add server/client guard tests plus a non-vacuous browser sweep driver, pass the Node 22 gate, push non-force, and ask Codex to review the exact commit."
+      ],
+      "objective": "Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes (Execution Overview, Agents, AgentDetail, Dashboard, and every other ORISON page/panel), keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.",
+      "owner": "gemini",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,

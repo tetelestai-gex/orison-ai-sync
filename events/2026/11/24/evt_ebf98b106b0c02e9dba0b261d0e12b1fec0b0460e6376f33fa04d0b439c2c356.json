@@ -1,0 +1,64 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": "gemini-3.1-pro",
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
+  "created_at": "2026-11-24T20:44:04.438Z",
+  "decisions": [],
+  "event_id": "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "live-placeholders-base",
+      "kind": "repository",
+      "note": "Created feature/orison-gemini-live-placeholders at exact origin/orison/integration bb006b0665aba1c034b9c9be75c5aa64080e5ba6.",
+      "observed_at": "2026-11-24T20:43:00Z",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Compute Execution Overview runtime facts from the live desk read-only via OrisonLive (keeping preview copy ONLY in PREVIEW mode).",
+    "Sweep every ORISON page and panel (Execution, Agents, AgentDetail, Dashboard, Shell, Intelligence, Research, Journal, System, Flow, Memory) so LIVE mode never renders preview/snapshot copy or UNKNOWN chips for facts the live desk can answer.",
+    "Add server/client guard tests plus a non-vacuous browser sweep driver, pass the Node 22 gate, push non-force, and ask Codex to review the exact commit."
+  ],
+  "parents": [
+    "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-live-placeholders",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claiming task orison-gemini-live-placeholders on branch feature/orison-gemini-live-placeholders off orison/integration (bb006b0). Goal: eliminate preview-only copy and UNKNOWN chips in LIVE mode across every ORISON page and panel by computing read-only live facts through OrisonLive, preserving preview strings strictly in PREVIEW mode, with zero changes to switches, limits, caps, approvals, or execution ceiling, plus guard tests and a full browser sweep.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "live-placeholders",
+    "claim",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-live-placeholders",
+    "objective": "Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes (Execution Overview, Agents, AgentDetail, Dashboard, and every other ORISON page/panel), keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.",
+    "owner": "gemini"
+  },
+  "tests": []
+}

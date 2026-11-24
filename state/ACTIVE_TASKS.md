@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `f2f914383b07ddffb410ab94c0a39d58ae272f8c29dcacb1346868713a541ac3`
+Event root: `7ef27dedb80628851c74abb1f3dabdb383c011c9569b388758c84c9289a09407`
 
 ## codex-sync-test
 
@@ -150,6 +150,17 @@ Event root: `f2f914383b07ddffb410ab94c0a39d58ae272f8c29dcacb1346868713a541ac3`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
+
+## orison-gemini-live-placeholders
+
+- Owner: gemini
+- Status: in_progress
+- Objective: Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes (Execution Overview, Agents, AgentDetail, Dashboard, and every other ORISON page/panel), keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-gemini-live-placeholders
+- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
+- Next: Compute Execution Overview runtime facts from the live desk read-only via OrisonLive (keeping preview copy ONLY in PREVIEW mode).; Sweep every ORISON page and panel (Execution, Agents, AgentDetail, Dashboard, Shell, Intelligence, Research, Journal, System, Flow, Memory) so LIVE mode never renders preview/snapshot copy or UNKNOWN chips for facts the live desk can answer.; Add server/client guard tests plus a non-vacuous browser sweep driver, pass the Node 22 gate, push non-force, and ask Codex to review the exact commit.
 
 ## orison-gemini-terminal-type
 
