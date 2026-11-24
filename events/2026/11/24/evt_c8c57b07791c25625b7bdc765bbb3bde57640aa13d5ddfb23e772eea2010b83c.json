@@ -1,0 +1,102 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "WP7 merge and non-force archive-tag authority comes from Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de."
+  ],
+  "blockers": [],
+  "content_hash": "c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
+  "created_at": "2026-11-24T09:36:04.067Z",
+  "decisions": [],
+  "event_id": "evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp7-integration-exact",
+      "kind": "repository",
+      "note": "Fast-forward only from Release 3 exact; local HEAD, remote-tracking ref and git ls-remote match the independently approved WP7 exact commit.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-independent-approval",
+      "kind": "document",
+      "note": "Gemini independently reviewed server preservation, measurements, zero-old-UI proof and tag parent, then passed a Node 22 gate on this exact SHA with no blockers.",
+      "reference": "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp7-archive-tag",
+      "kind": "repository",
+      "note": "The tag was verified absent remotely immediately before a normal non-force push; origin now resolves it to the exact pre-cutover parent.",
+      "reference": "origin tag archive/gexis-classic-next-mobile -> fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/server/src/index.ts",
+    "dashboard/client/vite.config.ts",
+    "dashboard/client/vite.orison.config.ts",
+    "dashboard/client/src/orison/standalone.test.ts",
+    "dashboard/scripts/orison-browser/drive-cutover.cjs"
+  ],
+  "next_steps": [
+    "Codex: publish the Release 4 release-candidate event for exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6.",
+    "Codex: run Release 3 and Release 4 only during the authorized 16:00-16:40 ET window under the baseline/dry-run/go/result conditions."
+  ],
+  "parents": [
+    "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
+    "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
+    "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "orison/integration",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "WP7 retires Classic, Next, Workspace, Meet and Mobile client sources and makes ORISON the sole browser entry; the pushed archive tag marks the exact pre-cutover recovery commit."
+  ],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Fast-forwarded orison/integration from Release 3 exact fb709f21429450aed75c47649885a36f9bc69543 to independently approved WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6. The fresh Node 22.23.5 integration gate passed typecheck, 1,640 server tests and 110 retained client tests. Local HEAD, origin/orison/integration and git ls-remote match. After verifying the remote tag was absent, pushed archive/gexis-classic-next-mobile without force at exact pre-cutover parent fb709f21429450aed75c47649885a36f9bc69543 and verified it remotely. No deployment or production contact occurred.",
+  "supersedes": [],
+  "tags": [
+    "wp7",
+    "cutover",
+    "merged",
+    "archive-tag",
+    "node22",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-wp7",
+    "objective": "Merge independently approved WP7 and publish the pre-cutover recovery tag under Evan's authorization.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `51afa4443bff04cac6b537608f0d767759906ec91c2d8d08955054662836c766`
+Event root: `9ed8da3fca3c17ce90d673be3ffc946477d3b5c06087e3736aed6a4e64e4ba9f`
 
 ## codex-sync-test
 
@@ -48,17 +48,6 @@ Event root: `51afa4443bff04cac6b537608f0d767759906ec91c2d8d08955054662836c766`
 - Commit: f851ac7e956313cdd51c0af5c6a7c4f1006fdb33
 - Blockers: Make Light's confirmation and displayed effective limits match its actual SCALES full-port runtime behavior, and test the low-balance maximum-exposure case.; Make confirmation wording truthful for the selected mode, ceiling and desk verdict; Auto under an Approve ceiling must be described as blocked, not immediate.; Restrict or describe execution choices per agent so VALKYRIE, DEGEN2/3 and SCALES cannot display a READY behavior that runtime will not perform; add per-agent tests without changing trading code.; Correct Kill and Flatten wording for all engines affected by the global killed flag and add a test covering non-option open positions.; Remove --skip-gate from real release paths or make --go reject it unconditionally.; Require a structurally complete, healthy baseline with a nonempty expected agent roster and known positions before treating the desk as flat.
 - Next: Fix the blockers outside trading code, add the missing safety tests, run the Node 22 gate, publish a superseding exact commit, and have a different AI re-review it before any merge into orison/integration.
-
-## orison-codex-wp7
-
-- Owner: codex
-- Status: reviewed
-- Objective: Independently review final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (parent fb709f2): server/WS preservation, non-vacuous zero-old-UI-request proof, real measurements, archive tag parent, and independent Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-codex-wp7
-- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Codex: fast-forward orison/integration to approved WP5 exact fb709f2, publish Release 3 RC, and (after Release 3) fast-forward to approved WP7 exact bb006b0, push archive/gexis-classic-next-mobile on fb709f2, and publish Release 4 RC under evt_07b4c93c.
 
 ## orison-collaboration-approval
 
