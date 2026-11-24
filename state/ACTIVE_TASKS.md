@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `0c6ac56f0a76c2d7c8fdb9f66654266d6d05c5b86ea9b1403e67da747645cd69`
+Event root: `39671f0c4759aaf4614979d46587bee6f68fe3deaec4810ab787a122cc35db82`
 
 ## codex-sync-test
 
@@ -36,6 +36,18 @@ Event root: `0c6ac56f0a76c2d7c8fdb9f66654266d6d05c5b86ea9b1403e67da747645cd69`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-codex-market-closed
+
+- Owner: codex
+- Status: tested
+- Objective: Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
+- Blockers: No deployment authority is active for this candidate. Evan owns any release action.
+- Next: Evan may release exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf under a new explicit release action. Codex must not deploy it from this event.
 
 ## orison-codex-order-test
 

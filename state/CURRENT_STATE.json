@@ -711,7 +711,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 147,
+    "event_count": 148,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -774,6 +774,7 @@
       "evt_681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
       "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
+      "evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c",
       "evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
       "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
@@ -861,9 +862,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "0c6ac56f0a76c2d7c8fdb9f66654266d6d05c5b86ea9b1403e67da747645cd69",
+    "event_root": "39671f0c4759aaf4614979d46587bee6f68fe3deaec4810ab787a122cc35db82",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:06:46.527Z"
+    "source_watermark": "2026-11-24T21:07:25.188Z"
   },
   "tasks": [
     {
@@ -997,21 +998,23 @@
       "status": "merged"
     },
     {
-      "active": false,
-      "approval_required": false,
-      "blockers": [],
+      "active": true,
+      "approval_required": true,
+      "blockers": [
+        "No deployment authority is active for this candidate. Evan owns any release action."
+      ],
       "branch": "orison/integration",
       "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
       "id": "orison-codex-market-closed",
-      "latest_event_id": "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c",
-      "latest_event_path": "events/2026/11/24/evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c.json",
+      "latest_event_id": "evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c",
+      "latest_event_path": "events/2026/11/24/evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c.json",
       "next_steps": [
-        "Use exact integration SHA f0cb398f2678316150cd3fd2d66229723d890eaf as the market-closed release candidate; do not deploy without Evan's new release action."
+        "Evan may release exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf under a new explicit release action. Codex must not deploy it from this event."
       ],
       "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "merged"
+      "status": "tested"
     },
     {
       "active": true,

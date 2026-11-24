@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "No deployment authority is active for this candidate. Evan owns any release action."
+  ],
+  "content_hash": "6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c",
+  "created_at": "2026-11-24T21:07:25.188Z",
+  "decisions": [],
+  "event_id": "evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-post-integration-sha",
+      "kind": "repository",
+      "note": "Remote integration equals the exact independently approved feature commit.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-post-integration-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1651 passed + 6 skipped; client 123/123; GATE PASSED.",
+      "reference": "dashboard/scripts/orison-gate.sh at f0cb398f2678316150cd3fd2d66229723d890eaf under Node 22.23.5",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-exact-browser-proof",
+      "kind": "test",
+      "note": "Exact-SHA pre-merge proof remains applicable because integration is a strict fast-forward to the identical tree: 12/12, non-empty request log, closed 60011 ms and regular 10022 ms cadence, no percentage while closed.",
+      "reference": "/tmp/orison-market-browser/session/market-session-requests.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/marketHistory.ts",
+    "dashboard/client/src/orison/market/MarketSession.tsx",
+    "dashboard/client/src/orison/market/IndexStrip.tsx",
+    "dashboard/scripts/orison-browser/drive-market-session.cjs"
+  ],
+  "next_steps": [
+    "Evan may release exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf under a new explicit release action. Codex must not deploy it from this event."
+  ],
+  "parents": [
+    "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "orison/integration",
+    "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exchange-calendar coverage remains the implementation's maintained 2026-2027 table; outside it, the existing calendar-known fallback applies."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "POST-INTEGRATION RELEASE CANDIDATE: exact orison/integration SHA f0cb398f2678316150cd3fd2d66229723d890eaf contains the independently approved market-closed implementation and is remotely verified. The integration fast-forward introduced no conflict-resolution edits. A fresh Codex Node 22.23.5 gate on the exact integration result passed: typecheck OK, server 1,651 passed + 6 skipped (1,657 total), client 123/123. The previously published exact-SHA browser evidence remains byte-identical: closed/open proof passed 12/12 with a non-empty request log, 60-second closed heartbeat, immediate normal-cadence resume and no closed-strip percentage; the full existing ORISON browser driver set also passed. This candidate changes production behavior only after Evan chooses to release it: ORISON will use the server's holiday/early-close session truth, stop live-looking reads while closed and slow market polling while closed. It has not been deployed or used to contact production.",
+  "supersedes": [
+    "evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d"
+  ],
+  "tags": [
+    "orison",
+    "market-closed",
+    "release-candidate",
+    "integration",
+    "node22",
+    "browser-proof",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-market-closed",
+    "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

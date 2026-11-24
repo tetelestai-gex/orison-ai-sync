@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `0c6ac56f0a76c2d7c8fdb9f66654266d6d05c5b86ea9b1403e67da747645cd69` · Events: 147 · Watermark: 2026-11-24T21:06:46.527Z
+Event root: `39671f0c4759aaf4614979d46587bee6f68fe3deaec4810ab787a122cc35db82` · Events: 148 · Watermark: 2026-11-24T21:07:25.188Z
 
 ## Mission
 
@@ -31,9 +31,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
-- **orison-codex-market-closed** — merged — owner: codex
+- **orison-codex-market-closed** — tested — owner: codex — approval required
   - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
-  - Evidence: [evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c](../events/2026/11/24/evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c.json)
+  - Evidence: [evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c](../events/2026/11/24/evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c.json)
+  - Blockers: No deployment authority is active for this candidate. Evan owns any release action.
 - **orison-codex-order-test** — tested — owner: codex — approval required
   - Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
   - Evidence: [evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629](../events/2026/11/24/evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629.json)
