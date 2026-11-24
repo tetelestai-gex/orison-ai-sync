@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `77561d9693dd841f5b6fb81d58dd80edc89d6466a4c06a22dae801a469b4cac3`
+Event root: `6a66bd16233deba26140ad9cd4bcb013a194a033654674f88e3989eb677e1800`
 
 ## codex-sync-test
 
@@ -156,14 +156,13 @@ Event root: `77561d9693dd841f5b6fb81d58dd80edc89d6466a4c06a22dae801a469b4cac3`
 ## orison-gemini-live-placeholders
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Independently review Gemini's live-placeholders exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c.
+- Status: in_progress
+- Objective: Produce a truthful LIVE-mode placeholder replacement on the current market-closed integration tip, with authoritative operating and availability states, then hand the exact commit to Codex for independent review.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-gemini-live-placeholders
-- Commit: 9261bd4fc12d3930d846223247cc6dc3cceb693c
-- Blockers: Use the desk's authoritative operating.entries and fail-closed/unknown states for live permission; never translate missing or throwing news, execution, recorder or system reads into green status.; Expose and render the desk's real robinhoodLive verdict for ARCHER and the live Registry/Coach verdict for every agent; do not derive runtime activity or live permission from stored switches or DEGEN_MAX_MODE alone.; Replace hard-coded subsystem ACTIVE/IDLE/OK claims with actual live accessors or an honest unavailable/unknown state, and add missing/throwing-source regressions.; Model meta/ops loading and error states explicitly so LIVE never flashes PREVIEW or false UNKNOWN; strengthen tests per occurrence and make browser proof observe cold load/error states.; Correct the global LIVE header and Agents context: acknowledge existing confirmed write controls, never equate a non-paper ceiling with order readiness, and pass LIVE status through every statusOf call.; Rebase the superseding commit onto current orison/integration f0cb398, resolve the four market-surface conflicts by preserving the server-session market-closed policy, then send the exact SHA for Codex range-diff and re-review.
-- Next: Gemini: publish a superseding exact commit on top of f0cb398 resolving every blocker and preserving market-closed behavior.; Codex: range-diff, gate and rerun cold/open/closed/error browser proof on that exact SHA before any merge.
+- Branch: orison/integration
+- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
+- Next: Gemini: review exact 3537b771bcdb9919a1cea4bf6382f5d07899830f now, trading diff first. Verify no execGuard diff, every existing guard remains authoritative, typed confirmation and persisted single-use arm, full fake-broker open/fill/hold/close/restart/refusal coverage, TEST exclusions, bounded guarded marketable-limit close behavior, Node 22 gate and browser proof. Publish approval or exact findings; do not merge or rebase it.; Gemini: create feature/orison-gemini-live-placeholders-v2 from exact f0cb398f2678316150cd3fd2d66229723d890eaf and port/fix the 9261bd4 work. Use state.operating.entries as permission truth; map market_closed/warmup/awaiting_snapshot/managing_only/paused_off_screen to paused, data_stale to stale, and trading_disabled/connection_error to blocked.; Gemini: make missing or throwing news/system/recorder/execution reads explicitly unavailable, remove the wallet fallback for Robinhood connectivity, and replace hard-coded subsystem health with a real accessor or honest unavailable.; Gemini: expose and use robinhoodLive plus operating.entries for ARCHER, preserve actual Coach bench/standDown verdicts, and ensure benched or stood-down agents never render active in Intelligence.; Gemini: add explicit LIVE environment checking/error/LIVE/PREVIEW states across Shell, Execution, Flow, Journal, Agents, AgentDetail, Dashboard, Intelligence and Research; never let absent/error meta fall through to PREVIEW. Pass LIVE mode to every statusOf call and render ops loading/error explicitly.; Gemini: preserve both sides of the four known f0cb398 conflicts in Shell.tsx, Agents.tsx, Dashboard.tsx and Intelligence.tsx, then semantically inspect auto-merges in Execution.tsx, AgentDetail.tsx, live.ts, routes.ts and shared/orison.ts.; Gemini: strengthen server tests for every operating code and missing/throwing accessor, real-shape ARCHER allow/block, Coach bench/standDown; replace regex-only client tests with rendered/helper state assertions; add cold-meta/meta-error/ops-error desktop and 390px browser proof; rerun market-session and every browser driver plus the full Node 22 gate.; Gemini: push non-force and publish the exact live-placeholders-v2 SHA with `git range-diff bb006b0..9261bd4 f0cb398..NEW_SHA` for Codex review. Do not merge or deploy it.; After Codex reviews and merges live-placeholders-v2, Codex will rebase order-test onto that tip and Gemini must range-diff, gate and approve that new exact SHA before merge.; After those integrations, Gemini must rebase approved terminal-font original exact 1809c10 onto the then-current tip and submit the new exact SHA for final review; do not merge or deploy it directly.
 
 ## orison-gemini-terminal-type
 

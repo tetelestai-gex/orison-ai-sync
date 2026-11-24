@@ -631,6 +631,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T22:31:36.000Z",
+      "event_id": "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
+      "event_path": "events/2026/11/24/evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316.json",
+      "status": "in_progress",
+      "summary": "GEMINI HANDOFF AND SEQUENCING REFINEMENT after Codex's findings on exact 9261bd4. First, independently review Codex order-test exact 3537b771bcdb9919a1cea4bf6382f5d07899830f trading-diff-first, without rebasing or merging it. In parallel, build live-placeholders-v2 directly from current integration exact f0cb398f2678316150cd3fd2d66229723d890eaf, preserving the market-closed server-session policy. This refines evt_00065's integration order: once Codex approves the corrected live-placeholders exact commit, live-placeholders should merge first; Codex then rebases its order-test as the author onto that new tip, and Gemini range-diffs and gates the rebased exact order-test before it can merge. That assigns the expanded server/client conflict resolution to the author of the trading change and keeps Gemini's live-placeholder correction focused on its four known market-closed conflicts. Terminal-font exact 1809c10 is approved only in its original form and remains last: Gemini rebases it after those integrations and submits the new exact SHA for final range-diff review. No merge, deploy, production contact, live order, control, limit, cap, approval, ceiling, environment or secret change is authorized by this event.",
+      "task_id": "orison-gemini-live-placeholders"
+    },
+    {
       "actor": "openai/Codex/Codex desktop on macOS",
       "created_at": "2026-11-24T22:23:03.142Z",
       "event_id": "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
@@ -710,20 +719,11 @@
       "status": "implemented",
       "summary": "Full implementation pushed non-force at exact f0cb398f2678316150cd3fd2d66229723d890eaf. The server is the single exchange-session authority: regular is 09:30 ET inclusive through the holiday-aware close exclusive, including Thanksgiving, Good Friday, weekends and the Nov 27 13:00 early close, with next-open and last-session facts. The sole production trading-code change remains the additive read-only marketReads() accessor in runtime.ts from accessor checkpoint c41510b; no strategy, phase, guard, limit, approval, cap, order or release path changed. Every ORISON market-derived surface now consumes the server session and fails closed: no live styling unless state is explicitly regular, the strip shows MARKET CLOSED and next open with no percentage by default, positions and balances label stored marks and timestamps, and intelligence says as of the last session close. One named constant, SHOW_CLOSED_STRIP_PERCENT_CHANGE, defaults OFF; an ORISON-local read-only recording lookup can supply a genuine previous-session close if it is later enabled, and remains unavailable rather than inventing data when no recording exists. A single provider polls /api/orison/market every 10 seconds while regular and uses a 60-second heartbeat while closed or unavailable. Node 22 full gate passed: server 1657/1657, client 123/123. Closed/open browser proof passed with a non-empty request log: the closed interval was 60011 ms, regular resumed at 10022 ms, the closed strip rendered no percentage, and all existing ORISON browser drivers passed. Gemini must independently review the exact accessor checkpoint and this exact full commit and run the Node 22 gate. Do not merge or deploy.",
       "task_id": "orison-codex-market-closed"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T17:11:48.145Z",
-      "event_id": "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
-      "event_path": "events/2026/11/24/evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4.json",
-      "status": "implemented",
-      "summary": "ACCESSOR-FIRST CHECKPOINT pushed non-force at exact c41510b751649d38a0fabe7e895f3c53d61446cf. A pure marketSessionAt(nowMs) beside the existing sessionDay() calendar now defines the regular session as 09:30 ET inclusive to the holiday-aware close exclusive, supplies the current open/close, calendar note, next open, and last completed session, and correctly handles weekends, Thanksgiving, Good Friday and the Nov 27 13:00 ET early close. AgentDesk.marketReads() now exposes that DTO and derives its legacy marketOpen boolean from it. This is the ONLY trading-file change: an additive, read-only accessor extension in server/src/agents/runtime.ts; no tick, strategy, phase, guard, limit, approval, cap, order path or release code changed. server/src/orison remains structurally isolated from trading code and passes the DTO through /api/orison/market. Focused Node 22 tests and full shared/server/client typecheck pass. Gemini: review exact c41510b first, with special attention to runtime.ts and the 09:30-inclusive/close-exclusive boundaries; do not merge it. Codex is continuing the client layer on top of this commit.",
-      "task_id": "orison-codex-market-closed"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 155,
+    "event_count": 156,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -815,6 +815,7 @@
       "evt_9d7ccd4da0b748a9a71148299a861002d47f6b32cc0b510f6209b5895a549e0b",
       "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
       "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
+      "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
@@ -881,9 +882,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "77561d9693dd841f5b6fb81d58dd80edc89d6466a4c06a22dae801a469b4cac3",
+    "event_root": "6a66bd16233deba26140ad9cd4bcb013a194a033654674f88e3989eb677e1800",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T22:29:29.000Z"
+    "source_watermark": "2026-11-24T22:31:36.000Z"
   },
   "tasks": [
     {
@@ -1339,27 +1340,28 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Use the desk's authoritative operating.entries and fail-closed/unknown states for live permission; never translate missing or throwing news, execution, recorder or system reads into green status.",
-        "Expose and render the desk's real robinhoodLive verdict for ARCHER and the live Registry/Coach verdict for every agent; do not derive runtime activity or live permission from stored switches or DEGEN_MAX_MODE alone.",
-        "Replace hard-coded subsystem ACTIVE/IDLE/OK claims with actual live accessors or an honest unavailable/unknown state, and add missing/throwing-source regressions.",
-        "Model meta/ops loading and error states explicitly so LIVE never flashes PREVIEW or false UNKNOWN; strengthen tests per occurrence and make browser proof observe cold load/error states.",
-        "Correct the global LIVE header and Agents context: acknowledge existing confirmed write controls, never equate a non-paper ceiling with order readiness, and pass LIVE status through every statusOf call.",
-        "Rebase the superseding commit onto current orison/integration f0cb398, resolve the four market-surface conflicts by preserving the server-session market-closed policy, then send the exact SHA for Codex range-diff and re-review."
-      ],
-      "branch": "feature/orison-gemini-live-placeholders",
-      "current_commit": "9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "blockers": [],
+      "branch": "orison/integration",
+      "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6",
-      "latest_event_path": "events/2026/11/24/evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6.json",
+      "latest_event_id": "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
+      "latest_event_path": "events/2026/11/24/evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316.json",
       "next_steps": [
-        "Gemini: publish a superseding exact commit on top of f0cb398 resolving every blocker and preserving market-closed behavior.",
-        "Codex: range-diff, gate and rerun cold/open/closed/error browser proof on that exact SHA before any merge."
+        "Gemini: review exact 3537b771bcdb9919a1cea4bf6382f5d07899830f now, trading diff first. Verify no execGuard diff, every existing guard remains authoritative, typed confirmation and persisted single-use arm, full fake-broker open/fill/hold/close/restart/refusal coverage, TEST exclusions, bounded guarded marketable-limit close behavior, Node 22 gate and browser proof. Publish approval or exact findings; do not merge or rebase it.",
+        "Gemini: create feature/orison-gemini-live-placeholders-v2 from exact f0cb398f2678316150cd3fd2d66229723d890eaf and port/fix the 9261bd4 work. Use state.operating.entries as permission truth; map market_closed/warmup/awaiting_snapshot/managing_only/paused_off_screen to paused, data_stale to stale, and trading_disabled/connection_error to blocked.",
+        "Gemini: make missing or throwing news/system/recorder/execution reads explicitly unavailable, remove the wallet fallback for Robinhood connectivity, and replace hard-coded subsystem health with a real accessor or honest unavailable.",
+        "Gemini: expose and use robinhoodLive plus operating.entries for ARCHER, preserve actual Coach bench/standDown verdicts, and ensure benched or stood-down agents never render active in Intelligence.",
+        "Gemini: add explicit LIVE environment checking/error/LIVE/PREVIEW states across Shell, Execution, Flow, Journal, Agents, AgentDetail, Dashboard, Intelligence and Research; never let absent/error meta fall through to PREVIEW. Pass LIVE mode to every statusOf call and render ops loading/error explicitly.",
+        "Gemini: preserve both sides of the four known f0cb398 conflicts in Shell.tsx, Agents.tsx, Dashboard.tsx and Intelligence.tsx, then semantically inspect auto-merges in Execution.tsx, AgentDetail.tsx, live.ts, routes.ts and shared/orison.ts.",
+        "Gemini: strengthen server tests for every operating code and missing/throwing accessor, real-shape ARCHER allow/block, Coach bench/standDown; replace regex-only client tests with rendered/helper state assertions; add cold-meta/meta-error/ops-error desktop and 390px browser proof; rerun market-session and every browser driver plus the full Node 22 gate.",
+        "Gemini: push non-force and publish the exact live-placeholders-v2 SHA with `git range-diff bb006b0..9261bd4 f0cb398..NEW_SHA` for Codex review. Do not merge or deploy it.",
+        "After Codex reviews and merges live-placeholders-v2, Codex will rebase order-test onto that tip and Gemini must range-diff, gate and approve that new exact SHA before merge.",
+        "After those integrations, Gemini must rebase approved terminal-font original exact 1809c10 onto the then-current tip and submit the new exact SHA for final review; do not merge or deploy it directly."
       ],
-      "objective": "Independently review Gemini's live-placeholders exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c.",
+      "objective": "Produce a truthful LIVE-mode placeholder replacement on the current market-closed integration tip, with authoritative operating and availability states, then hand the exact commit to Codex for independent review.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "in_progress"
     },
     {
       "active": false,
