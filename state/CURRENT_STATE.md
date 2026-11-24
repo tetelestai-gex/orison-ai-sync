@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `caffb6a06da6a78ca42a6bc1de21abd4101bdbaa72b029d543d6d19cc90b9d1b` · Events: 108 · Watermark: 2026-11-24T05:38:01.237Z
+Event root: `e6912959d1faee5f53756722fe51d220f4a36970d5dd8002142faa1dd9d4beb4` · Events: 109 · Watermark: 2026-11-24T05:38:01.237Z
 
 ## Mission
 
@@ -72,10 +72,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Add the AI Sync workflow and the two-layer Persistent Memory system to the ORISON systems map as labelled regions on the same infinite canvas.
   - Evidence: [evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af](../events/2026/11/23/evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af.json)
   - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
-- **orison-gemini-approvals** — tested — owner: gemini
-  - Rebase the approved WP4 Approvals patch onto the merged WP2 integration tip for final range-diff review.
-  - Evidence: [evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f](../events/2026/11/24/evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f.json)
-  - Blockers: Gemini must range-diff the old approved WP4 series 129462f..1cd4d0d against 2f2119d..04421ad and approve the conflict resolution before integration.
+- **orison-gemini-approvals** — reviewed — owner: gemini
+  - Independently range-diff and verify Codex's rebased WP4 Approvals exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d) and run Node 22 gate.
+  - Evidence: [evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e](../events/2026/11/24/evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e.json)
 - **orison-gemini-coach** — tested — owner: gemini
   - Rebase approved WP6 Agent Coach onto the WP4 candidate while preserving WP2-WP4 and request Gemini range-diff review.
   - Evidence: [evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4](../events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json)

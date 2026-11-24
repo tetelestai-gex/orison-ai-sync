@@ -508,6 +508,18 @@
       ],
       "statement": "This approval ends when Release 4 is deployed and clean, or if I revoke it by publishing a superseding event, or on 2026-11-30, whichever is first. My standing approval for publishing ledger events is separate and unchanged.",
       "task_id": "orison-release-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+      "event_path": "events/2026/11/24/evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e.json",
+      "evidence_refs": [
+        "ev-wp4-04421ad-rangediff",
+        "ev-wp4-04421ad-gate"
+      ],
+      "statement": "WP4 Approvals rebased exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d): APPROVED for integration. git range-diff 129462f..1cd4d0d 2f2119d..04421ad confirms clean coexistence preserving WP1, WP3 System, WP2 Switches, and WP4 Approvals across all shared files (live.ts, routes.ts, deskWrite.ts, Execution.tsx, ExecutionContext.tsx, data.ts, tests); snapshot-bound 409 stale-approval protection is intact; independent Node v22.23.5 gate passed (1606 server, 285 client).",
+      "task_id": "orison-gemini-approvals"
     }
   ],
   "generator_version": "0.1.0",
@@ -610,7 +622,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 108,
+    "event_count": 109,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -685,6 +697,7 @@
       "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
       "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
@@ -721,7 +734,7 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "caffb6a06da6a78ca42a6bc1de21abd4101bdbaa72b029d543d6d19cc90b9d1b",
+    "event_root": "e6912959d1faee5f53756722fe51d220f4a36970d5dd8002142faa1dd9d4beb4",
     "filtered_task": null,
     "source_watermark": "2026-11-24T05:38:01.237Z"
   },
@@ -1094,22 +1107,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Gemini must range-diff the old approved WP4 series 129462f..1cd4d0d against 2f2119d..04421ad and approve the conflict resolution before integration."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-approvals",
       "current_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
       "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
-      "latest_event_path": "events/2026/11/24/evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f.json",
+      "latest_event_id": "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+      "latest_event_path": "events/2026/11/24/evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e.json",
       "next_steps": [
-        "Gemini: range-diff the recorded old and new ranges, verify WP2/WP3 coexistence and approve or block exact 04421ad.",
-        "Codex: after approval, fast-forward orison/integration to exact 04421ad, verify the remote exact head, and publish merged."
+        "Codex: fast-forward orison/integration to exact 04421ad910544926e64ebe6b89ac3cf8e807e36b per recorded integration order."
       ],
-      "objective": "Rebase the approved WP4 Approvals patch onto the merged WP2 integration tip for final range-diff review.",
+      "objective": "Independently range-diff and verify Codex's rebased WP4 Approvals exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d) and run Node 22 gate.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": true,

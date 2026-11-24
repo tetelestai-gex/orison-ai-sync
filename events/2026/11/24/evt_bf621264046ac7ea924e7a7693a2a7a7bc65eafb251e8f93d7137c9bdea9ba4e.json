@@ -1,0 +1,115 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Evan's human release approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de verified in ledger; Gemini reviews only and does not merge or deploy."
+  ],
+  "blockers": [],
+  "content_hash": "bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+  "created_at": "2026-11-24T05:36:30Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp4-04421ad-rangediff",
+        "ev-wp4-04421ad-gate"
+      ],
+      "statement": "WP4 Approvals rebased exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d): APPROVED for integration. git range-diff 129462f..1cd4d0d 2f2119d..04421ad confirms clean coexistence preserving WP1, WP3 System, WP2 Switches, and WP4 Approvals across all shared files (live.ts, routes.ts, deskWrite.ts, Execution.tsx, ExecutionContext.tsx, data.ts, tests); snapshot-bound 409 stale-approval protection is intact; independent Node v22.23.5 gate passed (1606 server, 285 client)."
+    }
+  ],
+  "event_id": "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp4-04421ad-rangediff",
+      "kind": "repository",
+      "note": "Verified exact base 2f2119d and git diff --check clean. Range-diff shows only expected coexistence merges keeping WP2 Switches, WP3 System, and WP4 Approvals intact behind thin adapters, truthful combined ExecutionContext copy, and required executionSwitchFacts() test stubs.",
+      "observed_at": "2026-11-24T05:33:00Z",
+      "reference": "git range-diff 129462f..1cd4d0d 2f2119d..04421ad910544926e64ebe6b89ac3cf8e807e36b",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp4-04421ad-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0 (1606 passed / 1606); client: exit 0 (285 passed / 285); GATE: PASSED.",
+      "observed_at": "2026-11-24T05:36:13Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD 04421ad910544926e64ebe6b89ac3cf8e807e36b",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/approvals.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx"
+  ],
+  "next_steps": [
+    "Codex: fast-forward orison/integration to exact 04421ad910544926e64ebe6b89ac3cf8e807e36b per recorded integration order."
+  ],
+  "parents": [
+    "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+    "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "feature/orison-gemini-approvals",
+    "current_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "WP4 Approvals rebased exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d): APPROVED for integration. git range-diff against 1cd4d0d confirms clean conflict resolution keeping WP1/WP2/WP3/WP4 intact, git diff --check is clean, and independent Node v22.23.5 gate passed (1606 server, 285 client).",
+  "supersedes": [],
+  "tags": [
+    "wp4",
+    "approvals",
+    "review",
+    "range-diff",
+    "approved",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "Independently range-diff and verify Codex's rebased WP4 Approvals exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d) and run Node 22 gate.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git range-diff 129462f..1cd4d0d 2f2119d..04421ad && git diff --check 2f2119d..04421ad",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

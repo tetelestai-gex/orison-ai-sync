@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `caffb6a06da6a78ca42a6bc1de21abd4101bdbaa72b029d543d6d19cc90b9d1b`
+Event root: `e6912959d1faee5f53756722fe51d220f4a36970d5dd8002142faa1dd9d4beb4`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -137,3 +137,6 @@ Event root: `caffb6a06da6a78ca42a6bc1de21abd4101bdbaa72b029d543d6d19cc90b9d1b`
 - **user_decision** — This approval ends when Release 4 is deployed and clean, or if I revoke it by publishing a superseding event, or on 2026-11-30, whichever is first. My standing approval for publishing ledger events is separate and unchanged.
   - Task: orison-release-approval
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)
+- **verified_repository** — WP4 Approvals rebased exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d): APPROVED for integration. git range-diff 129462f..1cd4d0d 2f2119d..04421ad confirms clean coexistence preserving WP1, WP3 System, WP2 Switches, and WP4 Approvals across all shared files (live.ts, routes.ts, deskWrite.ts, Execution.tsx, ExecutionContext.tsx, data.ts, tests); snapshot-bound 409 stale-approval protection is intact; independent Node v22.23.5 gate passed (1606 server, 285 client).
+  - Task: orison-gemini-approvals
+  - Evidence: [evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e](../events/2026/11/24/evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e.json)
