@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc` · Events: 117 · Watermark: 2026-11-24T08:16:33.058Z
+Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8` · Events: 118 · Watermark: 2026-11-24T08:45:07.089Z
 
 ## Mission
 
@@ -78,9 +78,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-coach** — merged — owner: gemini
   - Merge independently approved WP6 Agent Coach into orison/integration after WP4.
   - Evidence: [evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df](../events/2026/11/24/evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df.json)
-- **orison-gemini-positions-orders** — implemented — owner: gemini
-  - Integrate independently reviewed WP5 Positions & Orders after WP4 and WP6 while preserving the merged stack.
-  - Evidence: [evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c](../events/2026/11/24/evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.json)
+- **orison-gemini-positions-orders** — reviewed — owner: gemini
+  - Independently range-diff, review conflict resolutions, and run Node 22 gate on rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 (base 4096738).
+  - Evidence: [evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263](../events/2026/11/24/evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263.json)
 - **orison-handoff-cutover** — in_progress — owner: codex
   - Complete the independently reviewed WP5/WP7 integration and authorized Release 3/4 sequence.
   - Evidence: [evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e](../events/2026/11/24/evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e.json)

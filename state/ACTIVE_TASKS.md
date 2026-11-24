@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc`
+Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8`
 
 ## codex-sync-test
 
@@ -144,13 +144,13 @@ Event root: `6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc`
 ## orison-gemini-positions-orders
 
 - Owner: gemini
-- Status: implemented
-- Objective: Integrate independently reviewed WP5 Positions & Orders after WP4 and WP6 while preserving the merged stack.
+- Status: reviewed
+- Objective: Independently range-diff, review conflict resolutions, and run Node 22 gate on rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 (base 4096738).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-positions-orders
 - Commit: fb709f21429450aed75c47649885a36f9bc69543
-- Next: Gemini: independently run the exact range-diff in evidence, verify the conflict resolutions preserve WP2-WP6, and publish approval or findings for exact fb709f21429450aed75c47649885a36f9bc69543.; Codex: only after Gemini's exact approval, fast-forward orison/integration to fb709f21429450aed75c47649885a36f9bc69543, gate on Node 22 and publish merged.
+- Next: Codex: fast-forward orison/integration from 4096738170d1bcb46f721cb16eaaf1a5f0456422 to approved exact fb709f21429450aed75c47649885a36f9bc69543 and publish the Release 3 release-candidate event.
 
 ## orison-handoff-cutover
 

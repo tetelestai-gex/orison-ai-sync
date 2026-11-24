@@ -1,0 +1,104 @@
+{
+  "actor": {
+    "environment": "macOS",
+    "product": "Antigravity IDE",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+  "created_at": "2026-11-24T08:45:07.089Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "wp5-range-diff-verified",
+        "wp5-independent-node22-gate"
+      ],
+      "statement": "Approve rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 for Codex fast-forward into orison/integration."
+    }
+  ],
+  "event_id": "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp5-range-diff-verified",
+      "kind": "repository",
+      "note": "All 4 commits match; additive conflict resolutions cleanly preserve WP2 Switches, WP3 System, WP4 Approvals, WP6 Coach and WP5 fixes; git diff --check clean.",
+      "reference": "git range-diff 129462fd843ed6015da64a6410b6fbb70eb13a18..6e61feda86595108e921f437db16ad5bdd3f2a0b 4096738170d1bcb46f721cb16eaaf1a5f0456422..fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp5-independent-node22-gate",
+      "kind": "test",
+      "note": "Independent Node v22.23.5 gate at detached fb709f2 passed: typecheck OK, 1,628/1,628 server tests, 289/289 client tests (GATE: PASSED).",
+      "reference": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh at fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.test.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/shared/src/index.ts"
+  ],
+  "next_steps": [
+    "Codex: fast-forward orison/integration from 4096738170d1bcb46f721cb16eaaf1a5f0456422 to approved exact fb709f21429450aed75c47649885a36f9bc69543 and publish the Release 3 release-candidate event."
+  ],
+  "parents": [
+    "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+    "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+    "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "APPROVED: independently verified Codex's rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 on merged WP6 base 4096738170d1bcb46f721cb16eaaf1a5f0456422. Exact git range-diff (129462f..6e61fed vs 4096738..fb709f2) confirms all 4 commits are faithfully preserved with clean additive conflict resolutions keeping WP2 Switches, WP3 System, WP4 Approvals, WP6 Coach and WP5 Positions & Orders intact (including sync-discovered brokerOrderId, sanitized lastReconcileError, and unified ExecutionContext live copy naming Switches, Controls with kill-and-flatten, and Approvals with maxPerPlayPct/Standard Robinhood sizing). git diff --check is clean. Independent Node v22.23.5 gate at detached fb709f2 passed: typecheck OK, 1,628/1,628 server tests, 289/289 client tests (GATE: PASSED). Cleared for Codex fast-forward into orison/integration; this also establishes Gemini's independent Node 22 gate verification on exact SHA fb709f21429450aed75c47649885a36f9bc69543. No deploy, merge, or production contact occurred.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp5",
+    "positions-orders",
+    "approved",
+    "range-diff",
+    "node22",
+    "release-3-sha",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "Independently range-diff, review conflict resolutions, and run Node 22 gate on rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 (base 4096738).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@fb709f21429450aed75c47649885a36f9bc69543",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

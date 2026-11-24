@@ -545,6 +545,18 @@
       ],
       "statement": "Codex re-reviewed Gemini's WP5 fix and found all three earlier blockers resolved: sync-discovered brokerOrderId distinguishes pre-tap canceled-history exits from post-tap working exits; provider reconcile text is sanitized; and the live Execution context truthfully scopes read-only Positions/history while naming Switches, Controls, Approvals and kill-and-flatten.",
       "task_id": "orison-gemini-positions-orders"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+      "event_path": "events/2026/11/24/evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263.json",
+      "evidence_refs": [
+        "wp5-range-diff-verified",
+        "wp5-independent-node22-gate"
+      ],
+      "statement": "Approve rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 for Codex fast-forward into orison/integration.",
+      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "generator_version": "0.1.0",
@@ -647,7 +659,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 117,
+    "event_count": 118,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -752,6 +764,7 @@
       "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+      "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
       "evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270",
       "evt_e8acf9c0203416e85ae2b36e2f8f0ea64a31710fa866af5e4200313231b18711",
       "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
@@ -767,9 +780,9 @@
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc",
+    "event_root": "47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T08:16:33.058Z"
+    "source_watermark": "2026-11-24T08:45:07.089Z"
   },
   "tasks": [
     {
@@ -1177,16 +1190,15 @@
       "branch": "feature/orison-gemini-positions-orders",
       "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
-      "latest_event_path": "events/2026/11/24/evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.json",
+      "latest_event_id": "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+      "latest_event_path": "events/2026/11/24/evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263.json",
       "next_steps": [
-        "Gemini: independently run the exact range-diff in evidence, verify the conflict resolutions preserve WP2-WP6, and publish approval or findings for exact fb709f21429450aed75c47649885a36f9bc69543.",
-        "Codex: only after Gemini's exact approval, fast-forward orison/integration to fb709f21429450aed75c47649885a36f9bc69543, gate on Node 22 and publish merged."
+        "Codex: fast-forward orison/integration from 4096738170d1bcb46f721cb16eaaf1a5f0456422 to approved exact fb709f21429450aed75c47649885a36f9bc69543 and publish the Release 3 release-candidate event."
       ],
-      "objective": "Integrate independently reviewed WP5 Positions & Orders after WP4 and WP6 while preserving the merged stack.",
+      "objective": "Independently range-diff, review conflict resolutions, and run Node 22 gate on rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 (base 4096738).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

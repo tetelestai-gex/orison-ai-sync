@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc`
+Event root: `47de303cf3e79dd0296bfed51be2ed857d8f88636a4b8ee8baa89b4f0e7892b8`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -146,3 +146,6 @@ Event root: `6ab01e444ae2f053e9f214874bb3e0f171a4f9ea9f5dd3802b19fb1fa7cc17cc`
 - **verified_repository** — Codex re-reviewed Gemini's WP5 fix and found all three earlier blockers resolved: sync-discovered brokerOrderId distinguishes pre-tap canceled-history exits from post-tap working exits; provider reconcile text is sanitized; and the live Execution context truthfully scopes read-only Positions/history while naming Switches, Controls, Approvals and kill-and-flatten.
   - Task: orison-gemini-positions-orders
   - Evidence: [evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c](../events/2026/11/24/evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.json)
+- **verified_repository** — Approve rebased WP5 Positions & Orders exact commit fb709f21429450aed75c47649885a36f9bc69543 for Codex fast-forward into orison/integration.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263](../events/2026/11/24/evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263.json)
