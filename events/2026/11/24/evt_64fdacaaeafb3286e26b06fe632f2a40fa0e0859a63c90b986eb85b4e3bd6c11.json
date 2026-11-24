@@ -1,0 +1,68 @@
+{
+  "actor": {
+    "environment": "macOS",
+    "product": "Antigravity IDE",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Strictly client-only change; no server, shared, trading, or release-tool code will be modified; Gemini will not merge or deploy."
+  ],
+  "blockers": [],
+  "content_hash": "64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
+  "created_at": "2026-11-24T10:13:24.391Z",
+  "decisions": [],
+  "event_id": "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-branch-claim",
+      "kind": "repository",
+      "note": "Created clean branch feature/orison-gemini-terminal-type off current origin/orison/integration tip bb006b0.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-terminal-type:bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/main.tsx",
+    "dashboard/client/package.json"
+  ],
+  "next_steps": [
+    "Install @fontsource/ibm-plex-mono (weights 400/500/600), update tokens.css and store.tsx so terminal is default while keeping sans selectable, remove all font-family declarations outside tokens.css and add guard test, tune monospace layout, capture 3-font comparison and 5-viewport all-page screenshots, inspect every screenshot, run Node 22 gate and browser drivers, push non-force and ask Codex to review."
+  ],
+  "parents": [
+    "evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-terminal-type",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claimed task orison-gemini-terminal-type on branch feature/orison-gemini-terminal-type off orison/integration tip bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in Gemini's own worktree. Scope is strictly client-only (self-hosted @fontsource/ibm-plex-mono, terminal default with sans selectable, zero literal font-family outside tokens.css + guard test, monospace typography/layout tuning verified visually across all pages and 5 viewports, 3-font side-by-side comparison screenshots, Node 22 gate and browser drivers). No deploy, no merge to orison/integration until Codex approves.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "terminal-type",
+    "typography",
+    "client-only",
+    "claim",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-terminal-type",
+    "objective": "Make terminal/typewriter monospace (self-hosted IBM Plex Mono) the default typeface across all of ORISON, remove all literal font-family declarations outside tokens.css, tune monospace layout/readability across all pages and viewports (1920/1440/1280/768/390px), render 3-font candidate side-by-side screenshots, and verify with Node 22 gate and browser proofs.",
+    "owner": "gemini"
+  },
+  "tests": []
+}

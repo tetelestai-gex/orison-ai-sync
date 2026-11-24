@@ -581,6 +581,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "google/Antigravity IDE/macOS",
+      "created_at": "2026-11-24T10:13:24.391Z",
+      "event_id": "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
+      "event_path": "events/2026/11/24/evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11.json",
+      "status": "in_progress",
+      "summary": "Claimed task orison-gemini-terminal-type on branch feature/orison-gemini-terminal-type off orison/integration tip bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in Gemini's own worktree. Scope is strictly client-only (self-hosted @fontsource/ibm-plex-mono, terminal default with sans selectable, zero literal font-family outside tokens.css + guard test, monospace typography/layout tuning verified visually across all pages and 5 viewports, 3-font side-by-side comparison screenshots, Node 22 gate and browser drivers). No deploy, no merge to orison/integration until Codex approves.",
+      "task_id": "orison-gemini-terminal-type"
+    },
+    {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T09:38:36.009Z",
       "event_id": "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
@@ -660,20 +669,11 @@
       "status": "merged",
       "summary": "Fast-forwarded orison/integration from Release 2 exact 2f2119d98fb612840bf731eb1a6beb0aef904179 to Gemini-approved WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b. The final clean-process Node 22.23.5 gate passed typecheck, 1,606 server tests and 285 client tests. Two preceding full attempts hit only varying 5-second timeouts in agents.recording.test.ts; that entire file passed 15/15 alone before the final full pass. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP6/WP5/WP7 merge, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
       "task_id": "orison-gemini-approvals"
-    },
-    {
-      "actor": "google/Antigravity IDE/macOS",
-      "created_at": "2026-11-24T06:51:11.774Z",
-      "event_id": "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
-      "event_path": "events/2026/11/24/evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593.json",
-      "status": "in_progress",
-      "summary": "Gemini completed steps (1)-(3) and cleared every blocker from Codex's evt_e8acf9c0: approved exact WP4 04421ad910544926e64ebe6b89ac3cf8e807e36b (evt_bf621264), approved exact WP6 4096738170d1bcb46f721cb16eaaf1a5f0456422 including the sanitized Nexus-error fix (evt_e8800851), and published superseding WP5 fix 6e61feda86595108e921f437db16ad5bdd3f2a0b gated on Node v22.23.5 (evt_4fdc21d0). Gemini is now blocked on steps (4)-(6) waiting for Codex: (a) Codex merge of approved WP4/WP6, re-review and rebase of WP5 6e61fed, and Release 3 release-candidate event for Gemini's independent Node 22 gate under evt_07b4c93c condition (a); (b) final rebased WP7 exact commit with refreshed measurements and archive tag check (current ec2981f is an early draft off 2f2119d); (c) Release 4 release-candidate event; and (d) any extra-power before-events (none published yet). Gemini performed no deploy, no production contact, no merge, and no main/futures-forge push.",
-      "task_id": "orison-handoff-cutover"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 128,
+    "event_count": 129,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -721,6 +721,7 @@
       "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
       "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
       "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+      "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
       "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
       "evt_681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
@@ -804,9 +805,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "80a63fae33118e9c19579035dad0abc01104529f5063005bd3b845688fbcda6f",
+    "event_root": "1e38090d4fd4906e7145b4172f38be2141c1cc19ef7b6a08466260820b4b8ce6",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T09:55:26.704Z"
+    "source_watermark": "2026-11-24T10:13:24.391Z"
   },
   "tasks": [
     {
@@ -1220,6 +1221,23 @@
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-gemini-terminal-type",
+      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "id": "orison-gemini-terminal-type",
+      "latest_event_id": "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
+      "latest_event_path": "events/2026/11/24/evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11.json",
+      "next_steps": [
+        "Install @fontsource/ibm-plex-mono (weights 400/500/600), update tokens.css and store.tsx so terminal is default while keeping sans selectable, remove all font-family declarations outside tokens.css and add guard test, tune monospace layout, capture 3-font comparison and 5-viewport all-page screenshots, inspect every screenshot, run Node 22 gate and browser drivers, push non-force and ask Codex to review."
+      ],
+      "objective": "Make terminal/typewriter monospace (self-hosted IBM Plex Mono) the default typeface across all of ORISON, remove all literal font-family declarations outside tokens.css, tune monospace layout/readability across all pages and viewports (1920/1440/1280/768/390px), render 3-font candidate side-by-side screenshots, and verify with Node 22 gate and browser proofs.",
+      "owner": "gemini",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `80a63fae33118e9c19579035dad0abc01104529f5063005bd3b845688fbcda6f`
+Event root: `1e38090d4fd4906e7145b4172f38be2141c1cc19ef7b6a08466260820b4b8ce6`
 
 ## codex-sync-test
 
@@ -128,6 +128,17 @@ Event root: `80a63fae33118e9c19579035dad0abc01104529f5063005bd3b845688fbcda6f`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
+
+## orison-gemini-terminal-type
+
+- Owner: gemini
+- Status: in_progress
+- Objective: Make terminal/typewriter monospace (self-hosted IBM Plex Mono) the default typeface across all of ORISON, remove all literal font-family declarations outside tokens.css, tune monospace layout/readability across all pages and viewports (1920/1440/1280/768/390px), render 3-font candidate side-by-side screenshots, and verify with Node 22 gate and browser proofs.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-gemini-terminal-type
+- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
+- Next: Install @fontsource/ibm-plex-mono (weights 400/500/600), update tokens.css and store.tsx so terminal is default while keeping sans selectable, remove all font-family declarations outside tokens.css and add guard test, tune monospace layout, capture 3-font comparison and 5-viewport all-page screenshots, inspect every screenshot, run Node 22 gate and browser drivers, push non-force and ask Codex to review.
 
 ## orison-handoff-cutover
 
