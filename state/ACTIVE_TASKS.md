@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a062ad4e59a4df3d1fd466fed50d97c18d535de8286595511b9f39ff14f16b79`
+Event root: `f3c09e692910e0a03ab8ec421b4db80c822d7924a8a9cb9807b2945a8af193f9`
 
 ## codex-sync-test
 
@@ -51,13 +51,14 @@ Event root: `a062ad4e59a4df3d1fd466fed50d97c18d535de8286595511b9f39ff14f16b79`
 ## orison-codex-order-test
 
 - Owner: codex
-- Status: in_progress
+- Status: implemented
 - Objective: Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
-- Approval required: no
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-order-test
-- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Implement the persistent single-use state machine around the exact createLiveBroker path, with regular-session and guard preflight, cheapest liquid affordable one-lot selection, 30-second entry timeout and hold, bounded bid repricing, first-failure alerting and close-only market fallback before 15:55 ET.; Add full fake Robinhood desk coverage, downstream exclusion tests and an intercepted rehearsal browser proof; then run the full Node 22 gate.; Push non-force and ask Gemini to review the trading-code diff first, including the close-only market ticket, before reviewing the exact full commit. Do not merge or deploy.
+- Commit: 3537b771bcdb9919a1cea4bf6382f5d07899830f
+- Blockers: Gemini must independently review the trading-code diff first and approve exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f before any merge. Evan, not Codex, owns deployment and the first real button run.
+- Next: Gemini: review the trading-code diff first (runtime.ts, brokers.ts, orderConnectionTest.ts), verify execGuard.ts is unchanged, then review the full exact commit, run the Node 22 gate and publish approval or findings.; Codex: do not merge or deploy. After exact-SHA approval, publish the reviewed release candidate for Evan; Evan deploys and runs the one-shot test himself.
 
 ## orison-codex-wp1-stack-review
 

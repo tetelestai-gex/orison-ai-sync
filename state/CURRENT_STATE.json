@@ -619,6 +619,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T21:02:57.808Z",
+      "event_id": "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
+      "event_path": "events/2026/11/24/evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03.json",
+      "status": "implemented",
+      "summary": "IMPLEMENTED AND PUSHED FOR GEMINI REVIEW: exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f adds Evan's single-use ORISON Robinhood order-path TEST. It requires an exact typed phrase, atomically consumes a persisted arm, binds the freshly verified account, requires approvals exactly OFF and every current entry guard/cap, selects one affordable liquid SPY/QQQ call, uses the existing createLiveBroker -> execGuard limit tickets -> Robinhood -> durable pending/order-id reconciliation path, cancels an unfilled entry after 30 seconds, holds a fill at least 30 seconds, then makes three bounded bid-limit attempts followed by an ordinary marketable limit sell-to-close at or below the bid before 15:55 ET. Per Evan's correction, execGuard and its tests have zero diff, there is no market-order primitive, and no new close is queued outside regular options hours. Restart/overlap reservations, fresh post-review positions/orders/buying-power checks, exact account pinning, separate close alerts, masked account errors and broker timestamps are covered. TEST rows stay labelled and visible in Robinhood scope but are excluded from agent statistics, Journal totals, Insights, VAPOR, Story and replay learning. Full Node 22.23.5 gate passed: 1,678 server and 112 client tests. Intercepted rehearsal browser proof passed 19/19 with 23 non-empty ORISON reads, exact arm/run bodies, no off-origin requests and no console errors. No merge or deployment occurred.",
+      "task_id": "orison-codex-order-test"
+    },
+    {
       "actor": "google/Gemini/Antigravity IDE",
       "created_at": "2026-11-24T21:02:09.620Z",
       "event_id": "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
@@ -698,20 +707,11 @@
       "status": "in_progress",
       "summary": "Claimed task orison-gemini-terminal-type on branch feature/orison-gemini-terminal-type off orison/integration tip bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in Gemini's own worktree. Scope is strictly client-only (self-hosted @fontsource/ibm-plex-mono, terminal default with sans selectable, zero literal font-family outside tokens.css + guard test, monospace typography/layout tuning verified visually across all pages and 5 viewports, 3-font side-by-side comparison screenshots, Node 22 gate and browser drivers). No deploy, no merge to orison/integration until Codex approves.",
       "task_id": "orison-gemini-terminal-type"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T09:38:36.009Z",
-      "event_id": "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
-      "event_path": "events/2026/11/24/evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895.json",
-      "status": "in_progress",
-      "summary": "Release preparation is complete but production work is time-blocked. Release 3 exact fb709f2 and Release 4 exact bb006b0 are merged, independently reviewed, freshly Node-22 gated and published as release candidates; the recovery tag is pushed at fb709f2. The clean designated release worktree is detached at Release 3 exact with dependencies installed under Node 22.23.5. At 04:37 ET the authorized 16:00-16:40 ET window had not opened, so no baseline, Railway dry run, production contact or deployment occurred.",
-      "task_id": "orison-release-3"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 144,
+    "event_count": 145,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -856,11 +856,12 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
+      "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "a062ad4e59a4df3d1fd466fed50d97c18d535de8286595511b9f39ff14f16b79",
+    "event_root": "f3c09e692910e0a03ab8ec421b4db80c822d7924a8a9cb9807b2945a8af193f9",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:02:09.620Z"
+    "source_watermark": "2026-11-24T21:02:57.808Z"
   },
   "tasks": [
     {
@@ -1012,22 +1013,23 @@
     },
     {
       "active": true,
-      "approval_required": false,
-      "blockers": [],
+      "approval_required": true,
+      "blockers": [
+        "Gemini must independently review the trading-code diff first and approve exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f before any merge. Evan, not Codex, owns deployment and the first real button run."
+      ],
       "branch": "feature/orison-codex-order-test",
-      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "current_commit": "3537b771bcdb9919a1cea4bf6382f5d07899830f",
       "id": "orison-codex-order-test",
-      "latest_event_id": "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
-      "latest_event_path": "events/2026/11/24/evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01.json",
+      "latest_event_id": "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
+      "latest_event_path": "events/2026/11/24/evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03.json",
       "next_steps": [
-        "Implement the persistent single-use state machine around the exact createLiveBroker path, with regular-session and guard preflight, cheapest liquid affordable one-lot selection, 30-second entry timeout and hold, bounded bid repricing, first-failure alerting and close-only market fallback before 15:55 ET.",
-        "Add full fake Robinhood desk coverage, downstream exclusion tests and an intercepted rehearsal browser proof; then run the full Node 22 gate.",
-        "Push non-force and ask Gemini to review the trading-code diff first, including the close-only market ticket, before reviewing the exact full commit. Do not merge or deploy."
+        "Gemini: review the trading-code diff first (runtime.ts, brokers.ts, orderConnectionTest.ts), verify execGuard.ts is unchanged, then review the full exact commit, run the Node 22 gate and publish approval or findings.",
+        "Codex: do not merge or deploy. After exact-SHA approval, publish the reviewed release candidate for Evan; Evan deploys and runs the one-shot test himself."
       ],
       "objective": "Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": false,
