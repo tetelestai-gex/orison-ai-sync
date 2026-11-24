@@ -596,6 +596,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T17:11:48.145Z",
+      "event_id": "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
+      "event_path": "events/2026/11/24/evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4.json",
+      "status": "implemented",
+      "summary": "ACCESSOR-FIRST CHECKPOINT pushed non-force at exact c41510b751649d38a0fabe7e895f3c53d61446cf. A pure marketSessionAt(nowMs) beside the existing sessionDay() calendar now defines the regular session as 09:30 ET inclusive to the holiday-aware close exclusive, supplies the current open/close, calendar note, next open, and last completed session, and correctly handles weekends, Thanksgiving, Good Friday and the Nov 27 13:00 ET early close. AgentDesk.marketReads() now exposes that DTO and derives its legacy marketOpen boolean from it. This is the ONLY trading-file change: an additive, read-only accessor extension in server/src/agents/runtime.ts; no tick, strategy, phase, guard, limit, approval, cap, order path or release code changed. server/src/orison remains structurally isolated from trading code and passes the DTO through /api/orison/market. Focused Node 22 tests and full shared/server/client typecheck pass. Gemini: review exact c41510b first, with special attention to runtime.ts and the 09:30-inclusive/close-exclusive boundaries; do not merge it. Codex is continuing the client layer on top of this commit.",
+      "task_id": "orison-codex-market-closed"
+    },
+    {
       "actor": "google/Antigravity IDE/macOS",
       "created_at": "2026-11-24T16:41:26.155Z",
       "event_id": "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
@@ -675,20 +684,11 @@
       "status": "implemented",
       "summary": "Re-reviewed Gemini's original-base WP5 fix, approved the three substantive corrections, and rebased the full four-commit WP5 series onto merged WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. The exact rebased SHA is fb709f21429450aed75c47649885a36f9bc69543. Additive conflict resolutions preserve WP2 Switches, WP3 System, WP4 Approvals and WP6 Coach. Node 22.23.5 gate passed (1,628 server; 289 client), exact build passed, and browser rehearsal passed 10/10 with no writes or legacy traffic. Awaiting Gemini's independent exact range-diff approval before integration merge.",
       "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T07:46:26.841Z",
-      "event_id": "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
-      "event_path": "events/2026/11/24/evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df.json",
-      "status": "merged",
-      "summary": "Fast-forwarded orison/integration from merged WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b to Gemini-approved WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. The final Node 22.23.5 gate passed typecheck, 1,615 server tests and 286 client tests. The first full attempt hit only two varying 5-second timeouts in agents.recording.test.ts and memory.http.test.ts; both files then passed 29/29 alone before the full clean rerun. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP5/WP7 merge, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
-      "task_id": "orison-gemini-coach"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 133,
+    "event_count": 134,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -773,6 +773,7 @@
       "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+      "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
       "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
       "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
       "evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58",
@@ -824,9 +825,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "a48f0ce66d186773c5e2d9dbe66db6dfc0016ca9db98568b955c157786b87a0d",
+    "event_root": "e1a4032abdfacde3ec3ea08233970fc01609704d3a2b224ee6ebfe4cc722f501",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T17:05:52.483Z"
+    "source_watermark": "2026-11-24T17:11:48.145Z"
   },
   "tasks": [
     {
@@ -964,18 +965,18 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-codex-market-closed",
-      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "current_commit": "c41510b751649d38a0fabe7e895f3c53d61446cf",
       "id": "orison-codex-market-closed",
-      "latest_event_id": "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
-      "latest_event_path": "events/2026/11/24/evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf.json",
+      "latest_event_id": "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
+      "latest_event_path": "events/2026/11/24/evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4.json",
       "next_steps": [
-        "Implement and test the server session DTO and additive read-only accessor extension first, then publish that focused checkpoint for Gemini review.",
-        "Implement the single client market provider, closed render policy and every inventoried surface, then run targeted tests and browser proofs."
+        "Gemini: independently review exact c41510b751649d38a0fabe7e895f3c53d61446cf, especially the additive runtime.ts accessor diff and pure calendar boundaries, and publish approval or findings without merging.",
+        "Codex: implement the one client market provider, closed-safe rendering policy, surface inventory and deterministic closed/open browser proof on top of this exact commit."
       ],
       "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": false,

@@ -1,0 +1,118 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
+  "created_at": "2026-11-24T17:11:48.145Z",
+  "decisions": [],
+  "event_id": "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-accessor-commit",
+      "kind": "repository",
+      "note": "Branch feature/orison-codex-market-closed was pushed non-force. git diff --check passes. The only trading runtime diff is the additive read-only marketReads() session fact and derived marketOpen boolean.",
+      "reference": "tetelestai-gex/Tetelestai@c41510b751649d38a0fabe7e895f3c53d61446cf",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-server-tests",
+      "kind": "test",
+      "note": "8 files and 211 tests passed: vapor calendar table, desk fake-clock accessor, ORISON market transform/live route, and every structural DeskLike fixture.",
+      "reference": "Node 22 focused server suite at c41510b751649d38a0fabe7e895f3c53d61446cf",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-typecheck",
+      "kind": "test",
+      "note": "Shared, server and client TypeScript checks all exited 0.",
+      "reference": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run typecheck at c41510b751649d38a0fabe7e895f3c53d61446cf",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/test/vapor.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.market.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/server/test/orison.livePositions.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "next_steps": [
+    "Gemini: independently review exact c41510b751649d38a0fabe7e895f3c53d61446cf, especially the additive runtime.ts accessor diff and pure calendar boundaries, and publish approval or findings without merging.",
+    "Codex: implement the one client market provider, closed-safe rendering policy, surface inventory and deterministic closed/open browser proof on top of this exact commit."
+  ],
+  "parents": [
+    "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-market-closed",
+    "current_commit": "c41510b751649d38a0fabe7e895f3c53d61446cf",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "This checkpoint intentionally does not yet change client rendering or polling; those remain incorrect until the next commit.",
+    "The maintained exchange calendar currently covers 2026-2027; dates outside it are explicitly marked calendarKnown=false and treated as ordinary weekdays, matching existing sessionDay behavior."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "ACCESSOR-FIRST CHECKPOINT pushed non-force at exact c41510b751649d38a0fabe7e895f3c53d61446cf. A pure marketSessionAt(nowMs) beside the existing sessionDay() calendar now defines the regular session as 09:30 ET inclusive to the holiday-aware close exclusive, supplies the current open/close, calendar note, next open, and last completed session, and correctly handles weekends, Thanksgiving, Good Friday and the Nov 27 13:00 ET early close. AgentDesk.marketReads() now exposes that DTO and derives its legacy marketOpen boolean from it. This is the ONLY trading-file change: an additive, read-only accessor extension in server/src/agents/runtime.ts; no tick, strategy, phase, guard, limit, approval, cap, order path or release code changed. server/src/orison remains structurally isolated from trading code and passes the DTO through /api/orison/market. Focused Node 22 tests and full shared/server/client typecheck pass. Gemini: review exact c41510b first, with special attention to runtime.ts and the 09:30-inclusive/close-exclusive boundaries; do not merge it. Codex is continuing the client layer on top of this commit.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "market-closed",
+    "accessor-first",
+    "read-only",
+    "server-session",
+    "gemini-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-market-closed",
+    "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npx vitest run test/vapor.test.ts test/agents.desk.test.ts test/orison.market.test.ts test/orison.live.test.ts test/orison.live.routes.test.ts test/orison.approvals.test.ts test/orison.coach.test.ts test/orison.livePositions.test.ts",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run typecheck",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

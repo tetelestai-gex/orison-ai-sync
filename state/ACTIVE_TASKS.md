@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a48f0ce66d186773c5e2d9dbe66db6dfc0016ca9db98568b955c157786b87a0d`
+Event root: `e1a4032abdfacde3ec3ea08233970fc01609704d3a2b224ee6ebfe4cc722f501`
 
 ## codex-sync-test
 
@@ -40,13 +40,13 @@ Event root: `a48f0ce66d186773c5e2d9dbe66db6dfc0016ca9db98568b955c157786b87a0d`
 ## orison-codex-market-closed
 
 - Owner: codex
-- Status: reviewed
+- Status: implemented
 - Objective: Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-market-closed
-- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Implement and test the server session DTO and additive read-only accessor extension first, then publish that focused checkpoint for Gemini review.; Implement the single client market provider, closed render policy and every inventoried surface, then run targeted tests and browser proofs.
+- Commit: c41510b751649d38a0fabe7e895f3c53d61446cf
+- Next: Gemini: independently review exact c41510b751649d38a0fabe7e895f3c53d61446cf, especially the additive runtime.ts accessor diff and pure calendar boundaries, and publish approval or findings without merging.; Codex: implement the one client market provider, closed-safe rendering policy, surface inventory and deterministic closed/open browser proof on top of this exact commit.
 
 ## orison-codex-wp1-stack-review
 
