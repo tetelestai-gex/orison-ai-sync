@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `39671f0c4759aaf4614979d46587bee6f68fe3deaec4810ab787a122cc35db82`
+Event root: `9a474556050f5b18ba63034ca646e0507c28fd9d29d43d64391def59eb05438c`
 
 ## codex-sync-test
 
@@ -316,14 +316,13 @@ Event root: `39671f0c4759aaf4614979d46587bee6f68fe3deaec4810ab787a122cc35db82`
 ## orison-release-4
 
 - Owner: codex
-- Status: in_progress
+- Status: tested
 - Objective: Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
-- Approval required: yes
+- Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: detached-release-worktree
 - Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Blockers: The live-wallet parity difference is outside the only allowed paper-wallet placeholder exception, so the guarded release cannot be declared clean.; Rollback is reserved to Evan; Codex has stopped without rollback and needs Evan's decision on recovery or rollback.
-- Next: Evan: decide whether to wait for or restore the live-wallet connection and authorize a fresh verification, or explicitly direct the documented rollback.; Do not publish deployed events for orison-release-3, orison-release-4, or orison-cutover unless a clean verification succeeds.
+- Next: Publish the historical deployed records for orison-release-3 and orison-release-4, both citing Railway deployment 6d9bf13b and this recovered fresh baseline.; Draft but do not publish Evan's orison-cutover deployed event.
 
 ## orison-release-approval
 

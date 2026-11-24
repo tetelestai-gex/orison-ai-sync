@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `39671f0c4759aaf4614979d46587bee6f68fe3deaec4810ab787a122cc35db82` · Events: 148 · Watermark: 2026-11-24T21:07:25.188Z
+Event root: `9a474556050f5b18ba63034ca646e0507c28fd9d29d43d64391def59eb05438c` · Events: 149 · Watermark: 2026-11-24T21:10:35.655Z
 
 ## Mission
 
@@ -145,10 +145,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run Release 3 and then Release 4 inside Evan's authorized production window.
   - Evidence: [evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895](../events/2026/11/24/evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895.json)
   - Blockers: Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens.
-- **orison-release-4** — in_progress — owner: codex — approval required
+- **orison-release-4** — tested — owner: codex
   - Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
-  - Evidence: [evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca](../events/2026/11/24/evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca.json)
-  - Blockers: The live-wallet parity difference is outside the only allowed paper-wallet placeholder exception, so the guarded release cannot be declared clean.; Rollback is reserved to Evan; Codex has stopped without rollback and needs Evan's decision on recovery or rollback.
+  - Evidence: [evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168](../events/2026/11/24/evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168.json)
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)

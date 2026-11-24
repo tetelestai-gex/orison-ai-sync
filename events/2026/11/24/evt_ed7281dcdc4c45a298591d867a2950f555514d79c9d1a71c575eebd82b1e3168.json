@@ -1,0 +1,93 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168",
+  "created_at": "2026-11-24T21:10:35.655Z",
+  "decisions": [],
+  "event_id": "evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "authoritative_record",
+      "digest": "95a867172dc8b6210eaf209a55939c79859760446689328a743274425f487586",
+      "id": "release4-fresh-baseline",
+      "kind": "broker_record",
+      "note": "Complete baseline: Robinhood and Skylit ok; live wallet robinhood/read=true; paper wallet nexus/read=true; 0 open and 0 pending; 16/16 agent trade reads; 49 variable names; no warnings.",
+      "observed_at": "2026-11-24T21:08:13.309Z",
+      "reference": "Railway production baseline /tmp/orison-release4-closeout.bh1QLW/baseline.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "release4-railway-and-orison-probe",
+      "kind": "ci",
+      "note": "Deployment SUCCESS, rootDirectory /dashboard; /, /index.html, /orison and /orison.html each returned 200 with ORISON title detection true.",
+      "reference": "Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d and fixed read-only ORISON_PROBE_PROGRAM",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "release4-baseline-comparisons",
+      "kind": "test",
+      "note": "Strict comparisons exited 1 only for recovered reads: pre->fresh paper reference/false to nexus/true; immediate-post->fresh that same paper recovery plus live unavailable/false to robinhood/true. No other difference was reported.",
+      "reference": "orison:baseline --compare pre/fresh and immediate-post/fresh",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Publish the historical deployed records for orison-release-3 and orison-release-4, both citing Railway deployment 6d9bf13b and this recovered fresh baseline.",
+    "Draft but do not publish Evan's orison-cutover deployed event."
+  ],
+  "parents": [
+    "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
+    "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "detached-release-worktree",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "FRESH READ-ONLY RELEASE 4 VERIFICATION PASSED and resolves the temporary wallet-read incident in evt_4839bad3. At 2026-11-24T21:08:13.309Z, authoritative Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d still reports SUCCESS with rootDirectory /dashboard. The production baseline is complete and clean: four provider records; Robinhood connected/ok on masked account 6017; Skylit ok; kill off; ceiling auto; DEGEN_MAX_MODE auto; the same 49 variable names; all 16 expected agents with tradesRead=true; and a flat desk (0 open, 0 pending). The live wallet has recovered to robinhood/read=true, removing the sole disallowed post-deploy difference. The paper wallet has also recovered from the documented reference/read=false placeholder to nexus/read=true. Fresh read-only probes confirm /, /index.html, /orison and /orison.html each return 200 and ORISON. The strict comparator exits 1 only because it treats these two wallet recoveries as differences: versus the pre-release baseline, the sole difference is paper reference/read=false -> nexus/read=true; versus the immediate post-release baseline, the two differences are that paper recovery plus live unavailable/read=false -> robinhood/read=true. Every other tracked connection, variable name, agent switch/readiness fact and flatness field is identical. No production setting, data, variable, secret, order, deployment or rollback was changed.",
+  "supersedes": [
+    "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca"
+  ],
+  "tags": [
+    "orison",
+    "release-4",
+    "production-read",
+    "verification",
+    "railway",
+    "wallet-recovered",
+    "flat",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-4",
+    "objective": "Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run orison:baseline -- --railway --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d --out /tmp/orison-release4-closeout.bh1QLW/baseline.json",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "95a867172dc8b6210eaf209a55939c79859760446689328a743274425f487586",
+      "result": "pass"
+    }
+  ]
+}
