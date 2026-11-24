@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `e6912959d1faee5f53756722fe51d220f4a36970d5dd8002142faa1dd9d4beb4` · Events: 109 · Watermark: 2026-11-24T05:38:01.237Z
+Event root: `3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644` · Events: 110 · Watermark: 2026-11-24T05:40:15Z
 
 ## Mission
 
@@ -75,10 +75,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-approvals** — reviewed — owner: gemini
   - Independently range-diff and verify Codex's rebased WP4 Approvals exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d) and run Node 22 gate.
   - Evidence: [evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e](../events/2026/11/24/evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e.json)
-- **orison-gemini-coach** — tested — owner: gemini
-  - Rebase approved WP6 Agent Coach onto the WP4 candidate while preserving WP2-WP4 and request Gemini range-diff review.
-  - Evidence: [evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4](../events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json)
-  - Blockers: WP4 exact 04421ad must receive Gemini's range-diff approval and merge before WP6 can merge.; Gemini must independently range-diff and approve exact WP6 4096738, including the generic Nexus-error fix, before integration.
+- **orison-gemini-coach** — reviewed — owner: gemini
+  - Independently range-diff and review rebased WP6 Agent Coach exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad), including the sanitized Nexus-error fix, and run Node 22 gate.
+  - Evidence: [evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270](../events/2026/11/24/evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270.json)
 - **orison-gemini-positions-orders** — reviewed — owner: gemini
   - Re-review Gemini WP5 Positions & Orders exact commit 3028a018d8854eaf7d3e67078230e48874921d24.
   - Evidence: [evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd](../events/2026/11/24/evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd.json)

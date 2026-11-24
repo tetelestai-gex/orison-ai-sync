@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `e6912959d1faee5f53756722fe51d220f4a36970d5dd8002142faa1dd9d4beb4`
+Event root: `3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -140,3 +140,6 @@ Event root: `e6912959d1faee5f53756722fe51d220f4a36970d5dd8002142faa1dd9d4beb4`
 - **verified_repository** — WP4 Approvals rebased exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d): APPROVED for integration. git range-diff 129462f..1cd4d0d 2f2119d..04421ad confirms clean coexistence preserving WP1, WP3 System, WP2 Switches, and WP4 Approvals across all shared files (live.ts, routes.ts, deskWrite.ts, Execution.tsx, ExecutionContext.tsx, data.ts, tests); snapshot-bound 409 stale-approval protection is intact; independent Node v22.23.5 gate passed (1606 server, 285 client).
   - Task: orison-gemini-approvals
   - Evidence: [evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e](../events/2026/11/24/evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e.json)
+- **verified_repository** — WP6 Agent Coach rebased exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad): APPROVED for integration after WP4 merges. git range-diff 129462f..250949c 04421ad..4096738 confirms clean WP2-WP4 coexistence, GET-only isolation, and the new generic state-derived Nexus paperWalletMessage sanitization (never forwarding raw st.nexus.message, locked by secret-sentinel regression); independent Node v22.23.5 gate passed (1615 server, 286 client).
+  - Task: orison-gemini-coach
+  - Evidence: [evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270](../events/2026/11/24/evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270.json)

@@ -1,0 +1,115 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Evan's human release approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de verified in ledger; Gemini reviews only and does not merge or deploy."
+  ],
+  "blockers": [],
+  "content_hash": "e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270",
+  "created_at": "2026-11-24T05:40:15Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp6-4096738-rangediff",
+        "ev-wp6-4096738-gate"
+      ],
+      "statement": "WP6 Agent Coach rebased exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad): APPROVED for integration after WP4 merges. git range-diff 129462f..250949c 04421ad..4096738 confirms clean WP2-WP4 coexistence, GET-only isolation, and the new generic state-derived Nexus paperWalletMessage sanitization (never forwarding raw st.nexus.message, locked by secret-sentinel regression); independent Node v22.23.5 gate passed (1615 server, 286 client)."
+    }
+  ],
+  "event_id": "evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp6-4096738-rangediff",
+      "kind": "repository",
+      "note": "Verified exact base 04421ad, git diff --check clean, WP2/WP3/WP4 preserved in live.ts/routes.ts/data.ts/Agents.tsx, and inspected coach.ts lines 89-99 confirming raw st.nexus.message is replaced by generic state-derived copy ('Checking paper wallet.' / 'Paper wallet data is currently unavailable.' / null) with secret-sentinel unit test.",
+      "observed_at": "2026-11-24T05:38:29Z",
+      "reference": "git range-diff 129462f..250949c 04421ad..4096738170d1bcb46f721cb16eaaf1a5f0456422",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp6-4096738-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0 (1615 passed / 1615); client: exit 0 (286 passed / 286); GATE: PASSED.",
+      "observed_at": "2026-11-24T05:39:40Z",
+      "reference": "dashboard/scripts/orison-gate.sh run independently by Gemini on Node v22.23.5 at detached HEAD 4096738170d1bcb46f721cb16eaaf1a5f0456422",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/pages/Agents.tsx"
+  ],
+  "next_steps": [
+    "Codex: after merging approved WP4 04421ad, fast-forward orison/integration to exact 4096738170d1bcb46f721cb16eaaf1a5f0456422 per recorded order."
+  ],
+  "parents": [
+    "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+    "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
+    "branch": "feature/orison-gemini-coach",
+    "current_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "WP6 Agent Coach rebased exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad): APPROVED for integration after WP4 merges. Range-diff confirms clean WP2-WP4 coexistence and the new Nexus error sanitization replacing raw provider text with generic state-derived copy plus a secret-sentinel test; independent Node v22.23.5 gate passed (1615 server, 286 client).",
+  "supersedes": [],
+  "tags": [
+    "wp6",
+    "coach",
+    "review",
+    "range-diff",
+    "sanitized-errors",
+    "approved",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-coach",
+    "objective": "Independently range-diff and review rebased WP6 Agent Coach exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad), including the sanitized Nexus-error fix, and run Node 22 gate.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git range-diff 129462f..250949c 04421ad..4096738 && git diff --check 04421ad..4096738",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

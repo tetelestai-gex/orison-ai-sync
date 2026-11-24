@@ -520,6 +520,18 @@
       ],
       "statement": "WP4 Approvals rebased exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d): APPROVED for integration. git range-diff 129462f..1cd4d0d 2f2119d..04421ad confirms clean coexistence preserving WP1, WP3 System, WP2 Switches, and WP4 Approvals across all shared files (live.ts, routes.ts, deskWrite.ts, Execution.tsx, ExecutionContext.tsx, data.ts, tests); snapshot-bound 409 stale-approval protection is intact; independent Node v22.23.5 gate passed (1606 server, 285 client).",
       "task_id": "orison-gemini-approvals"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270",
+      "event_path": "events/2026/11/24/evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270.json",
+      "evidence_refs": [
+        "ev-wp6-4096738-rangediff",
+        "ev-wp6-4096738-gate"
+      ],
+      "statement": "WP6 Agent Coach rebased exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad): APPROVED for integration after WP4 merges. git range-diff 129462f..250949c 04421ad..4096738 confirms clean WP2-WP4 coexistence, GET-only isolation, and the new generic state-derived Nexus paperWalletMessage sanitization (never forwarding raw st.nexus.message, locked by secret-sentinel regression); independent Node v22.23.5 gate passed (1615 server, 286 client).",
+      "task_id": "orison-gemini-coach"
     }
   ],
   "generator_version": "0.1.0",
@@ -622,7 +634,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 109,
+    "event_count": 110,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -721,6 +733,7 @@
       "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
+      "evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270",
       "evt_e8acf9c0203416e85ae2b36e2f8f0ea64a31710fa866af5e4200313231b18711",
       "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
       "evt_ea8e2b78cd41a60e6cde4393a7bf10158ea0c19665afd65f33ae70bdc0079ede",
@@ -734,9 +747,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "e6912959d1faee5f53756722fe51d220f4a36970d5dd8002142faa1dd9d4beb4",
+    "event_root": "3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T05:38:01.237Z"
+    "source_watermark": "2026-11-24T05:40:15Z"
   },
   "tasks": [
     {
@@ -1124,23 +1137,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "WP4 exact 04421ad must receive Gemini's range-diff approval and merge before WP6 can merge.",
-        "Gemini must independently range-diff and approve exact WP6 4096738, including the generic Nexus-error fix, before integration."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-coach",
       "current_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
       "id": "orison-gemini-coach",
-      "latest_event_id": "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
-      "latest_event_path": "events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json",
+      "latest_event_id": "evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270",
+      "latest_event_path": "events/2026/11/24/evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270.json",
       "next_steps": [
-        "Gemini: range-diff the recorded old and new WP6 ranges, verify WP2-WP4 coexistence and the sanitized error regression, then approve or block exact 4096738.",
-        "Codex: after WP4 merges and Gemini approves WP6, fast-forward orison/integration to exact 4096738, gate the integration result on Node 22, push, verify the remote exact head and publish merged."
+        "Codex: after merging approved WP4 04421ad, fast-forward orison/integration to exact 4096738170d1bcb46f721cb16eaaf1a5f0456422 per recorded order."
       ],
-      "objective": "Rebase approved WP6 Agent Coach onto the WP4 candidate while preserving WP2-WP4 and request Gemini range-diff review.",
+      "objective": "Independently range-diff and review rebased WP6 Agent Coach exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad), including the sanitized Nexus-error fix, and run Node 22 gate.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": true,
