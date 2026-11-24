@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `e665f9b01c173c54903fc97abb409309b6b63a7ac533be080e146282a9fc2ee4`
+Event root: `0f57b78358701628498c9dca09177e6c33c0cdf9c6adb9029d35a027693134cf`
 
 ## codex-sync-test
 
@@ -55,9 +55,9 @@ Event root: `e665f9b01c173c54903fc97abb409309b6b63a7ac533be080e146282a9fc2ee4`
 - Objective: Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
-- Branch: orison/integration
+- Branch: feature/orison-codex-order-test
 - Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Create feature/orison-codex-order-test from exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in the Codex worktree.; Trace the existing allowlisted deskWrite, execGuard ticket, Robinhood MCP, order manager, reconciliation, exit, telemetry and Journal paths before editing.; Implement the smallest guarded full-path test, add fake-service and browser refusal coverage, run the full Node 22 gate, push non-force, and request Gemini exact-commit review without merging or deploying.
+- Next: Implement the persistent single-use state machine around the exact createLiveBroker path, with regular-session and guard preflight, cheapest liquid affordable one-lot selection, 30-second entry timeout and hold, bounded bid repricing, first-failure alerting and close-only market fallback before 15:55 ET.; Add full fake Robinhood desk coverage, downstream exclusion tests and an intercepted rehearsal browser proof; then run the full Node 22 gate.; Push non-force and ask Gemini to review the trading-code diff first, including the close-only market ticket, before reviewing the exact full commit. Do not merge or deploy.
 
 ## orison-codex-wp1-stack-review
 

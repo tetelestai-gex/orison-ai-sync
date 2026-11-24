@@ -1,0 +1,87 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
+  "created_at": "2026-11-24T18:17:56.909Z",
+  "decisions": [],
+  "event_id": "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "order-test-live-path-audit",
+      "kind": "repository",
+      "note": "Verified the actual live route, guard issuance/redemption, broker fill reconciliation, cancel and sell-to-close behavior; manager.ts explicitly documents Robinhood as a separate path.",
+      "reference": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6 dashboard/server/src/degen/brokers.ts and dashboard/server/src/agents/runtime.ts",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-accounting-audit",
+      "kind": "repository",
+      "note": "Enumerated every stats, Journal, Insights, VAPOR, Story, replay and live-history consumer that must exclude connectionTest while keeping the trade actively managed and visibly labelled TEST.",
+      "reference": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6 agent_trades JSON consumers",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/degen/execGuard.ts",
+    "dashboard/server/src/degen/brokers.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/execution/manager.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/agents/stats.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx"
+  ],
+  "next_steps": [
+    "Implement the persistent single-use state machine around the exact createLiveBroker path, with regular-session and guard preflight, cheapest liquid affordable one-lot selection, 30-second entry timeout and hold, bounded bid repricing, first-failure alerting and close-only market fallback before 15:55 ET.",
+    "Add full fake Robinhood desk coverage, downstream exclusion tests and an intercepted rehearsal browser proof; then run the full Node 22 gate.",
+    "Push non-force and ask Gemini to review the trading-code diff first, including the close-only market ticket, before reviewing the exact full commit. Do not merge or deploy."
+  ],
+  "parents": [
+    "evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-order-test",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The user named the order manager in the desired path, but the repository proves the live broker is the actual Robinhood order lifecycle; using the paper manager would not test the desk's real live route.",
+    "A true market close is impossible through the current limit-only guard, so its close-only addition must remain impossible to call for an entry and receive focused Gemini review.",
+    "The connectionTest flag must be excluded from every downstream performance and learning consumer, not only the primary agent stats."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "INVENTORY COMPLETE before edits. The current production Robinhood route intentionally does not use agents/execution/manager.ts: that manager is paper/Nexus only. The real live desk path is createLiveBroker -> openTickets/closeTickets single-use execGuard tickets -> Robinhood executeTicket -> pendingOrder/orderIds -> broker sync reconciliation -> guarded cancel or sell-to-close. The connection test will reuse that exact live path and persist a flagged AgentTrade so the existing five-second manage loop resumes it after a restart; it will not refactor live execution into the paper manager or create a broker side channel. The arm/report is persisted through AgentStore memo state and consumed atomically before any broker submission. A flagged connectionTest trade remains visible in the Robinhood scope and its order ids, fills and latencies are reported, but it is excluded from agent stats, loss/history counters, Journal totals, Insights, VAPOR, Story and replay learning. The normal execGuard supports limit orders only, so the only new order primitive will be a narrowly scoped sell-to-close market ticket for the mandatory pre-15:55 emergency exit; it cannot open a position and still validates account, held instrument and quantity. No code has changed yet.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "order-connection-test",
+    "inventory",
+    "trading-code",
+    "live-broker",
+    "gemini-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-order-test",
+    "objective": "Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.",
+    "owner": "codex"
+  },
+  "tests": []
+}

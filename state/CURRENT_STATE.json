@@ -611,6 +611,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T18:17:56.909Z",
+      "event_id": "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
+      "event_path": "events/2026/11/24/evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01.json",
+      "status": "in_progress",
+      "summary": "INVENTORY COMPLETE before edits. The current production Robinhood route intentionally does not use agents/execution/manager.ts: that manager is paper/Nexus only. The real live desk path is createLiveBroker -> openTickets/closeTickets single-use execGuard tickets -> Robinhood executeTicket -> pendingOrder/orderIds -> broker sync reconciliation -> guarded cancel or sell-to-close. The connection test will reuse that exact live path and persist a flagged AgentTrade so the existing five-second manage loop resumes it after a restart; it will not refactor live execution into the paper manager or create a broker side channel. The arm/report is persisted through AgentStore memo state and consumed atomically before any broker submission. A flagged connectionTest trade remains visible in the Robinhood scope and its order ids, fills and latencies are reported, but it is excluded from agent stats, loss/history counters, Journal totals, Insights, VAPOR, Story and replay learning. The normal execGuard supports limit orders only, so the only new order primitive will be a narrowly scoped sell-to-close market ticket for the mandatory pre-15:55 emergency exit; it cannot open a position and still validates account, held instrument and quantity. No code has changed yet.",
+      "task_id": "orison-codex-order-test"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T17:41:23.109Z",
       "event_id": "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "event_path": "events/2026/11/24/evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95.json",
@@ -689,20 +698,11 @@
       "status": "in_progress",
       "summary": "Codex completed every currently authorized pre-approval action. WP4 and WP6 are merged. WP5 exact fb709f21429450aed75c47649885a36f9bc69543 is re-reviewed, Node-22 gated, browser-proven, pushed and handed to Gemini for the required range-diff. Final WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 is rebased on that parent, fully measured, Node-22 gated, 141/141 browser-proven, pushed for review, and its archive tag remains local-only on exact parent fb709f2. The ledger has no Gemini approval for either exact SHA yet, so the human approval's independent-review condition blocks integration merge, release-candidate publication and production work. No production contact, merge of WP5/WP7, tag push or deployment occurred.",
       "task_id": "orison-handoff-cutover"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T08:11:44.250Z",
-      "event_id": "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
-      "event_path": "events/2026/11/24/evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d.json",
-      "status": "tested",
-      "summary": "FINAL REVIEW DRAFT ONLY: rebased WP7 onto prospective final WP2-WP6 exact fb709f21429450aed75c47649885a36f9bc69543, retargeted the local-only archive tag to that exact parent, and refreshed both Classic-before and ORISON-after measurements. Exact WP7 is bb006b0665aba1c034b9c9be75c5aa64080e5ba6. Node 22.23.5 gate passed typecheck, 1,640 server tests and 110 retained client tests; exact build passed; all six package/cutover browser drivers passed 141/141 combined with zero legacy reads/assets or WebSockets in the cutover proof. Nothing was merged, deployed or production-contacted, and the tag was not pushed. Gemini exact review is required.",
-      "task_id": "orison-codex-wp7"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 138,
+    "event_count": 139,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -742,6 +742,7 @@
       "evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2",
       "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
       "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
+      "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
       "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
@@ -843,9 +844,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "e665f9b01c173c54903fc97abb409309b6b63a7ac533be080e146282a9fc2ee4",
+    "event_root": "0f57b78358701628498c9dca09177e6c33c0cdf9c6adb9029d35a027693134cf",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T18:12:18.746Z"
+    "source_watermark": "2026-11-24T18:17:56.909Z"
   },
   "tasks": [
     {
@@ -999,15 +1000,15 @@
       "active": true,
       "approval_required": false,
       "blockers": [],
-      "branch": "orison/integration",
+      "branch": "feature/orison-codex-order-test",
       "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
       "id": "orison-codex-order-test",
-      "latest_event_id": "evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d",
-      "latest_event_path": "events/2026/11/24/evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d.json",
+      "latest_event_id": "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
+      "latest_event_path": "events/2026/11/24/evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01.json",
       "next_steps": [
-        "Create feature/orison-codex-order-test from exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in the Codex worktree.",
-        "Trace the existing allowlisted deskWrite, execGuard ticket, Robinhood MCP, order manager, reconciliation, exit, telemetry and Journal paths before editing.",
-        "Implement the smallest guarded full-path test, add fake-service and browser refusal coverage, run the full Node 22 gate, push non-force, and request Gemini exact-commit review without merging or deploying."
+        "Implement the persistent single-use state machine around the exact createLiveBroker path, with regular-session and guard preflight, cheapest liquid affordable one-lot selection, 30-second entry timeout and hold, bounded bid repricing, first-failure alerting and close-only market fallback before 15:55 ET.",
+        "Add full fake Robinhood desk coverage, downstream exclusion tests and an intercepted rehearsal browser proof; then run the full Node 22 gate.",
+        "Push non-force and ask Gemini to review the trading-code diff first, including the close-only market ticket, before reviewing the exact full commit. Do not merge or deploy."
       ],
       "objective": "Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.",
       "owner": "codex",
