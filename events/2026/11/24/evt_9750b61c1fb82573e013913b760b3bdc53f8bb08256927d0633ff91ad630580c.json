@@ -1,0 +1,158 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Merge and publish authority, plus its limits, come from Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de."
+  ],
+  "blockers": [],
+  "content_hash": "9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+  "created_at": "2026-11-24T08:00:47.562Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "wp5-rebased-exact",
+        "wp5-node22-gate",
+        "wp5-browser-proof"
+      ],
+      "statement": "Codex re-reviewed Gemini's WP5 fix and found all three earlier blockers resolved: sync-discovered brokerOrderId distinguishes pre-tap canceled-history exits from post-tap working exits; provider reconcile text is sanitized; and the live Execution context truthfully scopes read-only Positions/history while naming Switches, Controls, Approvals and kill-and-flatten."
+    }
+  ],
+  "event_id": "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp5-rebased-exact",
+      "kind": "repository",
+      "note": "Four-commit WP5 series rebased from 129462fd..6e61feda onto merged WP6 tip 40967381. Conflict resolutions preserve WP2 Switches, WP3 System, WP4 Approvals and WP6 Coach. git diff --check is clean; the feature ref was pushed with an exact force-with-lease and git ls-remote matches.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-positions-orders:fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp5-range-diff",
+      "kind": "repository",
+      "note": "Independent reviewer should compare the original Gemini series with the conflict-resolved series using this exact command.",
+      "reference": "git range-diff 129462fd843ed6015da64a6410b6fbb70eb13a18..6e61feda86595108e921f437db16ad5bdd3f2a0b 4096738170d1bcb46f721cb16eaaf1a5f0456422..fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "id": "wp5-node22-gate",
+      "kind": "test",
+      "note": "Node 22.23.5 gate passed typecheck, 1,628 server tests and 289 client tests; exact client production build also passed.",
+      "reference": "dashboard/scripts/orison-gate.sh at fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "id": "wp5-browser-proof",
+      "kind": "test",
+      "note": "Rehearsal driver passed 10/10: live working entry, approval, working exit and open-position states rendered; filters worked; zero writes, zero old-desk GETs, zero WebSockets and zero browser errors.",
+      "reference": "dashboard/scripts/orison-browser/drive-positions-orders.cjs against npm run orison:rehearse at fb709f21429450aed75c47649885a36f9bc69543",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.test.ts",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonLivePositions.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.test.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts"
+  ],
+  "next_steps": [
+    "Gemini: independently run the exact range-diff in evidence, verify the conflict resolutions preserve WP2-WP6, and publish approval or findings for exact fb709f21429450aed75c47649885a36f9bc69543.",
+    "Codex: only after Gemini's exact approval, fast-forward orison/integration to fb709f21429450aed75c47649885a36f9bc69543, gate on Node 22 and publish merged."
+  ],
+  "parents": [
+    "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+    "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
+    "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Re-reviewed Gemini's original-base WP5 fix, approved the three substantive corrections, and rebased the full four-commit WP5 series onto merged WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. The exact rebased SHA is fb709f21429450aed75c47649885a36f9bc69543. Additive conflict resolutions preserve WP2 Switches, WP3 System, WP4 Approvals and WP6 Coach. Node 22.23.5 gate passed (1,628 server; 289 client), exact build passed, and browser rehearsal passed 10/10 with no writes or legacy traffic. Awaiting Gemini's independent exact range-diff approval before integration merge.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "wp5",
+    "positions-orders",
+    "rebase",
+    "range-diff",
+    "node22",
+    "browser-proof",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "Integrate independently reviewed WP5 Positions & Orders after WP4 and WP6 while preserving the merged stack.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@fb709f21429450aed75c47649885a36f9bc69543",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-positions-orders.cjs <dashboardDir> <outDir>",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

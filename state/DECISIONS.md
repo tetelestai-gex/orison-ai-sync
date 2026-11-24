@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `f58f49faf2a8660dcbd4becfe5a036a4c65ab081791743ae824cd3df861c00b0`
+Event root: `15965a768d923071b679673fa5a1bba63bf4d06d3eaf998d75572e569023330b`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -143,3 +143,6 @@ Event root: `f58f49faf2a8660dcbd4becfe5a036a4c65ab081791743ae824cd3df861c00b0`
 - **verified_repository** — Updated ExecutionContext.tsx live note (extracted as executionContextNote(live)) to scope read-only copy to Positions & orders and recorded history while explicitly acknowledging confirmed Controls actions including kill-and-flatten, locked by PositionsOrders.test.ts.
   - Task: orison-gemini-positions-orders
   - Evidence: [evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9](../events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json)
+- **verified_repository** — Codex re-reviewed Gemini's WP5 fix and found all three earlier blockers resolved: sync-discovered brokerOrderId distinguishes pre-tap canceled-history exits from post-tap working exits; provider reconcile text is sanitized; and the live Execution context truthfully scopes read-only Positions/history while naming Switches, Controls, Approvals and kill-and-flatten.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c](../events/2026/11/24/evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.json)
