@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a8f9a2dd8dc8b8be442ab74831daba9f6879912d9df6bc8f5acf4fc70f8185d2`
+Event root: `853d5cd176097f688638fbfb2c3e8b1910bf5085b1a84ac8bb1dfdd71f74a446`
 
 ## codex-sync-test
 
@@ -300,17 +300,6 @@ Event root: `a8f9a2dd8dc8b8be442ab74831daba9f6879912d9df6bc8f5acf4fc70f8185d2`
 - Branch: feature/orison-claude-release
 - Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
 - Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
-
-## orison-release-4
-
-- Owner: codex
-- Status: tested
-- Objective: Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: detached-release-worktree
-- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Publish the historical deployed records for orison-release-3 and orison-release-4, both citing Railway deployment 6d9bf13b and this recovered fresh baseline.; Draft but do not publish Evan's orison-cutover deployed event.
 
 ## orison-release-approval
 

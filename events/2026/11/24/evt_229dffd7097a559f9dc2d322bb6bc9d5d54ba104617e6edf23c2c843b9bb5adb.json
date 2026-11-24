@@ -1,0 +1,84 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb",
+  "created_at": "2026-11-24T21:12:04.820Z",
+  "decisions": [],
+  "event_id": "evt_229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "release4-exact-deployed-tree",
+      "kind": "repository",
+      "note": "Exact independently approved Release 4/WP7 commit, with exact Release 3 parent fb709f2.",
+      "reference": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "release4-railway-deployment",
+      "kind": "ci",
+      "note": "Deployment reports SUCCESS with rootDirectory /dashboard; fresh read-only probes return ORISON 200 on /, /index.html, /orison and /orison.html.",
+      "observed_at": "2026-11-24T21:08:13.309Z",
+      "reference": "Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "95a867172dc8b6210eaf209a55939c79859760446689328a743274425f487586",
+      "id": "release4-clean-recovered-baseline",
+      "kind": "broker_record",
+      "note": "Fresh complete baseline is flat, warning-free, with both live Robinhood and paper Nexus wallets read successfully; only wallet recoveries differ from the earlier baselines.",
+      "observed_at": "2026-11-24T21:08:13.309Z",
+      "reference": "/tmp/orison-release4-closeout.bh1QLW/baseline.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Evan may publish the drafted orison-cutover deployed event; Codex must not publish that human-owned event."
+  ],
+  "parents": [
+    "evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168",
+    "evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a",
+    "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
+    "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca"
+  ],
+  "repository": {
+    "base_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+    "branch": "detached-release-worktree",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "DEPLOYED AND VERIFIED: exact Release 4 cutover commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 is running in Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d, which reports SUCCESS. Release 4 also contains exact Release 3 parent fb709f21429450aed75c47649885a36f9bc69543. The original guarded command completed the upload and all four ORISON alias probes, then correctly stopped NOT CLEAN because the first post-restart live-wallet read was temporarily unavailable. The fresh authorized read-only closeout baseline resolves that incident: live wallet is robinhood/read=true, paper wallet is nexus/read=true, Robinhood is connected/ok, Skylit is ok, the desk is flat (0 open, 0 pending), kill is off, the ceiling and DEGEN_MAX_MODE are auto, all 49 variable names and 16 agent trade reads are present, and there are no warnings. Fresh probes again prove /, /index.html, /orison and /orison.html each return ORISON 200. Thus the ORISON-only cutover and combined release are clean in current production state. No rollback occurred and this event performs no deployment or production mutation.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "release-4",
+    "deployed",
+    "cutover",
+    "combined-release",
+    "railway",
+    "verified",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-4",
+    "objective": "Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.",
+    "owner": "codex"
+  },
+  "tests": []
+}

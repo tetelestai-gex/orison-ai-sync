@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `a8f9a2dd8dc8b8be442ab74831daba9f6879912d9df6bc8f5acf4fc70f8185d2` · Events: 150 · Watermark: 2026-11-24T21:11:27.300Z
+Event root: `853d5cd176097f688638fbfb2c3e8b1910bf5085b1a84ac8bb1dfdd71f74a446` · Events: 151 · Watermark: 2026-11-24T21:12:04.820Z
 
 ## Mission
 
@@ -144,9 +144,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-3** — deployed — owner: codex
   - Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.
   - Evidence: [evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a](../events/2026/11/24/evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a.json)
-- **orison-release-4** — tested — owner: codex
-  - Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
-  - Evidence: [evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168](../events/2026/11/24/evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168.json)
+- **orison-release-4** — deployed — owner: codex
+  - Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.
+  - Evidence: [evt_229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb](../events/2026/11/24/evt_229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb.json)
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)
