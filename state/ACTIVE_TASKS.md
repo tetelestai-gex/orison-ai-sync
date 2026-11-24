@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `7a7b73375fbac81fa304837c7f086581fe2ec26bbd94aedcd133b5ca75ea91da`
+Event root: `f58f49faf2a8660dcbd4becfe5a036a4c65ab081791743ae824cd3df861c00b0`
 
 ## codex-sync-test
 
@@ -140,17 +140,6 @@ Event root: `7a7b73375fbac81fa304837c7f086581fe2ec26bbd94aedcd133b5ca75ea91da`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
-
-## orison-gemini-coach
-
-- Owner: gemini
-- Status: reviewed
-- Objective: Independently range-diff and review rebased WP6 Agent Coach exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad), including the sanitized Nexus-error fix, and run Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-gemini-coach
-- Commit: 4096738170d1bcb46f721cb16eaaf1a5f0456422
-- Next: Codex: after merging approved WP4 04421ad, fast-forward orison/integration to exact 4096738170d1bcb46f721cb16eaaf1a5f0456422 per recorded order.
 
 ## orison-gemini-positions-orders
 
