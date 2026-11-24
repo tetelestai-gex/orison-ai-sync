@@ -711,7 +711,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 151,
+    "event_count": 152,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -824,6 +824,7 @@
       "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
       "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
       "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
+      "evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6",
       "evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
       "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
       "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
@@ -865,9 +866,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "853d5cd176097f688638fbfb2c3e8b1910bf5085b1a84ac8bb1dfdd71f74a446",
+    "event_root": "71f057deb2c8e15200e3743458f809bf51c09aed453322e0dfcc3f96276c2645",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:12:04.820Z"
+    "source_watermark": "2026-11-24T21:23:58.432Z"
   },
   "tasks": [
     {
@@ -1305,24 +1306,28 @@
     },
     {
       "active": true,
-      "approval_required": true,
+      "approval_required": false,
       "blockers": [
-        "Pending independent Codex review and Node 22 gate on exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c before merge into orison/integration.",
-        "Not merged and not deployed; Evan runs any production release himself."
+        "Use the desk's authoritative operating.entries and fail-closed/unknown states for live permission; never translate missing or throwing news, execution, recorder or system reads into green status.",
+        "Expose and render the desk's real robinhoodLive verdict for ARCHER and the live Registry/Coach verdict for every agent; do not derive runtime activity or live permission from stored switches or DEGEN_MAX_MODE alone.",
+        "Replace hard-coded subsystem ACTIVE/IDLE/OK claims with actual live accessors or an honest unavailable/unknown state, and add missing/throwing-source regressions.",
+        "Model meta/ops loading and error states explicitly so LIVE never flashes PREVIEW or false UNKNOWN; strengthen tests per occurrence and make browser proof observe cold load/error states.",
+        "Correct the global LIVE header and Agents context: acknowledge existing confirmed write controls, never equate a non-paper ceiling with order readiness, and pass LIVE status through every statusOf call.",
+        "Rebase the superseding commit onto current orison/integration f0cb398, resolve the four market-surface conflicts by preserving the server-session market-closed policy, then send the exact SHA for Codex range-diff and re-review."
       ],
       "branch": "feature/orison-gemini-live-placeholders",
       "current_commit": "9261bd4fc12d3930d846223247cc6dc3cceb693c",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
-      "latest_event_path": "events/2026/11/24/evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682.json",
+      "latest_event_id": "evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6",
+      "latest_event_path": "events/2026/11/24/evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6.json",
       "next_steps": [
-        "Codex: review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c and run the Node 22 gate + drive-live-placeholders.cjs.",
-        "Evan: review and run release yourself after Codex approval (Gemini never merges unapproved work and never deploys)."
+        "Gemini: publish a superseding exact commit on top of f0cb398 resolving every blocker and preserving market-closed behavior.",
+        "Codex: range-diff, gate and rerun cold/open/closed/error browser proof on that exact SHA before any merge."
       ],
-      "objective": "Release candidate for exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c removing LIVE-mode preview placeholders and UNKNOWN chips across ORISON (pending Codex review and Evan's release).",
+      "objective": "Independently review Gemini's live-placeholders exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": false,

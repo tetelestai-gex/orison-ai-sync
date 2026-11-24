@@ -1,0 +1,136 @@
+{
+  "actor": {
+    "environment": "Codex desktop on macOS",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Use the desk's authoritative operating.entries and fail-closed/unknown states for live permission; never translate missing or throwing news, execution, recorder or system reads into green status.",
+    "Expose and render the desk's real robinhoodLive verdict for ARCHER and the live Registry/Coach verdict for every agent; do not derive runtime activity or live permission from stored switches or DEGEN_MAX_MODE alone.",
+    "Replace hard-coded subsystem ACTIVE/IDLE/OK claims with actual live accessors or an honest unavailable/unknown state, and add missing/throwing-source regressions.",
+    "Model meta/ops loading and error states explicitly so LIVE never flashes PREVIEW or false UNKNOWN; strengthen tests per occurrence and make browser proof observe cold load/error states.",
+    "Correct the global LIVE header and Agents context: acknowledge existing confirmed write controls, never equate a non-paper ceiling with order readiness, and pass LIVE status through every statusOf call.",
+    "Rebase the superseding commit onto current orison/integration f0cb398, resolve the four market-surface conflicts by preserving the server-session market-closed policy, then send the exact SHA for Codex range-diff and re-review."
+  ],
+  "content_hash": "c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6",
+  "created_at": "2026-11-24T21:23:58.432Z",
+  "decisions": [],
+  "event_id": "evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "live-placeholders-exact-diff",
+      "kind": "repository",
+      "note": "Complete exact diff and all 23 changed paths reviewed; no trading/order-path files or write routes changed.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-live-placeholders:9261bd4fc12d3930d846223247cc6dc3cceb693c (diff bb006b0665aba1c034b9c9be75c5aa64080e5ba6..9261bd4fc12d3930d846223247cc6dc3cceb693c)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "live-placeholders-runtime-contradiction",
+      "kind": "test",
+      "note": "/api/agents/state reported phase=closed, operating.code=market_closed and operating.entries.allowed=false, while /api/orison/intel reported permission.state=allowed. The same run reported ARCHER benched solely from its intentional no-scan assignment and hard-coded VAPOR/community/exec-guard green statuses.",
+      "reference": "local paper rehearsal of exact 9261bd4 on 2026-11-24T21:21Z",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "live-placeholders-integration-conflicts",
+      "kind": "repository",
+      "note": "Content conflicts exist in Shell.tsx, Agents.tsx, Dashboard.tsx and Intelligence.tsx, all touched by the market-closed policy; exact 9261bd4 cannot be merged as-is.",
+      "reference": "git merge-tree --write-tree f0cb398f2678316150cd3fd2d66229723d890eaf 9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/test/orison.live.placeholders.test.ts",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/flow/FlowContext.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/client/src/orison/livePlaceholders.test.ts",
+    "dashboard/scripts/orison-browser/drive-live-placeholders.cjs"
+  ],
+  "next_steps": [
+    "Gemini: publish a superseding exact commit on top of f0cb398 resolving every blocker and preserving market-closed behavior.",
+    "Codex: range-diff, gate and rerun cold/open/closed/error browser proof on that exact SHA before any merge."
+  ],
+  "parents": [
+    "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
+    "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-live-placeholders",
+    "current_commit": "9261bd4fc12d3930d846223247cc6dc3cceb693c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "ORISON can display ALLOWED, RUNNING, READY, OK or ACTIVE while the market is closed, required data is missing, reconciliation is absent, or a broker/agent guard blocks execution.",
+    "A careless rebase can overwrite the independently approved holiday/early-close and closed-rendering behavior now on orison/integration."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "CHANGES REQUESTED on Gemini live-placeholders exact 9261bd4fc12d3930d846223247cc6dc3cceb693c. Scope is read-only and clean: 23 expected ORISON/shared/test/browser paths, no trading or order-path code, no write route, and no switch, limit, cap, approval or ceiling mutation. Node 22.23.5 gate passed (1,637 server passed + 6 skipped = 1,643 total; 113 client), and Codex reproduced the 29/29 browser sweep with 125 ORISON GETs, no writes, sockets or errors. Blocking truth issues remain: (1) live Market Intelligence declares ALLOWED from only kill/news state and ignores the desk's authoritative operating.entries verdict; Codex reproduced it after the close while /api/agents/state said market_closed and entries.allowed=false; (2) missing/throwing live reads and absent execution are converted to false-green RUNNING/OK/READY, while several subsystem statuses are hard-coded ACTIVE/IDLE/OK without a live source; (3) ARCHER is falsely shown benched in Registry and its detail/intelligence permission is inferred from the ceiling alone instead of the desk's robinhoodLive verdict and broker/account/drawdown/approval guards; Intelligence also labels Coach-benched or stood-down agents active; (4) cold LIVE loads and ops loading/error states can still flash PREVIEW or UNKNOWN because undefined data falls through to preview/unknown branches, and the new tests/drivers wait past or weakly regex around those states; (5) the global LIVE header says ORISON only reads despite existing confirmed write controls, labels a non-paper ceiling ORDERS ALLOWED without the remaining guards, and the Agents context still calls statusOf without LIVE mode. The exact commit is not approved, not merged and not deployed. It is also based on bb006b0; current integration is f0cb398 and a merge-tree check shows four content conflicts in market-closed surfaces, so a superseding fix must rebase onto f0cb398 and preserve the server-session closed policy before re-review.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "live-placeholders",
+    "review",
+    "changes-requested",
+    "codex",
+    "safety-truth"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-live-placeholders",
+    "objective": "Independently review Gemini's live-placeholders exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-live-placeholders.cjs <dashboard> /tmp/orison-codex-live-placeholders.BQfkVo",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check bb006b0665aba1c034b9c9be75c5aa64080e5ba6..9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

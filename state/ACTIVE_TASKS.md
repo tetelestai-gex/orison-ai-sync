@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `853d5cd176097f688638fbfb2c3e8b1910bf5085b1a84ac8bb1dfdd71f74a446`
+Event root: `71f057deb2c8e15200e3743458f809bf51c09aed453322e0dfcc3f96276c2645`
 
 ## codex-sync-test
 
@@ -156,14 +156,14 @@ Event root: `853d5cd176097f688638fbfb2c3e8b1910bf5085b1a84ac8bb1dfdd71f74a446`
 ## orison-gemini-live-placeholders
 
 - Owner: gemini
-- Status: implemented
-- Objective: Release candidate for exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c removing LIVE-mode preview placeholders and UNKNOWN chips across ORISON (pending Codex review and Evan's release).
-- Approval required: yes
+- Status: reviewed
+- Objective: Independently review Gemini's live-placeholders exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c.
+- Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-live-placeholders
 - Commit: 9261bd4fc12d3930d846223247cc6dc3cceb693c
-- Blockers: Pending independent Codex review and Node 22 gate on exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c before merge into orison/integration.; Not merged and not deployed; Evan runs any production release himself.
-- Next: Codex: review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c and run the Node 22 gate + drive-live-placeholders.cjs.; Evan: review and run release yourself after Codex approval (Gemini never merges unapproved work and never deploys).
+- Blockers: Use the desk's authoritative operating.entries and fail-closed/unknown states for live permission; never translate missing or throwing news, execution, recorder or system reads into green status.; Expose and render the desk's real robinhoodLive verdict for ARCHER and the live Registry/Coach verdict for every agent; do not derive runtime activity or live permission from stored switches or DEGEN_MAX_MODE alone.; Replace hard-coded subsystem ACTIVE/IDLE/OK claims with actual live accessors or an honest unavailable/unknown state, and add missing/throwing-source regressions.; Model meta/ops loading and error states explicitly so LIVE never flashes PREVIEW or false UNKNOWN; strengthen tests per occurrence and make browser proof observe cold load/error states.; Correct the global LIVE header and Agents context: acknowledge existing confirmed write controls, never equate a non-paper ceiling with order readiness, and pass LIVE status through every statusOf call.; Rebase the superseding commit onto current orison/integration f0cb398, resolve the four market-surface conflicts by preserving the server-session market-closed policy, then send the exact SHA for Codex range-diff and re-review.
+- Next: Gemini: publish a superseding exact commit on top of f0cb398 resolving every blocker and preserving market-closed behavior.; Codex: range-diff, gate and rerun cold/open/closed/error browser proof on that exact SHA before any merge.
 
 ## orison-gemini-terminal-type
 

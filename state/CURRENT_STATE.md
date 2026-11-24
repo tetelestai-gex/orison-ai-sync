@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `853d5cd176097f688638fbfb2c3e8b1910bf5085b1a84ac8bb1dfdd71f74a446` · Events: 151 · Watermark: 2026-11-24T21:12:04.820Z
+Event root: `71f057deb2c8e15200e3743458f809bf51c09aed453322e0dfcc3f96276c2645` · Events: 152 · Watermark: 2026-11-24T21:23:58.432Z
 
 ## Mission
 
@@ -85,10 +85,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-coach** — merged — owner: gemini
   - Merge independently approved WP6 Agent Coach into orison/integration after WP4.
   - Evidence: [evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df](../events/2026/11/24/evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df.json)
-- **orison-gemini-live-placeholders** — implemented — owner: gemini — approval required
-  - Release candidate for exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c removing LIVE-mode preview placeholders and UNKNOWN chips across ORISON (pending Codex review and Evan's release).
-  - Evidence: [evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682](../events/2026/11/24/evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682.json)
-  - Blockers: Pending independent Codex review and Node 22 gate on exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c before merge into orison/integration.; Not merged and not deployed; Evan runs any production release himself.
+- **orison-gemini-live-placeholders** — reviewed — owner: gemini
+  - Independently review Gemini's live-placeholders exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c.
+  - Evidence: [evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6](../events/2026/11/24/evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6.json)
+  - Blockers: Use the desk's authoritative operating.entries and fail-closed/unknown states for live permission; never translate missing or throwing news, execution, recorder or system reads into green status.; Expose and render the desk's real robinhoodLive verdict for ARCHER and the live Registry/Coach verdict for every agent; do not derive runtime activity or live permission from stored switches or DEGEN_MAX_MODE alone.; Replace hard-coded subsystem ACTIVE/IDLE/OK claims with actual live accessors or an honest unavailable/unknown state, and add missing/throwing-source regressions.; Model meta/ops loading and error states explicitly so LIVE never flashes PREVIEW or false UNKNOWN; strengthen tests per occurrence and make browser proof observe cold load/error states.; Correct the global LIVE header and Agents context: acknowledge existing confirmed write controls, never equate a non-paper ceiling with order readiness, and pass LIVE status through every statusOf call.; Rebase the superseding commit onto current orison/integration f0cb398, resolve the four market-surface conflicts by preserving the server-session market-closed policy, then send the exact SHA for Codex range-diff and re-review.
 - **orison-gemini-positions-orders** — merged — owner: gemini
   - Merge independently approved WP5 Positions & Orders last in the parity stack.
   - Evidence: [evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214](../events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json)
