@@ -711,7 +711,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 145,
+    "event_count": 146,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -826,6 +826,7 @@
       "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
       "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
       "evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72",
+      "evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629",
       "evt_d2c7e62564f8c1b0123ab9bd91fd7f2509a991a2811a3d00b40179bfb8475cb6",
       "evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
       "evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
@@ -859,9 +860,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "f3c09e692910e0a03ab8ec421b4db80c822d7924a8a9cb9807b2945a8af193f9",
+    "event_root": "3af37d5b51cd28e44f50a17247875c96e9bad0995b77278afdfa8809e121fb81",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:02:57.808Z"
+    "source_watermark": "2026-11-24T21:03:44.405Z"
   },
   "tasks": [
     {
@@ -1015,21 +1016,21 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "Gemini must independently review the trading-code diff first and approve exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f before any merge. Evan, not Codex, owns deployment and the first real button run."
+        "Do not merge or deploy until Gemini independently reviews the trading-code diff first, gates and approves exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f. Evan owns deployment and the real one-shot run."
       ],
       "branch": "feature/orison-codex-order-test",
       "current_commit": "3537b771bcdb9919a1cea4bf6382f5d07899830f",
       "id": "orison-codex-order-test",
-      "latest_event_id": "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
-      "latest_event_path": "events/2026/11/24/evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03.json",
+      "latest_event_id": "evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629",
+      "latest_event_path": "events/2026/11/24/evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629.json",
       "next_steps": [
-        "Gemini: review the trading-code diff first (runtime.ts, brokers.ts, orderConnectionTest.ts), verify execGuard.ts is unchanged, then review the full exact commit, run the Node 22 gate and publish approval or findings.",
-        "Codex: do not merge or deploy. After exact-SHA approval, publish the reviewed release candidate for Evan; Evan deploys and runs the one-shot test himself."
+        "Gemini: review runtime.ts, brokers.ts and orderConnectionTest.ts first; verify execGuard.ts is unchanged; then inspect the entire exact commit, run the Node 22 gate and publish exact-SHA approval or findings.",
+        "Codex: do not merge or deploy while that independent review is pending."
       ],
       "objective": "Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "tested"
     },
     {
       "active": false,

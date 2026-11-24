@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `f3c09e692910e0a03ab8ec421b4db80c822d7924a8a9cb9807b2945a8af193f9`
+Event root: `3af37d5b51cd28e44f50a17247875c96e9bad0995b77278afdfa8809e121fb81`
 
 ## codex-sync-test
 
@@ -51,14 +51,14 @@ Event root: `f3c09e692910e0a03ab8ec421b4db80c822d7924a8a9cb9807b2945a8af193f9`
 ## orison-codex-order-test
 
 - Owner: codex
-- Status: implemented
+- Status: tested
 - Objective: Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-order-test
 - Commit: 3537b771bcdb9919a1cea4bf6382f5d07899830f
-- Blockers: Gemini must independently review the trading-code diff first and approve exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f before any merge. Evan, not Codex, owns deployment and the first real button run.
-- Next: Gemini: review the trading-code diff first (runtime.ts, brokers.ts, orderConnectionTest.ts), verify execGuard.ts is unchanged, then review the full exact commit, run the Node 22 gate and publish approval or findings.; Codex: do not merge or deploy. After exact-SHA approval, publish the reviewed release candidate for Evan; Evan deploys and runs the one-shot test himself.
+- Blockers: Do not merge or deploy until Gemini independently reviews the trading-code diff first, gates and approves exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f. Evan owns deployment and the real one-shot run.
+- Next: Gemini: review runtime.ts, brokers.ts and orderConnectionTest.ts first; verify execGuard.ts is unchanged; then inspect the entire exact commit, run the Node 22 gate and publish exact-SHA approval or findings.; Codex: do not merge or deploy while that independent review is pending.
 
 ## orison-codex-wp1-stack-review
 

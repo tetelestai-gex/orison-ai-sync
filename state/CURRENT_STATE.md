@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `f3c09e692910e0a03ab8ec421b4db80c822d7924a8a9cb9807b2945a8af193f9` · Events: 145 · Watermark: 2026-11-24T21:02:57.808Z
+Event root: `3af37d5b51cd28e44f50a17247875c96e9bad0995b77278afdfa8809e121fb81` · Events: 146 · Watermark: 2026-11-24T21:03:44.405Z
 
 ## Mission
 
@@ -34,10 +34,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-codex-market-closed** — reviewed — owner: codex
   - Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.
   - Evidence: [evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0](../events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json)
-- **orison-codex-order-test** — implemented — owner: codex — approval required
+- **orison-codex-order-test** — tested — owner: codex — approval required
   - Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
-  - Evidence: [evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03](../events/2026/11/24/evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03.json)
-  - Blockers: Gemini must independently review the trading-code diff first and approve exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f before any merge. Evan, not Codex, owns deployment and the first real button run.
+  - Evidence: [evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629](../events/2026/11/24/evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629.json)
+  - Blockers: Do not merge or deploy until Gemini independently reviews the trading-code diff first, gates and approves exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f. Evan owns deployment and the real one-shot run.
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)

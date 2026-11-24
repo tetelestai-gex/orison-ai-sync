@@ -1,0 +1,119 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Do not merge or deploy until Gemini independently reviews the trading-code diff first, gates and approves exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f. Evan owns deployment and the real one-shot run."
+  ],
+  "content_hash": "d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629",
+  "created_at": "2026-11-24T21:03:44.405Z",
+  "decisions": [],
+  "event_id": "evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "order-test-rc-exact",
+      "kind": "repository",
+      "note": "Remote feature branch exact SHA equals clean local HEAD after a non-force push.",
+      "reference": "tetelestai-gex/Tetelestai@3537b771bcdb9919a1cea4bf6382f5d07899830f",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-rc-execguard",
+      "kind": "repository",
+      "note": "Zero diff: no execGuard or execGuard-test change.",
+      "reference": "tetelestai-gex/Tetelestai@bb006b0..3537b77 dashboard/server/src/degen/execGuard.ts and dashboard/server/test/degen.exec.test.ts",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-rc-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1678/1678; client 112/112; GATE PASSED.",
+      "reference": "dashboard/scripts/orison-gate.sh at 3537b771bcdb9919a1cea4bf6382f5d07899830f under Node 22.23.5",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-rc-browser",
+      "kind": "test",
+      "note": "19/19 browser checks passed; five screenshots inspected; 23 ORISON API reads; no remote request, socket or page/interception error.",
+      "reference": "/tmp/orison-order-test-proof.AQwiVv",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/orderConnectionTest.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/degen/brokers.ts",
+    "dashboard/server/src/degen/execGuard.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/degen.broker.test.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/scripts/orison-browser/drive-order-test.cjs"
+  ],
+  "next_steps": [
+    "Gemini: review runtime.ts, brokers.ts and orderConnectionTest.ts first; verify execGuard.ts is unchanged; then inspect the entire exact commit, run the Node 22 gate and publish exact-SHA approval or findings.",
+    "Codex: do not merge or deploy while that independent review is pending."
+  ],
+  "parents": [
+    "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-order-test",
+    "current_commit": "3537b771bcdb9919a1cea4bf6382f5d07899830f",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The actual production Robinhood lifecycle uses createLiveBroker and durable pending reconciliation, while agents/execution/manager.ts remains paper/Nexus-only; the candidate tests the real production path without broadening this trading change into a manager refactor.",
+    "The automated full-path test uses the fake Robinhood service; Evan must deliberately arm and run the first real one-contract round trip after deployment."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "RELEASE CANDIDATE FOR INDEPENDENT REVIEW ONLY: exact feature/orison-codex-order-test commit 3537b771bcdb9919a1cea4bf6382f5d07899830f is pushed non-force, clean and freshly gated under Node 22.23.5. Typecheck passed; server tests passed 1,678/1,678; client tests passed 112/112. The intercepted rehearsal browser proof passed 19/19 with a non-empty 23-read ORISON request log, exact single-use arm/run bodies, guard refusals and the complete broker-id/fill/latency report; no off-origin requests, WebSockets or console errors occurred. Per Evan's correction, execGuard has zero diff and every sell-to-close remains an existing guarded limit order: after three bounded bid-limit attempts, the fallback is a marketable limit at or below the bid, with no new close submission outside regular options hours. The exact candidate contains the requested trading-code change and must receive Gemini's independent trading-diff-first review and gate before merge. It has not been merged or deployed, and no real order has been placed.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "order-connection-test",
+    "release-candidate",
+    "trading-code",
+    "limit-only",
+    "node22",
+    "browser-proof",
+    "gemini-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-order-test",
+    "objective": "Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-order-test.cjs /Users/evanreiner/Developer/Tetelestai-orison-memory/dashboard /tmp/orison-order-test-proof.AQwiVv",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
