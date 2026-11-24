@@ -1,0 +1,90 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Merge authority and limits come from Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de."
+  ],
+  "blockers": [],
+  "content_hash": "ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58",
+  "created_at": "2026-11-24T07:42:22.372Z",
+  "decisions": [],
+  "event_id": "evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp4-merged-exact",
+      "kind": "repository",
+      "note": "Fast-forward only; local HEAD, remote-tracking ref and git ls-remote match exact independently approved commit.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:04421ad910544926e64ebe6b89ac3cf8e807e36b",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/approvals.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/Approvals.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts"
+  ],
+  "next_steps": [
+    "Codex: fast-forward orison/integration to independently approved WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422, run the Node 22 gate and publish the merge."
+  ],
+  "parents": [
+    "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+    "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+    "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+    "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "orison/integration",
+    "current_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "Fast-forwarded orison/integration from Release 2 exact 2f2119d98fb612840bf731eb1a6beb0aef904179 to Gemini-approved WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b. The final clean-process Node 22.23.5 gate passed typecheck, 1,606 server tests and 285 client tests. Two preceding full attempts hit only varying 5-second timeouts in agents.recording.test.ts; that entire file passed 15/15 alone before the final full pass. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP6/WP5/WP7 merge, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
+  "supersedes": [],
+  "tags": [
+    "wp4",
+    "approvals",
+    "merged",
+    "node22",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-approvals",
+    "objective": "Merge independently approved WP4 Approvals into orison/integration in the recorded order.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm test -w server -- test/agents.recording.test.ts",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@04421ad910544926e64ebe6b89ac3cf8e807e36b",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

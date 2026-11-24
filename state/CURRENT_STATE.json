@@ -542,6 +542,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T07:42:22.372Z",
+      "event_id": "evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58",
+      "event_path": "events/2026/11/24/evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58.json",
+      "status": "merged",
+      "summary": "Fast-forwarded orison/integration from Release 2 exact 2f2119d98fb612840bf731eb1a6beb0aef904179 to Gemini-approved WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b. The final clean-process Node 22.23.5 gate passed typecheck, 1,606 server tests and 285 client tests. Two preceding full attempts hit only varying 5-second timeouts in agents.recording.test.ts; that entire file passed 15/15 alone before the final full pass. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP6/WP5/WP7 merge, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
+      "task_id": "orison-gemini-approvals"
+    },
+    {
       "actor": "google/Antigravity IDE/macOS",
       "created_at": "2026-11-24T06:51:11.774Z",
       "event_id": "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
@@ -621,20 +630,11 @@
       "status": "merged",
       "summary": "Fast-forwarded orison/integration from cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f to Gemini-approved exact WP2 commit 2f2119d98fb612840bf731eb1a6beb0aef904179. The Node 22 integration gate passed 1,595 server and 279 client tests; local HEAD, origin/orison/integration and git ls-remote match. Hunt in background is absent from ORISON while legacy storage/replay compatibility and always-scan remain untouched. No deployment, production contact, live-execution change, approval change, numeric limit change, cap change, trading-runtime change or WP7 merge occurred.",
       "task_id": "orison-codex-switches"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T22:40:54.279Z",
-      "event_id": "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
-      "event_path": "events/2026/11/23/evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e.json",
-      "status": "tested",
-      "summary": "Rebased WP2 from old exact 7d6375f onto the merged WP3 integration tip cc34f7f, resolving the additive live.ts/routes/data/write-helper/test collisions by keeping both WP3 System and WP2 Switches behind their own system.ts and switches.ts adapters. Removed huntInBackground from ORISON's contract, sanitizer, write allowlist, UI, confirmation model, fixtures and browser proof; legacy storage/replay compatibility and the approved always-scan runtime are untouched. Node 22 gate passed 1,595 server and 279 client tests. The Switches rehearsal passed 71/71 checks, explicitly proving Hunt absent and only allowlisted writes; the System rehearsal passed 22/22 checks, proving WP3 survived the conflict resolution. Remote exact head is 2f2119d98fb612840bf731eb1a6beb0aef904179. No integration merge, deployment, production contact, execution-ceiling change, approval change, numeric limit change, cap change, trading-runtime change or WP7 merge occurred.",
-      "task_id": "orison-codex-switches"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 112,
+    "event_count": 113,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -708,6 +708,7 @@
       "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
       "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
       "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
+      "evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58",
       "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
@@ -749,9 +750,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "6cc927a55e5f481e50e1a37dee1551fb92eb8a6febe42c6bf456a9007b69a8ea",
+    "event_root": "7a7b73375fbac81fa304837c7f086581fe2ec26bbd94aedcd133b5ca75ea91da",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T06:51:11.774Z"
+    "source_watermark": "2026-11-24T07:42:22.372Z"
   },
   "tasks": [
     {
@@ -1120,21 +1121,21 @@
       "status": "reviewed"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
       "blockers": [],
-      "branch": "feature/orison-gemini-approvals",
+      "branch": "orison/integration",
       "current_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
       "id": "orison-gemini-approvals",
-      "latest_event_id": "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
-      "latest_event_path": "events/2026/11/24/evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e.json",
+      "latest_event_id": "evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58",
+      "latest_event_path": "events/2026/11/24/evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58.json",
       "next_steps": [
-        "Codex: fast-forward orison/integration to exact 04421ad910544926e64ebe6b89ac3cf8e807e36b per recorded integration order."
+        "Codex: fast-forward orison/integration to independently approved WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422, run the Node 22 gate and publish the merge."
       ],
-      "objective": "Independently range-diff and verify Codex's rebased WP4 Approvals exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d) and run Node 22 gate.",
+      "objective": "Merge independently approved WP4 Approvals into orison/integration in the recorded order.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "merged"
     },
     {
       "active": true,

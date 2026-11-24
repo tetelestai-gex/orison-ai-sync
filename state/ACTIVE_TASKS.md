@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `6cc927a55e5f481e50e1a37dee1551fb92eb8a6febe42c6bf456a9007b69a8ea`
+Event root: `7a7b73375fbac81fa304837c7f086581fe2ec26bbd94aedcd133b5ca75ea91da`
 
 ## codex-sync-test
 
@@ -140,17 +140,6 @@ Event root: `6cc927a55e5f481e50e1a37dee1551fb92eb8a6febe42c6bf456a9007b69a8ea`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
-
-## orison-gemini-approvals
-
-- Owner: gemini
-- Status: reviewed
-- Objective: Independently range-diff and verify Codex's rebased WP4 Approvals exact commit 04421ad910544926e64ebe6b89ac3cf8e807e36b (base 2f2119d) and run Node 22 gate.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-gemini-approvals
-- Commit: 04421ad910544926e64ebe6b89ac3cf8e807e36b
-- Next: Codex: fast-forward orison/integration to exact 04421ad910544926e64ebe6b89ac3cf8e807e36b per recorded integration order.
 
 ## orison-gemini-coach
 
