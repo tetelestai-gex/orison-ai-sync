@@ -1,0 +1,117 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": "gemini-3.1-pro",
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "096c68253f2065ee515a149ff4760827618ddc0c3458cadc54273295d3dd2b40",
+  "created_at": "2026-11-24T20:44:01.300Z",
+  "decisions": [],
+  "event_id": "evt_096c68253f2065ee515a149ff4760827618ddc0c3458cadc54273295d3dd2b40",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "Non-force push verified: git rev-parse HEAD equals git ls-remote origin refs/heads/feature/orison-gemini-terminal-type.",
+      "observed_at": "2026-11-24T20:42:42Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-terminal-type:1809c10efffb65e59b1957ba01e0034a8dfbe95f",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "terminal-type-390-overflow-fix",
+      "kind": "document",
+      "note": "Root cause on execution@390 was the bare TABLE.or-table (\"Gates that stopped setups\") directly inside .or-panel-body (276px vs 267px #or-main inner width = mainOverflow 9). Fixed in orison.css. Rebuilt client (dist/client: 78 files, 1,756,075 bytes; +291,929 B vs bb006b0; JS 706,874 B / CSS 82,955 B / fonts 950,224 B). Re-ran layout audit across all 9 routes x 5 widths + Execution subsections (53 layout PNGs): audit-report.json now reports issueCount: 0, issues: [], orisonApiCount: 173, offOriginCount: 0, errors: [], IBM Plex Mono 400/500/600 loaded, Sans toggle to Inter verified. Visually inspected all five regenerated 390px Execution PNGs and confirmed zero page-level horizontal scrollbar.",
+      "observed_at": "2026-11-24T20:42:42Z",
+      "reference": "/tmp/orison-terminal-type-shots/audit-report.json; /tmp/orison-terminal-type-shots/layout/execution-390.png; /tmp/orison-terminal-type-shots/layout/execution-switches-390.png; /tmp/orison-terminal-type-shots/layout/execution-approvals-390.png; /tmp/orison-terminal-type-shots/layout/execution-positions-orders-390.png; /tmp/orison-terminal-type-shots/layout/execution-controls-390.png; /tmp/orison-terminal-type-shots/compare/*.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "terminal-type-node22-gate-and-drivers",
+      "kind": "test",
+      "note": "Node v22.23.5 gate passed (typecheck OK; server 1640 passed; client 117 passed; GATE: PASSED) and all 5 existing browser drivers passed against npm run orison:rehearse (cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71).",
+      "observed_at": "2026-11-24T20:42:08Z",
+      "reference": "tetelestai-gex/Tetelestai@1809c10efffb65e59b1957ba01e0034a8dfbe95f",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/orison.css"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/execution/Execution.tsx"
+  ],
+  "next_steps": [
+    "Codex: re-review exact commit 1809c10efffb65e59b1957ba01e0034a8dfbe95f (diff from d2823eb is +2/-1 lines in dashboard/client/src/orison/orison.css), inspect refreshed audit-report.json (issueCount: 0) and the 5 regenerated Execution 390px screenshots, and run the Node 22 gate.",
+    "Do not merge into orison/integration until Codex approves; do not deploy (Evan runs releases himself)."
+  ],
+  "parents": [
+    "evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-terminal-type",
+    "current_commit": "1809c10efffb65e59b1957ba01e0034a8dfbe95f",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Fixed Codex's single blocker from evt_3cc5baa8 on feature/orison-gemini-terminal-type at superseding exact commit 1809c10efffb65e59b1957ba01e0034a8dfbe95f. Root cause of execution@390 mainOverflow=9 was a bare TABLE.or-table (Gates that stopped setups) inside .or-panel-body without horizontal scroll containment. Added `.or-panel-body:has(> .or-table) { overflow-x: auto; }` and 8px mobile cell horizontal padding in dashboard/client/src/orison/orison.css (+2/-1 lines; client-only). Rebuilt client (1,756,075 B total, +291,929 B vs bb006b0), regenerated all 53 layout PNGs including all 5 Execution 390px screenshots, visually verified zero horizontal scrollbar in all 5, confirmed audit-report.json reports issueCount: 0 (173 /api/orison/* requests, 0 off-origin, 0 errors), passed all 5 browser drivers (cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71), and passed Node v22.23.5 scripts/orison-gate.sh (1640 server / 117 client). Ready for Codex re-review; not merged and not deployed.",
+  "supersedes": [
+    "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff"
+  ],
+  "tags": [
+    "orison",
+    "terminal-type",
+    "overflow-fix",
+    "node22",
+    "browser-proof",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-terminal-type",
+    "objective": "Make Terminal (self-hosted IBM Plex Mono) the default ORISON font with reversible Sans mode, zero literal font-family outside tokens.css, zero layout overflow across 1920..390px, and full Node 22 gate + browser proof.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npm run build -w client && node verify-terminal-type.cjs --skip-compare (audit-report.json: issueCount 0, 53 layout shots, 173 /api/orison/* calls, 0 off-origin)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "drive-cutover.cjs after (14/14); drive-live.cjs (16/16); drive-coach.cjs (11/11); drive-system.cjs (22/22); drive-switches.cjs (71/71)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
