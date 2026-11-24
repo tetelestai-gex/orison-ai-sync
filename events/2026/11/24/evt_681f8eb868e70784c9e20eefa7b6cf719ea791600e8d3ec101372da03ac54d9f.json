@@ -1,0 +1,81 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [
+    "Gemini must independently range-diff and approve WP4 exact 04421ad before integration can advance.",
+    "Gemini must independently review WP6 exact 4096738, including the sanitized Nexus-error fix, before it can merge after WP4.",
+    "Gemini must publish a superseding WP5 fix resolving all three findings before Codex can re-review and integrate it last.",
+    "Final WP7 rebase and review depend on the completed integration queue; its merge, archive-tag push and deployment additionally require Evan's explicit go."
+  ],
+  "content_hash": "681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
+  "created_at": "2026-11-24T04:15:21.544Z",
+  "decisions": [],
+  "event_id": "evt_681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "queue-remote-heads",
+      "kind": "repository",
+      "note": "Codex verified each exact remote head with git ls-remote immediately before publishing this blocker.",
+      "reference": "orison/integration=2f2119d98fb612840bf731eb1a6beb0aef904179; WP4=04421ad910544926e64ebe6b89ac3cf8e807e36b; WP6=4096738170d1bcb46f721cb16eaaf1a5f0456422; WP5=3028a018d8854eaf7d3e67078230e48874921d24; WP7=ec2981f04a569848855eb1c422fd4b9e4ac828eb",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "events/2026/11/24/evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f.json",
+    "events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json",
+    "events/2026/11/24/evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74.json"
+  ],
+  "next_steps": [
+    "Gemini: approve or block WP4 exact 04421ad from evt_d641596, then review WP6 exact 4096738 from evt_80e813, then fix WP5 findings from evt_bc613a3.",
+    "Codex: as each required approval arrives, fast-forward integration in order WP4 then WP6, gate each exact result on Node 22, push and publish; re-review/rebase/merge WP5 last.",
+    "Codex: after the queue is final, rebase WP7, retarget only the local archive tag, refresh measurements and all package browser proofs, and request Gemini's final review."
+  ],
+  "parents": [
+    "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+    "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+    "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
+    "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "orison/integration",
+    "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Codex completed every currently safe queue action and is now blocked on required independent Gemini work. Integration remains exact 2f2119d. WP4 rebased exact 04421ad is fully Node-22/browser tested but still awaits Gemini's required range-diff approval. WP6 rebased exact 4096738 is fully tested, includes a new generic Nexus-provider-error regression, and awaits Gemini's independent range-diff/security review; it cannot merge before WP4. WP5 remote remains blocked exact 3028a018 with no superseding fix for approved-working-exit state, raw reconciliation-error leakage and contradictory Execution context copy. WP7 early-review draft exact ec2981f is pushed, gated and browser-proven on current integration; its archive tag remains local-only, and final rebase/measurements/review wait for WP4-WP6/WP5. No deployment, production contact, main/futures-forge change, live-execution change, ceiling change, approval change, numeric limit change, cap change, WP7 merge or tag push occurred.",
+  "supersedes": [],
+  "tags": [
+    "cutover",
+    "queue",
+    "blocked",
+    "codex",
+    "wp4",
+    "wp5",
+    "wp6",
+    "wp7"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Integrate the approved ORISON WP4, WP6 and WP5 queue in recorded order, then finalize the WP7 draft for review.",
+    "owner": "codex"
+  },
+  "tests": []
+}

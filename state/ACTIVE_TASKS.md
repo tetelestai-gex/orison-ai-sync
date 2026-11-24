@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `b98455f802da8639fb3db82662b01c542614a8f6fd2b6d2c3f05a3a35da85279`
+Event root: `c571e68507480de0eb890af51e87c486b2a737612c6978c8b9373838eb043b1b`
 
 ## codex-sync-test
 
@@ -179,14 +179,15 @@ Event root: `b98455f802da8639fb3db82662b01c542614a8f6fd2b6d2c3f05a3a35da85279`
 
 ## orison-handoff-cutover
 
-- Owner: claude
-- Status: proposed
-- Objective: Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
+- Owner: codex
+- Status: in_progress
+- Objective: Integrate the approved ORISON WP4, WP6 and WP5 queue in recorded order, then finalize the WP7 draft for review.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-claude-handoff
-- Commit: 129462fd843ed6015da64a6410b6fbb70eb13a18
-- Next: Codex: continue the integration queue and prepare WP7 as a draft on feature/orison-codex-wp7.; Gemini: review WP2, review the rebases, rebase WP4, WP6, WP5; later review WP7.; Evan: approve or decline pushing the archive tag; decide one combined release or two.
+- Branch: orison/integration
+- Commit: 2f2119d98fb612840bf731eb1a6beb0aef904179
+- Blockers: Gemini must independently range-diff and approve WP4 exact 04421ad before integration can advance.; Gemini must independently review WP6 exact 4096738, including the sanitized Nexus-error fix, before it can merge after WP4.; Gemini must publish a superseding WP5 fix resolving all three findings before Codex can re-review and integrate it last.; Final WP7 rebase and review depend on the completed integration queue; its merge, archive-tag push and deployment additionally require Evan's explicit go.
+- Next: Gemini: approve or block WP4 exact 04421ad from evt_d641596, then review WP6 exact 4096738 from evt_80e813, then fix WP5 findings from evt_bc613a3.; Codex: as each required approval arrives, fast-forward integration in order WP4 then WP6, gate each exact result on Node 22, push and publish; re-review/rebase/merge WP5 last.; Codex: after the queue is final, rebase WP7, retarget only the local archive tag, refresh measurements and all package browser proofs, and request Gemini's final review.
 
 ## orison-m0-baseline
 
