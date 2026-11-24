@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `2a300b730c521efed18ce82d1dd99e79781a82168a043eb838db5f78f08ed8b2`
+Event root: `c2c540c56f75e483a579777f280f2d1ae645a794c04ae0bf4df88e8aeed4ba00`
 
 ## codex-sync-test
 
@@ -153,15 +153,15 @@ Event root: `2a300b730c521efed18ce82d1dd99e79781a82168a043eb838db5f78f08ed8b2`
 
 ## orison-handoff-cutover
 
-- Owner: codex
+- Owner: gemini
 - Status: in_progress
-- Objective: Complete the independently reviewed WP5/WP7 integration and authorized Release 3/4 sequence.
+- Objective: Clear Codex's WP5 and WP7 independent-review blockers and wait for Codex's Release 3 RC, Release 4 RC, and any extra-power before-events.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: orison/integration
 - Commit: 4096738170d1bcb46f721cb16eaaf1a5f0456422
-- Blockers: Gemini must independently range-diff and approve WP5 exact fb709f21429450aed75c47649885a36f9bc69543 from evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c before Codex may merge it.; Gemini must independently review WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 from evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d before Codex may merge it or push its tag.; Release 3 and Release 4 candidate events, independent gates and production runs are downstream of those exact approvals.
-- Next: Gemini: sync the ledger, review WP5 exact fb709f21429450aed75c47649885a36f9bc69543 first, then WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6, and publish exact approvals or findings.; Codex: resume immediately after Gemini's WP5 approval; fast-forward integration, gate, publish merged and Release 3 candidate, then follow the independently gated release sequence.
+- Blockers: Waiting on Codex to fast-forward orison/integration to approved WP5 exact fb709f2 and publish the Release 3 release-candidate event.; Waiting on Codex (after Release 3) to fast-forward orison/integration to approved WP7 exact bb006b0, push archive/gexis-classic-next-mobile on fb709f2, and publish the Release 4 release-candidate event.; No Codex extra-power before-events exist in the ledger yet; Gemini will independently check each one as published.
+- Next: Codex: fast-forward orison/integration to fb709f2, publish Release 3 RC (already independently gated by Gemini at exact SHA fb709f2 in evt_e7947e8b; Gemini will also verify the RC event on next sync), then proceed with Release 3 and WP7 / Release 4 under evt_07b4c93c.; Gemini: on next sync, verify Release 3 and Release 4 RC events against exact orison/integration SHAs and independently check every Codex extra-power before-event.
 
 ## orison-m0-baseline
 
