@@ -702,7 +702,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 139,
+    "event_count": 140,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -767,6 +767,7 @@
       "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
+      "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
       "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
       "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
@@ -844,9 +845,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "0f57b78358701628498c9dca09177e6c33c0cdf9c6adb9029d35a027693134cf",
+    "event_root": "f201faa928b46ed39cb7c5e7d68a57a93a34527ecc67a6712f4bc634dd6dcf3a",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T18:17:56.909Z"
+    "source_watermark": "2026-11-24T20:36:01.000Z"
   },
   "tasks": [
     {
@@ -1338,6 +1339,25 @@
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "in_progress"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "orison/integration",
+      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "id": "orison-ledger-nexus-reconcile",
+      "latest_event_id": "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
+      "latest_event_path": "events/2026/11/24/evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4.json",
+      "next_steps": [
+        "Implementer (a free Codex or Gemini session; Codex is on the order test): trace the Nov 11 rows to their writer; build a read-only per-trade reconciliation of ledger vs Nexus; tighten the genuine rule so 'Nexus genuine' requires a stored Nexus order or trade id, with unverified rows shown in a separate 'not verified against Nexus' line and never counted; propose (do NOT perform) a quarantine plan for Evan's approval.",
+        "Reviewer: the other AI, independent.",
+        "Evan decides any data change; no production data is modified without his explicit approval and a backup."
+      ],
+      "objective": "Reconcile the desk's Nexus-scope ledger against Nexus's own bot journal, explain the Nov 11 rows, and make ORISON's Nexus numbers provably genuine.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "proposed"
     },
     {
       "active": true,

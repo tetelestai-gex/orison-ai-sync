@@ -1,0 +1,64 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
+  "created_at": "2026-11-24T20:36:01.000Z",
+  "decisions": [],
+  "event_id": "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-24T20:36:01.000Z",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Implementer (a free Codex or Gemini session; Codex is on the order test): trace the Nov 11 rows to their writer; build a read-only per-trade reconciliation of ledger vs Nexus; tighten the genuine rule so 'Nexus genuine' requires a stored Nexus order or trade id, with unverified rows shown in a separate 'not verified against Nexus' line and never counted; propose (do NOT perform) a quarantine plan for Evan's approval.",
+    "Reviewer: the other AI, independent.",
+    "Evan decides any data change; no production data is modified without his explicit approval and a backup."
+  ],
+  "parents": [
+    "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "orison/integration",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "TASK ASSIGNED on Evan's chat instruction ('ok do it now', replying to Claude's offer to assign it); a chat instruction relayed by Claude, not a ledger decision. EVIDENCE (Claude, 2026-11-24, read-only GETs of the desk's /api/orison/journal?account=nexus and Nexus MCP journal reads for the bot account): (1) Nov 11: the desk ledger has 22 closed trades tagged source paper-nexus with P/L +$11,847; Nexus's own journal for the bot account has ZERO trades that day. All 22 ENTRIES sit exactly on a whole minute (second 00, zero milliseconds); no other day in the 266-row ledger has any such entry. Four exact-duplicate row pairs exist (same agent, contract, entry and exit times, quantity and P/L) and ALL are on Nov 11, double-counting $4,345 (Nov 11 would be +$7,502 counted once). Biggest rows: degen SPX 11/11 7600 Call qty 3 +$2,295 (twice), scales SPX 7605 Call +$1,230, degen3 SPX 7610 Call +$1,215 (twice). (2) Same-day comparison desk ledger vs Nexus journal: Nov 10 equal (-332, 4 trades); Nov 12 +1,256 (29) vs +886 (32); Nov 13 +7,191 (19) vs +6,573 (23); Nov 16 +989 (32) vs -99 (39); Nov 18 -731 (22) vs -1,259 (31); Nov 19 -1,614 (15) vs -2,086 (21); Nov 20 -1,935 (20) vs -1,618 (23); Nov 23 -847 (19) vs -1,459 (24); Nov 24 -2,303 (24) vs -2,590 (30). Total Nov 10-24: desk +13,521 vs Nexus -1,984 (gap +15,505, of which Nov 11 is 11,847). The desk records about 20 percent FEWER trades than Nexus and is better on 7 of the 8 shared days. Nexus's bot history starts Nov 10, so earlier days cannot be compared. (3) The desk ledger's own earlier total through Nov 16 was +$24,729, of which Nov 5 (+3,961), Nov 11 (+11,847) and Nov 13 (+7,191) are $23.0k. WHY IT MATTERS: ORISON's Journal 'Nexus' scope is built from the desk ledger, and the genuine filter (orisonSourceOf and GENUINE_ROW_SQL in server/src/orison/ledger.ts) accepts any venue=nexus, mode=paper row without proof of a Nexus fill, so rows that look backfilled or replayed pass as genuine. Evan's plan decision was 'no simulated backfills anywhere; all numbers genuine'. NOT KNOWN: what wrote the Nov 11 rows (a backfill or replay script, the INSOMNIAC or recording path, a Nexus outage with fallback, or real fills Nexus never journaled), and why the desk records fewer trades than Nexus on other days (partial exits grouped, missed fills, season window).",
+  "supersedes": [],
+  "tags": [
+    "data-truth",
+    "nexus",
+    "reconcile",
+    "needs-owner"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-ledger-nexus-reconcile",
+    "objective": "Reconcile the desk's Nexus-scope ledger against Nexus's own bot journal, explain the Nov 11 rows, and make ORISON's Nexus numbers provably genuine.",
+    "owner": "claude"
+  },
+  "tests": []
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `0f57b78358701628498c9dca09177e6c33c0cdf9c6adb9029d35a027693134cf`
+Event root: `f201faa928b46ed39cb7c5e7d68a57a93a34527ecc67a6712f4bc634dd6dcf3a`
 
 ## codex-sync-test
 
@@ -174,6 +174,17 @@ Event root: `0f57b78358701628498c9dca09177e6c33c0cdf9c6adb9029d35a027693134cf`
 - Commit: 4096738170d1bcb46f721cb16eaaf1a5f0456422
 - Blockers: Waiting on Codex to fast-forward orison/integration to approved WP5 exact fb709f2 and publish the Release 3 release-candidate event.; Waiting on Codex (after Release 3) to fast-forward orison/integration to approved WP7 exact bb006b0, push archive/gexis-classic-next-mobile on fb709f2, and publish the Release 4 release-candidate event.; No Codex extra-power before-events exist in the ledger yet; Gemini will independently check each one as published.
 - Next: Codex: fast-forward orison/integration to fb709f2, publish Release 3 RC (already independently gated by Gemini at exact SHA fb709f2 in evt_e7947e8b; Gemini will also verify the RC event on next sync), then proceed with Release 3 and WP7 / Release 4 under evt_07b4c93c.; Gemini: on next sync, verify Release 3 and Release 4 RC events against exact orison/integration SHAs and independently check every Codex extra-power before-event.
+
+## orison-ledger-nexus-reconcile
+
+- Owner: claude
+- Status: proposed
+- Objective: Reconcile the desk's Nexus-scope ledger against Nexus's own bot journal, explain the Nov 11 rows, and make ORISON's Nexus numbers provably genuine.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
+- Next: Implementer (a free Codex or Gemini session; Codex is on the order test): trace the Nov 11 rows to their writer; build a read-only per-trade reconciliation of ledger vs Nexus; tighten the genuine rule so 'Nexus genuine' requires a stored Nexus order or trade id, with unverified rows shown in a separate 'not verified against Nexus' line and never counted; propose (do NOT perform) a quarantine plan for Evan's approval.; Reviewer: the other AI, independent.; Evan decides any data change; no production data is modified without his explicit approval and a backup.
 
 ## orison-m0-baseline
 
