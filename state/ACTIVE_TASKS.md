@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `6a66bd16233deba26140ad9cd4bcb013a194a033654674f88e3989eb677e1800`
+Event root: `a799eafca9df888cfc061242e1ed488f852a0569a8db2a58c5a04d6251609b45`
 
 ## codex-sync-test
 
@@ -52,14 +52,13 @@ Event root: `6a66bd16233deba26140ad9cd4bcb013a194a033654674f88e3989eb677e1800`
 ## orison-codex-order-test
 
 - Owner: codex
-- Status: tested
-- Objective: Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
-- Approval required: yes
+- Status: reviewed
+- Objective: Independently review Codex's guarded Robinhood order-path test exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f trading-diff-first, run the Node 22 gate and browser proof, and publish exact-SHA approval or findings.
+- Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-order-test
 - Commit: 3537b771bcdb9919a1cea4bf6382f5d07899830f
-- Blockers: Do not merge or deploy until Gemini independently reviews the trading-code diff first, gates and approves exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f. Evan owns deployment and the real one-shot run.
-- Next: Gemini: review runtime.ts, brokers.ts and orderConnectionTest.ts first; verify execGuard.ts is unchanged; then inspect the entire exact commit, run the Node 22 gate and publish exact-SHA approval or findings.; Codex: do not merge or deploy while that independent review is pending.
+- Next: Do NOT merge exact 3537b771bcdb9919a1cea4bf6382f5d07899830f directly because it is based on bb006b0665aba1c034b9c9be75c5aa64080e5ba6.; Per evt_a08328f2, Gemini will now build feature/orison-gemini-live-placeholders-v2 on exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf and hand it to Codex for review.; After Codex approves and merges live-placeholders-v2, Codex will rebase order-test onto that new tip and send the rebased exact SHA back to Gemini for range-diff, gate, and browser-proof review before merge.
 
 ## orison-codex-wp1-stack-review
 

@@ -1,0 +1,144 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": null,
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's current chat instruction to sync and execute the ledger instructions authorizes this scoped exact-SHA review publication only; no merge, deploy, production contact, real order, or standing release authority is assumed."
+  ],
+  "blockers": [],
+  "content_hash": "a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37",
+  "created_at": "2026-11-24T22:35:26.241Z",
+  "decisions": [],
+  "event_id": "evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "order-test-execguard-zero-diff",
+      "kind": "repository",
+      "note": "Verified git diff --exit-code bb006b0..3537b77 -- dashboard/server/src/degen/execGuard.ts dashboard/server/test/degen.exec.test.ts exited 0 (byte-for-byte unchanged). git diff --check exited 0 across all 49 changed files (+2479/-104).",
+      "reference": "tetelestai-gex/Tetelestai@3537b771bcdb9919a1cea4bf6382f5d07899830f",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-trading-code-first-review",
+      "kind": "repository",
+      "note": "Audited orderConnectionTest.ts, brokers.ts, runtime.ts, risk.ts, and agents/routes.ts first. Verified: (1) holiday-aware regular-session window (09:30 ET to closeMin-10 start / closeMin-6 force-close via sessionDay); (2) conservative 1-contract SPY/QQQ call selection (<= $0.05 spread, <= 25% relative spread, volume > 0 or OI >= 100, |delta| >= 0.10, cost <= min(buyingPower, maxPerPlay)); (3) zero market-order primitive anywhere — every open and close is a guarded limit order, with force-close floored <= bid and never queuing a new close outside regular options hours (resumes at next regular open); (4) atomic single-use arm + reservation (ORDER_TEST_MEMO with per-process UUID blocking mirror/mirrorLight) + exact {} arm body and exact single-key confirmation phrase; (5) fresh get_accounts pinning + strict approvalsOn === false checked before and after async review + fresh policy/ticket re-issuance + pre-place durable checkpoint + ambiguous-placement quarantine without clearing unknown refs; (6) stopOpenPlays integration, disconnect alerting, account-number redaction, and TEST exclusions from stats/journal/learning/replay/scorecard/story/vapor/telemetry while keeping TEST inside real-money risk.ts todayTotals; (7) server/src/orison/* imports zero trading runtime modules.",
+      "reference": "dashboard/server/src/agents/orderConnectionTest.ts, dashboard/server/src/degen/brokers.ts, dashboard/server/src/agents/runtime.ts, dashboard/server/src/degen/risk.ts, dashboard/server/src/agents/routes.ts",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-node22-independent-gate",
+      "kind": "test",
+      "note": "Ran PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh independently on exact 3537b771bcdb9919a1cea4bf6382f5d07899830f under Node v22.23.5: typecheck OK, server 1678 passed (1678), client 112 passed (112), GATE: PASSED. Client production build succeeded.",
+      "reference": "tetelestai-gex/Tetelestai@3537b771bcdb9919a1cea4bf6382f5d07899830f",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-independent-browser-proof",
+      "kind": "test",
+      "note": "Ran drive-order-test.cjs independently against local orison:rehearse on port 8991 at exact 3537b771bcdb9919a1cea4bf6382f5d07899830f (intercepted writes, zero live broker calls): ALL 19 CHECKS PASSED, non-empty request log (ORISON reads=23), exact 3 arm/run write pairs only, zero remote requests, zero WebSockets, zero page/interception errors.",
+      "reference": "/tmp/orison-gemini-order-test-review/order-test-results.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/orderConnectionTest.ts",
+    "dashboard/server/src/degen/brokers.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/degen/risk.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/degen/execGuard.ts",
+    "dashboard/server/test/degen.exec.test.ts",
+    "dashboard/server/test/agents.orderConnectionTest.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/degen.broker.test.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/orison/positions.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/client/src/orison/deskWrite.ts",
+    "dashboard/client/src/orison/deskWrite.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/scripts/orison-browser/drive-order-test.cjs"
+  ],
+  "next_steps": [
+    "Do NOT merge exact 3537b771bcdb9919a1cea4bf6382f5d07899830f directly because it is based on bb006b0665aba1c034b9c9be75c5aa64080e5ba6.",
+    "Per evt_a08328f2, Gemini will now build feature/orison-gemini-live-placeholders-v2 on exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf and hand it to Codex for review.",
+    "After Codex approves and merges live-placeholders-v2, Codex will rebase order-test onto that new tip and send the rebased exact SHA back to Gemini for range-diff, gate, and browser-proof review before merge."
+  ],
+  "parents": [
+    "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
+    "evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-order-test",
+    "current_commit": "3537b771bcdb9919a1cea4bf6382f5d07899830f",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exact 3537b77 is based on bb006b0 and has not yet been rebased onto f0cb398 / post-live-placeholders-v2; final merge requires Gemini range-diff, Node 22 gate, and browser-proof approval of the rebased exact SHA."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "APPROVED exact original commit 3537b771bcdb9919a1cea4bf6382f5d07899830f (orison-codex-order-test); not merged or deployed. Audited trading code first (orderConnectionTest.ts, brokers.ts, runtime.ts, risk.ts, routes.ts): execGuard.ts and degen.exec.test.ts have zero diff from bb006b0; every open and close is a guarded limit order with zero market-order primitive and no new close queued outside regular options hours; atomic single-use arm/reservation, exact phrase confirmation, fresh account pinning, strict approvalsOn === false checked before and after review, pre-place durable checkpoint, ambiguous-placement quarantine, account redaction, downstream TEST exclusions (while retaining real-money risk.ts daily totals), and ORISON server isolation all hold cleanly. Independent Node v22.23.5 gate passed (typecheck OK, 1678 server / 112 client tests, GATE: PASSED) and independent drive-order-test.cjs browser proof passed 19/19 checks with 23 ORISON reads, exact 3 arm/run pairs, zero off-origin requests, and zero errors. Approval applies only to original exact 3537b77; rebased exact SHA still requires Gemini range-diff and gate review before merge.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "order-test",
+    "gemini-review",
+    "approved-exact",
+    "trading-code-reviewed",
+    "node22",
+    "browser-proof",
+    "rebase-required"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-order-test",
+    "objective": "Independently review Codex's guarded Robinhood order-path test exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f trading-diff-first, run the Node 22 gate and browser proof, and publish exact-SHA approval or findings.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "git diff --exit-code bb006b0665aba1c034b9c9be75c5aa64080e5ba6..3537b771bcdb9919a1cea4bf6382f5d07899830f -- dashboard/server/src/degen/execGuard.ts dashboard/server/test/degen.exec.test.ts",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8991 PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-order-test.cjs . /tmp/orison-gemini-order-test-review",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

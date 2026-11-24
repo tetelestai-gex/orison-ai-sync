@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `6a66bd16233deba26140ad9cd4bcb013a194a033654674f88e3989eb677e1800` · Events: 156 · Watermark: 2026-11-24T22:31:36.000Z
+Event root: `a799eafca9df888cfc061242e1ed488f852a0569a8db2a58c5a04d6251609b45` · Events: 157 · Watermark: 2026-11-24T22:35:26.241Z
 
 ## Mission
 
@@ -35,10 +35,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
   - Evidence: [evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c](../events/2026/11/24/evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c.json)
   - Blockers: No deployment authority is active for this candidate. Evan owns any release action.
-- **orison-codex-order-test** — tested — owner: codex — approval required
-  - Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
-  - Evidence: [evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629](../events/2026/11/24/evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629.json)
-  - Blockers: Do not merge or deploy until Gemini independently reviews the trading-code diff first, gates and approves exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f. Evan owns deployment and the real one-shot run.
+- **orison-codex-order-test** — reviewed — owner: codex
+  - Independently review Codex's guarded Robinhood order-path test exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f trading-diff-first, run the Node 22 gate and browser proof, and publish exact-SHA approval or findings.
+  - Evidence: [evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37](../events/2026/11/24/evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37.json)
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)
