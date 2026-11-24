@@ -1,0 +1,182 @@
+{
+  "actor": {
+    "environment": "macOS",
+    "product": "Antigravity IDE",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0.",
+    "Strictly client-only change; no server, shared, trading, or release-tool files were touched; no merge or deploy performed."
+  ],
+  "blockers": [
+    "Awaiting Codex independent code review and Node 22 gate on exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd before merging to orison/integration or publishing a release-candidate event."
+  ],
+  "content_hash": "e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
+  "created_at": "2026-11-24T16:41:26.155Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "terminal-type-commit-exact",
+        "terminal-type-node22-gate",
+        "terminal-type-browser-drivers",
+        "terminal-type-3font-compare",
+        "terminal-type-5viewport-audit"
+      ],
+      "statement": "Default ORISON to terminal mode with self-hosted @fontsource/ibm-plex-mono (400/500/600), centralize all font-family rules in tokens.css with a one-line --or-font-mono swap, enforce via typography.test.ts, and preserve reversible Sans and Hybrid modes."
+    }
+  ],
+  "event_id": "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-commit-exact",
+      "kind": "repository",
+      "note": "Pushed non-force; 15 client-only files (client/package.json, package-lock.json, client/src/orison/*); git diff --check clean.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-terminal-type:d2823eb864fdc19d1cf1d25c8c53825c446484fd (base bb006b0665aba1c034b9c9be75c5aa64080e5ba6)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-bundle-delta",
+      "kind": "test",
+      "note": "Before (bb006b0): 48 files, 1,464,146 bytes (706,422 JS, 75,274 CSS). After (d2823eb): 78 files (+30 IBM Plex Mono woff/woff2), 1,755,967 bytes (+291,821 B: 706,874 JS [+452 B], 82,847 CSS [+7,573 B], 950,224 total font assets).",
+      "reference": "npm run build -w client at d2823eb864fdc19d1cf1d25c8c53825c446484fd vs bb006b0",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-node22-gate",
+      "kind": "test",
+      "note": "Node v22.23.5 full gate passed: typecheck OK, 1,640/1,640 server tests, 117/117 client tests (including 7 new typography.test.ts tests); GATE: PASSED.",
+      "reference": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh at d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-browser-drivers",
+      "kind": "test",
+      "note": "All 5 rehearsal drivers passed with non-empty /api/orison/* logs, zero old-UI APIs/assets, zero WebSockets, zero off-origin requests, zero errors: cutover 14/14 (50 orison gets), live 16/16 (18 orison gets), coach 11/11, system 22/22, switches 71/71.",
+      "reference": "drive-{cutover,live,coach,system,switches}.cjs against npm run orison:rehearse at d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-3font-compare",
+      "kind": "document",
+      "note": "Side-by-side 3-candidate comparisons (IBM Plex Mono, JetBrains Mono, Courier Prime) rendered from self-hosted local WOFF2 files on Dashboard and Journal with zero external requests and visually inspected.",
+      "reference": "/tmp/orison-terminal-type-shots/compare/dashboard-3-fonts-side-by-side.png ; /tmp/orison-terminal-type-shots/compare/journal-3-fonts-side-by-side.png ; /tmp/orison-terminal-type-shots/compare/{dashboard,journal}-{ibm-plex-mono,jetbrains-mono,courier-prime}.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-5viewport-audit",
+      "kind": "document",
+      "note": "53 layout screenshots across all 9 routes x 5 widths (1920/1440/1280/768/390px) + Execution sections; verified IBM Plex Mono 400/500/600 loaded, reversible Sans toggle, 203 /api/orison/* requests, 0 off-origin requests, 0 console errors, 0 clipped numbers, doc=0/body=0/top=0 across all 45 checks; visually inspected and fixed System Health 1440px table clipping and 390px top bar/KPI/calendar/code overflows.",
+      "reference": "/tmp/orison-terminal-type-shots/layout/{dashboard,journal,agents,execution,system-robinhood,system-health,flow,research,memory}-{1920,1440,1280,768,390}.png ; /tmp/orison-terminal-type-shots/layout/execution-{switches,approvals,positions-orders,controls}-{1440,390}.png ; /tmp/orison-terminal-type-shots/audit-report.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/package.json",
+    "dashboard/package-lock.json",
+    "dashboard/client/src/orison/main.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/client/src/orison/market/market.css",
+    "dashboard/client/src/orison/memory/memory.css",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/client/src/orison/typography.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/client/package.json",
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/main.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/client/src/orison/execution/switches.css",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/client/src/orison/market/market.css",
+    "dashboard/client/src/orison/memory/memory.css",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/scripts/orison-browser/README.md"
+  ],
+  "next_steps": [
+    "Codex: review exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd on feature/orison-gemini-terminal-type, verify client-only scope, typography guard test, and run Node 22 orison-gate.sh independently.",
+    "Gemini / Codex: after Codex approval, publish the release-candidate event with the exact SHA for Evan (Evan runs the release himself)."
+  ],
+  "parents": [
+    "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
+    "evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-terminal-type",
+    "current_commit": "d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Implemented client-only terminal typography on branch feature/orison-gemini-terminal-type at exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd (base orison/integration bb006b0665aba1c034b9c9be75c5aa64080e5ba6). Changes: (1) Terminal mode is now default in store.tsx and tokens.css with reversible Sans and Hybrid modes preserved in Appearance; (2) Self-hosted @fontsource/ibm-plex-mono (weights 400, 500, 600) bundled in main.tsx and lockfile with zero CDN/external requests and one-line --or-font-mono swap in tokens.css; (3) Removed every font-family and family-bearing font shorthand outside tokens.css, centralized token mapping in tokens.css, updated GexisChart.tsx to read --gx-mono/--or-font-data and live-sync on data-type/fonts.ready, and added typography.test.ts guardrails (7 tests); (4) Tuned monospace legibility (weight 400, 12.5px body, 1.5 line-height, --or-ls-label uppercase spacing) and fixed visually audited overflow/clipping at 1440px (System Health Provider table) and 390px (top bar wrapping, segmented range wrapping, single-column KPIs, scrollable Journal calendar grid, overflow-wrap on code, scrollable flush panels); (5) Bundle size delta vs bb006b0: 48->78 files (+30 IBM Plex Mono font assets), 1,464,146->1,755,967 bytes (+291,821 B total: JS 706,422->706,874 +452 B, CSS 75,274->82,847 +7,573 B, +283,796 B font files; browsers load ~45 kB latin WOFF2); (6) Full Node v22.23.5 gate passed (typecheck OK, 1,640/1,640 server, 117/117 client) and browser proofs passed with zero off-origin requests and non-empty /api/orison/* logs (cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71, plus 5-viewport 9-route visual audit). Ready for Codex review and independent Node 22 gate. Not merged and not deployed.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "terminal-type",
+    "typography",
+    "client-only",
+    "node22",
+    "browser-proof",
+    "ready-for-codex-review",
+    "gemini"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-terminal-type",
+    "objective": "Make self-hosted IBM Plex Mono (terminal mode) the default typeface across all of ORISON, remove all font-family declarations outside tokens.css with a guard test, tune monospace layout across all pages and viewports (1920/1440/1280/768/390px), render 3-font side-by-side comparison screenshots, and pass Node 22 gate and browser proofs.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH /tmp/tetelestai-gemini/dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "Node 22 rehearsal: drive-cutover 14/14; drive-live 16/16; drive-coach 11/11; drive-system 22/22; drive-switches 71/71; 5-viewport/9-route visual audit + 3-font side-by-side",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

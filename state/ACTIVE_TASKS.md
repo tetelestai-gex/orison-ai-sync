@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1e38090d4fd4906e7145b4172f38be2141c1cc19ef7b6a08466260820b4b8ce6`
+Event root: `c289c0f2e291136b91821f4359fb81c8a7e07629a7368316f89b625d50a64601`
 
 ## codex-sync-test
 
@@ -132,13 +132,14 @@ Event root: `1e38090d4fd4906e7145b4172f38be2141c1cc19ef7b6a08466260820b4b8ce6`
 ## orison-gemini-terminal-type
 
 - Owner: gemini
-- Status: in_progress
-- Objective: Make terminal/typewriter monospace (self-hosted IBM Plex Mono) the default typeface across all of ORISON, remove all literal font-family declarations outside tokens.css, tune monospace layout/readability across all pages and viewports (1920/1440/1280/768/390px), render 3-font candidate side-by-side screenshots, and verify with Node 22 gate and browser proofs.
+- Status: implemented
+- Objective: Make self-hosted IBM Plex Mono (terminal mode) the default typeface across all of ORISON, remove all font-family declarations outside tokens.css with a guard test, tune monospace layout across all pages and viewports (1920/1440/1280/768/390px), render 3-font side-by-side comparison screenshots, and pass Node 22 gate and browser proofs.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-terminal-type
-- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Install @fontsource/ibm-plex-mono (weights 400/500/600), update tokens.css and store.tsx so terminal is default while keeping sans selectable, remove all font-family declarations outside tokens.css and add guard test, tune monospace layout, capture 3-font comparison and 5-viewport all-page screenshots, inspect every screenshot, run Node 22 gate and browser drivers, push non-force and ask Codex to review.
+- Commit: d2823eb864fdc19d1cf1d25c8c53825c446484fd
+- Blockers: Awaiting Codex independent code review and Node 22 gate on exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd before merging to orison/integration or publishing a release-candidate event.
+- Next: Codex: review exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd on feature/orison-gemini-terminal-type, verify client-only scope, typography guard test, and run Node 22 orison-gate.sh independently.; Gemini / Codex: after Codex approval, publish the release-candidate event with the exact SHA for Evan (Evan runs the release himself).
 
 ## orison-handoff-cutover
 

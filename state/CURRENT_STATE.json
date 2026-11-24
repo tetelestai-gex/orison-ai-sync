@@ -571,6 +571,21 @@
       ],
       "statement": "Approve final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (exact parent fb709f21429450aed75c47649885a36f9bc69543) for Codex fast-forward into orison/integration after WP5 and Release 3.",
       "task_id": "orison-codex-wp7"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
+      "event_path": "events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json",
+      "evidence_refs": [
+        "terminal-type-commit-exact",
+        "terminal-type-node22-gate",
+        "terminal-type-browser-drivers",
+        "terminal-type-3font-compare",
+        "terminal-type-5viewport-audit"
+      ],
+      "statement": "Default ORISON to terminal mode with self-hosted @fontsource/ibm-plex-mono (400/500/600), centralize all font-family rules in tokens.css with a one-line --or-font-mono swap, enforce via typography.test.ts, and preserve reversible Sans and Hybrid modes.",
+      "task_id": "orison-gemini-terminal-type"
     }
   ],
   "generator_version": "0.1.0",
@@ -580,6 +595,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "google/Antigravity IDE/macOS",
+      "created_at": "2026-11-24T16:41:26.155Z",
+      "event_id": "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
+      "event_path": "events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json",
+      "status": "implemented",
+      "summary": "Implemented client-only terminal typography on branch feature/orison-gemini-terminal-type at exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd (base orison/integration bb006b0665aba1c034b9c9be75c5aa64080e5ba6). Changes: (1) Terminal mode is now default in store.tsx and tokens.css with reversible Sans and Hybrid modes preserved in Appearance; (2) Self-hosted @fontsource/ibm-plex-mono (weights 400, 500, 600) bundled in main.tsx and lockfile with zero CDN/external requests and one-line --or-font-mono swap in tokens.css; (3) Removed every font-family and family-bearing font shorthand outside tokens.css, centralized token mapping in tokens.css, updated GexisChart.tsx to read --gx-mono/--or-font-data and live-sync on data-type/fonts.ready, and added typography.test.ts guardrails (7 tests); (4) Tuned monospace legibility (weight 400, 12.5px body, 1.5 line-height, --or-ls-label uppercase spacing) and fixed visually audited overflow/clipping at 1440px (System Health Provider table) and 390px (top bar wrapping, segmented range wrapping, single-column KPIs, scrollable Journal calendar grid, overflow-wrap on code, scrollable flush panels); (5) Bundle size delta vs bb006b0: 48->78 files (+30 IBM Plex Mono font assets), 1,464,146->1,755,967 bytes (+291,821 B total: JS 706,422->706,874 +452 B, CSS 75,274->82,847 +7,573 B, +283,796 B font files; browsers load ~45 kB latin WOFF2); (6) Full Node v22.23.5 gate passed (typecheck OK, 1,640/1,640 server, 117/117 client) and browser proofs passed with zero off-origin requests and non-empty /api/orison/* logs (cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71, plus 5-viewport 9-route visual audit). Ready for Codex review and independent Node 22 gate. Not merged and not deployed.",
+      "task_id": "orison-gemini-terminal-type"
+    },
     {
       "actor": "google/Antigravity IDE/macOS",
       "created_at": "2026-11-24T10:13:24.391Z",
@@ -660,20 +684,11 @@
       "status": "merged",
       "summary": "Fast-forwarded orison/integration from merged WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b to Gemini-approved WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. The final Node 22.23.5 gate passed typecheck, 1,615 server tests and 286 client tests. The first full attempt hit only two varying 5-second timeouts in agents.recording.test.ts and memory.http.test.ts; both files then passed 29/29 alone before the full clean rerun. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP5/WP7 merge, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
       "task_id": "orison-gemini-coach"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T07:42:22.372Z",
-      "event_id": "evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58",
-      "event_path": "events/2026/11/24/evt_ba4da311b28db20d623c58443bc7fdb2f123bff069fd91b950ada1d1137edc58.json",
-      "status": "merged",
-      "summary": "Fast-forwarded orison/integration from Release 2 exact 2f2119d98fb612840bf731eb1a6beb0aef904179 to Gemini-approved WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b. The final clean-process Node 22.23.5 gate passed typecheck, 1,606 server tests and 285 client tests. Two preceding full attempts hit only varying 5-second timeouts in agents.recording.test.ts; that entire file passed 15/15 alone before the final full pass. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP6/WP5/WP7 merge, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
-      "task_id": "orison-gemini-approvals"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 129,
+    "event_count": 130,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -785,6 +800,7 @@
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
       "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
       "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
+      "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
       "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
@@ -805,9 +821,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "1e38090d4fd4906e7145b4172f38be2141c1cc19ef7b6a08466260820b4b8ce6",
+    "event_root": "c289c0f2e291136b91821f4359fb81c8a7e07629a7368316f89b625d50a64601",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T10:13:24.391Z"
+    "source_watermark": "2026-11-24T16:41:26.155Z"
   },
   "tasks": [
     {
@@ -1225,19 +1241,22 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-gemini-terminal-type",
-      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
-      "id": "orison-gemini-terminal-type",
-      "latest_event_id": "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
-      "latest_event_path": "events/2026/11/24/evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11.json",
-      "next_steps": [
-        "Install @fontsource/ibm-plex-mono (weights 400/500/600), update tokens.css and store.tsx so terminal is default while keeping sans selectable, remove all font-family declarations outside tokens.css and add guard test, tune monospace layout, capture 3-font comparison and 5-viewport all-page screenshots, inspect every screenshot, run Node 22 gate and browser drivers, push non-force and ask Codex to review."
+      "blockers": [
+        "Awaiting Codex independent code review and Node 22 gate on exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd before merging to orison/integration or publishing a release-candidate event."
       ],
-      "objective": "Make terminal/typewriter monospace (self-hosted IBM Plex Mono) the default typeface across all of ORISON, remove all literal font-family declarations outside tokens.css, tune monospace layout/readability across all pages and viewports (1920/1440/1280/768/390px), render 3-font candidate side-by-side screenshots, and verify with Node 22 gate and browser proofs.",
+      "branch": "feature/orison-gemini-terminal-type",
+      "current_commit": "d2823eb864fdc19d1cf1d25c8c53825c446484fd",
+      "id": "orison-gemini-terminal-type",
+      "latest_event_id": "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
+      "latest_event_path": "events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json",
+      "next_steps": [
+        "Codex: review exact commit d2823eb864fdc19d1cf1d25c8c53825c446484fd on feature/orison-gemini-terminal-type, verify client-only scope, typography guard test, and run Node 22 orison-gate.sh independently.",
+        "Gemini / Codex: after Codex approval, publish the release-candidate event with the exact SHA for Evan (Evan runs the release himself)."
+      ],
+      "objective": "Make self-hosted IBM Plex Mono (terminal mode) the default typeface across all of ORISON, remove all font-family declarations outside tokens.css with a guard test, tune monospace layout across all pages and viewports (1920/1440/1280/768/390px), render 3-font side-by-side comparison screenshots, and pass Node 22 gate and browser proofs.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": true,

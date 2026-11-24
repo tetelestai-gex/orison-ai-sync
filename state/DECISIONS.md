@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `1e38090d4fd4906e7145b4172f38be2141c1cc19ef7b6a08466260820b4b8ce6`
+Event root: `c289c0f2e291136b91821f4359fb81c8a7e07629a7368316f89b625d50a64601`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -152,3 +152,6 @@ Event root: `1e38090d4fd4906e7145b4172f38be2141c1cc19ef7b6a08466260820b4b8ce6`
 - **verified_repository** — Approve final WP7 ORISON-only cutover exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6 (exact parent fb709f21429450aed75c47649885a36f9bc69543) for Codex fast-forward into orison/integration after WP5 and Release 3.
   - Task: orison-codex-wp7
   - Evidence: [evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893](../events/2026/11/24/evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893.json)
+- **user_decision** — Default ORISON to terminal mode with self-hosted @fontsource/ibm-plex-mono (400/500/600), centralize all font-family rules in tokens.css with a one-line --or-font-mono swap, enforce via typography.test.ts, and preserve reversible Sans and Hybrid modes.
+  - Task: orison-gemini-terminal-type
+  - Evidence: [evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff](../events/2026/11/24/evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.json)
