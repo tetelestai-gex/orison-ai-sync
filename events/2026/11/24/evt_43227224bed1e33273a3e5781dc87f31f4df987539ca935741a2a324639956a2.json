@@ -1,0 +1,73 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The existing sessionDay implementation is the authoritative holiday and early-close calendar to expose through the read-only accessor rather than duplicating a calendar in ORISON."
+  ],
+  "blockers": [],
+  "content_hash": "43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2",
+  "created_at": "2026-11-24T17:00:46.747Z",
+  "decisions": [],
+  "event_id": "evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "evan-market-closed-instruction",
+      "kind": "user_decision",
+      "note": "Evan authorized a client implementation plus one additive, read-only marketReads() accessor extension and required Gemini exact-commit review before integration.",
+      "reference": "Evan's chat instruction on 2026-11-24 for task orison-codex-market-closed",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-integration-base",
+      "kind": "repository",
+      "note": "Local and origin orison/integration resolve to the same clean exact commit before branching.",
+      "reference": "tetelestai-gex/Tetelestai orison/integration@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Create feature/orison-codex-market-closed from exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in the Codex worktree.",
+    "Inventory the server session path and every client market-derived display before editing.",
+    "Implement and test in checkpoints, publishing ledger events after each step; push non-force and request Gemini exact-commit review without merging or deploying."
+  ],
+  "parents": [],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "orison/integration",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The accessor resides in trading runtime code, so its diff must remain strictly additive/read-only and receive Gemini's focused independent review before any merge.",
+    "Market-derived values appear across multiple ORISON surfaces; missing one could leave a misleading live or stale signal while the server session is closed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIMED orison-codex-market-closed from exact orison/integration tip bb006b0665aba1c034b9c9be75c5aa64080e5ba6. Codex will create feature/orison-codex-market-closed in its own worktree, verify the existing market flow, add one server-owned holiday/early-close session truth, make every ORISON market-facing surface closed-safe, and use a slow closed heartbeat that resumes normal polling when the server reports regular. The only permitted trading-code change is an additive, read-only extension of marketReads() using existing sessionDay facts; no strategy, guard, limit, approval, cap, order path, release tool, deployment, or integration merge is authorized. Gemini must independently review the exact commit and accessor change before merge.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "market-closed",
+    "claim",
+    "codex",
+    "client",
+    "read-only-accessor"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-market-closed",
+    "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
+    "owner": "codex"
+  },
+  "tests": []
+}

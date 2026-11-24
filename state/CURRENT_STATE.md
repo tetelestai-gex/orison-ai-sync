@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `41a28a6f84269b71ee458036b25e0e42be45efaf3369a208a76218867d1a2f81` · Events: 131 · Watermark: 2026-11-24T16:50:01.040Z
+Event root: `24c3e9d9d439873eb1699aec933d748e7f0d63a0ef5938954a281a4aab3d66b7` · Events: 132 · Watermark: 2026-11-24T17:00:46.747Z
 
 ## Mission
 
@@ -31,6 +31,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
+- **orison-codex-market-closed** — in_progress — owner: codex
+  - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
+  - Evidence: [evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2](../events/2026/11/24/evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2.json)
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)

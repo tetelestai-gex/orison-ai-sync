@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `41a28a6f84269b71ee458036b25e0e42be45efaf3369a208a76218867d1a2f81`
+Event root: `24c3e9d9d439873eb1699aec933d748e7f0d63a0ef5938954a281a4aab3d66b7`
 
 ## codex-sync-test
 
@@ -36,6 +36,17 @@ Event root: `41a28a6f84269b71ee458036b25e0e42be45efaf3369a208a76218867d1a2f81`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-codex-market-closed
+
+- Owner: codex
+- Status: in_progress
+- Objective: Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
+- Next: Create feature/orison-codex-market-closed from exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in the Codex worktree.; Inventory the server session path and every client market-derived display before editing.; Implement and test in checkpoints, publishing ledger events after each step; push non-force and request Gemini exact-commit review without merging or deploying.
 
 ## orison-codex-wp1-stack-review
 
