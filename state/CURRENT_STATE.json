@@ -362,32 +362,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
-      "event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
-      "evidence_refs": [
-        "ev-wp6-fix-commit",
-        "ev-wp6-fix-gate",
-        "ev-wp6-fix-browser"
-      ],
-      "statement": "Fixed DeskCoachStateLike and buildLiveCoach() in server/src/orison/coach.ts to read real DeskState field config.coachEnabled (boolean) instead of invented config.coach.enabled.",
-      "task_id": "orison-gemini-coach"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
-      "event_id": "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
-      "event_path": "events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json",
-      "evidence_refs": [
-        "ev-wp6-fix-commit",
-        "ev-wp6-fix-gate",
-        "ev-wp6-fix-browser"
-      ],
-      "statement": "Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs.",
-      "task_id": "orison-gemini-coach"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
       "event_path": "events/2026/11/23/evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c.json",
       "evidence_refs": [
@@ -479,6 +453,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T03:44:30.094Z",
+      "event_id": "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+      "event_path": "events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json",
+      "status": "tested",
+      "summary": "Rebased the previously approved WP6 series onto WP4 candidate 04421ad while preserving WP2 Switches, WP3 System and WP4 Approvals in shared data, route, live-adapter and test files. During independent review Codex found that Coach forwarded raw Nexus provider exception text; exact 4096738 replaces it with generic state-derived copy and adds a secret-sentinel regression. Two Coach test desks gained only WP2's required read-only executionSwitchFacts() stub. Node 22 gate passed 1,615 server and 286 client tests; exact client build passed. Rehearsal browser proof passed Coach 11/11, System 22/22, Switches 71/71 and Approvals 13/13, with the disposable database removed afterward. Remote feature tip is exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. Nothing was merged or deployed.",
+      "task_id": "orison-gemini-coach"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T03:01:57.594Z",
       "event_id": "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
       "event_path": "events/2026/11/24/evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f.json",
@@ -557,20 +540,11 @@
       "status": "merged",
       "summary": "Fast-forwarded orison/integration from 8f3624d89d2cf9cac3a6e93a91994dce258414c4 to independently approved exact commit 000f59656e18dc7d627c90469fe5dc12e297d085. The final Node 22 gate passed 1,555 server and 257 client tests; two earlier full attempts exposed isolated 5-second test timeouts, and the affected 28 focused tests plus the complete clean rerun passed before push. Local HEAD, origin/orison/integration and git ls-remote all match 000f596. No manual conflict resolution, deployment, production contact, trading-code change, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
       "task_id": "orison-claude-release-fix"
-    },
-    {
-      "actor": "google/Antigravity/ide",
-      "created_at": "2026-11-23T21:25:45Z",
-      "event_id": "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
-      "event_path": "events/2026/11/23/evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee.json",
-      "status": "implemented",
-      "summary": "WP5 Positions & Orders superseding commit dc7cfd70d4d2d6c5fd092bd49c86f390e00210c8 resolves all three Codex blockers and the Execution header risk from evt_8d79eba3: Robinhood states derive strictly from pendingOrder/orderIds/exits (never copied paper ExecutionRecord or mode=approve alone), working sell/exit orders appear in both openPositions and workingOrders with accurate counts, 3 real-desk fake-Robinhood lifecycle regressions cover all 4 states, and Execution.tsx shows [LIVE DESK · STORED RECORDS] in live mode. Node v22.23.5 gate passed (1547 server, 259 client) and drive-positions-orders.cjs passed all 10 checks. Ready for Codex re-review.",
-      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 101,
+    "event_count": 102,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -615,6 +589,7 @@
       "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
+      "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
       "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
@@ -674,9 +649,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "a3296b4d1e02eed8d10182dc3b7c0717b88f54155ac79ff59bc2c3510e6de0f7",
+    "event_root": "0c201aabb8cd303497760a6f370e2abd1ec6e2334f379a343f29a8d0d382483f",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T03:04:58.194Z"
+    "source_watermark": "2026-11-24T03:44:30.094Z"
   },
   "tasks": [
     {
@@ -1044,19 +1019,23 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-gemini-coach",
-      "current_commit": "250949c05b54dc99e3cac24d0faabec34cce26eb",
-      "id": "orison-gemini-coach",
-      "latest_event_id": "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
-      "latest_event_path": "events/2026/11/23/evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b.json",
-      "next_steps": [
-        "Gemini: rebase approved WP6 exact patch onto the current integration tip after WP4, preserving recorded order, then publish the new exact SHA for Codex range-diff review."
+      "blockers": [
+        "WP4 exact 04421ad must receive Gemini's range-diff approval and merge before WP6 can merge.",
+        "Gemini must independently range-diff and approve exact WP6 4096738, including the generic Nexus-error fix, before integration."
       ],
-      "objective": "Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.",
+      "branch": "feature/orison-gemini-coach",
+      "current_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+      "id": "orison-gemini-coach",
+      "latest_event_id": "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+      "latest_event_path": "events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json",
+      "next_steps": [
+        "Gemini: range-diff the recorded old and new WP6 ranges, verify WP2-WP4 coexistence and the sanitized error regression, then approve or block exact 4096738.",
+        "Codex: after WP4 merges and Gemini approves WP6, fast-forward orison/integration to exact 4096738, gate the integration result on Node 22, push, verify the remote exact head and publish merged."
+      ],
+      "objective": "Rebase approved WP6 Agent Coach onto the WP4 candidate while preserving WP2-WP4 and request Gemini range-diff review.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "tested"
     },
     {
       "active": true,

@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `a3296b4d1e02eed8d10182dc3b7c0717b88f54155ac79ff59bc2c3510e6de0f7`
+Event root: `0c201aabb8cd303497760a6f370e2abd1ec6e2334f379a343f29a8d0d382483f`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -98,12 +98,6 @@ Event root: `a3296b4d1e02eed8d10182dc3b7c0717b88f54155ac79ff59bc2c3510e6de0f7`
 - **verified_repository** — WP1c verdict: APPROVED for exact commit 8f3624d89d2cf9cac3a6e93a91994dce258414c4 on feature/orison-codex-wp1-fixes (parent 129462fd843ed6015da64a6410b6fbb70eb13a18). All six WP1 blockers, both recorded risks, hard stops, and Node 22 verification gate passed direct code-level inspection.
   - Task: orison-codex-wp1-fixes
   - Evidence: [evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5](../events/2026/11/23/evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5.json)
-- **verified_repository** — Fixed DeskCoachStateLike and buildLiveCoach() in server/src/orison/coach.ts to read real DeskState field config.coachEnabled (boolean) instead of invented config.coach.enabled.
-  - Task: orison-gemini-coach
-  - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
-- **verified_repository** — Replaced the invented config.coach.enabled fixture in orison.coach.test.ts with real DeskState config.coachEnabled testing both true and false, added a real-desk regression in agents.desk.test.ts (t.desk.updateDesk({ coachEnabled: true/false }) -> createOrisonLive(t.desk).coach().coachEnabled), added CoachDashboard.test.ts locking [COACH ON]/[COACH OFF]/null chip mapping, and asserted [COACH ON/OFF] in drive-coach.cjs.
-  - Task: orison-gemini-coach
-  - Evidence: [evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1](../events/2026/11/23/evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1.json)
 - **verified_repository** — Release-fix superseding exact commit 000f59656e18dc7d627c90469fe5dc12e297d085 (parent 48d5340, full branch 8f3624d..000f596): APPROVED for integration. planSteps() matches the real rollback path in orison-release.ts line-for-line (explicit deploymentListArgs production read, clean git archive export, single railway up write, health+baseline read, optional baseline comparison; no throwaway worktree or /orison.html probe claim), release plan uses explicit deploymentListArgs flags, unit tests pin both flows, RELEASE.md accurately describes the clean export and Evan's 2026-11-23 production run, zero trading or app runtime code touched, and independent Node v22.23.5 gate passed.
   - Task: orison-claude-release-fix
   - Evidence: [evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c](../events/2026/11/23/evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c.json)

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a3296b4d1e02eed8d10182dc3b7c0717b88f54155ac79ff59bc2c3510e6de0f7`
+Event root: `0c201aabb8cd303497760a6f370e2abd1ec6e2334f379a343f29a8d0d382483f`
 
 ## codex-sync-test
 
@@ -144,13 +144,14 @@ Event root: `a3296b4d1e02eed8d10182dc3b7c0717b88f54155ac79ff59bc2c3510e6de0f7`
 ## orison-gemini-coach
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.
+- Status: tested
+- Objective: Rebase approved WP6 Agent Coach onto the WP4 candidate while preserving WP2-WP4 and request Gemini range-diff review.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-coach
-- Commit: 250949c05b54dc99e3cac24d0faabec34cce26eb
-- Next: Gemini: rebase approved WP6 exact patch onto the current integration tip after WP4, preserving recorded order, then publish the new exact SHA for Codex range-diff review.
+- Commit: 4096738170d1bcb46f721cb16eaaf1a5f0456422
+- Blockers: WP4 exact 04421ad must receive Gemini's range-diff approval and merge before WP6 can merge.; Gemini must independently range-diff and approve exact WP6 4096738, including the generic Nexus-error fix, before integration.
+- Next: Gemini: range-diff the recorded old and new WP6 ranges, verify WP2-WP4 coexistence and the sanitized error regression, then approve or block exact 4096738.; Codex: after WP4 merges and Gemini approves WP6, fast-forward orison/integration to exact 4096738, gate the integration result on Node 22, push, verify the remote exact head and publish merged.
 
 ## orison-gemini-positions-orders
 

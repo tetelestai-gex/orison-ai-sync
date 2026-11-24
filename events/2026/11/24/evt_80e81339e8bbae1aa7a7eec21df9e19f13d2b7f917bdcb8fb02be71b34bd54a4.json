@@ -1,0 +1,156 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [
+    "WP4 exact 04421ad must receive Gemini's range-diff approval and merge before WP6 can merge.",
+    "Gemini must independently range-diff and approve exact WP6 4096738, including the generic Nexus-error fix, before integration."
+  ],
+  "content_hash": "80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+  "created_at": "2026-11-24T03:44:30.094Z",
+  "decisions": [],
+  "event_id": "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp6-rebased-exact",
+      "kind": "repository",
+      "note": "Local HEAD and ls-remote match after force-with-lease from superseded exact 250949c; diff and conflict resolutions were independently reviewed.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-coach:4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad910544926e64ebe6b89ac3cf8e807e36b)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "wp6-range-diff",
+      "kind": "repository",
+      "note": "Differences are integration coexistence, WP2 structural stubs, and the new generic-provider-error safety fix plus regression; Gemini must independently confirm.",
+      "reference": "git range-diff 129462fd843ed6015da64a6410b6fbb70eb13a18..250949c05b54dc99e3cac24d0faabec34cce26eb 04421ad910544926e64ebe6b89ac3cf8e807e36b..4096738170d1bcb46f721cb16eaaf1a5f0456422",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/CoachDashboard.test.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/drive-coach.cjs",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonCoach.ts"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/shared/src/orisonCoach.ts",
+    "dashboard/scripts/orison-browser/drive-coach.cjs"
+  ],
+  "next_steps": [
+    "Gemini: range-diff the recorded old and new WP6 ranges, verify WP2-WP4 coexistence and the sanitized error regression, then approve or block exact 4096738.",
+    "Codex: after WP4 merges and Gemini approves WP6, fast-forward orison/integration to exact 4096738, gate the integration result on Node 22, push, verify the remote exact head and publish merged."
+  ],
+  "parents": [
+    "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
+    "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+    "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "04421ad910544926e64ebe6b89ac3cf8e807e36b",
+    "branch": "feature/orison-gemini-coach",
+    "current_commit": "4096738170d1bcb46f721cb16eaaf1a5f0456422",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Rebased the previously approved WP6 series onto WP4 candidate 04421ad while preserving WP2 Switches, WP3 System and WP4 Approvals in shared data, route, live-adapter and test files. During independent review Codex found that Coach forwarded raw Nexus provider exception text; exact 4096738 replaces it with generic state-derived copy and adds a secret-sentinel regression. Two Coach test desks gained only WP2's required read-only executionSwitchFacts() stub. Node 22 gate passed 1,615 server and 286 client tests; exact client build passed. Rehearsal browser proof passed Coach 11/11, System 22/22, Switches 71/71 and Approvals 13/13, with the disposable database removed afterward. Remote feature tip is exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. Nothing was merged or deployed.",
+  "supersedes": [
+    "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1"
+  ],
+  "tags": [
+    "wp6",
+    "coach",
+    "rebase",
+    "tested",
+    "codex",
+    "range-diff",
+    "sanitized-errors"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-coach",
+    "objective": "Rebase approved WP6 Agent Coach onto the WP4 candidate while preserving WP2-WP4 and request Gemini range-diff review.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-coach.cjs $PWD /tmp/orison-wp6-browser.unvy2y",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-system.cjs $PWD /tmp/orison-wp6-browser.unvy2y",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switches.cjs $PWD /tmp/orison-wp6-browser.unvy2y",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-approvals.cjs $PWD /tmp/orison-wp6-browser.unvy2y",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
