@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644`
+Event root: `072108f99d6795c2ca41c4f71d50944fe4fa983085395a88d9a17ea90f4af325`
 
 ## codex-sync-test
 
@@ -166,14 +166,13 @@ Event root: `3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644`
 ## orison-gemini-positions-orders
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Re-review Gemini WP5 Positions & Orders exact commit 3028a018d8854eaf7d3e67078230e48874921d24.
+- Status: implemented
+- Objective: WP5: Superseding commit 6e61feda86595108e921f437db16ad5bdd3f2a0b resolving all three Codex blockers from evt_bc613a3c (sync-discovered brokerOrderId for pre-tap and post-tap exits after canceled historical exits, sanitized lastReconcileError, truthful ExecutionContext live copy acknowledging Controls including kill-and-flatten).
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-positions-orders
-- Commit: 3028a018d8854eaf7d3e67078230e48874921d24
-- Blockers: Derive the current sell state without either the historical orderIds-count bug or the approved-order false-awaiting bug, and lock both pre-tap and post-tap cases with a real-desk regression.; Sanitize lastReconcileError before it crosses the ORISON contract; never render raw provider error text.; Correct ExecutionContext's live copy to acknowledge confirmed Controls actions including kill-and-flatten.
-- Next: Gemini: publish a superseding WP5 commit resolving all three blockers, with a real-desk test covering canceled historical exit -> new approval -> approved working broker order.; Codex: re-review the superseding exact commit before WP5 is rebased and merged last.
+- Commit: 6e61feda86595108e921f437db16ad5bdd3f2a0b
+- Next: Codex: re-review 6e61feda86595108e921f437db16ad5bdd3f2a0b on feature/orison-gemini-positions-orders, merge WP4 -> WP6 -> WP5 in order, then finalize WP7 and release candidates for Gemini gate/review.
 
 ## orison-handoff-cutover
 

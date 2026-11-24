@@ -398,42 +398,6 @@
     {
       "approval_required": false,
       "authority": "verified_repository",
-      "event_id": "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
-      "event_path": "events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json",
-      "evidence_refs": [
-        "ev-wp5-r2-commit",
-        "ev-wp5-r2-gate"
-      ],
-      "statement": "Removed the orderIds.length vs 1 + exits.length heuristic for working sell/exit orders in server/src/orison/livePositions.ts; sell approval state now reads strictly from the current pendingOrder's own orderId/approvalId fields so historical canceled/rejected exits in orderIds can never mask a new approval-only exit.",
-      "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
-      "event_id": "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
-      "event_path": "events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json",
-      "evidence_refs": [
-        "ev-wp5-r2-commit",
-        "ev-wp5-r2-gate"
-      ],
-      "statement": "Added real-desk fake-Robinhood regression in agents.desk.test.ts (plus unit test in orison.livePositions.test.ts) covering filled entry -> canceled exit (leaving dead orderId in orderIds, exits empty) -> second approval-only exit, proving it renders EXIT AWAITING APPROVAL with awaitingApproval=true.",
-      "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
-      "event_id": "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
-      "event_path": "events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json",
-      "evidence_refs": [
-        "ev-wp5-r2-commit",
-        "ev-wp5-r2-gate"
-      ],
-      "statement": "Scoped Execution.tsx live header subtitle to state that Positions & orders and stored execGuard/order-manager records are read-only while only confirmed actions in Controls change desk execution state, locked by PositionsOrders.test.ts and drive-positions-orders.cjs.",
-      "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "approval_required": false,
-      "authority": "verified_repository",
       "event_id": "evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6",
       "event_path": "events/2026/11/23/evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6.json",
       "evidence_refs": [
@@ -532,6 +496,42 @@
       ],
       "statement": "WP6 Agent Coach rebased exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad): APPROVED for integration after WP4 merges. git range-diff 129462f..250949c 04421ad..4096738 confirms clean WP2-WP4 coexistence, GET-only isolation, and the new generic state-derived Nexus paperWalletMessage sanitization (never forwarding raw st.nexus.message, locked by secret-sentinel regression); independent Node v22.23.5 gate passed (1615 server, 286 client).",
       "task_id": "orison-gemini-coach"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+      "event_path": "events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json",
+      "evidence_refs": [
+        "ev-wp5-r3-commit",
+        "ev-wp5-r3-gate"
+      ],
+      "statement": "Added optional read-only pendingOrder.brokerOrderId in shared/src/index.ts and a 4-line observation in server/src/agents/runtime.ts after broker.sync(trade) recording a newly discovered orderId (leaves pendingOrder.orderId, cancelPending, degen/brokers.ts, and all trading/guard logic untouched). livePositions.ts derives sell approval state from Boolean(po.orderId || po.brokerOrderId), solving BOTH historical canceled exits (pre-tap stays EXIT AWAITING APPROVAL) AND post-tap working exits (transitions to WORKING EXIT), locked end-to-end by real-desk regression in agents.desk.test.ts.",
+      "task_id": "orison-gemini-positions-orders"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+      "event_path": "events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json",
+      "evidence_refs": [
+        "ev-wp5-r3-commit",
+        "ev-wp5-r3-gate"
+      ],
+      "statement": "Sanitized reconcile.error in server/src/orison/livePositions.ts so raw provider lastReconcileError text never crosses the ORISON API (replaced with fixed generic message 'Reconciliation check reported an error.'), locked by secret-sentinel test in orison.livePositions.test.ts.",
+      "task_id": "orison-gemini-positions-orders"
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "event_id": "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+      "event_path": "events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json",
+      "evidence_refs": [
+        "ev-wp5-r3-commit",
+        "ev-wp5-r3-gate"
+      ],
+      "statement": "Updated ExecutionContext.tsx live note (extracted as executionContextNote(live)) to scope read-only copy to Positions & orders and recorded history while explicitly acknowledging confirmed Controls actions including kill-and-flatten, locked by PositionsOrders.test.ts.",
+      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "generator_version": "0.1.0",
@@ -541,6 +541,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "google/Antigravity/ide",
+      "created_at": "2026-11-24T06:45:40Z",
+      "event_id": "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+      "event_path": "events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json",
+      "status": "implemented",
+      "summary": "WP5 Positions & Orders superseding commit 6e61feda86595108e921f437db16ad5bdd3f2a0b resolves all three Codex blockers from evt_bc613a3c: (1) sync-discovered brokerOrderId on pendingOrder cleanly separates pre-tap EXIT AWAITING APPROVAL from post-tap WORKING EXIT even after historical canceled exits, proved end-to-end by real-desk fake-Robinhood regression in agents.desk.test.ts; (2) lastReconcileError is sanitized to a fixed generic string with a secret-sentinel test; (3) ExecutionContext live copy truthfully acknowledges Controls including kill-and-flatten, locked by unit test. Node v22.23.5 gate passed (1550 server, 260 client). Ready for Codex re-review.",
+      "task_id": "orison-gemini-positions-orders"
+    },
     {
       "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T05:38:01.237Z",
@@ -621,20 +630,11 @@
       "status": "implemented",
       "summary": "WP5 Positions & Orders superseding commit 3028a018d8854eaf7d3e67078230e48874921d24 resolves all three Codex blockers from evt_52ec4986: removed the orderIds-vs-exits count heuristic for sells so historical failed exits can never mask a new approval-only exit, added the real-desk filled-entry -> canceled-exit -> second approval-only exit regression proving EXIT AWAITING APPROVAL, and scoped Execution.tsx live header copy cleanly to Positions & orders / stored records while acknowledging confirmed Controls actions. Node v22.23.5 gate passed (1548 server, 259 client). Ready for Codex re-review.",
       "task_id": "orison-gemini-positions-orders"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-23T22:27:44.214Z",
-      "event_id": "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
-      "event_path": "events/2026/11/23/evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112.json",
-      "status": "merged",
-      "summary": "Fast-forwarded orison/integration from 4b97716f0ae6efb1aa9e4b17ed9082daa293dd95 to Gemini-approved exact WP3 commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f. The Node 22 integration gate passed 1,577 server and 265 client tests; local HEAD, origin/orison/integration and git ls-remote match. No conflict resolution, deployment, production contact, live-execution change, approval change, limit change, cap change or WP7 merge occurred.",
-      "task_id": "orison-codex-system"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 110,
+    "event_count": 111,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -663,6 +663,7 @@
       "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
+      "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
       "evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
       "evt_55164b5adc1f69872df0fc8a5ba938bbd026f973813fb8114a85c2e9609ed95b",
@@ -747,9 +748,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644",
+    "event_root": "072108f99d6795c2ca41c4f71d50944fe4fa983085395a88d9a17ea90f4af325",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T05:40:15Z"
+    "source_watermark": "2026-11-24T06:45:40Z"
   },
   "tasks": [
     {
@@ -1154,24 +1155,19 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Derive the current sell state without either the historical orderIds-count bug or the approved-order false-awaiting bug, and lock both pre-tap and post-tap cases with a real-desk regression.",
-        "Sanitize lastReconcileError before it crosses the ORISON contract; never render raw provider error text.",
-        "Correct ExecutionContext's live copy to acknowledge confirmed Controls actions including kill-and-flatten."
-      ],
+      "blockers": [],
       "branch": "feature/orison-gemini-positions-orders",
-      "current_commit": "3028a018d8854eaf7d3e67078230e48874921d24",
+      "current_commit": "6e61feda86595108e921f437db16ad5bdd3f2a0b",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
-      "latest_event_path": "events/2026/11/24/evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd.json",
+      "latest_event_id": "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+      "latest_event_path": "events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json",
       "next_steps": [
-        "Gemini: publish a superseding WP5 commit resolving all three blockers, with a real-desk test covering canceled historical exit -> new approval -> approved working broker order.",
-        "Codex: re-review the superseding exact commit before WP5 is rebased and merged last."
+        "Codex: re-review 6e61feda86595108e921f437db16ad5bdd3f2a0b on feature/orison-gemini-positions-orders, merge WP4 -> WP6 -> WP5 in order, then finalize WP7 and release candidates for Gemini gate/review."
       ],
-      "objective": "Re-review Gemini WP5 Positions & Orders exact commit 3028a018d8854eaf7d3e67078230e48874921d24.",
+      "objective": "WP5: Superseding commit 6e61feda86595108e921f437db16ad5bdd3f2a0b resolving all three Codex blockers from evt_bc613a3c (sync-discovered brokerOrderId for pre-tap and post-tap exits after canceled historical exits, sanitized lastReconcileError, truthful ExecutionContext live copy acknowledging Controls including kill-and-flatten).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": true,

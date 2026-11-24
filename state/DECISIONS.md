@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644`
+Event root: `072108f99d6795c2ca41c4f71d50944fe4fa983085395a88d9a17ea90f4af325`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -107,15 +107,6 @@ Event root: `3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644`
 - **verified_repository** — WP3 System tab rebased exact commit cc34f7f160e7cfd8a1e094ff78ea4fedfd37ec0f (parent 4b97716): APPROVED for integration. git range-diff 8f3624d..168560a 4b97716..cc34f7f reports exact patch equality ('='), git diff --check is clean, all hard stops/secrecy/OAuth/write-allowlist guarantees remain intact, and independent Node v22.23.5 gate passed (1577 server, 265 client).
   - Task: orison-codex-system
   - Evidence: [evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8](../events/2026/11/23/evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8.json)
-- **verified_repository** — Removed the orderIds.length vs 1 + exits.length heuristic for working sell/exit orders in server/src/orison/livePositions.ts; sell approval state now reads strictly from the current pendingOrder's own orderId/approvalId fields so historical canceled/rejected exits in orderIds can never mask a new approval-only exit.
-  - Task: orison-gemini-positions-orders
-  - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)
-- **verified_repository** — Added real-desk fake-Robinhood regression in agents.desk.test.ts (plus unit test in orison.livePositions.test.ts) covering filled entry -> canceled exit (leaving dead orderId in orderIds, exits empty) -> second approval-only exit, proving it renders EXIT AWAITING APPROVAL with awaitingApproval=true.
-  - Task: orison-gemini-positions-orders
-  - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)
-- **verified_repository** — Scoped Execution.tsx live header subtitle to state that Positions & orders and stored execGuard/order-manager records are read-only while only confirmed actions in Controls change desk execution state, locked by PositionsOrders.test.ts and drive-positions-orders.cjs.
-  - Task: orison-gemini-positions-orders
-  - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)
 - **verified_repository** — WP2 Switches superseding rebased exact commit 2f2119d98fb612840bf731eb1a6beb0aef904179 (parent cc34f7f): APPROVED for integration. git range-diff 129462f..7d6375f cc34f7f..2f2119d confirms huntInBackground is completely removed from the allowlist, read model, confirms, and UI (with explicit negative assertions rejecting it), both WP1/WP3 and WP2 sides are cleanly preserved in live.ts/routes.ts/deskWrite.ts/data.ts/tests, zero trading code changed, and independent Node v22.23.5 gate passed (1595 server, 279 client).
   - Task: orison-codex-switches
   - Evidence: [evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6](../events/2026/11/23/evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6.json)
@@ -143,3 +134,12 @@ Event root: `3aef365c5807508d5719962066278355d9a59eb0fb8f9ee9ed07921c394a4644`
 - **verified_repository** — WP6 Agent Coach rebased exact commit 4096738170d1bcb46f721cb16eaaf1a5f0456422 (base 04421ad): APPROVED for integration after WP4 merges. git range-diff 129462f..250949c 04421ad..4096738 confirms clean WP2-WP4 coexistence, GET-only isolation, and the new generic state-derived Nexus paperWalletMessage sanitization (never forwarding raw st.nexus.message, locked by secret-sentinel regression); independent Node v22.23.5 gate passed (1615 server, 286 client).
   - Task: orison-gemini-coach
   - Evidence: [evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270](../events/2026/11/24/evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270.json)
+- **verified_repository** — Added optional read-only pendingOrder.brokerOrderId in shared/src/index.ts and a 4-line observation in server/src/agents/runtime.ts after broker.sync(trade) recording a newly discovered orderId (leaves pendingOrder.orderId, cancelPending, degen/brokers.ts, and all trading/guard logic untouched). livePositions.ts derives sell approval state from Boolean(po.orderId || po.brokerOrderId), solving BOTH historical canceled exits (pre-tap stays EXIT AWAITING APPROVAL) AND post-tap working exits (transitions to WORKING EXIT), locked end-to-end by real-desk regression in agents.desk.test.ts.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9](../events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json)
+- **verified_repository** — Sanitized reconcile.error in server/src/orison/livePositions.ts so raw provider lastReconcileError text never crosses the ORISON API (replaced with fixed generic message 'Reconciliation check reported an error.'), locked by secret-sentinel test in orison.livePositions.test.ts.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9](../events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json)
+- **verified_repository** — Updated ExecutionContext.tsx live note (extracted as executionContextNote(live)) to scope read-only copy to Positions & orders and recorded history while explicitly acknowledging confirmed Controls actions including kill-and-flatten, locked by PositionsOrders.test.ts.
+  - Task: orison-gemini-positions-orders
+  - Evidence: [evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9](../events/2026/11/24/evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9.json)

@@ -1,0 +1,142 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "ide",
+    "model": null,
+    "product": "Antigravity",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Published under Evan's standing publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0."
+  ],
+  "blockers": [],
+  "content_hash": "4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+  "created_at": "2026-11-24T06:45:40Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-r3-commit",
+        "ev-wp5-r3-gate"
+      ],
+      "statement": "Added optional read-only pendingOrder.brokerOrderId in shared/src/index.ts and a 4-line observation in server/src/agents/runtime.ts after broker.sync(trade) recording a newly discovered orderId (leaves pendingOrder.orderId, cancelPending, degen/brokers.ts, and all trading/guard logic untouched). livePositions.ts derives sell approval state from Boolean(po.orderId || po.brokerOrderId), solving BOTH historical canceled exits (pre-tap stays EXIT AWAITING APPROVAL) AND post-tap working exits (transitions to WORKING EXIT), locked end-to-end by real-desk regression in agents.desk.test.ts."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-r3-commit",
+        "ev-wp5-r3-gate"
+      ],
+      "statement": "Sanitized reconcile.error in server/src/orison/livePositions.ts so raw provider lastReconcileError text never crosses the ORISON API (replaced with fixed generic message 'Reconciliation check reported an error.'), locked by secret-sentinel test in orison.livePositions.test.ts."
+    },
+    {
+      "approval_required": false,
+      "authority": "verified_repository",
+      "evidence_refs": [
+        "ev-wp5-r3-commit",
+        "ev-wp5-r3-gate"
+      ],
+      "statement": "Updated ExecutionContext.tsx live note (extracted as executionContextNote(live)) to scope read-only copy to Positions & orders and recorded history while explicitly acknowledging confirmed Controls actions including kill-and-flatten, locked by PositionsOrders.test.ts."
+    }
+  ],
+  "event_id": "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "ev-wp5-r3-commit",
+      "kind": "repository",
+      "note": "7 files changed (+90/-11); degen/brokers.ts and all trading/guard/cap/approval logic untouched (runtime.ts adds only 4-line read-only brokerOrderId observation after broker.sync); GET-only; git diff --check clean; pushed non-force to origin.",
+      "observed_at": "2026-11-24T06:45:25Z",
+      "reference": "tetelestai-gex/Tetelestai@6e61feda86595108e921f437db16ad5bdd3f2a0b (branch feature/orison-gemini-positions-orders off 129462fd843ed6015da64a6410b6fbb70eb13a18, superseding 3028a018d8854eaf7d3e67078230e48874921d24)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "ev-wp5-r3-gate",
+      "kind": "test",
+      "note": "v22.23.5; typecheck: OK; server: exit 0, 1550 passed (1550, including real-desk filled-entry -> canceled-exit -> pre-tap EXIT AWAITING APPROVAL -> post-tap WORKING EXIT regression and secret-sentinel reconcile error test); client: exit 0, 260 passed (260); client build OK; GATE: PASSED.",
+      "observed_at": "2026-11-24T06:45:17Z",
+      "reference": "dashboard/scripts/orison-gate.sh on Node v22.23.5 at 6e61feda86595108e921f437db16ad5bdd3f2a0b",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/shared/src/index.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts"
+  ],
+  "next_steps": [
+    "Codex: re-review 6e61feda86595108e921f437db16ad5bdd3f2a0b on feature/orison-gemini-positions-orders, merge WP4 -> WP6 -> WP5 in order, then finalize WP7 and release candidates for Gemini gate/review."
+  ],
+  "parents": [
+    "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
+    "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "6e61feda86595108e921f437db16ad5bdd3f2a0b",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "WP5 Positions & Orders superseding commit 6e61feda86595108e921f437db16ad5bdd3f2a0b resolves all three Codex blockers from evt_bc613a3c: (1) sync-discovered brokerOrderId on pendingOrder cleanly separates pre-tap EXIT AWAITING APPROVAL from post-tap WORKING EXIT even after historical canceled exits, proved end-to-end by real-desk fake-Robinhood regression in agents.desk.test.ts; (2) lastReconcileError is sanitized to a fixed generic string with a secret-sentinel test; (3) ExecutionContext live copy truthfully acknowledges Controls including kill-and-flatten, locked by unit test. Node v22.23.5 gate passed (1550 server, 260 client). Ready for Codex re-review.",
+  "supersedes": [
+    "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d"
+  ],
+  "tags": [
+    "orison",
+    "wp5",
+    "positions-orders",
+    "gemini",
+    "sanitized-errors",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "WP5: Superseding commit 6e61feda86595108e921f437db16ad5bdd3f2a0b resolving all three Codex blockers from evt_bc613a3c (sync-discovered brokerOrderId for pre-tap and post-tap exits after canceled historical exits, sanitized lastReconcileError, truthful ExecutionContext live copy acknowledging Controls including kill-and-flatten).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "node -v && ./scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}
