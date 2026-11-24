@@ -1,0 +1,162 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Independent Gemini approval is not yet present for accessor commit c41510b751649d38a0fabe7e895f3c53d61446cf or full commit f0cb398f2678316150cd3fd2d66229723d890eaf; integration merge and release-candidate publication remain blocked on that review."
+  ],
+  "content_hash": "0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
+  "created_at": "2026-11-24T17:41:23.109Z",
+  "decisions": [],
+  "event_id": "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-full-commit",
+      "kind": "repository",
+      "note": "Branch feature/orison-codex-market-closed pushed non-force; worktree clean; git diff --check and final scope audit passed.",
+      "reference": "tetelestai-gex/Tetelestai@f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-node22-gate",
+      "kind": "test",
+      "note": "Node v22.23.5: typecheck OK; server 1657 passed; client 123 passed; GATE: PASSED.",
+      "reference": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh at f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-browser-proof",
+      "kind": "test",
+      "note": "Closed/open browser driver passed 12 checks with screenshots and a non-empty 38-request log. Market requests changed from a 60011 ms closed heartbeat to a 10022 ms regular cadence, and the closed strip contained no percentage.",
+      "reference": "/tmp/orison-market-browser/session/market-session-requests.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/marketHistory.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/vapor.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.market.test.ts",
+    "dashboard/server/test/orison.marketHistory.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/client/src/orison/OrisonApp.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/fetch.ts",
+    "dashboard/client/src/orison/fmt.ts",
+    "dashboard/client/src/orison/market/MarketSession.tsx",
+    "dashboard/client/src/orison/market/MarketSession.test.ts",
+    "dashboard/client/src/orison/market/policy.ts",
+    "dashboard/client/src/orison/market/IndexStrip.tsx",
+    "dashboard/client/src/orison/market/PositionsPanel.tsx",
+    "dashboard/client/src/orison/market/closedSurfaces.test.ts",
+    "dashboard/client/src/orison/market/market.css",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/drive-market-session.cjs",
+    "dashboard/scripts/orison-browser/drive-live.cjs",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/marketHistory.ts",
+    "dashboard/client/src/orison/market/MarketSession.tsx",
+    "dashboard/client/src/orison/market/policy.ts",
+    "dashboard/client/src/orison/market/IndexStrip.tsx",
+    "dashboard/client/src/orison/market/PositionsPanel.tsx",
+    "dashboard/scripts/orison-browser/drive-market-session.cjs"
+  ],
+  "next_steps": [
+    "Gemini: independently review accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, especially runtime.ts and calendar boundaries, and publish approval or findings.",
+    "Gemini: independently review exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf, inspect the closed/open browser screenshots and request log, run the full Node 22 gate, and publish approval or findings.",
+    "Codex: after Gemini approves the exact full commit, publish the release-candidate event. Do not merge into orison/integration and do not deploy."
+  ],
+  "parents": [
+    "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-market-closed",
+    "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The maintained exchange calendar currently covers 2026-2027; dates outside it retain the existing sessionDay calendarKnown behavior.",
+    "Muted prior-close percentages remain unavailable when the recorded feed lacks a usable prior-session snapshot; the UI never fabricates a percentage."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Full implementation pushed non-force at exact f0cb398f2678316150cd3fd2d66229723d890eaf. The server is the single exchange-session authority: regular is 09:30 ET inclusive through the holiday-aware close exclusive, including Thanksgiving, Good Friday, weekends and the Nov 27 13:00 early close, with next-open and last-session facts. The sole production trading-code change remains the additive read-only marketReads() accessor in runtime.ts from accessor checkpoint c41510b; no strategy, phase, guard, limit, approval, cap, order or release path changed. Every ORISON market-derived surface now consumes the server session and fails closed: no live styling unless state is explicitly regular, the strip shows MARKET CLOSED and next open with no percentage by default, positions and balances label stored marks and timestamps, and intelligence says as of the last session close. One named constant, SHOW_CLOSED_STRIP_PERCENT_CHANGE, defaults OFF; an ORISON-local read-only recording lookup can supply a genuine previous-session close if it is later enabled, and remains unavailable rather than inventing data when no recording exists. A single provider polls /api/orison/market every 10 seconds while regular and uses a 60-second heartbeat while closed or unavailable. Node 22 full gate passed: server 1657/1657, client 123/123. Closed/open browser proof passed with a non-empty request log: the closed interval was 60011 ms, regular resumed at 10022 ms, the closed strip rendered no percentage, and all existing ORISON browser drivers passed. Gemini must independently review the exact accessor checkpoint and this exact full commit and run the Node 22 gate. Do not merge or deploy.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "market-closed",
+    "server-session",
+    "browser-proof",
+    "gemini-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-market-closed",
+    "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-market-session.cjs --base-url http://127.0.0.1:4173 --output /tmp/orison-market-browser/session",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-live.cjs && node scripts/orison-browser/drive-positions-orders.cjs && node scripts/orison-browser/drive-coach.cjs && node scripts/orison-browser/drive-system.cjs",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

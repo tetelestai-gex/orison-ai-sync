@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `e1a4032abdfacde3ec3ea08233970fc01609704d3a2b224ee6ebfe4cc722f501`
+Event root: `93328f693a5a7c82fa2b7357a4ff524505ab9a7c3a811a35f00007088c79831b`
 
 ## codex-sync-test
 
@@ -45,8 +45,9 @@ Event root: `e1a4032abdfacde3ec3ea08233970fc01609704d3a2b224ee6ebfe4cc722f501`
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-market-closed
-- Commit: c41510b751649d38a0fabe7e895f3c53d61446cf
-- Next: Gemini: independently review exact c41510b751649d38a0fabe7e895f3c53d61446cf, especially the additive runtime.ts accessor diff and pure calendar boundaries, and publish approval or findings without merging.; Codex: implement the one client market provider, closed-safe rendering policy, surface inventory and deterministic closed/open browser proof on top of this exact commit.
+- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
+- Blockers: Independent Gemini approval is not yet present for accessor commit c41510b751649d38a0fabe7e895f3c53d61446cf or full commit f0cb398f2678316150cd3fd2d66229723d890eaf; integration merge and release-candidate publication remain blocked on that review.
+- Next: Gemini: independently review accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, especially runtime.ts and calendar boundaries, and publish approval or findings.; Gemini: independently review exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf, inspect the closed/open browser screenshots and request log, run the full Node 22 gate, and publish approval or findings.; Codex: after Gemini approves the exact full commit, publish the release-candidate event. Do not merge into orison/integration and do not deploy.
 
 ## orison-codex-wp1-stack-review
 

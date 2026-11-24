@@ -597,6 +597,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/ChatGPT desktop",
+      "created_at": "2026-11-24T17:41:23.109Z",
+      "event_id": "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
+      "event_path": "events/2026/11/24/evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95.json",
+      "status": "implemented",
+      "summary": "Full implementation pushed non-force at exact f0cb398f2678316150cd3fd2d66229723d890eaf. The server is the single exchange-session authority: regular is 09:30 ET inclusive through the holiday-aware close exclusive, including Thanksgiving, Good Friday, weekends and the Nov 27 13:00 early close, with next-open and last-session facts. The sole production trading-code change remains the additive read-only marketReads() accessor in runtime.ts from accessor checkpoint c41510b; no strategy, phase, guard, limit, approval, cap, order or release path changed. Every ORISON market-derived surface now consumes the server session and fails closed: no live styling unless state is explicitly regular, the strip shows MARKET CLOSED and next open with no percentage by default, positions and balances label stored marks and timestamps, and intelligence says as of the last session close. One named constant, SHOW_CLOSED_STRIP_PERCENT_CHANGE, defaults OFF; an ORISON-local read-only recording lookup can supply a genuine previous-session close if it is later enabled, and remains unavailable rather than inventing data when no recording exists. A single provider polls /api/orison/market every 10 seconds while regular and uses a 60-second heartbeat while closed or unavailable. Node 22 full gate passed: server 1657/1657, client 123/123. Closed/open browser proof passed with a non-empty request log: the closed interval was 60011 ms, regular resumed at 10022 ms, the closed strip rendered no percentage, and all existing ORISON browser drivers passed. Gemini must independently review the exact accessor checkpoint and this exact full commit and run the Node 22 gate. Do not merge or deploy.",
+      "task_id": "orison-codex-market-closed"
+    },
+    {
+      "actor": "openai/Codex/ChatGPT desktop",
       "created_at": "2026-11-24T17:11:48.145Z",
       "event_id": "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
       "event_path": "events/2026/11/24/evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4.json",
@@ -675,21 +684,13 @@
       "status": "tested",
       "summary": "FINAL REVIEW DRAFT ONLY: rebased WP7 onto prospective final WP2-WP6 exact fb709f21429450aed75c47649885a36f9bc69543, retargeted the local-only archive tag to that exact parent, and refreshed both Classic-before and ORISON-after measurements. Exact WP7 is bb006b0665aba1c034b9c9be75c5aa64080e5ba6. Node 22.23.5 gate passed typecheck, 1,640 server tests and 110 retained client tests; exact build passed; all six package/cutover browser drivers passed 141/141 combined with zero legacy reads/assets or WebSockets in the cutover proof. Nothing was merged, deployed or production-contacted, and the tag was not pushed. Gemini exact review is required.",
       "task_id": "orison-codex-wp7"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T08:00:47.562Z",
-      "event_id": "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
-      "event_path": "events/2026/11/24/evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c.json",
-      "status": "implemented",
-      "summary": "Re-reviewed Gemini's original-base WP5 fix, approved the three substantive corrections, and rebased the full four-commit WP5 series onto merged WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. The exact rebased SHA is fb709f21429450aed75c47649885a36f9bc69543. Additive conflict resolutions preserve WP2 Switches, WP3 System, WP4 Approvals and WP6 Coach. Node 22.23.5 gate passed (1,628 server; 289 client), exact build passed, and browser rehearsal passed 10/10 with no writes or legacy traffic. Awaiting Gemini's independent exact range-diff approval before integration merge.",
-      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 134,
+    "event_count": 135,
     "event_ids": [
+      "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -825,9 +826,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "e1a4032abdfacde3ec3ea08233970fc01609704d3a2b224ee6ebfe4cc722f501",
+    "event_root": "93328f693a5a7c82fa2b7357a4ff524505ab9a7c3a811a35f00007088c79831b",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T17:11:48.145Z"
+    "source_watermark": "2026-11-24T17:41:23.109Z"
   },
   "tasks": [
     {
@@ -963,15 +964,18 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Independent Gemini approval is not yet present for accessor commit c41510b751649d38a0fabe7e895f3c53d61446cf or full commit f0cb398f2678316150cd3fd2d66229723d890eaf; integration merge and release-candidate publication remain blocked on that review."
+      ],
       "branch": "feature/orison-codex-market-closed",
-      "current_commit": "c41510b751649d38a0fabe7e895f3c53d61446cf",
+      "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
       "id": "orison-codex-market-closed",
-      "latest_event_id": "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
-      "latest_event_path": "events/2026/11/24/evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4.json",
+      "latest_event_id": "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
+      "latest_event_path": "events/2026/11/24/evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95.json",
       "next_steps": [
-        "Gemini: independently review exact c41510b751649d38a0fabe7e895f3c53d61446cf, especially the additive runtime.ts accessor diff and pure calendar boundaries, and publish approval or findings without merging.",
-        "Codex: implement the one client market provider, closed-safe rendering policy, surface inventory and deterministic closed/open browser proof on top of this exact commit."
+        "Gemini: independently review accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, especially runtime.ts and calendar boundaries, and publish approval or findings.",
+        "Gemini: independently review exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf, inspect the closed/open browser screenshots and request log, run the full Node 22 gate, and publish approval or findings.",
+        "Codex: after Gemini approves the exact full commit, publish the release-candidate event. Do not merge into orison/integration and do not deploy."
       ],
       "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
       "owner": "codex",
