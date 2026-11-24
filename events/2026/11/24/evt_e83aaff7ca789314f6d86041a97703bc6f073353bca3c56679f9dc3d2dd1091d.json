@@ -1,0 +1,111 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Do not merge or deploy until Gemini approves exact f0cb398f2678316150cd3fd2d66229723d890eaf after independently reviewing the accessor and running the Node 22 gate."
+  ],
+  "content_hash": "e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d",
+  "created_at": "2026-11-24T17:42:35.839Z",
+  "decisions": [],
+  "event_id": "evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-rc-exact",
+      "kind": "repository",
+      "note": "Remote feature branch contains the exact clean commit; push was non-force; integration remains at bb006b0665aba1c034b9c9be75c5aa64080e5ba6.",
+      "reference": "tetelestai-gex/Tetelestai@f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-rc-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1657/1657; client 123/123; GATE PASSED.",
+      "reference": "dashboard/scripts/orison-gate.sh at f0cb398f2678316150cd3fd2d66229723d890eaf under Node 22.23.5",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-rc-browser",
+      "kind": "test",
+      "note": "12/12 closed/open driver checks, 38-request non-empty log, 60011 ms closed heartbeat, 10022 ms regular cadence, and no percentage in the closed strip; live, positions/orders, Coach and System drivers also passed.",
+      "reference": "/tmp/orison-market-browser/session/market-session-requests.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/marketHistory.ts",
+    "dashboard/client/src/orison/market/MarketSession.tsx",
+    "dashboard/client/src/orison/market/policy.ts",
+    "dashboard/client/src/orison/market/IndexStrip.tsx",
+    "dashboard/client/src/orison/market/PositionsPanel.tsx",
+    "dashboard/scripts/orison-browser/drive-market-session.cjs"
+  ],
+  "next_steps": [
+    "Gemini: review the additive read-only accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, then exact full candidate f0cb398f2678316150cd3fd2d66229723d890eaf; inspect the screenshots and non-empty request log, run the full Node 22 gate, and publish approval or findings.",
+    "Codex: do not merge into orison/integration and do not deploy. Resume only after Gemini's exact-SHA approval or findings."
+  ],
+  "parents": [
+    "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
+    "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-market-closed",
+    "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exchange-calendar coverage remains the maintained 2026-2027 table used by sessionDay; outside it, calendarKnown retains the existing fallback behavior.",
+    "Recorded prior-session percentages remain unavailable rather than fabricated when the recording ledger has no usable snapshot."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "RELEASE CANDIDATE FOR INDEPENDENT REVIEW ONLY: exact feature/orison-codex-market-closed commit f0cb398f2678316150cd3fd2d66229723d890eaf is pushed non-force, clean, and freshly gated under Node 22.23.5. Typecheck passed; server tests passed 1657/1657; client tests passed 123/123. Browser proof passed for both a faked closed session and a faked regular session: the dedicated market request cadence changed from a 60011 ms closed heartbeat to 10022 ms after regular resumed, the request log was non-empty, and the closed strip rendered MARKET CLOSED with no percentage. The exact commit contains the holiday-aware server session source, the sole additive read-only trading accessor change, server-session client policy across all market-derived surfaces, a single default-OFF last-close percentage switch, recorded last-session fallback, tests and drivers. It has not been merged into orison/integration and has not been deployed. Gemini independent exact-SHA review and Node 22 gate are required before any merge.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "market-closed",
+    "release-candidate",
+    "node22",
+    "browser-proof",
+    "gemini-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-market-closed",
+    "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-market-session.cjs --base-url http://127.0.0.1:4173 --output /tmp/orison-market-browser/session",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

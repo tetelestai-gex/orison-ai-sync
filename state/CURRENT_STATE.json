@@ -688,7 +688,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 135,
+    "event_count": 136,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -810,6 +810,7 @@
       "evt_e4a1dd26635c2184bebedfb8ca3ee3b34a4576ba082e07719c967f0f207d5f80",
       "evt_e5cf346da2868228b5c02d5723c36d66b1c2bed863a7eeafce8754d7e45f326e",
       "evt_e7947e8b21f10c61e206fdb33c4274bdf09d9e041adefa606242516ef33b9263",
+      "evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d",
       "evt_e8800851ec9cf0d694f792dbed7b13a719ebfc3656acfde4e6b4db15a8e11270",
       "evt_e8acf9c0203416e85ae2b36e2f8f0ea64a31710fa866af5e4200313231b18711",
       "evt_e8eb4bcf35d5f0b8c7fa5c720077d655b27db6f04e136eb2f852f2a0c0c371c4",
@@ -826,9 +827,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "93328f693a5a7c82fa2b7357a4ff524505ab9a7c3a811a35f00007088c79831b",
+    "event_root": "e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T17:41:23.109Z"
+    "source_watermark": "2026-11-24T17:42:35.839Z"
   },
   "tasks": [
     {
@@ -963,24 +964,23 @@
     },
     {
       "active": true,
-      "approval_required": false,
+      "approval_required": true,
       "blockers": [
-        "Independent Gemini approval is not yet present for accessor commit c41510b751649d38a0fabe7e895f3c53d61446cf or full commit f0cb398f2678316150cd3fd2d66229723d890eaf; integration merge and release-candidate publication remain blocked on that review."
+        "Do not merge or deploy until Gemini approves exact f0cb398f2678316150cd3fd2d66229723d890eaf after independently reviewing the accessor and running the Node 22 gate."
       ],
       "branch": "feature/orison-codex-market-closed",
       "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
       "id": "orison-codex-market-closed",
-      "latest_event_id": "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
-      "latest_event_path": "events/2026/11/24/evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95.json",
+      "latest_event_id": "evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d",
+      "latest_event_path": "events/2026/11/24/evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d.json",
       "next_steps": [
-        "Gemini: independently review accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, especially runtime.ts and calendar boundaries, and publish approval or findings.",
-        "Gemini: independently review exact full commit f0cb398f2678316150cd3fd2d66229723d890eaf, inspect the closed/open browser screenshots and request log, run the full Node 22 gate, and publish approval or findings.",
-        "Codex: after Gemini approves the exact full commit, publish the release-candidate event. Do not merge into orison/integration and do not deploy."
+        "Gemini: review the additive read-only accessor checkpoint c41510b751649d38a0fabe7e895f3c53d61446cf first, then exact full candidate f0cb398f2678316150cd3fd2d66229723d890eaf; inspect the screenshots and non-empty request log, run the full Node 22 gate, and publish approval or findings.",
+        "Codex: do not merge into orison/integration and do not deploy. Resume only after Gemini's exact-SHA approval or findings."
       ],
       "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "tested"
     },
     {
       "active": false,

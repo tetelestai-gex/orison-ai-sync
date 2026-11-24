@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `93328f693a5a7c82fa2b7357a4ff524505ab9a7c3a811a35f00007088c79831b` · Events: 135 · Watermark: 2026-11-24T17:41:23.109Z
+Event root: `e3cb776a3a5edad2dd3b1cb21e0cc87eac2303eaa3112626812239a99081851e` · Events: 136 · Watermark: 2026-11-24T17:42:35.839Z
 
 ## Mission
 
@@ -31,10 +31,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
-- **orison-codex-market-closed** — implemented — owner: codex
+- **orison-codex-market-closed** — tested — owner: codex — approval required
   - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
-  - Evidence: [evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95](../events/2026/11/24/evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95.json)
-  - Blockers: Independent Gemini approval is not yet present for accessor commit c41510b751649d38a0fabe7e895f3c53d61446cf or full commit f0cb398f2678316150cd3fd2d66229723d890eaf; integration merge and release-candidate publication remain blocked on that review.
+  - Evidence: [evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d](../events/2026/11/24/evt_e83aaff7ca789314f6d86041a97703bc6f073353bca3c56679f9dc3d2dd1091d.json)
+  - Blockers: Do not merge or deploy until Gemini approves exact f0cb398f2678316150cd3fd2d66229723d890eaf after independently reviewing the accessor and running the Node 22 gate.
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)
