@@ -673,7 +673,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 123,
+    "event_count": 124,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -695,6 +695,7 @@
       "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
       "evt_2dae56f67bbd7873400a3b57282defe47cbbb4257a09165a37ed8a136d716374",
       "evt_2ffc5b70301bf9a00d3d9045bb940562ff0a0a1eebe5ae149ae7b4255dee87d9",
+      "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
       "evt_327ba3258b9ea7cafb15b03f3e1cdf33da906be07711c552484628cb20884888",
       "evt_32b097e6699b1119ae4d9cbe57280234166ac354c37b87508e1b6d0edd5944b5",
       "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
@@ -799,9 +800,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "9ed8da3fca3c17ce90d673be3ffc946477d3b5c06087e3736aed6a4e64e4ba9f",
+    "event_root": "0225e6628193b5a33c872bced11061eabf371242e7e461472a72c5ced9fc2523",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T09:36:04.067Z"
+    "source_watermark": "2026-11-24T09:36:59.714Z"
   },
   "tasks": [
     {
@@ -1476,6 +1477,27 @@
         "Codex: during 16:00-16:40 ET, use the clean release worktree detached at fb709f21429450aed75c47649885a36f9bc69543, install under Node 22, take a fresh complete baseline against Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162, verify flat, publish the baseline event, run/publish the dry run, then --go only if every condition remains satisfied."
       ],
       "objective": "Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "tested"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [
+        "Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.",
+        "Release 4 runs only after Release 3 has a verified production result and a fresh Release 4 baseline names the resulting deployment."
+      ],
+      "branch": "orison/integration",
+      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "id": "orison-release-4",
+      "latest_event_id": "evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8",
+      "latest_event_path": "events/2026/11/24/evt_31ffcc26cfb5cf4240b18295d05cd5d78118d95accfad413f95452850434b4d8.json",
+      "next_steps": [
+        "Codex: during 16:00-16:40 ET, complete Release 3 first under its baseline/dry-run/go/result ledger sequence.",
+        "Codex: after Release 3 is verified, detach the clean release worktree at bb006b0665aba1c034b9c9be75c5aa64080e5ba6, install under Node 22, take a fresh complete baseline against the new Release 3 deployment, verify flat, publish baseline and dry-run events, and run --go only if every condition remains satisfied."
+      ],
+      "objective": "Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "tested"

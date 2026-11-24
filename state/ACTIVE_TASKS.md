@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9ed8da3fca3c17ce90d673be3ffc946477d3b5c06087e3736aed6a4e64e4ba9f`
+Event root: `0225e6628193b5a33c872bced11061eabf371242e7e461472a72c5ced9fc2523`
 
 ## codex-sync-test
 
@@ -253,6 +253,18 @@ Event root: `9ed8da3fca3c17ce90d673be3ffc946477d3b5c06087e3736aed6a4e64e4ba9f`
 - Commit: fb709f21429450aed75c47649885a36f9bc69543
 - Blockers: Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.
 - Next: Codex: merge/gate/publish the separately approved WP7 Release 4 candidate without changing this exact Release 3 commit.; Codex: during 16:00-16:40 ET, use the clean release worktree detached at fb709f21429450aed75c47649885a36f9bc69543, install under Node 22, take a fresh complete baseline against Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162, verify flat, publish the baseline event, run/publish the dry run, then --go only if every condition remains satisfied.
+
+## orison-release-4
+
+- Owner: codex
+- Status: tested
+- Objective: Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
+- Blockers: Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.; Release 4 runs only after Release 3 has a verified production result and a fresh Release 4 baseline names the resulting deployment.
+- Next: Codex: during 16:00-16:40 ET, complete Release 3 first under its baseline/dry-run/go/result ledger sequence.; Codex: after Release 3 is verified, detach the clean release worktree at bb006b0665aba1c034b9c9be75c5aa64080e5ba6, install under Node 22, take a fresh complete baseline against the new Release 3 deployment, verify flat, publish baseline and dry-run events, and run --go only if every condition remains satisfied.
 
 ## orison-release-approval
 
