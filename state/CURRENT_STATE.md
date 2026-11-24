@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `fb1d0b57b2e5386cd4827b707ac6037f98dd5e565530d084a04ce849b2382ca5` · Events: 106 · Watermark: 2026-11-24T04:57:50.000Z
+Event root: `5690ca80d1eda0196bd631ebda1bda5f52d3904adf200fa1119c08033c6b54bd` · Events: 107 · Watermark: 2026-11-24T05:13:52.000Z
 
 ## Mission
 
@@ -126,6 +126,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-2-additive** — deployed — owner: claude
   - Release 2: the approved integration tip 2f2119d deployed to the existing Railway service, additive (Classic stays at /).
   - Evidence: [evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324](../events/2026/11/24/evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324.json)
+- **orison-release-approval** — approved — owner: evan
+  - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
+  - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)
 - **orison-review-fixes** — implemented — owner: claude
   - Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.
   - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)

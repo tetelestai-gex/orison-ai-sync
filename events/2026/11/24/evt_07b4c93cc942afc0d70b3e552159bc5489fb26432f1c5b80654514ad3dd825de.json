@@ -1,0 +1,118 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "terminal",
+    "model": null,
+    "product": "Evan",
+    "provider": "human"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+  "created_at": "2026-11-24T05:13:52.000Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "Codex, and only Codex, may run my documented release procedure (docs/orison/RELEASE.md: a fresh baseline, the dry run, then --go --confirm) from ~/Developer/Tetelestai-orison-release for these two releases: RELEASE 3, the orison/integration tip once WP4 Approvals, WP6 Coach and WP5 Positions & Orders have each been merged after independent review (additive: Classic stays at /); and RELEASE 4, the cutover WP7, which makes ORISON the only entry and retires the old interfaces. They may run back to back or combined into one release, whichever is ready first. WP4, WP6 and WP5 must all be in before WP7 ships."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "I approve merging WP7 into orison/integration and pushing the tag archive/gexis-classic-next-mobile (no force, pointing at the integration commit just before WP7) to origin."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "CONDITIONS for each release. (a) The exact commit is on orison/integration, has been reviewed by a different AI than its author (Gemini reviews Codex's work, Codex reviews Gemini's), the full Node 22 gate passes on that exact commit, and Codex has published a release-candidate event naming the exact SHA. (b) A fresh complete baseline taken in the last hour shows the desk flat (no open position, no working order) and the documented dry run lists no blocker other than the typed confirmation. (c) The release runs outside 09:30-16:00 ET on trading days, and INSOMNIAC's nightly run is not in progress; if Codex cannot verify that, it uses only the window 16:00-16:40 ET. (d) The release tool decides the outcome: if it ends RELEASE NOT CLEAN for any difference other than the already documented paper-wallet placeholder (reference, not read) or a change I have approved below, or ORISON is not served, Codex stops, publishes the exact output, does NOT roll back by itself, and tells me. (e) Codex publishes a ledger event after each step (baseline summary, dry run plan, go, result) and then a deployed or failed event with the Railway evidence and the baseline comparison."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "UNLOCKED BY ME, in addition: Codex may (1) push main and futures-forge of tetelestai-gex/Tetelestai (never with force); (2) change production environment variables, secrets, Railway service settings, Tailscale settings and the GitHub-to-Railway link (for example migrating railway.json before the 2026-12-01 deadline); (3) change agents' live-execution switches, limits, caps, the Robinhood trade-approval setting and the DEGEN_MAX_MODE ceiling. Conditions for these three: before each change Codex publishes a ledger event saying what it will change, why, and the current and new values (never a secret value), and after it a second event with the result; it takes a fresh baseline before a change to variables, secrets or settings so a connection that stops working is visible and can be reverted; it never prints or publishes a secret; it changes live-trading controls only through the desk's own guarded endpoints and Railway's own commands, never by editing code or the database to get around a server clamp; and it never leaves a variable removed or a connection broken without telling me at once. I understand ARCHER and SCALES trade real money today and that a push to main may trigger an extra Railway deploy if the GitHub trigger is active."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "STILL RESERVED TO ME: deleting production data; Claude or Gemini running a deploy (Gemini reviews only); --skip-gate or any release flag outside RELEASE.md; deploying any commit other than those covered above; a rollback without my say. If anything about this approval is unclear, Codex asks me instead of assuming."
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "This approval ends when Release 4 is deployed and clean, or if I revoke it by publishing a superseding event, or on 2026-11-30, whichever is first. My standing approval for publishing ledger events is separate and unchanged."
+    }
+  ],
+  "event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+  "event_type": "approval",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "digest": null,
+      "id": "evan-release-approval",
+      "kind": "user_decision",
+      "note": "Drafted by Claude at Evan's request. Evan's words in chat on 2026-11-24: 'I did not submit the last prompts. Write ones that do release 2 and 3 with my approval. I approve', then 'I approve all', then, when asked item by item, he chose to unlock: push main/futures-forge; env vars, secrets, Railway/Tailscale settings; live-trading controls; and chose 'Codex only' as deployer; he did not unlock deleting production data. Claude read 'release 2 and 3' as the two releases that remain (Release 2, 2f2119d, was already deployed by Evan). Authenticity comes from Evan running the publish command himself.",
+      "observed_at": "2026-11-24T05:13:52.000Z",
+      "reference": "This event, published by Evan from his own terminal.",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/DECISIONS.md",
+    "state/CURRENT_STATE.md"
+  ],
+  "next_steps": [
+    "Codex: finish the queue, publish a release-candidate event, then run Release 3 and Release 4 under conditions (a)-(e).",
+    "Gemini: review every exact commit before it ships; you do not deploy."
+  ],
+  "parents": [
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+    "branch": "main",
+    "current_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [
+    "This lets an AI run production releases and change live-money controls, secrets and main without a further check with Evan. The release tool's guards and conditions (a)-(e) plus the before/after ledger events are the only brakes.",
+    "A push to main may trigger an extra Railway deploy (the GitHub trigger was never confirmed). Changing a variable or secret can disconnect a provider; the release tool flags any difference as not clean."
+  ],
+  "schema_version": "1.0.0",
+  "status": "approved",
+  "summary": "I approve, in writing, Codex running the two remaining ORISON releases for me (Release 3: parity ports WP4, WP6, WP5, additive; Release 4: the cutover WP7), and I also unlock three things that were reserved to me: pushing main and futures-forge, changing production environment variables, secrets and Railway/Tailscale settings, and changing live-trading controls. Release 2 (commit 2f2119d, deployment 5f4d5979) I already ran myself at 23:53 ET on 2026-11-23. Deleting production data and anyone but Codex running a deploy stay reserved to me.",
+  "supersedes": [],
+  "tags": [
+    "approval",
+    "release",
+    "cutover",
+    "codex-operator"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-approval",
+    "objective": "Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.",
+    "owner": "evan"
+  },
+  "tests": []
+}

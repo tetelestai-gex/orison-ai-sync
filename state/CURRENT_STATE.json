@@ -442,6 +442,72 @@
       ],
       "statement": "WP2 Switches superseding rebased exact commit 2f2119d98fb612840bf731eb1a6beb0aef904179 (parent cc34f7f): APPROVED for integration. git range-diff 129462f..7d6375f cc34f7f..2f2119d confirms huntInBackground is completely removed from the allowlist, read model, confirms, and UI (with explicit negative assertions rejecting it), both WP1/WP3 and WP2 sides are cleanly preserved in live.ts/routes.ts/deskWrite.ts/data.ts/tests, zero trading code changed, and independent Node v22.23.5 gate passed (1595 server, 279 client).",
       "task_id": "orison-codex-switches"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "event_path": "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "Codex, and only Codex, may run my documented release procedure (docs/orison/RELEASE.md: a fresh baseline, the dry run, then --go --confirm) from ~/Developer/Tetelestai-orison-release for these two releases: RELEASE 3, the orison/integration tip once WP4 Approvals, WP6 Coach and WP5 Positions & Orders have each been merged after independent review (additive: Classic stays at /); and RELEASE 4, the cutover WP7, which makes ORISON the only entry and retires the old interfaces. They may run back to back or combined into one release, whichever is ready first. WP4, WP6 and WP5 must all be in before WP7 ships.",
+      "task_id": "orison-release-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "event_path": "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "I approve merging WP7 into orison/integration and pushing the tag archive/gexis-classic-next-mobile (no force, pointing at the integration commit just before WP7) to origin.",
+      "task_id": "orison-release-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "event_path": "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "CONDITIONS for each release. (a) The exact commit is on orison/integration, has been reviewed by a different AI than its author (Gemini reviews Codex's work, Codex reviews Gemini's), the full Node 22 gate passes on that exact commit, and Codex has published a release-candidate event naming the exact SHA. (b) A fresh complete baseline taken in the last hour shows the desk flat (no open position, no working order) and the documented dry run lists no blocker other than the typed confirmation. (c) The release runs outside 09:30-16:00 ET on trading days, and INSOMNIAC's nightly run is not in progress; if Codex cannot verify that, it uses only the window 16:00-16:40 ET. (d) The release tool decides the outcome: if it ends RELEASE NOT CLEAN for any difference other than the already documented paper-wallet placeholder (reference, not read) or a change I have approved below, or ORISON is not served, Codex stops, publishes the exact output, does NOT roll back by itself, and tells me. (e) Codex publishes a ledger event after each step (baseline summary, dry run plan, go, result) and then a deployed or failed event with the Railway evidence and the baseline comparison.",
+      "task_id": "orison-release-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "event_path": "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "UNLOCKED BY ME, in addition: Codex may (1) push main and futures-forge of tetelestai-gex/Tetelestai (never with force); (2) change production environment variables, secrets, Railway service settings, Tailscale settings and the GitHub-to-Railway link (for example migrating railway.json before the 2026-12-01 deadline); (3) change agents' live-execution switches, limits, caps, the Robinhood trade-approval setting and the DEGEN_MAX_MODE ceiling. Conditions for these three: before each change Codex publishes a ledger event saying what it will change, why, and the current and new values (never a secret value), and after it a second event with the result; it takes a fresh baseline before a change to variables, secrets or settings so a connection that stops working is visible and can be reverted; it never prints or publishes a secret; it changes live-trading controls only through the desk's own guarded endpoints and Railway's own commands, never by editing code or the database to get around a server clamp; and it never leaves a variable removed or a connection broken without telling me at once. I understand ARCHER and SCALES trade real money today and that a push to main may trigger an extra Railway deploy if the GitHub trigger is active.",
+      "task_id": "orison-release-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "event_path": "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "STILL RESERVED TO ME: deleting production data; Claude or Gemini running a deploy (Gemini reviews only); --skip-gate or any release flag outside RELEASE.md; deploying any commit other than those covered above; a rollback without my say. If anything about this approval is unclear, Codex asks me instead of assuming.",
+      "task_id": "orison-release-approval"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "event_path": "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+      "evidence_refs": [
+        "evan-release-approval"
+      ],
+      "statement": "This approval ends when Release 4 is deployed and clean, or if I revoke it by publishing a superseding event, or on 2026-11-30, whichever is first. My standing approval for publishing ledger events is separate and unchanged.",
+      "task_id": "orison-release-approval"
     }
   ],
   "generator_version": "0.1.0",
@@ -544,9 +610,10 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 106,
+    "event_count": 107,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
+      "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
       "evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469",
       "evt_083d37cb32847bf8333424b6554922ab4dc09e696632df8eed4f966dcaa0de74",
@@ -653,9 +720,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "fb1d0b57b2e5386cd4827b707ac6037f98dd5e565530d084a04ce849b2382ca5",
+    "event_root": "5690ca80d1eda0196bd631ebda1bda5f52d3904adf200fa1119c08033c6b54bd",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T04:57:50.000Z"
+    "source_watermark": "2026-11-24T05:13:52.000Z"
   },
   "tasks": [
     {
@@ -1331,6 +1398,24 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "deployed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "main",
+      "current_commit": "e8151141837109080a05225a0d1fc35a6240df1f",
+      "id": "orison-release-approval",
+      "latest_event_id": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "latest_event_path": "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+      "next_steps": [
+        "Codex: finish the queue, publish a release-candidate event, then run Release 3 and Release 4 under conditions (a)-(e).",
+        "Gemini: review every exact commit before it ships; you do not deploy."
+      ],
+      "objective": "Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.",
+      "owner": "evan",
+      "repository": "tetelestai-gex/orison-ai-sync",
+      "status": "approved"
     },
     {
       "active": true,

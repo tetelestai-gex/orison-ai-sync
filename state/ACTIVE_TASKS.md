@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `fb1d0b57b2e5386cd4827b707ac6037f98dd5e565530d084a04ce849b2382ca5`
+Event root: `5690ca80d1eda0196bd631ebda1bda5f52d3904adf200fa1119c08033c6b54bd`
 
 ## codex-sync-test
 
@@ -289,6 +289,17 @@ Event root: `fb1d0b57b2e5386cd4827b707ac6037f98dd5e565530d084a04ce849b2382ca5`
 - Branch: feature/orison-claude-release
 - Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
 - Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
+
+## orison-release-approval
+
+- Owner: evan
+- Status: approved
+- Objective: Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
+- Approval required: no
+- Repository: tetelestai-gex/orison-ai-sync
+- Branch: main
+- Commit: e8151141837109080a05225a0d1fc35a6240df1f
+- Next: Codex: finish the queue, publish a release-candidate event, then run Release 3 and Release 4 under conditions (a)-(e).; Gemini: review every exact commit before it ships; you do not deploy.
 
 ## orison-review-fixes
 
