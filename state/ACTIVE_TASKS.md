@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c571e68507480de0eb890af51e87c486b2a737612c6978c8b9373838eb043b1b`
+Event root: `183700675274c5e016dbdef41efe6dfc7445e89ec45b9ddf73a0a3168c1de907`
 
 ## codex-sync-test
 
@@ -289,6 +289,18 @@ Event root: `c571e68507480de0eb890af51e87c486b2a737612c6978c8b9373838eb043b1b`
 - Branch: feature/orison-claude-release
 - Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
 - Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
+
+## orison-release-2-additive
+
+- Owner: codex
+- Status: tested
+- Objective: Record the exact additive ORISON integration tip as a tested release candidate and describe its production delta without authorizing deployment.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: 2f2119d98fb612840bf731eb1a6beb0aef904179
+- Blockers: Deployment requires a fresh complete baseline less than one hour old, a clean exact checkout, a flat Robinhood desk with no working entry, the documented dry run and safe release window.; Evan must explicitly perform/approve the documented --go deployment step; this event does not authorize Codex or another AI to contact production.
+- Next: If Evan wants this additive Release 2, use the exact candidate 2f2119d, take the fresh baseline, confirm the desk is flat, run the dry run and review its plan.; Evan alone supplies the explicit go in the documented safe window. Publish a deployed or failed release event afterward with the actual Railway evidence and baseline comparison.; Continue WP4, WP6, WP5 and final WP7 review separately; none is implied by this candidate.
 
 ## orison-review-fixes
 

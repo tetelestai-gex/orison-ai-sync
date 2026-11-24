@@ -1,0 +1,110 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "This ledger publication is covered by Evan's standing event-publish approval evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0; it does not extend to deployment or production contact."
+  ],
+  "blockers": [
+    "Deployment requires a fresh complete baseline less than one hour old, a clean exact checkout, a flat Robinhood desk with no working entry, the documented dry run and safe release window.",
+    "Evan must explicitly perform/approve the documented --go deployment step; this event does not authorize Codex or another AI to contact production."
+  ],
+  "content_hash": "08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469",
+  "created_at": "2026-11-24T04:35:27.634Z",
+  "decisions": [],
+  "event_id": "evt_08275d729eb9adb12a5e5b27fd8cd58382e3c54af8d8fdb85f937de236e30469",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "release-2-candidate-exact",
+      "kind": "repository",
+      "note": "Local HEAD, origin/orison/integration and git ls-remote all match; worktree is clean.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:2f2119d98fb612840bf731eb1a6beb0aef904179",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "release-2-candidate-contents",
+      "kind": "repository",
+      "note": "First-parent and ancestry audit found WP1, release fixes, always-scan, WP3 and WP2; net 68 files, +4,193/-248. WP4-WP7 exact candidates are not ancestors.",
+      "reference": "129462fd843ed6015da64a6410b6fbb70eb13a18..2f2119d98fb612840bf731eb1a6beb0aef904179",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "release-2-production-delta",
+      "kind": "repository",
+      "note": "Compared against ledger-recorded deployed Release 1 commit 48d5340 / Railway deployment 8aa286e4; candidate delta is 55 files, +3,584/-123.",
+      "reference": "48d5340942b01cb06e2bdbe550136ed3cd251893..2f2119d98fb612840bf731eb1a6beb0aef904179",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/docs/orison/SLEEP.md",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx"
+  ],
+  "next_steps": [
+    "If Evan wants this additive Release 2, use the exact candidate 2f2119d, take the fresh baseline, confirm the desk is flat, run the dry run and review its plan.",
+    "Evan alone supplies the explicit go in the documented safe window. Publish a deployed or failed release event afterward with the actual Railway evidence and baseline comparison.",
+    "Continue WP4, WP6, WP5 and final WP7 review separately; none is implied by this candidate."
+  ],
+  "parents": [
+    "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
+    "evt_d44813cbc587b1ecab923f841bec3a85fa086432475c6198df6bec73e278623a",
+    "evt_681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "48d5340942b01cb06e2bdbe550136ed3cd251893",
+    "branch": "orison/integration",
+    "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Always-scan deliberately changes when already-enabled agents hunt: eligible On agents can scan and, subject to every existing execution guard, act without a browser open during their configured windows.",
+    "This additive candidate does not contain WP4-WP7, so it is not the full parity/cutover release."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "RELEASE CANDIDATE ONLY; NOT DEPLOYMENT AUTHORIZATION. Exact orison/integration tip 2f2119d98fb612840bf731eb1a6beb0aef904179 is clean locally, matches origin by git ls-remote, and passes the fresh full gate on Node 22.23.5: typecheck OK, 1,595/1,595 server tests and 279/279 client tests. It contains the WP1 safety stack 8f3624d; deployed clean-export/root-directory release fix 48d5340; release rollback-plan/docs alignment 000f596; Evan-approved always-scan series 38eb53b -> 4df489c -> 044e4ec merged as 4b97716; WP3 System/Robinhood/sanitized health cc34f7f; and WP2 confirmed desk/agent switches 2f2119d. Relative to currently deployed Release 1 commit 48d5340, production would gain: (1) always-scan behavior, so at least one runnable On agent scans inside its configured windows without a browser viewer or Hunt-in-background switch, while kill, all-Off, provider, window, Record-session, approval, limit, cap and execution-mode guards remain; already enabled/live-authorized agents may therefore discover and act on setups unattended inside those windows, but the deploy itself turns on no agent or execution setting; (2) ORISON System with Robinhood status/connect/disconnect/account selection and sanitized provider/Nexus/recorder/reconciliation health, with no write performed merely by deployment; (3) ORISON Execution Switches with confirmations and narrow allowlists, excluding numeric sizing, limits, caps, approvals, ceiling and Hunt-in-background, with no stored switch changed merely by deployment; and (4) corrected release rollback planning/docs with no running-desk behavior change. WP4 Approvals 04421ad, WP6 Coach 4096738, WP5 Positions & Orders 3028a018 and WP7 cutover ec2981f are not included. Classic remains the primary root interface and ORISON remains additive; no old UI is removed. Publishing this event performs no deployment, production contact, environment/secret change, provider reconnection, live-execution enablement, ceiling increase, approval toggle, limit/cap change, main/futures-forge change or archive-tag push.",
+  "supersedes": [],
+  "tags": [
+    "release-candidate",
+    "release-2",
+    "additive",
+    "integration",
+    "node22",
+    "tested",
+    "not-deployed"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-2-additive",
+    "objective": "Record the exact additive ORISON integration tip as a tested release candidate and describe its production delta without authorizing deployment.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH dashboard/scripts/orison-gate.sh",
+      "cwd": "tetelestai-gex/Tetelestai@2f2119d98fb612840bf731eb1a6beb0aef904179",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
