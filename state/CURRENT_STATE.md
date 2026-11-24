@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `478606c18038c4ee9ce32349aeb06825957fad9e8f2d1679f7eb98b6fed2f26d` · Events: 121 · Watermark: 2026-11-24T09:32:40.886Z
+Event root: `51afa4443bff04cac6b537608f0d767759906ec91c2d8d08955054662836c766` · Events: 122 · Watermark: 2026-11-24T09:33:40.645Z
 
 ## Mission
 
@@ -122,6 +122,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-2-additive** — deployed — owner: claude
   - Release 2: the approved integration tip 2f2119d deployed to the existing Railway service, additive (Classic stays at /).
   - Evidence: [evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324](../events/2026/11/24/evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324.json)
+- **orison-release-3** — tested — owner: codex
+  - Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.
+  - Evidence: [evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746](../events/2026/11/24/evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746.json)
+  - Blockers: Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `478606c18038c4ee9ce32349aeb06825957fad9e8f2d1679f7eb98b6fed2f26d`
+Event root: `51afa4443bff04cac6b537608f0d767759906ec91c2d8d08955054662836c766`
 
 ## codex-sync-test
 
@@ -252,6 +252,18 @@ Event root: `478606c18038c4ee9ce32349aeb06825957fad9e8f2d1679f7eb98b6fed2f26d`
 - Branch: feature/orison-claude-release
 - Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
 - Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
+
+## orison-release-3
+
+- Owner: codex
+- Status: tested
+- Objective: Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: fb709f21429450aed75c47649885a36f9bc69543
+- Blockers: Production baseline, dry run and deploy must wait for the authorized 16:00-16:40 ET window today unless Evan later confirms INSOMNIAC has finished.
+- Next: Codex: merge/gate/publish the separately approved WP7 Release 4 candidate without changing this exact Release 3 commit.; Codex: during 16:00-16:40 ET, use the clean release worktree detached at fb709f21429450aed75c47649885a36f9bc69543, install under Node 22, take a fresh complete baseline against Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162, verify flat, publish the baseline event, run/publish the dry run, then --go only if every condition remains satisfied.
 
 ## orison-release-approval
 
