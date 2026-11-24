@@ -1,0 +1,76 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The desk-side Robinhood account ending 6017 is the only account whose complete live order path can establish this connection test; external connector accounts are not evidence for it.",
+    "Arming and running are separate guarded actions, and each successful run attempt consumes the arm before any broker submission so retries cannot duplicate the test."
+  ],
+  "blockers": [],
+  "content_hash": "13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d",
+  "created_at": "2026-11-24T18:12:18.746Z",
+  "decisions": [],
+  "event_id": "evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "evan-order-test-request",
+      "kind": "user_decision",
+      "note": "Evan requested the one-shot real desk order-path test, explicitly identified it as a trading-code change, required Gemini review, and prohibited deployment by Codex.",
+      "reference": "Evan's chat request relayed by Claude on 2026-11-24 for task orison-codex-order-test",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "order-test-integration-base",
+      "kind": "repository",
+      "note": "Local and origin orison/integration resolve to the same exact commit before branching; the Codex worktree is clean.",
+      "reference": "tetelestai-gex/Tetelestai orison/integration@bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Create feature/orison-codex-order-test from exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in the Codex worktree.",
+    "Trace the existing allowlisted deskWrite, execGuard ticket, Robinhood MCP, order manager, reconciliation, exit, telemetry and Journal paths before editing.",
+    "Implement the smallest guarded full-path test, add fake-service and browser refusal coverage, run the full Node 22 gate, push non-force, and request Gemini exact-commit review without merging or deploying."
+  ],
+  "parents": [],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "orison/integration",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "This deliberately touches trading code and can submit a real option order when Evan later arms and confirms it in production; all existing guard and account controls must remain authoritative.",
+    "A filled opening order creates an obligation to keep managing the close; failure handling must alert immediately, remain attended by the desk, and force a market close before 15:55 ET.",
+    "The approximately $210 buying power is operational context, not permission to change any limit, cap, ceiling or approval."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIMED orison-codex-order-test from exact orison/integration tip bb006b0665aba1c034b9c9be75c5aa64080e5ba6. Evan's chat request, relayed by Claude rather than recorded as a ledger decision, explicitly authorizes this minimal trading-code change: a single-use, typed-confirmation ORISON action that exercises the desk's real guarded Robinhood option order path, opens quantity one only during the regular session, cancels if unfilled, closes after the required hold, alerts and keeps managing any close failure, records the round trip as connectionTest, excludes it from agent and Journal totals, and reports it in ORISON. The implementation must never raise or bypass the kill switch, ceiling, approval, account, cap, guard, order-manager or reconciliation controls. Gemini must independently review the trading-code diff first and then the exact full commit and Node 22 gate. No integration merge or deployment is authorized.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "order-connection-test",
+    "claim",
+    "trading-code",
+    "single-use",
+    "gemini-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-order-test",
+    "objective": "Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.",
+    "owner": "codex"
+  },
+  "tests": []
+}

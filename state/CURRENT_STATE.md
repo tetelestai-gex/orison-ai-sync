@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `d240a76863d13c895b0ce7b272b96de891fbc53a7e73cede3f4f7ea9b325e8e8` · Events: 137 · Watermark: 2026-11-24T18:10:09.766Z
+Event root: `e665f9b01c173c54903fc97abb409309b6b63a7ac533be080e146282a9fc2ee4` · Events: 138 · Watermark: 2026-11-24T18:12:18.746Z
 
 ## Mission
 
@@ -34,6 +34,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-codex-market-closed** — reviewed — owner: codex
   - Independently review Codex's market-closed accessor checkpoint c41510b and full candidate exact commit f0cb398f2678316150cd3fd2d66229723d890eaf, including runtime.ts diff, holiday/early-close calendar tests, unified closed-market UI policy, closed polling suppression, browser proof, and independent Node 22 gate.
   - Evidence: [evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0](../events/2026/11/24/evt_08797dec6c16913783796e24f0b4eab87d56c250125b8fd08e45208af711deb0.json)
+- **orison-codex-order-test** — in_progress — owner: codex
+  - Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.
+  - Evidence: [evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d](../events/2026/11/24/evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d.json)
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)

@@ -702,7 +702,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 137,
+    "event_count": 138,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -715,6 +715,7 @@
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
+      "evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d",
       "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
       "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
@@ -842,9 +843,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "d240a76863d13c895b0ce7b272b96de891fbc53a7e73cede3f4f7ea9b325e8e8",
+    "event_root": "e665f9b01c173c54903fc97abb409309b6b63a7ac533be080e146282a9fc2ee4",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T18:10:09.766Z"
+    "source_watermark": "2026-11-24T18:12:18.746Z"
   },
   "tasks": [
     {
@@ -993,6 +994,25 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "orison/integration",
+      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "id": "orison-codex-order-test",
+      "latest_event_id": "evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d",
+      "latest_event_path": "events/2026/11/24/evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d.json",
+      "next_steps": [
+        "Create feature/orison-codex-order-test from exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in the Codex worktree.",
+        "Trace the existing allowlisted deskWrite, execGuard ticket, Robinhood MCP, order manager, reconciliation, exit, telemetry and Journal paths before editing.",
+        "Implement the smallest guarded full-path test, add fake-service and browser refusal coverage, run the full Node 22 gate, push non-force, and request Gemini exact-commit review without merging or deploying."
+      ],
+      "objective": "Add a one-shot, guarded ORISON desk action that tests the real Robinhood option order path by opening and closing one affordable liquid contract without bypassing any existing control.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,
