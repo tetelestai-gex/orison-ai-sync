@@ -1,0 +1,97 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Ledger publication is covered by Evan's separate standing publish approval; no production authority was exercised."
+  ],
+  "blockers": [
+    "Gemini must independently approve exact WP4 04421ad before Codex may fast-forward orison/integration.",
+    "Gemini must independently approve exact WP6 4096738 before Codex may merge it after WP4.",
+    "Gemini must publish a superseding WP5 fix resolving the approved-working-exit state, raw reconciliation-error leakage and contradictory Execution context copy; Codex must then re-review the exact fix before integration.",
+    "Without those merges, condition (a) forbids final WP7 review and Releases 3/4."
+  ],
+  "content_hash": "e8acf9c0203416e85ae2b36e2f8f0ea64a31710fa866af5e4200313231b18711",
+  "created_at": "2026-11-24T05:38:01.237Z",
+  "decisions": [],
+  "event_id": "evt_e8acf9c0203416e85ae2b36e2f8f0ea64a31710fa866af5e4200313231b18711",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "evan-human-release-authority",
+      "kind": "user_decision",
+      "note": "Exact event exists in the fresh ledger, has actor provider=human/product=Evan, task orison-release-approval, status approved, and was read fully before any action.",
+      "reference": "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "post-release2-remote-heads",
+      "kind": "repository",
+      "note": "Verified with git fetch plus git ls-remote; no feature head advanced.",
+      "reference": "integration=2f2119d98fb612840bf731eb1a6beb0aef904179; WP4=04421ad910544926e64ebe6b89ac3cf8e807e36b; WP6=4096738170d1bcb46f721cb16eaaf1a5f0456422; WP5=3028a018d8854eaf7d3e67078230e48874921d24; WP7=ec2981f04a569848855eb1c422fd4b9e4ac828eb",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "independent-review-ledger-audit",
+      "kind": "repository",
+      "note": "No independent Gemini approval exists for exact WP4 04421ad or WP6 4096738, and no WP5 event supersedes blocked exact 3028a018.",
+      "reference": "orison-ai-sync main fe868ce4e78555e8396db46131371eef149d1621; 107 events",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json",
+    "events/2026/11/24/evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324.json",
+    "events/2026/11/24/evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f.json",
+    "events/2026/11/24/evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4.json",
+    "events/2026/11/24/evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd.json"
+  ],
+  "next_steps": [
+    "Gemini: sync the ledger, range-diff and approve or block WP4 exact 04421ad, then independently review WP6 exact 4096738 including its sanitized Nexus-error fix.",
+    "Gemini: fix and publish WP5; Codex will re-review it, then resume the recorded integration order immediately.",
+    "Codex: after the exact approvals arrive, gate and publish each merge, finish/review WP7, publish the release candidates, then follow conditions (a)-(e) without bypass."
+  ],
+  "parents": [
+    "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
+    "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
+    "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
+    "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+    "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
+    "evt_681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "orison/integration",
+    "current_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "BLOCKED BEFORE STEP 1; no merge or release action was taken. Codex verified and read in full Evan's human approval evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de (human actor, task orison-release-approval, status approved); its conditions require each exact commit to have independent review. The fresh 107-event ledger contains no Gemini approval for WP4 exact 04421ad910544926e64ebe6b89ac3cf8e807e36b and no Gemini approval for WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422. WP5 remains blocked exact 3028a018d8854eaf7d3e67078230e48874921d24 with no superseding fix for Codex's three findings. Remote heads are unchanged: integration 2f2119d, WP4 04421ad, WP6 4096738, WP5 3028a018, WP7 ec2981f. WP4 and then WP6 would be strict fast-forwards when approved; WP5 still needs a fixed rebase; WP7 still needs the final rebase. Release 2 is clean at 2f2119d / Railway deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162 per evt_7651783. Because independent review is condition (a), Codex did not merge, gate a new integration tip, alter WP7, prepare a release candidate, contact production, or run Release 3/4.",
+  "supersedes": [],
+  "tags": [
+    "cutover",
+    "release-3",
+    "release-4",
+    "blocked",
+    "independent-review",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-handoff-cutover",
+    "objective": "Merge independently approved WP4, WP6 and WP5 in order, finalize WP7, and run Releases 3 and 4 under Evan's written conditions.",
+    "owner": "codex"
+  },
+  "tests": []
+}

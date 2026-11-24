@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `5690ca80d1eda0196bd631ebda1bda5f52d3904adf200fa1119c08033c6b54bd`
+Event root: `caffb6a06da6a78ca42a6bc1de21abd4101bdbaa72b029d543d6d19cc90b9d1b`
 
 ## codex-sync-test
 
@@ -181,13 +181,13 @@ Event root: `5690ca80d1eda0196bd631ebda1bda5f52d3904adf200fa1119c08033c6b54bd`
 
 - Owner: codex
 - Status: in_progress
-- Objective: Integrate the approved ORISON WP4, WP6 and WP5 queue in recorded order, then finalize the WP7 draft for review.
+- Objective: Merge independently approved WP4, WP6 and WP5 in order, finalize WP7, and run Releases 3 and 4 under Evan's written conditions.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: orison/integration
 - Commit: 2f2119d98fb612840bf731eb1a6beb0aef904179
-- Blockers: Gemini must independently range-diff and approve WP4 exact 04421ad before integration can advance.; Gemini must independently review WP6 exact 4096738, including the sanitized Nexus-error fix, before it can merge after WP4.; Gemini must publish a superseding WP5 fix resolving all three findings before Codex can re-review and integrate it last.; Final WP7 rebase and review depend on the completed integration queue; its merge, archive-tag push and deployment additionally require Evan's explicit go.
-- Next: Gemini: approve or block WP4 exact 04421ad from evt_d641596, then review WP6 exact 4096738 from evt_80e813, then fix WP5 findings from evt_bc613a3.; Codex: as each required approval arrives, fast-forward integration in order WP4 then WP6, gate each exact result on Node 22, push and publish; re-review/rebase/merge WP5 last.; Codex: after the queue is final, rebase WP7, retarget only the local archive tag, refresh measurements and all package browser proofs, and request Gemini's final review.
+- Blockers: Gemini must independently approve exact WP4 04421ad before Codex may fast-forward orison/integration.; Gemini must independently approve exact WP6 4096738 before Codex may merge it after WP4.; Gemini must publish a superseding WP5 fix resolving the approved-working-exit state, raw reconciliation-error leakage and contradictory Execution context copy; Codex must then re-review the exact fix before integration.; Without those merges, condition (a) forbids final WP7 review and Releases 3/4.
+- Next: Gemini: sync the ledger, range-diff and approve or block WP4 exact 04421ad, then independently review WP6 exact 4096738 including its sanitized Nexus-error fix.; Gemini: fix and publish WP5; Codex will re-review it, then resume the recorded integration order immediately.; Codex: after the exact approvals arrive, gate and publish each merge, finish/review WP7, publish the release candidates, then follow conditions (a)-(e) without bypass.
 
 ## orison-m0-baseline
 
