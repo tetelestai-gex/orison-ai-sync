@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "The only endpoint classified as provider market polling is /api/orison/market; positions, execution, agents and intelligence are local desk/ledger/order-state reads whose market-derived fields will be rendered as last recorded values while closed."
+  ],
+  "blockers": [],
+  "content_hash": "1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
+  "created_at": "2026-11-24T17:05:52.483Z",
+  "decisions": [],
+  "event_id": "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-server-inventory",
+      "kind": "repository",
+      "note": "runtime.ts marketReads() uses info.session === regular; phaseOf() uses sessionDay(); vapor/calendar.ts already contains the holiday and early-close table; live.ts is a structural boundary and orison/market.ts imports no trading code.",
+      "reference": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6 server market/session path",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "market-closed-client-inventory",
+      "kind": "repository",
+      "note": "The inventory traced every price, mark, unrealized P/L, market-state percentage, and live/stale/reading label across Dashboard, Agents, Execution, Shell/Intel, Coach and System. Dashboard is the only caller of browser-clock etSession(); useMarket() currently polls every 10 seconds through useGet().",
+      "reference": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6 ORISON client market-derived surfaces",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/fetch.ts",
+    "dashboard/client/src/orison/fmt.ts",
+    "dashboard/client/src/orison/market/IndexStrip.tsx",
+    "dashboard/client/src/orison/market/PositionsPanel.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/system/System.tsx",
+    "dashboard/server/test/vapor.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.market.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/scripts/orison-browser/drive-live.cjs"
+  ],
+  "next_steps": [
+    "Implement and test the server session DTO and additive read-only accessor extension first, then publish that focused checkpoint for Gemini review.",
+    "Implement the single client market provider, closed render policy and every inventoried surface, then run targeted tests and browser proofs."
+  ],
+  "parents": [
+    "evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-market-closed",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Multiple useMarket() consumers would create duplicate heartbeats, so a single provider/context must own the market resource.",
+    "The existing live browser driver assumes 10-second market polling and must be made deterministic for both closed and regular server sessions."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "INVENTORY VERIFIED at clean exact base bb006b0665aba1c034b9c9be75c5aa64080e5ba6. The current bug is exactly as reported: marketReads() trusts info.session === regular even though phaseOf() already uses sessionDay() to protect trading behavior on holidays and early closes; orison/market.ts only sees that naive boolean; the client independently uses browser-clock etSession() and polls /api/orison/market every 10 seconds. The implementation will add a pure marketSessionAt() beside sessionDay() as the one server authority, pass its facts through the additive read-only marketReads() accessor and structural DeskLike type, and add the session object to /api/orison/market without importing trading code from server/src/orison. One client MarketProvider will own the only market poller, use a 60-second closed heartbeat and 10-second regular cadence, and expose the server session to all surfaces. Closed-safe inventory covers the index strip; Dashboard, Agents and Agent Detail unrealized values; both dashboard and Execution position marks/P&L; top bar and Dashboard context; Execution header; intelligence sidebar/page and stored market context; Coach open-P/L/wallet context; and System wallet context. No live price chart exists: GexisChart is used only for stored realized P/L, so it remains explicitly historical. The balance endpoint currently has no ORISON client surface. Existing order/ledger/state endpoints remain read-only and retain their cadence; only /api/orison/market is the provider market heartbeat.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "market-closed",
+    "inventory",
+    "server-session",
+    "client-surfaces",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-market-closed",
+    "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
+    "owner": "codex"
+  },
+  "tests": []
+}

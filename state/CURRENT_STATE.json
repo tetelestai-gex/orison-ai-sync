@@ -688,7 +688,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 132,
+    "event_count": 133,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de",
@@ -703,6 +703,7 @@
       "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
+      "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
       "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
       "evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714",
@@ -823,9 +824,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "24c3e9d9d439873eb1699aec933d748e7f0d63a0ef5938954a281a4aab3d66b7",
+    "event_root": "a48f0ce66d186773c5e2d9dbe66db6dfc0016ca9db98568b955c157786b87a0d",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T17:00:46.747Z"
+    "source_watermark": "2026-11-24T17:05:52.483Z"
   },
   "tasks": [
     {
@@ -962,20 +963,19 @@
       "active": true,
       "approval_required": false,
       "blockers": [],
-      "branch": "orison/integration",
+      "branch": "feature/orison-codex-market-closed",
       "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
       "id": "orison-codex-market-closed",
-      "latest_event_id": "evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2",
-      "latest_event_path": "events/2026/11/24/evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2.json",
+      "latest_event_id": "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
+      "latest_event_path": "events/2026/11/24/evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf.json",
       "next_steps": [
-        "Create feature/orison-codex-market-closed from exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6 in the Codex worktree.",
-        "Inventory the server session path and every client market-derived display before editing.",
-        "Implement and test in checkpoints, publishing ledger events after each step; push non-force and request Gemini exact-commit review without merging or deploying."
+        "Implement and test the server session DTO and additive read-only accessor extension first, then publish that focused checkpoint for Gemini review.",
+        "Implement the single client market provider, closed render policy and every inventoried surface, then run targeted tests and browser proofs."
       ],
       "objective": "Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": false,
