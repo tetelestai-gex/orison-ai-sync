@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9a474556050f5b18ba63034ca646e0507c28fd9d29d43d64391def59eb05438c`
+Event root: `a8f9a2dd8dc8b8be442ab74831daba9f6879912d9df6bc8f5acf4fc70f8185d2`
 
 ## codex-sync-test
 
@@ -300,18 +300,6 @@ Event root: `9a474556050f5b18ba63034ca646e0507c28fd9d29d43d64391def59eb05438c`
 - Branch: feature/orison-claude-release
 - Commit: 510fa38b7e5e4a79ec90cf7234170136120e5a4a
 - Next: Codex: review release.ts and the rehearsal test, in particular the GO guard.; Evan: run the baseline (read-only) when awake; the release itself only on his explicit go.
-
-## orison-release-3
-
-- Owner: codex
-- Status: in_progress
-- Objective: Run Release 3 and then Release 4 inside Evan's authorized production window.
-- Approval required: no
-- Repository: tetelestai-gex/Tetelestai
-- Branch: detached-release-worktree
-- Commit: fb709f21429450aed75c47649885a36f9bc69543
-- Blockers: Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens.
-- Next: At 16:00 ET, take and publish Release 3's fresh complete baseline against deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162; continue only if the desk is flat.; Publish the Release 3 dry-run plan, run --go if clean, publish result/deployment evidence, then repeat from a fresh baseline for Release 4 before 16:40 ET.
 
 ## orison-release-4
 

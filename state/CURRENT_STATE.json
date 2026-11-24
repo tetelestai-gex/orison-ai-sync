@@ -711,7 +711,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 149,
+    "event_count": 150,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -734,6 +734,7 @@
       "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
       "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
+      "evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a",
       "evt_267a2a9fd2ad24475e35efe362585923f021c6848af0f8dde95f1d550cfe5714",
       "evt_26bc72d67e21246e5e8a519045fa7b701e8ea561b3230e65fc1edabb63aa5fb6",
       "evt_28953439d41df5fa3e62b9abfac22cfe31d1f4a778ddc0dad87de26b886a8a26",
@@ -863,9 +864,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "9a474556050f5b18ba63034ca646e0507c28fd9d29d43d64391def59eb05438c",
+    "event_root": "a8f9a2dd8dc8b8be442ab74831daba9f6879912d9df6bc8f5acf4fc70f8185d2",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:10:35.655Z"
+    "source_watermark": "2026-11-24T21:11:27.300Z"
   },
   "tasks": [
     {
@@ -1624,24 +1625,21 @@
       "status": "deployed"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
-      "blockers": [
-        "Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens."
-      ],
+      "blockers": [],
       "branch": "detached-release-worktree",
-      "current_commit": "fb709f21429450aed75c47649885a36f9bc69543",
+      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
       "id": "orison-release-3",
-      "latest_event_id": "evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895",
-      "latest_event_path": "events/2026/11/24/evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895.json",
+      "latest_event_id": "evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a",
+      "latest_event_path": "events/2026/11/24/evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a.json",
       "next_steps": [
-        "At 16:00 ET, take and publish Release 3's fresh complete baseline against deployment 5f4d5979-d3fb-4a82-baa8-b45b8f5bb162; continue only if the desk is flat.",
-        "Publish the Release 3 dry-run plan, run --go if clean, publish result/deployment evidence, then repeat from a fresh baseline for Release 4 before 16:40 ET."
+        "Record Release 4 deployed at the same Railway deployment and fresh verified baseline."
       ],
-      "objective": "Run Release 3 and then Release 4 inside Evan's authorized production window.",
+      "objective": "Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "deployed"
     },
     {
       "active": true,

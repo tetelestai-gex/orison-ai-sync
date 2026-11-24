@@ -1,0 +1,82 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a",
+  "created_at": "2026-11-24T21:11:27.300Z",
+  "decisions": [],
+  "event_id": "evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "release3-contained-in-deployed-tree",
+      "kind": "repository",
+      "note": "Release 3 exact fb709f2 is the exact parent of deployed Release 4 bb006b0, so all approved Release 3 content is in the deployed tree.",
+      "reference": "tetelestai-gex/Tetelestai fb709f21429450aed75c47649885a36f9bc69543..bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "release3-railway-deployment",
+      "kind": "ci",
+      "note": "Deployment list reports SUCCESS with /dashboard root; fresh probes return ORISON 200 on all four aliases.",
+      "observed_at": "2026-11-24T21:08:13.309Z",
+      "reference": "Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "95a867172dc8b6210eaf209a55939c79859760446689328a743274425f487586",
+      "id": "release3-fresh-production-baseline",
+      "kind": "broker_record",
+      "note": "Complete and flat; live wallet recovered; paper wallet has a genuine Nexus read; no warnings.",
+      "observed_at": "2026-11-24T21:08:13.309Z",
+      "reference": "/tmp/orison-release4-closeout.bh1QLW/baseline.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Record Release 4 deployed at the same Railway deployment and fresh verified baseline."
+  ],
+  "parents": [
+    "evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168",
+    "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
+    "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca"
+  ],
+  "repository": {
+    "base_commit": "2f2119d98fb612840bf731eb1a6beb0aef904179",
+    "branch": "detached-release-worktree",
+    "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "DEPLOYED as the Release 3 portion of the authorized combined Release 3 + Release 4 production upload. Exact Release 3 content commit fb709f21429450aed75c47649885a36f9bc69543 (WP4 Approvals, WP6 Coach and WP5 Positions & Orders) is the exact parent/ancestor of deployed cutover commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6. Railway deployment 6d9bf13b-8489-472b-ad0b-a4a4500c358d reports SUCCESS. The original release tool stopped NOT CLEAN only because the immediate post-restart live-wallet read was temporarily unavailable. A fresh authorized read-only verification now proves the live wallet recovered to robinhood/read=true and production is otherwise clean: Robinhood connected/ok, Skylit ok, kill off, auto ceiling/environment, 49 unchanged variable names, all 16 agent records readable, desk flat at 0 open and 0 pending, and all four browser aliases serve ORISON. The paper wallet also improved from the allowed reference placeholder to nexus/read=true. This event records the already completed deployment; it performs no deployment or production mutation.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "release-3",
+    "deployed",
+    "combined-release",
+    "railway",
+    "verified",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-3",
+    "objective": "Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.",
+    "owner": "codex"
+  },
+  "tests": []
+}

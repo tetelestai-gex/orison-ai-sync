@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `9a474556050f5b18ba63034ca646e0507c28fd9d29d43d64391def59eb05438c` · Events: 149 · Watermark: 2026-11-24T21:10:35.655Z
+Event root: `a8f9a2dd8dc8b8be442ab74831daba9f6879912d9df6bc8f5acf4fc70f8185d2` · Events: 150 · Watermark: 2026-11-24T21:11:27.300Z
 
 ## Mission
 
@@ -141,10 +141,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-2-additive** — deployed — owner: claude
   - Release 2: the approved integration tip 2f2119d deployed to the existing Railway service, additive (Classic stays at /).
   - Evidence: [evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324](../events/2026/11/24/evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324.json)
-- **orison-release-3** — in_progress — owner: codex
-  - Run Release 3 and then Release 4 inside Evan's authorized production window.
-  - Evidence: [evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895](../events/2026/11/24/evt_331e052044b9289a86c69263e3c738afe248952f98bcc93ec492f93308a56895.json)
-  - Blockers: Current time is before 16:00 ET; production baseline, Railway dry run and deployment are prohibited until the authorized window opens.
+- **orison-release-3** — deployed — owner: codex
+  - Release the approved additive WP4/WP6/WP5 parity stack under Evan's guarded production procedure.
+  - Evidence: [evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a](../events/2026/11/24/evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a.json)
 - **orison-release-4** — tested — owner: codex
   - Run one combined deployment of Release 3 parity work and Release 4 WP7 cutover under Evan's guarded procedure.
   - Evidence: [evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168](../events/2026/11/24/evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168.json)
