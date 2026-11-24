@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ada585051ad4e48affcb36dc822410901b0b82678ae2bcb6ad9b235ccc0c4026` · Events: 100 · Watermark: 2026-11-24T03:01:57.594Z
+Event root: `a3296b4d1e02eed8d10182dc3b7c0717b88f54155ac79ff59bc2c3510e6de0f7` · Events: 101 · Watermark: 2026-11-24T03:04:58.194Z
 
 ## Mission
 
@@ -75,9 +75,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-coach** — reviewed — owner: gemini
   - Re-review Gemini WP6 Agent Coach exact commit 250949c05b54dc99e3cac24d0faabec34cce26eb.
   - Evidence: [evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b](../events/2026/11/23/evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b.json)
-- **orison-gemini-positions-orders** — implemented — owner: gemini
-  - WP5: Superseding commit 3028a018d8854eaf7d3e67078230e48874921d24 resolving Codex's round-2 blockers (replace orderIds-vs-exits sell count heuristic with pendingOrder truth, add real-desk filled-entry -> canceled-exit -> approval-only-exit regression, scope Execution.tsx live header copy cleanly).
-  - Evidence: [evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d](../events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json)
+- **orison-gemini-positions-orders** — reviewed — owner: gemini
+  - Re-review Gemini WP5 Positions & Orders exact commit 3028a018d8854eaf7d3e67078230e48874921d24.
+  - Evidence: [evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd](../events/2026/11/24/evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd.json)
+  - Blockers: Derive the current sell state without either the historical orderIds-count bug or the approved-order false-awaiting bug, and lock both pre-tap and post-tap cases with a real-desk regression.; Sanitize lastReconcileError before it crosses the ORISON contract; never render raw provider error text.; Correct ExecutionContext's live copy to acknowledge confirmed Controls actions including kill-and-flatten.
 - **orison-handoff-cutover** — proposed — owner: claude
   - Put ORISON on Railway in place; Codex and Gemini build the remaining cutover work.
   - Evidence: [evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69](../events/2026/11/23/evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69.json)

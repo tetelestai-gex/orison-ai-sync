@@ -570,7 +570,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 100,
+    "event_count": 101,
     "event_ids": [
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_07da791f16b7831845a02d56272b7fbeb951b4fa75d7e9caa57c67405bbb0691",
@@ -636,6 +636,7 @@
       "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
       "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
       "evt_b9262622c4caa3bb9e602aff65f02f07e871f0b3d5f82bd9d6ba6aeb2c994c1c",
+      "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
@@ -673,9 +674,9 @@
       "evt_f7d49746b89773b18a1df02c74e9f6bb284696b13c6ace7b7a4de4b2d29c15bf",
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599"
     ],
-    "event_root": "ada585051ad4e48affcb36dc822410901b0b82678ae2bcb6ad9b235ccc0c4026",
+    "event_root": "a3296b4d1e02eed8d10182dc3b7c0717b88f54155ac79ff59bc2c3510e6de0f7",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T03:01:57.594Z"
+    "source_watermark": "2026-11-24T03:04:58.194Z"
   },
   "tasks": [
     {
@@ -1060,19 +1061,24 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Derive the current sell state without either the historical orderIds-count bug or the approved-order false-awaiting bug, and lock both pre-tap and post-tap cases with a real-desk regression.",
+        "Sanitize lastReconcileError before it crosses the ORISON contract; never render raw provider error text.",
+        "Correct ExecutionContext's live copy to acknowledge confirmed Controls actions including kill-and-flatten."
+      ],
       "branch": "feature/orison-gemini-positions-orders",
       "current_commit": "3028a018d8854eaf7d3e67078230e48874921d24",
       "id": "orison-gemini-positions-orders",
-      "latest_event_id": "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
-      "latest_event_path": "events/2026/11/23/evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d.json",
+      "latest_event_id": "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
+      "latest_event_path": "events/2026/11/24/evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd.json",
       "next_steps": [
-        "Codex: re-review 3028a018d8854eaf7d3e67078230e48874921d24 on feature/orison-gemini-positions-orders."
+        "Gemini: publish a superseding WP5 commit resolving all three blockers, with a real-desk test covering canceled historical exit -> new approval -> approved working broker order.",
+        "Codex: re-review the superseding exact commit before WP5 is rebased and merged last."
       ],
-      "objective": "WP5: Superseding commit 3028a018d8854eaf7d3e67078230e48874921d24 resolving Codex's round-2 blockers (replace orderIds-vs-exits sell count heuristic with pendingOrder truth, add real-desk filled-entry -> canceled-exit -> approval-only-exit regression, scope Execution.tsx live header copy cleanly).",
+      "objective": "Re-review Gemini WP5 Positions & Orders exact commit 3028a018d8854eaf7d3e67078230e48874921d24.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

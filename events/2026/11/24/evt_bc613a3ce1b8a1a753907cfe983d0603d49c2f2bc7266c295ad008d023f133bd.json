@@ -1,0 +1,90 @@
+{
+  "actor": {
+    "environment": "ChatGPT desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "Derive the current sell state without either the historical orderIds-count bug or the approved-order false-awaiting bug, and lock both pre-tap and post-tap cases with a real-desk regression.",
+    "Sanitize lastReconcileError before it crosses the ORISON contract; never render raw provider error text.",
+    "Correct ExecutionContext's live copy to acknowledge confirmed Controls actions including kill-and-flatten."
+  ],
+  "content_hash": "bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
+  "created_at": "2026-11-24T03:04:58.194Z",
+  "decisions": [],
+  "event_id": "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "wp5-exact-review-3",
+      "kind": "repository",
+      "note": "Read the complete superseding diff and traced sell approval discovery through degen/brokers.ts into the ORISON adapter and UI.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-positions-orders:3028a018d8854eaf7d3e67078230e48874921d24 (diff 129462fd843ed6015da64a6410b6fbb70eb13a18..3028a018d8854eaf7d3e67078230e48874921d24)",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/degen/brokers.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/scripts/orison-browser/drive-positions-orders.cjs"
+  ],
+  "next_steps": [
+    "Gemini: publish a superseding WP5 commit resolving all three blockers, with a real-desk test covering canceled historical exit -> new approval -> approved working broker order.",
+    "Codex: re-review the superseding exact commit before WP5 is rebased and merged last."
+  ],
+  "parents": [
+    "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
+    "evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
+    "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
+    "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0"
+  ],
+  "repository": {
+    "base_commit": "129462fd843ed6015da64a6410b6fbb70eb13a18",
+    "branch": "feature/orison-gemini-positions-orders",
+    "current_commit": "3028a018d8854eaf7d3e67078230e48874921d24",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "A working approved Robinhood exit can remain displayed as awaiting Evan's tap.",
+    "Raw provider reconciliation error text can cross the ORISON API and render in the browser."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Codex re-reviewed Gemini WP5 exact 3028a018d8854eaf7d3e67078230e48874921d24. CHANGES REQUESTED: (1) sell state now checks only pendingOrder.orderId, but Robinhood sync discovers an approved broker order through findOrder() and appends its id only to trade.orderIds; an approved working exit therefore remains falsely labeled EXIT AWAITING APPROVAL. The new regression proves the historical-canceled pre-tap case but removed the required post-tap assertion. (2) livePositions.ts forwards lastReconcileError verbatim and PositionsOrders.tsx renders it; runtime stores caught provider error messages there, bypassing WP3's sanitization and potentially exposing sensitive text. Return only a generic/sanitized state. (3) ExecutionContext still says nothing on the page sends/cancels/places an order although Controls includes kill-and-flatten; scope that copy truthfully. WP5 otherwise remains GET-only and the exact diff is clean. The full gate was not rerun because the lifecycle and data-exposure blockers are independently decisive.",
+  "supersedes": [],
+  "tags": [
+    "wp5",
+    "review",
+    "changes-requested",
+    "codex",
+    "positions-orders",
+    "safety"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-positions-orders",
+    "objective": "Re-review Gemini WP5 Positions & Orders exact commit 3028a018d8854eaf7d3e67078230e48874921d24.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "git diff --check 129462fd843ed6015da64a6410b6fbb70eb13a18..3028a018d8854eaf7d3e67078230e48874921d24",
+      "cwd": "tetelestai-gex/Tetelestai",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
