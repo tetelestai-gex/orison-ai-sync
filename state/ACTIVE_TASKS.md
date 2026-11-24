@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `50790f345e46d261ffbeff1b002abeb80a553cfaa92ee3500e51750cb3a4bbc7`
+Event root: `a062ad4e59a4df3d1fd466fed50d97c18d535de8286595511b9f39ff14f16b79`
 
 ## codex-sync-test
 
@@ -155,12 +155,13 @@ Event root: `50790f345e46d261ffbeff1b002abeb80a553cfaa92ee3500e51750cb3a4bbc7`
 
 - Owner: gemini
 - Status: implemented
-- Objective: Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes across every ORISON page and panel, keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.
-- Approval required: no
+- Objective: Release candidate for exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c removing LIVE-mode preview placeholders and UNKNOWN chips across ORISON (pending Codex review and Evan's release).
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-live-placeholders
 - Commit: 9261bd4fc12d3930d846223247cc6dc3cceb693c
-- Next: Codex: independently review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c (zero trading code touched, strictly read-only, sanitized Robinhood account/error handling, preview copy preserved in PREVIEW mode) and run the Node 22 gate + drive-live-placeholders.cjs.; Do not merge into orison/integration until Codex approves; do not deploy (Evan runs releases himself).
+- Blockers: Pending independent Codex review and Node 22 gate on exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c before merge into orison/integration.; Not merged and not deployed; Evan runs any production release himself.
+- Next: Codex: review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c and run the Node 22 gate + drive-live-placeholders.cjs.; Evan: review and run release yourself after Codex approval (Gemini never merges unapproved work and never deploys).
 
 ## orison-gemini-terminal-type
 

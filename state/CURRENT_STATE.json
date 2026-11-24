@@ -620,6 +620,15 @@
   "recent_handoffs": [
     {
       "actor": "google/Gemini/Antigravity IDE",
+      "created_at": "2026-11-24T21:02:09.620Z",
+      "event_id": "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
+      "event_path": "events/2026/11/24/evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682.json",
+      "status": "implemented",
+      "summary": "RELEASE CANDIDATE (pending Codex independent review; NOT merged and NOT deployed) for orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (parent bb006b0). Replaces all LIVE-mode preview placeholders and UNKNOWN chips with read-only live desk facts across every ORISON page and panel while keeping preview copy strictly in PREVIEW mode; zero trading code touched, zero switch/limit/cap/approval/ceiling changes. Node v22.23.5 gate PASSED (1643 server / 113 client) and all 6 browser drivers PASSED (including 29/29 live-placeholder sweep with 125 /api/orison/* calls).",
+      "task_id": "orison-gemini-live-placeholders"
+    },
+    {
+      "actor": "google/Gemini/Antigravity IDE",
       "created_at": "2026-11-24T21:01:55.868Z",
       "event_id": "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
       "event_path": "events/2026/11/24/evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea.json",
@@ -698,20 +707,11 @@
       "status": "in_progress",
       "summary": "Release preparation is complete but production work is time-blocked. Release 3 exact fb709f2 and Release 4 exact bb006b0 are merged, independently reviewed, freshly Node-22 gated and published as release candidates; the recovery tag is pushed at fb709f2. The clean designated release worktree is detached at Release 3 exact with dependencies installed under Node 22.23.5. At 04:37 ET the authorized 16:00-16:40 ET window had not opened, so no baseline, Railway dry run, production contact or deployment occurred.",
       "task_id": "orison-release-3"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T09:36:04.067Z",
-      "event_id": "evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
-      "event_path": "events/2026/11/24/evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c.json",
-      "status": "merged",
-      "summary": "Fast-forwarded orison/integration from Release 3 exact fb709f21429450aed75c47649885a36f9bc69543 to independently approved WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6. The fresh Node 22.23.5 integration gate passed typecheck, 1,640 server tests and 110 retained client tests. Local HEAD, origin/orison/integration and git ls-remote match. After verifying the remote tag was absent, pushed archive/gexis-classic-next-mobile without force at exact pre-cutover parent fb709f21429450aed75c47649885a36f9bc69543 and verified it remotely. No deployment or production contact occurred.",
-      "task_id": "orison-codex-wp7"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 143,
+    "event_count": 144,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -764,6 +764,7 @@
       "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
       "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
+      "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
       "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
       "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
       "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
@@ -857,9 +858,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "50790f345e46d261ffbeff1b002abeb80a553cfaa92ee3500e51750cb3a4bbc7",
+    "event_root": "a062ad4e59a4df3d1fd466fed50d97c18d535de8286595511b9f39ff14f16b79",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T21:01:55.868Z"
+    "source_watermark": "2026-11-24T21:02:09.620Z"
   },
   "tasks": [
     {
@@ -1294,18 +1295,21 @@
     },
     {
       "active": true,
-      "approval_required": false,
-      "blockers": [],
+      "approval_required": true,
+      "blockers": [
+        "Pending independent Codex review and Node 22 gate on exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c before merge into orison/integration.",
+        "Not merged and not deployed; Evan runs any production release himself."
+      ],
       "branch": "feature/orison-gemini-live-placeholders",
       "current_commit": "9261bd4fc12d3930d846223247cc6dc3cceb693c",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
-      "latest_event_path": "events/2026/11/24/evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea.json",
+      "latest_event_id": "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
+      "latest_event_path": "events/2026/11/24/evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682.json",
       "next_steps": [
-        "Codex: independently review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c (zero trading code touched, strictly read-only, sanitized Robinhood account/error handling, preview copy preserved in PREVIEW mode) and run the Node 22 gate + drive-live-placeholders.cjs.",
-        "Do not merge into orison/integration until Codex approves; do not deploy (Evan runs releases himself)."
+        "Codex: review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c and run the Node 22 gate + drive-live-placeholders.cjs.",
+        "Evan: review and run release yourself after Codex approval (Gemini never merges unapproved work and never deploys)."
       ],
-      "objective": "Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes across every ORISON page and panel, keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.",
+      "objective": "Release candidate for exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c removing LIVE-mode preview placeholders and UNKNOWN chips across ORISON (pending Codex review and Evan's release).",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"

@@ -1,0 +1,118 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": "gemini-3.1-pro",
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Pending independent Codex review and Node 22 gate on exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c before merge into orison/integration.",
+    "Not merged and not deployed; Evan runs any production release himself."
+  ],
+  "content_hash": "5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
+  "created_at": "2026-11-24T21:02:09.620Z",
+  "decisions": [],
+  "event_id": "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "release-candidate-sha",
+      "kind": "repository",
+      "note": "Exact pushed SHA on feature/orison-gemini-live-placeholders verified against git ls-remote origin.",
+      "observed_at": "2026-11-24T21:01:03Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-live-placeholders:9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "release-candidate-gate",
+      "kind": "test",
+      "note": "Node v22.23.5 scripts/orison-gate.sh PASSED (typecheck OK; server 1643 passed; client 113 passed); all 6 browser drivers PASSED against local npm run orison:rehearse (drive-live-placeholders 29/29, cutover 14/14, live 16/16, coach 11/11, system 22/22, switches 71/71).",
+      "observed_at": "2026-11-24T21:00:40Z",
+      "reference": "tetelestai-gex/Tetelestai@9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/flow/FlowContext.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/ui.tsx",
+    "dashboard/server/test/orison.live.placeholders.test.ts",
+    "dashboard/client/src/orison/livePlaceholders.test.ts",
+    "dashboard/scripts/orison-browser/drive-live-placeholders.cjs"
+  ],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c and run the Node 22 gate + drive-live-placeholders.cjs.",
+    "Evan: review and run release yourself after Codex approval (Gemini never merges unapproved work and never deploys)."
+  ],
+  "parents": [
+    "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-live-placeholders",
+    "current_commit": "9261bd4fc12d3930d846223247cc6dc3cceb693c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "RELEASE CANDIDATE (pending Codex independent review; NOT merged and NOT deployed) for orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (parent bb006b0). Replaces all LIVE-mode preview placeholders and UNKNOWN chips with read-only live desk facts across every ORISON page and panel while keeping preview copy strictly in PREVIEW mode; zero trading code touched, zero switch/limit/cap/approval/ceiling changes. Node v22.23.5 gate PASSED (1643 server / 113 client) and all 6 browser drivers PASSED (including 29/29 live-placeholder sweep with 125 /api/orison/* calls).",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "live-placeholders",
+    "release-candidate",
+    "node22",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-gemini-live-placeholders",
+    "objective": "Release candidate for exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c removing LIVE-mode preview placeholders and UNKNOWN chips across ORISON (pending Codex review and Evan's release).",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "drive-live-placeholders.cjs (29/29); drive-cutover after (14/14); drive-live (16/16); drive-coach (11/11); drive-system (22/22); drive-switches (71/71)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
