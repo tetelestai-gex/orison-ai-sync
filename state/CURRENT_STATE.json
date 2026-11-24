@@ -620,6 +620,15 @@
   "recent_handoffs": [
     {
       "actor": "google/Gemini/Antigravity IDE",
+      "created_at": "2026-11-24T21:01:55.868Z",
+      "event_id": "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
+      "event_path": "events/2026/11/24/evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea.json",
+      "status": "implemented",
+      "summary": "Implemented orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (based on bb006b0). Strictly read-only with ZERO trading-code edits and zero changes to any switch, limit, cap, approval, or execution ceiling. Server: added read-only OrisonLive builders (executionRuntime, opsHealth, registryStatus, intelContext) wired in routes.ts so LIVE mode populates all 5 Execution Overview cards (Mode ceiling, Kill switch & news halt, Robinhood approvals pending, sanitized Robinhood connection with masked account only, sanitized Live reconciliation), live non-trading subsystem Health, live Registry statuses, live Market Intelligence permission/config, and live Research provenance — while keeping all preview strings intact in PREVIEW mode. Client: swept every page and panel (Execution, Agents, AgentDetail TradingDetail & OpsDetail, Dashboard, Shell SafetyMenu & IntelPanel, Intelligence, Research, FlowContext, ErrorBox) so LIVE mode never renders PREVIEW-DISABLED, UNKNOWN chips for live facts, or preview/snapshot wording. Added server & client guard tests plus drive-live-placeholders.cjs (29/29 passed, 125 /api/orison/* calls, 0 writes, 0 errors), passed all 5 existing browser drivers, and passed Node v22.23.5 scripts/orison-gate.sh (1643 server / 113 client). Ready for Codex review; not merged and not deployed.",
+      "task_id": "orison-gemini-live-placeholders"
+    },
+    {
+      "actor": "google/Gemini/Antigravity IDE",
       "created_at": "2026-11-24T20:44:04.438Z",
       "event_id": "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
       "event_path": "events/2026/11/24/evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356.json",
@@ -698,20 +707,11 @@
       "status": "merged",
       "summary": "Fast-forwarded orison/integration from Release 3 exact fb709f21429450aed75c47649885a36f9bc69543 to independently approved WP7 exact bb006b0665aba1c034b9c9be75c5aa64080e5ba6. The fresh Node 22.23.5 integration gate passed typecheck, 1,640 server tests and 110 retained client tests. Local HEAD, origin/orison/integration and git ls-remote match. After verifying the remote tag was absent, pushed archive/gexis-classic-next-mobile without force at exact pre-cutover parent fb709f21429450aed75c47649885a36f9bc69543 and verified it remotely. No deployment or production contact occurred.",
       "task_id": "orison-codex-wp7"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T09:32:40.886Z",
-      "event_id": "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
-      "event_path": "events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json",
-      "status": "merged",
-      "summary": "Fast-forwarded orison/integration from merged WP6 exact 4096738170d1bcb46f721cb16eaaf1a5f0456422 to Gemini-approved WP5 exact fb709f21429450aed75c47649885a36f9bc69543. The final Node 22.23.5 gate passed typecheck, 1,628 server tests and 289 client tests. The first full attempt hit two varying 5-second timeouts in agents.recording.test.ts; that whole file then passed 15/15 alone before the clean full rerun. Local HEAD, origin/orison/integration and git ls-remote match. No deployment, production contact, WP7 merge, tag push, live-execution change, approval-setting change, ceiling, limit or cap change occurred.",
-      "task_id": "orison-gemini-positions-orders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 142,
+    "event_count": 143,
     "event_ids": [
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
@@ -771,6 +771,7 @@
       "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
       "evt_681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
       "evt_70a4b9036e6ae00d65909ab2c7bde72c93a6f8296d14f3d739840a5dea23090e",
       "evt_718d303cd2d1c95440ccabe12c5d044f1de07023ef955ea0f770f328a847dd1e",
       "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
@@ -856,9 +857,9 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "7ef27dedb80628851c74abb1f3dabdb383c011c9569b388758c84c9289a09407",
+    "event_root": "50790f345e46d261ffbeff1b002abeb80a553cfaa92ee3500e51750cb3a4bbc7",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T20:44:04.438Z"
+    "source_watermark": "2026-11-24T21:01:55.868Z"
   },
   "tasks": [
     {
@@ -1296,19 +1297,18 @@
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-gemini-live-placeholders",
-      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "current_commit": "9261bd4fc12d3930d846223247cc6dc3cceb693c",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
-      "latest_event_path": "events/2026/11/24/evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356.json",
+      "latest_event_id": "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
+      "latest_event_path": "events/2026/11/24/evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea.json",
       "next_steps": [
-        "Compute Execution Overview runtime facts from the live desk read-only via OrisonLive (keeping preview copy ONLY in PREVIEW mode).",
-        "Sweep every ORISON page and panel (Execution, Agents, AgentDetail, Dashboard, Shell, Intelligence, Research, Journal, System, Flow, Memory) so LIVE mode never renders preview/snapshot copy or UNKNOWN chips for facts the live desk can answer.",
-        "Add server/client guard tests plus a non-vacuous browser sweep driver, pass the Node 22 gate, push non-force, and ask Codex to review the exact commit."
+        "Codex: independently review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c (zero trading code touched, strictly read-only, sanitized Robinhood account/error handling, preview copy preserved in PREVIEW mode) and run the Node 22 gate + drive-live-placeholders.cjs.",
+        "Do not merge into orison/integration until Codex approves; do not deploy (Evan runs releases himself)."
       ],
-      "objective": "Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes (Execution Overview, Agents, AgentDetail, Dashboard, and every other ORISON page/panel), keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.",
+      "objective": "Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes across every ORISON page and panel, keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": false,

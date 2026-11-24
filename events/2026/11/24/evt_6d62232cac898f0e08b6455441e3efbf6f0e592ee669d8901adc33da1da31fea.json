@@ -1,0 +1,147 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": "gemini-3.1-pro",
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
+  "created_at": "2026-11-24T21:01:55.868Z",
+  "decisions": [],
+  "event_id": "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "Non-force push verified: git rev-parse HEAD equals git ls-remote origin refs/heads/feature/orison-gemini-live-placeholders.",
+      "observed_at": "2026-11-24T21:01:03Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-live-placeholders:9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "live-placeholders-scope",
+      "kind": "repository",
+      "note": "Strictly read-only across shared/src/orison.ts, server/src/orison/*, and client/src/orison/* (plus tests and browser driver). ZERO trading code files touched (not even agents/runtime.ts or index.ts); ZERO changes to any switch, limit, cap, approval, or execution ceiling; preview isolation and all preview strings preserved intact in PREVIEW mode.",
+      "observed_at": "2026-11-24T21:01:03Z",
+      "reference": "tetelestai-gex/Tetelestai@9261bd4fc12d3930d846223247cc6dc3cceb693c diff from bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "live-placeholders-node22-gate",
+      "kind": "test",
+      "note": "Node v22.23.5 scripts/orison-gate.sh passed: typecheck OK; server 1643 passed (including new orison.live.placeholders.test.ts); client 113 passed (including new livePlaceholders.test.ts); GATE: PASSED.",
+      "observed_at": "2026-11-24T21:00:40Z",
+      "reference": "tetelestai-gex/Tetelestai@9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "live-placeholders-browser-sweep",
+      "kind": "test",
+      "note": "All 6 CDP browser drivers passed against local npm run orison:rehearse (LIVE mode): new drive-live-placeholders.cjs 29/29 PASSED (125 /api/orison/* requests, 0 old-desk API, 0 WebSockets, 0 non-GET writes, 0 console/page errors; Execution Overview cards [PAPER]/[RUNNING]/[0 PENDING]/[SIGN-IN NEEDED]/[OK]; Agents Health [OK,OK,OFF,OK,READY,OK,OK,OK]; zero preview/snapshot copy or false UNKNOWN across Dashboard, Safety menu, Intel sidebar, Execution, Agents, AgentDetail degen/archer/coach/recorder, Journal, System Robinhood+Health, Flow, Research, Intelligence), plus drive-cutover 14/14, drive-live 16/16, drive-coach 11/11, drive-system 22/22, drive-switches 71/71.",
+      "observed_at": "2026-11-24T20:59:20Z",
+      "reference": "dashboard/scripts/orison-browser/drive-live-placeholders.cjs at 9261bd4fc12d3930d846223247cc6dc3cceb693c",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/flow/FlowContext.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/ui.tsx",
+    "dashboard/server/test/orison.live.placeholders.test.ts",
+    "dashboard/client/src/orison/livePlaceholders.test.ts",
+    "dashboard/scripts/orison-browser/drive-live-placeholders.cjs"
+  ],
+  "files_examined": [
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/news/service.ts",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/livePositions.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/test/orison.execution.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.preview.safety.test.ts",
+    "dashboard/server/test/orison.golden.test.ts"
+  ],
+  "next_steps": [
+    "Codex: independently review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c (zero trading code touched, strictly read-only, sanitized Robinhood account/error handling, preview copy preserved in PREVIEW mode) and run the Node 22 gate + drive-live-placeholders.cjs.",
+    "Do not merge into orison/integration until Codex approves; do not deploy (Evan runs releases himself)."
+  ],
+  "parents": [
+    "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-gemini-live-placeholders",
+    "current_commit": "9261bd4fc12d3930d846223247cc6dc3cceb693c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "Implemented orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (based on bb006b0). Strictly read-only with ZERO trading-code edits and zero changes to any switch, limit, cap, approval, or execution ceiling. Server: added read-only OrisonLive builders (executionRuntime, opsHealth, registryStatus, intelContext) wired in routes.ts so LIVE mode populates all 5 Execution Overview cards (Mode ceiling, Kill switch & news halt, Robinhood approvals pending, sanitized Robinhood connection with masked account only, sanitized Live reconciliation), live non-trading subsystem Health, live Registry statuses, live Market Intelligence permission/config, and live Research provenance — while keeping all preview strings intact in PREVIEW mode. Client: swept every page and panel (Execution, Agents, AgentDetail TradingDetail & OpsDetail, Dashboard, Shell SafetyMenu & IntelPanel, Intelligence, Research, FlowContext, ErrorBox) so LIVE mode never renders PREVIEW-DISABLED, UNKNOWN chips for live facts, or preview/snapshot wording. Added server & client guard tests plus drive-live-placeholders.cjs (29/29 passed, 125 /api/orison/* calls, 0 writes, 0 errors), passed all 5 existing browser drivers, and passed Node v22.23.5 scripts/orison-gate.sh (1643 server / 113 client). Ready for Codex review; not merged and not deployed.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "live-placeholders",
+    "read-only",
+    "node22",
+    "browser-proof",
+    "ready-for-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-live-placeholders",
+    "objective": "Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes across every ORISON page and panel, keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "drive-live-placeholders.cjs (29/29, 125 /api/orison/* calls, 0 writes, 0 errors); drive-cutover after (14/14); drive-live (16/16); drive-coach (11/11); drive-system (22/22); drive-switches (71/71)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

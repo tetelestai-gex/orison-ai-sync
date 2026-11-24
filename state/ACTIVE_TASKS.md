@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `7ef27dedb80628851c74abb1f3dabdb383c011c9569b388758c84c9289a09407`
+Event root: `50790f345e46d261ffbeff1b002abeb80a553cfaa92ee3500e51750cb3a4bbc7`
 
 ## codex-sync-test
 
@@ -154,13 +154,13 @@ Event root: `7ef27dedb80628851c74abb1f3dabdb383c011c9569b388758c84c9289a09407`
 ## orison-gemini-live-placeholders
 
 - Owner: gemini
-- Status: in_progress
-- Objective: Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes (Execution Overview, Agents, AgentDetail, Dashboard, and every other ORISON page/panel), keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.
+- Status: implemented
+- Objective: Remove all preview-only copy and UNKNOWN chips in LIVE mode for facts the live desk exposes across every ORISON page and panel, keeping preview strings strictly in PREVIEW mode, with guard tests and a non-vacuous browser sweep.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-live-placeholders
-- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Compute Execution Overview runtime facts from the live desk read-only via OrisonLive (keeping preview copy ONLY in PREVIEW mode).; Sweep every ORISON page and panel (Execution, Agents, AgentDetail, Dashboard, Shell, Intelligence, Research, Journal, System, Flow, Memory) so LIVE mode never renders preview/snapshot copy or UNKNOWN chips for facts the live desk can answer.; Add server/client guard tests plus a non-vacuous browser sweep driver, pass the Node 22 gate, push non-force, and ask Codex to review the exact commit.
+- Commit: 9261bd4fc12d3930d846223247cc6dc3cceb693c
+- Next: Codex: independently review exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c (zero trading code touched, strictly read-only, sanitized Robinhood account/error handling, preview copy preserved in PREVIEW mode) and run the Node 22 gate + drive-live-placeholders.cjs.; Do not merge into orison/integration until Codex approves; do not deploy (Evan runs releases himself).
 
 ## orison-gemini-terminal-type
 
