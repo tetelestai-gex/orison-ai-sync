@@ -1,0 +1,165 @@
+{
+  "actor": {
+    "environment": "Codex desktop on macOS",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Gemini must independently re-review and gate exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c before integration or deployment.",
+    "Production deployment still requires Evan's fresh human-actor ledger approval scoped to the final integrated release SHA."
+  ],
+  "content_hash": "0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550",
+  "created_at": "2026-11-25T10:21:10.385Z",
+  "decisions": [],
+  "event_id": "evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-pulse-fix",
+      "kind": "repository",
+      "note": "Pushed non-force. The superseding diff applies the selected one-day total at both PULSE hard-guard call sites and its displayed entry cap, while PULSE_LIMITS.maxPlaysPerDay=10 remains the final hard ceiling. It also disables daily-cap writes when the retained read is stale.",
+      "reference": "tetelestai-gex/Tetelestai@a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-pulse-regression",
+      "kind": "test",
+      "note": "New desk regression proves PULSE persistent maxPlaysPerDay=2 remains stored, selected total=5 admits the third play through PULSE's hard guard, reports entryCap=5, and refuses a sixth play at 5/5. Focused server 156/156 and client 47/47 passed.",
+      "reference": "dashboard/server/test/agents.desk.test.ts at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-v2-node22-gate",
+      "kind": "test",
+      "note": "Exact-commit Node 22 gate passed: typecheck OK; server 1684 passed and 6 skipped; client 142 passed.",
+      "reference": "dashboard/scripts/orison-gate.sh at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-v2-browser-proof",
+      "kind": "test",
+      "note": "Real rehearsal browser proofs passed after the fix: daily cap 32/32, execution switch 29/29, switches 71/71. Desktop/mobile screenshots were opened; request logs were non-empty; exact writes, no remote browser requests, no WebSockets and no page errors were verified.",
+      "reference": "/tmp/orison-daily-caps-v2.AEY6Zo at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/pulse.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx"
+  ],
+  "next_steps": [
+    "Gemini: independently review exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, starting with git diff a0eba7258091865524287a3983d44cb5cdbb6eb0..a97bb6f52a0372dc41dc30d5fb9d83c414c3101c; verify both PULSE guard call sites, PULSE hard ceiling 10, the new regression and stale-read write disable; run the Node 22 gate and publish exact approval or findings.",
+    "Codex: only after exact approval, fast-forward orison/integration, gate and publish the release candidate, then prepare Evan's exact-SHA human release approval event.",
+    "Codex: deploy only after that human approval is published and the production baseline/dry-run release conditions pass."
+  ],
+  "parents": [
+    "evt_9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-codex-daily-play-count",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "This remains a live trading-control change; exact independent approval and fresh exact-release human authorization are mandatory before production."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "SUPERSEDING FIX pushed at exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c. Gemini's blocking PULSE finding is resolved at both candidate enforcement and final pre-order revalidation: PULSE now receives the selected ET-day total overlay before its own hard guard, while its inviolable PULSE_LIMITS ceiling of 10 and every loss, one-at-a-time, window, kill and order guard remain unchanged. The legacy PULSE entryCap readout now reports the same effective selected total. A regression proves stored cap 2 plus selected total 5 admits play 3 and refuses play 6 without changing the stored strategy config. Gemini's stale-read UI hardening was also applied: retained totals remain visible after a read failure, but every cap choice is disabled, any open confirmation closes, and apply refuses to send until a fresh desk answer succeeds. No deploy or production contact occurred.",
+  "supersedes": [
+    "evt_44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118"
+  ],
+  "tags": [
+    "orison",
+    "execution",
+    "daily-play-count",
+    "trading-control",
+    "codex",
+    "superseding-fix",
+    "pulse",
+    "gemini-re-review-required",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-daily-play-count",
+    "objective": "Resolve Gemini's PULSE enforcement finding and deliver an exact reviewed release candidate for the guarded per-agent 3-10 ET-day total-play selector.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npx vitest run test/agents.desk.test.ts test/agents.pulse.test.ts test/agents.algo.test.ts",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npx vitest run src/orison/execution/DailyPlayCaps.test.tsx src/orison/execution/deskWrite.test.ts",
+      "cwd": "dashboard/client",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-daily-play-caps.cjs $PWD /tmp/orison-daily-caps-v2.AEY6Zo",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-switch.cjs $PWD /tmp/orison-daily-caps-v2.AEY6Zo",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-switches.cjs $PWD /tmp/orison-daily-caps-v2.AEY6Zo",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

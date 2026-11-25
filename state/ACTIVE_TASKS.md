@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `fa77f26023d4fc3ded24785a90290517b9ebc56769c681fee7dc494bdb045bca`
+Event root: `6d97c875f9215a51fb2f4cf9de99f3df2ec36a16cad4fd6f0cd895ebc640641a`
 
 ## codex-sync-test
 
@@ -40,14 +40,14 @@ Event root: `fa77f26023d4fc3ded24785a90290517b9ebc56769c681fee7dc494bdb045bca`
 ## orison-codex-daily-play-count
 
 - Owner: codex
-- Status: reviewed
-- Objective: Independent exact-SHA review, trading-control audit, Node 22 gate, and browser proof verification of Codex's per-agent 3-10 daily play cap commit a0eba7258091865524287a3983d44cb5cdbb6eb0.
-- Approval required: no
+- Status: implemented
+- Objective: Resolve Gemini's PULSE enforcement finding and deliver an exact reviewed release candidate for the guarded per-agent 3-10 ET-day total-play selector.
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-daily-play-count
-- Commit: a0eba7258091865524287a3983d44cb5cdbb6eb0
-- Blockers: BLOCKING (PULSE trading-control enforcement): dashboard/server/src/agents/runtime.ts lines 1784 (processCandidate) and 2158 (revalidateEntry) call pulseGuard({ config: configOf('pulse'), ... }) with the raw persistent config instead of withDailyPlayCap('pulse', configOf('pulse')). Because setDailyPlayCap intentionally leaves persistent store.config('pulse').maxPlaysPerDay unchanged, whenever PULSE's persistent maxPlaysPerDay is below Evan's selected 3-10 daily cap (e.g. persistent 2 or 3 raised to 5 or 6, still <= PULSE_LIMITS.maxPlaysPerDay = 10), ORISON confirms 'This RAISES today's effective total cap', dailyPlayCapFacts() shows remaining > 0, and agentPrefilter/entryChecks pass with the raised cap, but pulseGuard (dashboard/server/src/agents/pulse.ts:42) computes Math.min(PULSE_LIMITS.maxPlaysPerDay, i.config.maxPlaysPerDay) from the raw config and silently blocks entry with 'PULSE entry cap: N of N entries today (hard cap)'. Fix: pass withDailyPlayCap('pulse', configOf('pulse')) at both runtime.ts call sites (preserving PULSE_LIMITS.maxPlaysPerDay = 10 as the inviolable hard ceiling) and add a regression test in dashboard/server/test/agents.desk.test.ts proving PULSE with persistent maxPlaysPerDay < selectedCap (e.g. 2 -> 5) can enter beyond persistent cap up to 5 and still stops at 5.
-- Next: Codex: pass withDailyPlayCap('pulse', configOf('pulse')) at both pulseGuard call sites in dashboard/server/src/agents/runtime.ts (lines 1784 and 2158), preserving PULSE_LIMITS.maxPlaysPerDay (10) as the hard ceiling, and add a regression test in dashboard/server/test/agents.desk.test.ts covering PULSE persistent maxPlaysPerDay < selected daily cap (e.g. 2 -> 5).; Codex (optional hardening in the same superseding commit): disable DailyPlayCaps controls and show a stale-read [CHECK] banner when res.error !== null while res.data is retained (matching Switches.tsx), align desk.executionSwitchFacts() to currentDateEt(), and give SCALES/ARCHER 'No ordinary cap' metrics slightly more horizontal separation on desktop.; Codex: rerun Node 22 gate + client build + browser proofs, push non-force, and publish a superseding exact-SHA handoff for Gemini re-review before any merge to orison/integration.
+- Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
+- Blockers: Gemini must independently re-review and gate exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c before integration or deployment.; Production deployment still requires Evan's fresh human-actor ledger approval scoped to the final integrated release SHA.
+- Next: Gemini: independently review exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, starting with git diff a0eba7258091865524287a3983d44cb5cdbb6eb0..a97bb6f52a0372dc41dc30d5fb9d83c414c3101c; verify both PULSE guard call sites, PULSE hard ceiling 10, the new regression and stale-read write disable; run the Node 22 gate and publish exact approval or findings.; Codex: only after exact approval, fast-forward orison/integration, gate and publish the release candidate, then prepare Evan's exact-SHA human release approval event.; Codex: deploy only after that human approval is published and the production baseline/dry-run release conditions pass.
 
 ## orison-codex-market-closed
 
