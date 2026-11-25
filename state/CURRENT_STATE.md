@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `0a1465846fcf37670d7ceeb7d1cfe59f4fbb0beda729d7ab23e1c325a3249f34` · Events: 161 · Watermark: 2026-11-25T08:24:05.106Z
+Event root: `fa77f26023d4fc3ded24785a90290517b9ebc56769c681fee7dc494bdb045bca` · Events: 162 · Watermark: 2026-11-25T10:10:37.812Z
 
 ## Mission
 
@@ -31,10 +31,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
-- **orison-codex-daily-play-count** — implemented — owner: codex — approval required
-  - Add a guarded per-agent 3-10 play-count selector to the ORISON Execution desk so Evan can control each agent's remaining opportunity budget for the ET trading day, with truthful used/remaining feedback and no bypass of existing guards.
-  - Evidence: [evt_44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118](../events/2026/11/25/evt_44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118.json)
-  - Blockers: Gemini must independently review and gate exact commit a0eba7258091865524287a3983d44cb5cdbb6eb0 before integration.; Production deployment requires a fresh human-actor approval from Evan scoped to the exact reviewed release SHA; Codex will not impersonate that approval.
+- **orison-codex-daily-play-count** — reviewed — owner: codex
+  - Independent exact-SHA review, trading-control audit, Node 22 gate, and browser proof verification of Codex's per-agent 3-10 daily play cap commit a0eba7258091865524287a3983d44cb5cdbb6eb0.
+  - Evidence: [evt_9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a](../events/2026/11/25/evt_9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a.json)
+  - Blockers: BLOCKING (PULSE trading-control enforcement): dashboard/server/src/agents/runtime.ts lines 1784 (processCandidate) and 2158 (revalidateEntry) call pulseGuard({ config: configOf('pulse'), ... }) with the raw persistent config instead of withDailyPlayCap('pulse', configOf('pulse')). Because setDailyPlayCap intentionally leaves persistent store.config('pulse').maxPlaysPerDay unchanged, whenever PULSE's persistent maxPlaysPerDay is below Evan's selected 3-10 daily cap (e.g. persistent 2 or 3 raised to 5 or 6, still <= PULSE_LIMITS.maxPlaysPerDay = 10), ORISON confirms 'This RAISES today's effective total cap', dailyPlayCapFacts() shows remaining > 0, and agentPrefilter/entryChecks pass with the raised cap, but pulseGuard (dashboard/server/src/agents/pulse.ts:42) computes Math.min(PULSE_LIMITS.maxPlaysPerDay, i.config.maxPlaysPerDay) from the raw config and silently blocks entry with 'PULSE entry cap: N of N entries today (hard cap)'. Fix: pass withDailyPlayCap('pulse', configOf('pulse')) at both runtime.ts call sites (preserving PULSE_LIMITS.maxPlaysPerDay = 10 as the inviolable hard ceiling) and add a regression test in dashboard/server/test/agents.desk.test.ts proving PULSE with persistent maxPlaysPerDay < selectedCap (e.g. 2 -> 5) can enter beyond persistent cap up to 5 and still stops at 5.
 - **orison-codex-market-closed** — tested — owner: codex — approval required
   - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
   - Evidence: [evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c](../events/2026/11/24/evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c.json)

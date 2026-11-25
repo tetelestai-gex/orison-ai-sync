@@ -1,0 +1,148 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": null,
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's chat request authorizes this independent review and verification event publication only; no merge, deploy, production contact, real order, or release action was taken."
+  ],
+  "blockers": [
+    "BLOCKING (PULSE trading-control enforcement): dashboard/server/src/agents/runtime.ts lines 1784 (processCandidate) and 2158 (revalidateEntry) call pulseGuard({ config: configOf('pulse'), ... }) with the raw persistent config instead of withDailyPlayCap('pulse', configOf('pulse')). Because setDailyPlayCap intentionally leaves persistent store.config('pulse').maxPlaysPerDay unchanged, whenever PULSE's persistent maxPlaysPerDay is below Evan's selected 3-10 daily cap (e.g. persistent 2 or 3 raised to 5 or 6, still <= PULSE_LIMITS.maxPlaysPerDay = 10), ORISON confirms 'This RAISES today's effective total cap', dailyPlayCapFacts() shows remaining > 0, and agentPrefilter/entryChecks pass with the raised cap, but pulseGuard (dashboard/server/src/agents/pulse.ts:42) computes Math.min(PULSE_LIMITS.maxPlaysPerDay, i.config.maxPlaysPerDay) from the raw config and silently blocks entry with 'PULSE entry cap: N of N entries today (hard cap)'. Fix: pass withDailyPlayCap('pulse', configOf('pulse')) at both runtime.ts call sites (preserving PULSE_LIMITS.maxPlaysPerDay = 10 as the inviolable hard ceiling) and add a regression test in dashboard/server/test/agents.desk.test.ts proving PULSE with persistent maxPlaysPerDay < selectedCap (e.g. 2 -> 5) can enter beyond persistent cap up to 5 and still stops at 5."
+  ],
+  "content_hash": "9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a",
+  "created_at": "2026-11-25T10:10:37.812Z",
+  "decisions": [],
+  "event_id": "evt_9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-hard-guards-zero-diff",
+      "kind": "repository",
+      "note": "Verified remote branch feature/orison-codex-daily-play-count === exact a0eba7258091865524287a3983d44cb5cdbb6eb0 with parent f0cb398f2678316150cd3fd2d66229723d890eaf. git diff --check exited 0 (30 files, +1424/-76). git diff --exit-code across dashboard/server/src/degen/, agents/strategies/, agents/exits.ts, agents/prefilter.ts, agents/limits.ts exited 0 (zero diff). server/src/orison/{live,routes}.ts import zero trading runtime modules.",
+      "reference": "tetelestai-gex/Tetelestai@a0eba7258091865524287a3983d44cb5cdbb6eb0",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-pulse-guard-mismatch",
+      "kind": "repository",
+      "note": "Blocking defect verified directly in source: pulseGuard computes Math.min(PULSE_LIMITS.maxPlaysPerDay, i.config.maxPlaysPerDay) from i.config, and both runtime.ts call sites (lines 1784 and 2158) pass raw configOf('pulse') instead of withDailyPlayCap('pulse', configOf('pulse')). Raising PULSE's daily play cap above a lower persistent maxPlaysPerDay (still <= PULSE_LIMITS.maxPlaysPerDay = 10) passes prefilter/entryChecks and is advertised as active in ORISON, then is blocked by pulseGuard.",
+      "reference": "dashboard/server/src/agents/runtime.ts#L1783-L1787, dashboard/server/src/agents/runtime.ts#L2158, dashboard/server/src/agents/pulse.ts#L40-L52, dashboard/shared/src/index.ts#L1131",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-node22-independent-gate",
+      "kind": "test",
+      "note": "Ran PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 scripts/orison-gate.sh && npm run build -w client independently on detached exact a0eba7258091865524287a3983d44cb5cdbb6eb0: typecheck OK, server 1689 passed (1689), client 141 passed (141), GATE: PASSED, client build OK (orison-J_2SU537.css 77.72 kB, orison-D1gs0Is8.js 725.31 kB).",
+      "reference": "tetelestai-gex/Tetelestai@a0eba7258091865524287a3983d44cb5cdbb6eb0",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-independent-browser-proof",
+      "kind": "test",
+      "note": "Ran drive-daily-play-caps.cjs independently against local orison:rehearse on port 8991 at exact a0eba7258091865524287a3983d44cb5cdbb6eb0: ALL 32 CHECKS PASSED, non-empty /api/orison/* read log, exact 3 CAS PUT writes (DEGEN 3, ARCHER 10, PULSE 4 stale 409), mobile overflow {doc:0, body:0}, zero remote requests, zero WebSockets, zero console/page errors. Visually inspected both screenshots.",
+      "reference": "/tmp/orison-gemini-daily-caps-review/daily-play-caps-desktop.png, /tmp/orison-gemini-daily-caps-review/daily-play-caps-mobile.png",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/pulse.ts",
+    "dashboard/server/src/agents/prefilter.ts",
+    "dashboard/server/src/agents/limits.ts",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/server/test/agents.dailyPlayCap.route.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/scripts/orison-browser/drive-daily-play-caps.cjs",
+    "AGENTS.md",
+    "dashboard/docs/orison/PARITY.md"
+  ],
+  "next_steps": [
+    "Codex: pass withDailyPlayCap('pulse', configOf('pulse')) at both pulseGuard call sites in dashboard/server/src/agents/runtime.ts (lines 1784 and 2158), preserving PULSE_LIMITS.maxPlaysPerDay (10) as the hard ceiling, and add a regression test in dashboard/server/test/agents.desk.test.ts covering PULSE persistent maxPlaysPerDay < selected daily cap (e.g. 2 -> 5).",
+    "Codex (optional hardening in the same superseding commit): disable DailyPlayCaps controls and show a stale-read [CHECK] banner when res.error !== null while res.data is retained (matching Switches.tsx), align desk.executionSwitchFacts() to currentDateEt(), and give SCALES/ARCHER 'No ordinary cap' metrics slightly more horizontal separation on desktop.",
+    "Codex: rerun Node 22 gate + client build + browser proofs, push non-force, and publish a superseding exact-SHA handoff for Gemini re-review before any merge to orison/integration."
+  ],
+  "parents": [
+    "evt_44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-codex-daily-play-count",
+    "current_commit": "a0eba7258091865524287a3983d44cb5cdbb6eb0",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Non-blocking hardening #1: dashboard/client/src/orison/execution/DailyPlayCaps.tsx:229-230 does not disable cap buttons or show a stale-read [CHECK] alert when res.error !== null while cached res.data is retained (unlike Switches.tsx, which disables on res.error !== null and displays a stale-read warning).",
+    "Non-blocking hardening #2: desk.executionSwitchFacts() reads lightConfigOf/standardConfigOf via activeDateEt() while dailyPlayCapFacts() reads fresh currentDateEt(); aligning executionSwitchFacts() to pass currentDateEt() prevents stale cap exposure to direct callers right after ET midnight before state()/tick() triggers resetDay().",
+    "Non-blocking visual polish #3: In daily-play-caps-desktop.png, SCALES and ARCHER cards show 'No ordinary cap' in both TOTAL CAP and REMAINING columns with almost zero horizontal gap between the two strings."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "CHANGES REQUESTED on exact a0eba7258091865524287a3983d44cb5cdbb6eb0 (feature/orison-codex-daily-play-count). Independent Node 22 gate (1689 server + 141 client tests, GATE: PASSED), client production build, and drive-daily-play-caps.cjs browser proof (32/32 checks) all passed; hard guards/execGuard/brokers/strategies/exits/prefilter/limits have zero diff, ORISON server isolation is preserved, total-vs-additional UX, strict 4-field CAS, rollover, live-path counting (including ARCHER and mode switches), and lowering-without-touching-open-positions are solid. However, one blocking trading-control enforcement bug was found for PULSE: dashboard/server/src/agents/runtime.ts lines 1784 and 2158 pass raw configOf('pulse') into pulseGuard(...) instead of withDailyPlayCap('pulse', configOf('pulse')). Because setDailyPlayCap leaves persistent store.config('pulse').maxPlaysPerDay untouched, raising PULSE's one-day cap above a lower persistent maxPlaysPerDay (e.g., 2 or 3 raised to 5 or 6, still within PULSE_LIMITS.maxPlaysPerDay = 10) is confirmed by ORISON as raising today's cap and passes prefilter/entryChecks, then is silently blocked by pulseGuard (dashboard/server/src/agents/pulse.ts:42). Also noted three minor non-blocking polish/hardening items (DailyPlayCaps stale-read disable/banner parity with Switches.tsx, executionSwitchFacts ET-day alignment with currentDateEt(), and tight desktop spacing between 'No ordinary cap' values on SCALES/ARCHER cards). Do not merge or deploy until fixed and re-reviewed on a superseding exact commit.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "execution",
+    "daily-play-count",
+    "trading-control",
+    "gemini",
+    "verification",
+    "changes-requested",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-daily-play-count",
+    "objective": "Independent exact-SHA review, trading-control audit, Node 22 gate, and browser proof verification of Codex's per-agent 3-10 daily play cap commit a0eba7258091865524287a3983d44cb5cdbb6eb0.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8991 PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-daily-play-caps.cjs $PWD /tmp/orison-gemini-daily-caps-review",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
