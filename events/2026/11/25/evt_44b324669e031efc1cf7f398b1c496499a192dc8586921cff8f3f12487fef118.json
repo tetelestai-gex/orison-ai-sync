@@ -1,0 +1,174 @@
+{
+  "actor": {
+    "environment": "Codex desktop on macOS",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "The requested 3-10 choice is a total for the current ET day, not 3-10 additional entries.",
+    "All 16 current options agents are in scope; archived futures agents are not part of the ORISON options execution desk."
+  ],
+  "blockers": [
+    "Gemini must independently review and gate exact commit a0eba7258091865524287a3983d44cb5cdbb6eb0 before integration.",
+    "Production deployment requires a fresh human-actor approval from Evan scoped to the exact reviewed release SHA; Codex will not impersonate that approval."
+  ],
+  "content_hash": "44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118",
+  "created_at": "2026-11-25T08:24:05.106Z",
+  "decisions": [],
+  "event_id": "evt_44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-commit",
+      "kind": "repository",
+      "note": "Pushed non-force on feature/orison-codex-daily-play-count. The trading-control change is limited to an ET-day memo overlay, guarded setter/route, live-path final cap check, and read-only ORISON facts; execGuard, strategies, order paths, sizing, exits, approvals, ceiling and broker logic are unchanged.",
+      "reference": "tetelestai-gex/Tetelestai@a0eba7258091865524287a3983d44cb5cdbb6eb0",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-node22-gate",
+      "kind": "test",
+      "note": "Full Node 22 gate passed twice after the replay hot-path optimization: typecheck OK; server 1683 passed and 6 skipped; client 141 passed.",
+      "reference": "dashboard/scripts/orison-gate.sh at a0eba7258091865524287a3983d44cb5cdbb6eb0",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-browser-proof",
+      "kind": "test",
+      "note": "Real ORISON rehearsal browser proofs passed: daily total controls 32/32, execution switch regression 29/29, and switches regression 71/71. Desktop and 430px screenshots were opened and inspected; the request log was non-empty and exact writes were verified.",
+      "reference": "dashboard/scripts/orison-browser at a0eba7258091865524287a3983d44cb5cdbb6eb0",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/drive-daily-play-caps.cjs",
+    "dashboard/scripts/orison-browser/drive-switch.cjs",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/agents.dailyPlayCap.route.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.approvals.test.ts",
+    "dashboard/server/test/orison.coach.test.ts",
+    "dashboard/server/test/orison.execswitch.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.livePositions.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/agents/prefilter.ts",
+    "dashboard/server/src/agents/limits.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts"
+  ],
+  "next_steps": [
+    "Gemini: review exact a0eba7258091865524287a3983d44cb5cdbb6eb0, starting with the trading-control runtime diff; verify total-versus-additional semantics, cap-last enforcement, all 16 agents, counting and rollover, four-field CAS, and unchanged hard guards; run an independent Node 22 gate and publish exact approval or findings.",
+    "Codex: after exact Gemini approval only, fast-forward orison/integration, gate the exact result, publish a release candidate naming both the existing market-closed delta and this daily-play-count delta, and prepare Evan's exact-SHA human approval draft.",
+    "Codex: deploy only after Evan publishes that fresh human approval and all release baseline/dry-run conditions pass."
+  ],
+  "parents": [
+    "evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-codex-daily-play-count",
+    "current_commit": "a0eba7258091865524287a3983d44cb5cdbb6eb0",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Selecting a total above an agent's ordinary strategy cap intentionally raises that one play-count limit for the current ET day, so the UI requires an explicit acknowledgement and exact typed phrase.",
+    "The overlay affects live eligibility as requested; independent exact-SHA review and fresh human deployment approval remain mandatory."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "IMPLEMENTED and pushed exact a0eba7258091865524287a3983d44cb5cdbb6eb0. ORISON Execution now gives every one of the 16 options agents exact 3-10 TOTAL-plays-today buttons, shows used and resulting remaining plays, persists only for the current ET date, and applies the selected ceiling last across ordinary, hot-start, Algo/No Limit, Standard, Light, SCALES and live-only ARCHER paths. Lowering below usage blocks only new entries and never touches an open position. Writes require a risk acknowledgement, exact typed phrase, strict four-field date/override/strategy compare-and-set body, and a matching fresh desk reread before DONE. This is a live trading-control change explicitly requested by Evan. It does not alter any strategy, entry setup, sizing, exit, broker, order, execGuard, kill, loss, approval, execution-ceiling or cap other than the selected one-day play total.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "execution",
+    "daily-play-count",
+    "trading-control",
+    "codex",
+    "implemented",
+    "gemini-review-required",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-daily-play-count",
+    "objective": "Add a guarded per-agent 3-10 play-count selector to the ORISON Execution desk so Evan can control each agent's remaining opportunity budget for the ET trading day, with truthful used/remaining feedback and no bypass of existing guards.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-daily-play-caps.cjs $PWD /tmp/orison-daily-caps.Y2pwXm",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-switch.cjs $PWD /tmp/orison-daily-caps.Y2pwXm",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-switches.cjs $PWD /tmp/orison-daily-caps.Y2pwXm",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

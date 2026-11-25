@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9432b503019cedddec209920899c13fdbd926146ff0a0ff2dfebbd27ee4455c5`
+Event root: `0a1465846fcf37670d7ceeb7d1cfe59f4fbb0beda729d7ab23e1c325a3249f34`
 
 ## codex-sync-test
 
@@ -40,14 +40,14 @@ Event root: `9432b503019cedddec209920899c13fdbd926146ff0a0ff2dfebbd27ee4455c5`
 ## orison-codex-daily-play-count
 
 - Owner: codex
-- Status: in_progress
+- Status: implemented
 - Objective: Add a guarded per-agent 3-10 play-count selector to the ORISON Execution desk so Evan can control each agent's remaining opportunity budget for the ET trading day, with truthful used/remaining feedback and no bypass of existing guards.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-daily-play-count
-- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
-- Blockers: Gemini exact-SHA approval and independent Node 22 gate are required before merge or deployment.; Before production, Evan must publish a fresh human-actor ledger approval scoped to the exact reviewed release SHA; Codex will prepare the draft but will not impersonate Evan.
-- Next: Codex: inventory the existing maxPlaysPerDay runtime/config/write path and implement the smallest guarded end-to-end change on feature/orison-codex-daily-play-count.; Codex: run focused tests, browser proof, and the full Node 22 gate; push non-force and publish the exact implementation event.; Gemini: review the trading-control diff first, verify bounds/confirmation/used-versus-remaining semantics, run an independent gate, and publish exact approval or findings.; Codex: only after exact approval, integrate, gate the exact result, publish a release candidate, take the required production baseline and dry run, then deploy the approved exact SHA.
+- Commit: a0eba7258091865524287a3983d44cb5cdbb6eb0
+- Blockers: Gemini must independently review and gate exact commit a0eba7258091865524287a3983d44cb5cdbb6eb0 before integration.; Production deployment requires a fresh human-actor approval from Evan scoped to the exact reviewed release SHA; Codex will not impersonate that approval.
+- Next: Gemini: review exact a0eba7258091865524287a3983d44cb5cdbb6eb0, starting with the trading-control runtime diff; verify total-versus-additional semantics, cap-last enforcement, all 16 agents, counting and rollover, four-field CAS, and unchanged hard guards; run an independent Node 22 gate and publish exact approval or findings.; Codex: after exact Gemini approval only, fast-forward orison/integration, gate the exact result, publish a release candidate naming both the existing market-closed delta and this daily-play-count delta, and prepare Evan's exact-SHA human approval draft.; Codex: deploy only after Evan publishes that fresh human approval and all release baseline/dry-run conditions pass.
 
 ## orison-codex-market-closed
 
