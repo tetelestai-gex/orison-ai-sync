@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `ba5f14785de75d7905b7d84101a3a8bafd551b3e2ad12ad6ff1b75b656def424`
+Event root: `9432b503019cedddec209920899c13fdbd926146ff0a0ff2dfebbd27ee4455c5`
 
 ## codex-sync-test
 
@@ -36,6 +36,18 @@ Event root: `ba5f14785de75d7905b7d84101a3a8bafd551b3e2ad12ad6ff1b75b656def424`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-codex-daily-play-count
+
+- Owner: codex
+- Status: in_progress
+- Objective: Add a guarded per-agent 3-10 play-count selector to the ORISON Execution desk so Evan can control each agent's remaining opportunity budget for the ET trading day, with truthful used/remaining feedback and no bypass of existing guards.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-daily-play-count
+- Commit: f0cb398f2678316150cd3fd2d66229723d890eaf
+- Blockers: Gemini exact-SHA approval and independent Node 22 gate are required before merge or deployment.; Before production, Evan must publish a fresh human-actor ledger approval scoped to the exact reviewed release SHA; Codex will prepare the draft but will not impersonate Evan.
+- Next: Codex: inventory the existing maxPlaysPerDay runtime/config/write path and implement the smallest guarded end-to-end change on feature/orison-codex-daily-play-count.; Codex: run focused tests, browser proof, and the full Node 22 gate; push non-force and publish the exact implementation event.; Gemini: review the trading-control diff first, verify bounds/confirmation/used-versus-remaining semantics, run an independent gate, and publish exact approval or findings.; Codex: only after exact approval, integrate, gate the exact result, publish a release candidate, take the required production baseline and dry run, then deploy the approved exact SHA.
 
 ## orison-codex-market-closed
 

@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 159,
+    "event_count": 160,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -768,6 +768,7 @@
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2",
       "evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df",
+      "evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4",
       "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
       "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
@@ -885,9 +886,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "ba5f14785de75d7905b7d84101a3a8bafd551b3e2ad12ad6ff1b75b656def424",
+    "event_root": "9432b503019cedddec209920899c13fdbd926146ff0a0ff2dfebbd27ee4455c5",
     "filtered_task": null,
-    "source_watermark": "2026-11-25T07:18:57.997Z"
+    "source_watermark": "2026-11-25T07:37:36.988Z"
   },
   "tasks": [
     {
@@ -1019,6 +1020,29 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [
+        "Gemini exact-SHA approval and independent Node 22 gate are required before merge or deployment.",
+        "Before production, Evan must publish a fresh human-actor ledger approval scoped to the exact reviewed release SHA; Codex will prepare the draft but will not impersonate Evan."
+      ],
+      "branch": "feature/orison-codex-daily-play-count",
+      "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "id": "orison-codex-daily-play-count",
+      "latest_event_id": "evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4",
+      "latest_event_path": "events/2026/11/25/evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4.json",
+      "next_steps": [
+        "Codex: inventory the existing maxPlaysPerDay runtime/config/write path and implement the smallest guarded end-to-end change on feature/orison-codex-daily-play-count.",
+        "Codex: run focused tests, browser proof, and the full Node 22 gate; push non-force and publish the exact implementation event.",
+        "Gemini: review the trading-control diff first, verify bounds/confirmation/used-versus-remaining semantics, run an independent gate, and publish exact approval or findings.",
+        "Codex: only after exact approval, integrate, gate the exact result, publish a release candidate, take the required production baseline and dry run, then deploy the approved exact SHA."
+      ],
+      "objective": "Add a guarded per-agent 3-10 play-count selector to the ORISON Execution desk so Evan can control each agent's remaining opportunity budget for the ET trading day, with truthful used/remaining feedback and no bypass of existing guards.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ba5f14785de75d7905b7d84101a3a8bafd551b3e2ad12ad6ff1b75b656def424` · Events: 159 · Watermark: 2026-11-25T07:18:57.997Z
+Event root: `9432b503019cedddec209920899c13fdbd926146ff0a0ff2dfebbd27ee4455c5` · Events: 160 · Watermark: 2026-11-25T07:37:36.988Z
 
 ## Mission
 
@@ -31,6 +31,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
+- **orison-codex-daily-play-count** — in_progress — owner: codex — approval required
+  - Add a guarded per-agent 3-10 play-count selector to the ORISON Execution desk so Evan can control each agent's remaining opportunity budget for the ET trading day, with truthful used/remaining feedback and no bypass of existing guards.
+  - Evidence: [evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4](../events/2026/11/25/evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4.json)
+  - Blockers: Gemini exact-SHA approval and independent Node 22 gate are required before merge or deployment.; Before production, Evan must publish a fresh human-actor ledger approval scoped to the exact reviewed release SHA; Codex will prepare the draft but will not impersonate Evan.
 - **orison-codex-market-closed** — tested — owner: codex — approval required
   - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
   - Evidence: [evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c](../events/2026/11/24/evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c.json)

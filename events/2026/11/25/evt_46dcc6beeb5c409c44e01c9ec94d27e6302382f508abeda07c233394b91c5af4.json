@@ -1,0 +1,66 @@
+{
+  "actor": {
+    "environment": "Codex desktop on macOS",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "Evan's request means a bounded daily opportunity control, not permission to bypass or raise any other risk cap, approval, execution ceiling, or order guard.",
+    "Deployment authority is specific to this requested feature and only after Gemini independently approves the exact release commit; it does not restore standing deployment authority for unrelated work."
+  ],
+  "blockers": [
+    "Gemini exact-SHA approval and independent Node 22 gate are required before merge or deployment.",
+    "Before production, Evan must publish a fresh human-actor ledger approval scoped to the exact reviewed release SHA; Codex will prepare the draft but will not impersonate Evan."
+  ],
+  "content_hash": "46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4",
+  "created_at": "2026-11-25T07:37:36.988Z",
+  "decisions": [],
+  "event_id": "evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: inventory the existing maxPlaysPerDay runtime/config/write path and implement the smallest guarded end-to-end change on feature/orison-codex-daily-play-count.",
+    "Codex: run focused tests, browser proof, and the full Node 22 gate; push non-force and publish the exact implementation event.",
+    "Gemini: review the trading-control diff first, verify bounds/confirmation/used-versus-remaining semantics, run an independent gate, and publish exact approval or findings.",
+    "Codex: only after exact approval, integrate, gate the exact result, publish a release candidate, take the required production baseline and dry run, then deploy the approved exact SHA."
+  ],
+  "parents": [
+    "evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
+    "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-codex-daily-play-count",
+    "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "A misleading total-versus-remaining label could grant more plays than Evan intends; the UI and confirmation must show both used and resulting remaining counts.",
+    "This setting affects live order eligibility, so server-side bounds, typed confirmation, audit evidence, focused guard tests, independent review, and exact-SHA release gating are required."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIMED from Evan's current chat request. Codex will add 3-10 per-agent play-count choices in ORISON Execution using the desk's existing guarded configuration path. The control must state what has already been used and what remains today, reject unsafe or stale writes, preserve every existing kill switch, ceiling, approval, broker, sizing, loss and order guard, and never mutate historical trades. This is a live trading-control change explicitly requested by Evan. Gemini must independently review the exact commit and run the Node 22 gate before merge or deployment. No code, production, or trading state has changed in this claim event.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "execution",
+    "daily-play-count",
+    "trading-control",
+    "codex",
+    "claimed",
+    "gemini-review-required",
+    "deploy-after-approval"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-daily-play-count",
+    "objective": "Add a guarded per-agent 3-10 play-count selector to the ORISON Execution desk so Evan can control each agent's remaining opportunity budget for the ET trading day, with truthful used/remaining feedback and no bypass of existing guards.",
+    "owner": "codex"
+  },
+  "tests": []
+}
