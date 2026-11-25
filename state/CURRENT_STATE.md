@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `ebb260cb17ee7b929501c6fba3008ae6f59975f887c3c1493725e3bfc8ff3a58` · Events: 158 · Watermark: 2026-11-24T23:09:46.542Z
+Event root: `ba5f14785de75d7905b7d84101a3a8bafd551b3e2ad12ad6ff1b75b656def424` · Events: 159 · Watermark: 2026-11-25T07:18:57.997Z
 
 ## Mission
 
@@ -87,9 +87,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-gemini-coach** — merged — owner: gemini
   - Merge independently approved WP6 Agent Coach into orison/integration after WP4.
   - Evidence: [evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df](../events/2026/11/24/evt_450d0c1c43ac967c36325f705d1c1f783234c5884e367e5278178bd8f103f1df.json)
-- **orison-gemini-live-placeholders** — implemented — owner: gemini
-  - Produce a truthful LIVE-mode placeholder replacement on the current market-closed integration tip f0cb398, resolving all 6 Codex blockers, and hand the exact commit to Codex for independent review.
-  - Evidence: [evt_f7a5b16737e3aa1069a66c0f2830b1061eae473edcc53b2ea15d058f1abe90cb](../events/2026/11/24/evt_f7a5b16737e3aa1069a66c0f2830b1061eae473edcc53b2ea15d058f1abe90cb.json)
+- **orison-gemini-live-placeholders** — reviewed — owner: gemini
+  - Independently review Gemini's superseding live-placeholders-v2 exact commit for truthful live status, fail-closed behavior, market-closed preservation, scope, tests, and browser evidence.
+  - Evidence: [evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3](../events/2026/11/25/evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3.json)
+  - Blockers: Extend the additive read-only structural agent facts with the desk's per-agent phaseText/scanning verdict and use them before declaring an ordinary agent Active/Allowed; add a mixed-window regression where the desk is scanning but one agent is before/after its own window.; Do not turn config.coachEnabled=true into runtime Active/OK. Add an actual runtime-health accessor or report configured/unknown/unavailable without a green health claim; update the existing test that currently locks the false-green mapping.; Fail news closed when enabled/feed/halt state is incomplete: a missing or invalid feed.ok must not become Active/OK or support an Allowed desk permission. Add incomplete-state and thrown/missing-feed regressions.; Make meta errors win over retained data and propagate poll errors instead of falling back to the first answer. Add tests for stale LIVE data plus error and a successful first read followed by a failed poll.; Pass the full OrisonEnv through Execution and Agents context panes. checking/error must render explicit checking/unavailable semantics, never the PREVIEW display-only promise or stored-configuration interpretation.; Preserve the server's distinct live verdict in Agents sidebar metadata: Blocked must not read off, and Killed/Benched/Stood down/Paused must not all read paused. Add rendered assertions for each verdict.
 - **orison-gemini-positions-orders** — merged — owner: gemini
   - Merge independently approved WP5 Positions & Orders last in the parity stack.
   - Evidence: [evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214](../events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json)

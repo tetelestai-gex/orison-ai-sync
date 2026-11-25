@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 158,
+    "event_count": 159,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -800,6 +800,7 @@
       "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
       "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
       "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+      "evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3",
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
       "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
@@ -884,9 +885,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "ebb260cb17ee7b929501c6fba3008ae6f59975f887c3c1493725e3bfc8ff3a58",
+    "event_root": "ba5f14785de75d7905b7d84101a3a8bafd551b3e2ad12ad6ff1b75b656def424",
     "filtered_task": null,
-    "source_watermark": "2026-11-24T23:09:46.542Z"
+    "source_watermark": "2026-11-25T07:18:57.997Z"
   },
   "tasks": [
     {
@@ -1341,21 +1342,28 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Extend the additive read-only structural agent facts with the desk's per-agent phaseText/scanning verdict and use them before declaring an ordinary agent Active/Allowed; add a mixed-window regression where the desk is scanning but one agent is before/after its own window.",
+        "Do not turn config.coachEnabled=true into runtime Active/OK. Add an actual runtime-health accessor or report configured/unknown/unavailable without a green health claim; update the existing test that currently locks the false-green mapping.",
+        "Fail news closed when enabled/feed/halt state is incomplete: a missing or invalid feed.ok must not become Active/OK or support an Allowed desk permission. Add incomplete-state and thrown/missing-feed regressions.",
+        "Make meta errors win over retained data and propagate poll errors instead of falling back to the first answer. Add tests for stale LIVE data plus error and a successful first read followed by a failed poll.",
+        "Pass the full OrisonEnv through Execution and Agents context panes. checking/error must render explicit checking/unavailable semantics, never the PREVIEW display-only promise or stored-configuration interpretation.",
+        "Preserve the server's distinct live verdict in Agents sidebar metadata: Blocked must not read off, and Killed/Benched/Stood down/Paused must not all read paused. Add rendered assertions for each verdict."
+      ],
       "branch": "feature/orison-gemini-live-placeholders-v2",
       "current_commit": "2278dc0dc678469d5ef668482c23ecfc2fe69bd9",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_f7a5b16737e3aa1069a66c0f2830b1061eae473edcc53b2ea15d058f1abe90cb",
-      "latest_event_path": "events/2026/11/24/evt_f7a5b16737e3aa1069a66c0f2830b1061eae473edcc53b2ea15d058f1abe90cb.json",
+      "latest_event_id": "evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3",
+      "latest_event_path": "events/2026/11/25/evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3.json",
       "next_steps": [
-        "Codex: independently review exact commit 2278dc0dc678469d5ef668482c23ecfc2fe69bd9 on feature/orison-gemini-live-placeholders-v2 (range-diff vs 9261bd4, Node 22 gate, cold/open/closed/error browser proof).",
-        "After Codex approves and merges live-placeholders-v2 into orison/integration, Codex rebases order-test onto that new tip and hands the rebased exact SHA back to Gemini for range-diff and gate review.",
-        "After order-test merges, Gemini rebases approved terminal-type (1809c10) onto the tip for final Codex review. No deploy."
+        "Gemini: publish a superseding exact commit resolving all six blockers with focused server/client tests and an expanded browser driver that exercises the missed states.",
+        "Codex: range-diff, run the Node 22 gate and exact rebuilt browser proofs, then re-review the superseding SHA before any merge.",
+        "After live-placeholders is approved and merged, Codex will rebase the independently approved order-test; terminal typography remains last. No deploy."
       ],
-      "objective": "Produce a truthful LIVE-mode placeholder replacement on the current market-closed integration tip f0cb398, resolving all 6 Codex blockers, and hand the exact commit to Codex for independent review.",
+      "objective": "Independently review Gemini's superseding live-placeholders-v2 exact commit for truthful live status, fail-closed behavior, market-closed preservation, scope, tests, and browser evidence.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": false,

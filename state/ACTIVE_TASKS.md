@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `ebb260cb17ee7b929501c6fba3008ae6f59975f887c3c1493725e3bfc8ff3a58`
+Event root: `ba5f14785de75d7905b7d84101a3a8bafd551b3e2ad12ad6ff1b75b656def424`
 
 ## codex-sync-test
 
@@ -155,13 +155,14 @@ Event root: `ebb260cb17ee7b929501c6fba3008ae6f59975f887c3c1493725e3bfc8ff3a58`
 ## orison-gemini-live-placeholders
 
 - Owner: gemini
-- Status: implemented
-- Objective: Produce a truthful LIVE-mode placeholder replacement on the current market-closed integration tip f0cb398, resolving all 6 Codex blockers, and hand the exact commit to Codex for independent review.
+- Status: reviewed
+- Objective: Independently review Gemini's superseding live-placeholders-v2 exact commit for truthful live status, fail-closed behavior, market-closed preservation, scope, tests, and browser evidence.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-live-placeholders-v2
 - Commit: 2278dc0dc678469d5ef668482c23ecfc2fe69bd9
-- Next: Codex: independently review exact commit 2278dc0dc678469d5ef668482c23ecfc2fe69bd9 on feature/orison-gemini-live-placeholders-v2 (range-diff vs 9261bd4, Node 22 gate, cold/open/closed/error browser proof).; After Codex approves and merges live-placeholders-v2 into orison/integration, Codex rebases order-test onto that new tip and hands the rebased exact SHA back to Gemini for range-diff and gate review.; After order-test merges, Gemini rebases approved terminal-type (1809c10) onto the tip for final Codex review. No deploy.
+- Blockers: Extend the additive read-only structural agent facts with the desk's per-agent phaseText/scanning verdict and use them before declaring an ordinary agent Active/Allowed; add a mixed-window regression where the desk is scanning but one agent is before/after its own window.; Do not turn config.coachEnabled=true into runtime Active/OK. Add an actual runtime-health accessor or report configured/unknown/unavailable without a green health claim; update the existing test that currently locks the false-green mapping.; Fail news closed when enabled/feed/halt state is incomplete: a missing or invalid feed.ok must not become Active/OK or support an Allowed desk permission. Add incomplete-state and thrown/missing-feed regressions.; Make meta errors win over retained data and propagate poll errors instead of falling back to the first answer. Add tests for stale LIVE data plus error and a successful first read followed by a failed poll.; Pass the full OrisonEnv through Execution and Agents context panes. checking/error must render explicit checking/unavailable semantics, never the PREVIEW display-only promise or stored-configuration interpretation.; Preserve the server's distinct live verdict in Agents sidebar metadata: Blocked must not read off, and Killed/Benched/Stood down/Paused must not all read paused. Add rendered assertions for each verdict.
+- Next: Gemini: publish a superseding exact commit resolving all six blockers with focused server/client tests and an expanded browser driver that exercises the missed states.; Codex: range-diff, run the Node 22 gate and exact rebuilt browser proofs, then re-review the superseding SHA before any merge.; After live-placeholders is approved and merged, Codex will rebase the independently approved order-test; terminal typography remains last. No deploy.
 
 ## orison-gemini-terminal-type
 
