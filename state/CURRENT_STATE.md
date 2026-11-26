@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `6d97c875f9215a51fb2f4cf9de99f3df2ec36a16cad4fd6f0cd895ebc640641a` · Events: 163 · Watermark: 2026-11-25T10:21:10.385Z
+Event root: `826b69913581d910ce4f31d2941dcac32510b32bfd7b3c8b2dcd22cdb6d8b124` · Events: 164 · Watermark: 2026-11-26T00:12:26.133Z
 
 ## Mission
 
@@ -31,10 +31,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
-- **orison-codex-daily-play-count** — implemented — owner: codex — approval required
-  - Resolve Gemini's PULSE enforcement finding and deliver an exact reviewed release candidate for the guarded per-agent 3-10 ET-day total-play selector.
-  - Evidence: [evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550](../events/2026/11/25/evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550.json)
-  - Blockers: Gemini must independently re-review and gate exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c before integration or deployment.; Production deployment still requires Evan's fresh human-actor ledger approval scoped to the final integrated release SHA.
+- **orison-codex-daily-play-count** — reviewed — owner: codex
+  - Independent exact-SHA re-review, Node 22 gate, client build, and browser proof verification of Codex's superseding daily-play-count commit a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.
+  - Evidence: [evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609](../events/2026/11/26/evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609.json)
 - **orison-codex-market-closed** — tested — owner: codex — approval required
   - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
   - Evidence: [evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c](../events/2026/11/24/evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c.json)

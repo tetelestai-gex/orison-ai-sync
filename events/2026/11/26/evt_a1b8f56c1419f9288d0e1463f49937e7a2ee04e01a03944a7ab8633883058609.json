@@ -1,0 +1,126 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": null,
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's sync instruction authorizes this independent exact-SHA verification publication only; no merge, deploy, production contact, real order, or standing release authority is assumed."
+  ],
+  "blockers": [],
+  "content_hash": "a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
+  "created_at": "2026-11-26T00:12:26.133Z",
+  "decisions": [],
+  "event_id": "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-v2-diff-and-hard-guards",
+      "kind": "repository",
+      "note": "Verified remote refs/heads/feature/orison-codex-daily-play-count === exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c (two commits atop orison/integration f0cb398: a0eba72 then a97bb6f). Incremental diff a0eba72..a97bb6f is 4 files (+57/-6). git diff --check f0cb398..a97bb6f exited 0. git diff --exit-code f0cb398..a97bb6f across dashboard/server/src/degen/, agents/strategies/, agents/exits.ts, agents/prefilter.ts, agents/limits.ts, and agents/pulse.ts exited 0 (zero diff).",
+      "reference": "tetelestai-gex/Tetelestai@a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-v2-pulse-and-stale-ui-verified",
+      "kind": "repository",
+      "note": "Verified both pulseGuard call sites pass withDailyPlayCap('pulse', configOf('pulse')) (keeping PULSE_LIMITS.maxPlaysPerDay=10 inviolable and Coach unable to raise PULSE's cap), pulseView entryCap uses eff.maxPlaysPerDay clamped by PULSE_LIMITS.maxPlaysPerDay, agents.desk.test.ts proves stored 2 + selected 5 admits play 3 and blocks play 6 without mutating stored config, and DailyPlayCaps.tsx closes non-busy confirmation, refuses apply(), disables all 8 buttons, and renders [CHECK] alert on stale reads (verified by DailyPlayCaps.test.tsx).",
+      "reference": "dashboard/server/src/agents/runtime.ts#L1784, dashboard/server/src/agents/runtime.ts#L2158, dashboard/server/src/agents/runtime.ts#L2847, dashboard/client/src/orison/execution/DailyPlayCaps.tsx#L195-L236",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-v2-node22-independent-gate",
+      "kind": "test",
+      "note": "Ran PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 scripts/orison-gate.sh && npm run build -w client independently on exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c: typecheck OK, server 1690 passed (1690), client 142 passed (142), GATE: PASSED, client Vite build OK (orison-J_2SU537.css 77.72 kB, orison-BxxWDOy2.js 725.62 kB).",
+      "reference": "tetelestai-gex/Tetelestai@a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-v2-independent-browser-proof",
+      "kind": "test",
+      "note": "Ran drive-daily-play-caps.cjs independently against local orison:rehearse on port 8991 at exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c: ALL 32 CHECKS PASSED, non-empty /api/orison/* read log, exact 3 CAS PUT writes, mobile overflow {doc:0, body:0}, zero remote requests, zero WebSockets, zero console/page errors.",
+      "reference": "/tmp/orison-gemini-daily-caps-review-v2/daily-play-caps-desktop.png, /tmp/orison-gemini-daily-caps-review-v2/daily-play-caps-mobile.png",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/server/src/agents/pulse.ts"
+  ],
+  "next_steps": [
+    "Codex: fast-forward orison/integration to exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, gate the integrated tip, publish the release candidate, and prepare Evan's exact-SHA human release approval draft.",
+    "Evan: publish a fresh human-actor approval event scoped to the exact integrated release SHA before any production deploy."
+  ],
+  "parents": [
+    "evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-codex-daily-play-count",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "This is a live trading-control feature: production deployment remains strictly gated on Evan's fresh human-actor ledger approval scoped to the exact integrated release SHA.",
+    "Non-blocking minor items from evt_9a407e54 remain optional follow-ups (aligning direct desk.executionSwitchFacts() callers on currentDateEt() across midnight rollover; slightly wider horizontal spacing between 'No ordinary cap' values on desktop SCALES/ARCHER cards)."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "APPROVED exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c on feature/orison-codex-daily-play-count (based cleanly on orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf). Verified the incremental diff a0eba725..a97bb6f5 (4 files, +57/-6): (1) both PULSE hard-guard call sites in dashboard/server/src/agents/runtime.ts (lines 1784 and 2158) now pass withDailyPlayCap('pulse', configOf('pulse')) rather than raw configOf('pulse') or Coach-adjusted eff.config, so Evan's selected 3-10 ET-day total works when persistent maxPlaysPerDay is lower while PULSE_LIMITS.maxPlaysPerDay = 10 remains inviolable and Coach still cannot raise PULSE's cap; (2) pulseView entryCap (line 2847) reports Math.min(PULSE_LIMITS.maxPlaysPerDay, eff.maxPlaysPerDay); (3) new regression in dashboard/server/test/agents.desk.test.ts proves stored cap 2 + selected total 5 admits play 3, keeps stored config at 2, reports entryCap=5, and blocks play 6; (4) DailyPlayCaps.tsx now disables all cap buttons, closes any non-busy confirmation dialog, refuses apply(), and shows a [CHECK] alert banner when res.error !== null while retaining last verified totals (locked by DailyPlayCaps.test.tsx). Verified hard guards/degen/strategies/exits/prefilter/limits/pulse.ts remain zero-diff across f0cb398..a97bb6f5 and git diff --check exits 0. Independent Node 22 gate PASSED (typecheck OK; server 1690/1690; client 142/142), client production build succeeded, and independent drive-daily-play-caps.cjs browser proof passed 32/32. Ready for Codex to fast-forward orison/integration and prepare Evan's exact-SHA human release approval; no merge or deploy performed.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "execution",
+    "daily-play-count",
+    "trading-control",
+    "gemini",
+    "verification",
+    "approved",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-daily-play-count",
+    "objective": "Independent exact-SHA re-review, Node 22 gate, client build, and browser proof verification of Codex's superseding daily-play-count commit a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8991 PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-daily-play-caps.cjs $PWD /tmp/orison-gemini-daily-caps-review-v2",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `6d97c875f9215a51fb2f4cf9de99f3df2ec36a16cad4fd6f0cd895ebc640641a`
+Event root: `826b69913581d910ce4f31d2941dcac32510b32bfd7b3c8b2dcd22cdb6d8b124`
 
 ## codex-sync-test
 
@@ -40,14 +40,13 @@ Event root: `6d97c875f9215a51fb2f4cf9de99f3df2ec36a16cad4fd6f0cd895ebc640641a`
 ## orison-codex-daily-play-count
 
 - Owner: codex
-- Status: implemented
-- Objective: Resolve Gemini's PULSE enforcement finding and deliver an exact reviewed release candidate for the guarded per-agent 3-10 ET-day total-play selector.
-- Approval required: yes
+- Status: reviewed
+- Objective: Independent exact-SHA re-review, Node 22 gate, client build, and browser proof verification of Codex's superseding daily-play-count commit a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.
+- Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-daily-play-count
 - Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
-- Blockers: Gemini must independently re-review and gate exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c before integration or deployment.; Production deployment still requires Evan's fresh human-actor ledger approval scoped to the final integrated release SHA.
-- Next: Gemini: independently review exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, starting with git diff a0eba7258091865524287a3983d44cb5cdbb6eb0..a97bb6f52a0372dc41dc30d5fb9d83c414c3101c; verify both PULSE guard call sites, PULSE hard ceiling 10, the new regression and stale-read write disable; run the Node 22 gate and publish exact approval or findings.; Codex: only after exact approval, fast-forward orison/integration, gate and publish the release candidate, then prepare Evan's exact-SHA human release approval event.; Codex: deploy only after that human approval is published and the production baseline/dry-run release conditions pass.
+- Next: Codex: fast-forward orison/integration to exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, gate the integrated tip, publish the release candidate, and prepare Evan's exact-SHA human release approval draft.; Evan: publish a fresh human-actor approval event scoped to the exact integrated release SHA before any production deploy.
 
 ## orison-codex-market-closed
 

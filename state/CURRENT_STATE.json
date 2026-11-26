@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 163,
+    "event_count": 164,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -821,6 +821,7 @@
       "evt_9fcc1b071ad319f2530c2776e3c07fdbf838c25fc1ebfa9857fa17bb5de79922",
       "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
       "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
+      "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
@@ -889,9 +890,9 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
     ],
-    "event_root": "6d97c875f9215a51fb2f4cf9de99f3df2ec36a16cad4fd6f0cd895ebc640641a",
+    "event_root": "826b69913581d910ce4f31d2941dcac32510b32bfd7b3c8b2dcd22cdb6d8b124",
     "filtered_task": null,
-    "source_watermark": "2026-11-25T10:21:10.385Z"
+    "source_watermark": "2026-11-26T00:12:26.133Z"
   },
   "tasks": [
     {
@@ -1026,25 +1027,21 @@
     },
     {
       "active": true,
-      "approval_required": true,
-      "blockers": [
-        "Gemini must independently re-review and gate exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c before integration or deployment.",
-        "Production deployment still requires Evan's fresh human-actor ledger approval scoped to the final integrated release SHA."
-      ],
+      "approval_required": false,
+      "blockers": [],
       "branch": "feature/orison-codex-daily-play-count",
       "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
       "id": "orison-codex-daily-play-count",
-      "latest_event_id": "evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550",
-      "latest_event_path": "events/2026/11/25/evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550.json",
+      "latest_event_id": "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
+      "latest_event_path": "events/2026/11/26/evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609.json",
       "next_steps": [
-        "Gemini: independently review exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, starting with git diff a0eba7258091865524287a3983d44cb5cdbb6eb0..a97bb6f52a0372dc41dc30d5fb9d83c414c3101c; verify both PULSE guard call sites, PULSE hard ceiling 10, the new regression and stale-read write disable; run the Node 22 gate and publish exact approval or findings.",
-        "Codex: only after exact approval, fast-forward orison/integration, gate and publish the release candidate, then prepare Evan's exact-SHA human release approval event.",
-        "Codex: deploy only after that human approval is published and the production baseline/dry-run release conditions pass."
+        "Codex: fast-forward orison/integration to exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, gate the integrated tip, publish the release candidate, and prepare Evan's exact-SHA human release approval draft.",
+        "Evan: publish a fresh human-actor approval event scoped to the exact integrated release SHA before any production deploy."
       ],
-      "objective": "Resolve Gemini's PULSE enforcement finding and deliver an exact reviewed release candidate for the guarded per-agent 3-10 ET-day total-play selector.",
+      "objective": "Independent exact-SHA re-review, Node 22 gate, client build, and browser proof verification of Codex's superseding daily-play-count commit a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,
