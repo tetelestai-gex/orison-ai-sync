@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 168,
+    "event_count": 169,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -799,6 +799,7 @@
       "evt_765178319558be8afe6e4334a1e80046217310555bf71a1e82c9854c0397c324",
       "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+      "evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
       "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
@@ -894,9 +895,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "b16f5ce11b9ef7ed758d8f806de36e1ff2dc0b6acda09c863289162d122eeff6",
+    "event_root": "56f949671ba1103d3322acaba3b51384ad77e602911a1fcd7db517d32c28d126",
     "filtered_task": null,
-    "source_watermark": "2026-11-27T00:28:51.392Z"
+    "source_watermark": "2026-11-27T00:35:29.000Z"
   },
   "tasks": [
     {
@@ -1747,6 +1748,25 @@
       ],
       "objective": "Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.",
       "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "deployed"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-codex-market-closed",
+      "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "id": "orison-release-5-market-closed",
+      "latest_event_id": "evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0",
+      "latest_event_path": "events/2026/11/27/evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0.json",
+      "next_steps": [
+        "Evan: after 09:31 ET on 2026-11-27 confirm the Nexus balance reads in ORISON (Balances) and the strip says the 13:00 early close; tell an AI if not.",
+        "Codex: fix the release tool's stale known-good rollback SHA (it must name bb006b0 or the last deployed source, never db166a5) and consider the load-flaky 5 s timeouts in agents.recording, memory.http and orison.preview.safety; review Gemini's live-placeholders 66d2e1c.",
+        "Evan: a fresh human-actor approval scoped to the exact integrated SHA is still required before any deploy of a97bb6f (daily play-count control)."
+      ],
+      "objective": "Release 5: the independently approved market-closed commit f0cb398 deployed to the existing Railway service.",
+      "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "deployed"
     },

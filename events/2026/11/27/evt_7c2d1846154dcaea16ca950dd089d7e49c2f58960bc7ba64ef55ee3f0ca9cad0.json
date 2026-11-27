@@ -1,0 +1,88 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's chat instruction 'can you deploy' referred to exact SHA f0cb398 as presented; no ledger approval event backs it."
+  ],
+  "blockers": [],
+  "content_hash": "7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0",
+  "created_at": "2026-11-27T00:35:29.000Z",
+  "decisions": [],
+  "event_id": "evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the local HEAD.",
+      "observed_at": "2026-11-27T00:35:29.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-market-closed:f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Evan: after 09:31 ET on 2026-11-27 confirm the Nexus balance reads in ORISON (Balances) and the strip says the 13:00 early close; tell an AI if not.",
+    "Codex: fix the release tool's stale known-good rollback SHA (it must name bb006b0 or the last deployed source, never db166a5) and consider the load-flaky 5 s timeouts in agents.recording, memory.http and orison.preview.safety; review Gemini's live-placeholders 66d2e1c.",
+    "Evan: a fresh human-actor approval scoped to the exact integrated SHA is still required before any deploy of a97bb6f (daily play-count control)."
+  ],
+  "parents": [
+    "evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c"
+  ],
+  "repository": {
+    "base_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+    "branch": "feature/orison-codex-market-closed",
+    "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Release tool's printed rollback target db166a5 is stale (pre-ORISON); using it would undo the cutover. Fix before the next release.",
+    "Nexus paper wallet shows 'unavailable' until the first in-window tick (Friday 2026-11-27 09:30 ET); not yet observed to recover this time.",
+    "Local release gate has 5-second test timeouts that flake under load; the gate was strict and the deploy waited for load to drop."
+  ],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "RELEASE 5 DEPLOYED by Claude Code at 2026-11-27T00:27:49Z (16:27 PST, 19:27 ET, Thanksgiving, market closed all day). AUTHORITY: Evan's chat instruction on 2026-11-26 (his words, 'can you deploy', after Claude had shown him the exact SHA f0cb398 and the commands). There is NO new human-actor approval event in the ledger for this release; this is Evan's chat instruction as relayed by Claude, UNVERIFIED in the ledger sense. WHAT IS LIVE: exact commit f0cb398f2678316150cd3fd2d66229723d890eaf (Codex's market-closed feature: exchange-calendar-aware session, closed market reads, slower polling while closed; independently approved by Gemini evt_08797dec6c16 and re-gated on the integrated tip by Codex evt_6da64815bf6a) as Railway deployment 566461eb-4b81-4171-b218-2ec8a730122e, SUCCESS per Railway's own deployment list (read-only). The previous deployment 6d9bf13b (Release 3+4, bb006b0) is now REMOVED. HOW: npm run orison:release --go --confirm 'DEPLOY f0cb398' from the clean checkout ~/Developer/Tetelestai-orison-release at f0cb398, against a complete baseline taken 2026-11-27T00:19:05Z (49 variable names, desk flat: 0 open, 0 working). THREE ATTEMPTS: attempts 1 and 2 were stopped by the LOCAL GATE before any production step (nothing deployed): 5-second test timeouts under machine load average 19-26 (attempt 1: agents.recording x2; attempt 2: memory.http and orison.preview.safety, one each; all are assertion-free timeouts, and agents.recording passed 15/15 when run alone with a 120 s timeout). Attempt 3, after the load fell, passed the full gate (server 1651 passed, 6 skipped; client 123 passed; ORISON build OK) and deployed. The gate was not weakened and --skip-gate was not used (VITEST_MAX_WORKERS=2 only limited parallelism). TOOL VERDICT: RELEASE NOT CLEAN, printed at the first parity check: 2 differences, both wallet reads: paper wallet {nexus, read} -> {reference, not read}, live wallet {robinhood, read} -> {unavailable}. CLAUDE'S LATER CHECK (a second complete baseline 00:29:07Z vs the before-baseline): 1 difference, the paper wallet only; the live Robinhood wallet recovered (equity 210, read 00:28:43Z). Same startup timing as Release 4: the desk reads the Nexus wallet on its first in-window tick after a restart, and today is an exchange holiday. NOTHING WAS ROLLED BACK (the tool left it to the human; Claude judged the difference to be startup timing and the deploy healthy). Everything else identical: all 49 variable names, providers (skylit ok, robinhood ok), kill off, DEGEN_MAX_MODE auto, ARCHER and SCALES still send live orders, INSO3 still on but blocked, all other agents off, desk flat. The deploy changed no agent, switch, limit, cap, approval, ceiling, variable or secret. VERIFIED LIVE (read-only GETs over the tailnet): /api/orison/market reports session closed, note 'Exchange holiday', next open 2026-11-27T14:30Z (09:30 ET Friday), last session 2026-11-25; QQQ, SPY and SPX statuses closed with 'last read of the session'; /, /index.html, /orison, /orison.html all 200 and ORISON. TOOL DEFECT FOUND: the rollback command the release tool printed uses --known-good db166a5, which is the PRE-ORISON source and would undo the cutover; the correct rollback target is bb006b0 (deployment 6d9bf13b, now removed, so rollback means railway up of bb006b0 from a clean export). NOT DEPLOYED: orison/integration is now a97bb6f (Codex fast-forwarded it, adding Gemini-approved daily play-count control), which is NOT in production and, as a live-trading control, needs Evan's fresh human-actor approval scoped to that exact SHA. main and futures-forge were not touched.",
+  "supersedes": [],
+  "tags": [
+    "release",
+    "deployed",
+    "market-closed",
+    "not-clean-wallet-timing",
+    "claude-ran-release"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-5-market-closed",
+    "objective": "Release 5: the independently approved market-closed commit f0cb398 deployed to the existing Railway service.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run orison:release --go --confirm 'DEPLOY f0cb398' (local gate: server 1651 passed 6 skipped, client 123 passed, ORISON build OK; deploy complete; 4 browser entries 200 ORISON)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run orison:baseline -- --railway ... before (00:19:05Z) and after (00:29:07Z), then --compare: 1 difference (paper wallet)",
+      "cwd": "dashboard",
+      "exit_code": null,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

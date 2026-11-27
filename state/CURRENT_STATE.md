@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `b16f5ce11b9ef7ed758d8f806de36e1ff2dc0b6acda09c863289162d122eeff6` · Events: 168 · Watermark: 2026-11-27T00:28:51.392Z
+Event root: `56f949671ba1103d3322acaba3b51384ad77e602911a1fcd7db517d32c28d126` · Events: 169 · Watermark: 2026-11-27T00:35:29.000Z
 
 ## Mission
 
@@ -157,6 +157,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-4** — deployed — owner: codex
   - Release the independently approved ORISON-only WP7 cutover under Evan's guarded production procedure.
   - Evidence: [evt_229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb](../events/2026/11/24/evt_229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb.json)
+- **orison-release-5-market-closed** — deployed — owner: claude
+  - Release 5: the independently approved market-closed commit f0cb398 deployed to the existing Railway service.
+  - Evidence: [evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0](../events/2026/11/27/evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0.json)
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)
