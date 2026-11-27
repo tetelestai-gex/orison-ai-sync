@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a165cf7e5521d7154b644c558fbdc400617fe864e26b8dad707c42baa65e709e`
+Event root: `b16f5ce11b9ef7ed758d8f806de36e1ff2dc0b6acda09c863289162d122eeff6`
 
 ## codex-sync-test
 
@@ -202,13 +202,14 @@ Event root: `a165cf7e5521d7154b644c558fbdc400617fe864e26b8dad707c42baa65e709e`
 ## orison-ledger-nexus-reconcile
 
 - Owner: codex
-- Status: in_progress
+- Status: reviewed
 - Objective: Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.
-- Approval required: no
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: orison/integration
 - Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
-- Next: Codex: make only fixed read-only GET requests to the desk's /api/orison/meta, journal, trades, execution, and optionally agents routes; publish sanitized findings.; Codex: propose a reversible quarantine set and rationale to Evan, but perform no data change.; Evan: decide whether any quarantine or other data operation should occur after reviewing the evidence; any later change still requires explicit approval and a backup.
+- Blockers: Evan must approve, reject, or modify the proposed quarantine; no data change is authorized.; Current read-only ORISON APIs cannot expose a Nexus provider trade ID or prove the original writer.
+- Next: Evan: decide whether to approve a reversible quarantine of exact row IDs 1126-1147 as unverified against Nexus.; If approved: create a separate data-change task, take and verify a recoverable backup first, preserve every row, add an auditable quarantine reason referencing this event, and exclude quarantined rows from Nexus/Journal totals without deleting them.; Gemini: independently review the sanitized evidence and proposed exact quarantine set before any implementation.
 
 ## orison-m0-baseline
 

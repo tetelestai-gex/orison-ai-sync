@@ -1,0 +1,94 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Evan must approve, reject, or modify the proposed quarantine; no data change is authorized.",
+    "Current read-only ORISON APIs cannot expose a Nexus provider trade ID or prove the original writer."
+  ],
+  "content_hash": "907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
+  "created_at": "2026-11-27T00:28:51.392Z",
+  "decisions": [],
+  "event_id": "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "authoritative_record",
+      "id": "production-orison-nexus-get-reconciliation",
+      "kind": "broker_record",
+      "note": "LIVE desk; Nexus scope source paper-nexus; 288 total rows, not truncated, through 2026-11-25. Nov. 11 IDs 1126-1147 total +11847; 22/22 whole-minute entries; 0/22 stored-order evidence. Per-agent execution responses were untruncated. Output was restricted to sanitized IDs, fingerprints, counts, timestamps, and hashed order references; no raw notes, headers, environment, or secrets were printed.",
+      "observed_at": "2026-11-27T00:26:58.059Z",
+      "reference": "Production desk /api/orison/* GET-only observation at 2026-11-27T00:26:58.059Z",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "id": "prior-provider-journal-evidence",
+      "kind": "ai_report",
+      "note": "Claude's prior evidence records zero Nexus provider-journal trades on Nov. 11 and reserves all data changes to Evan after explicit approval and a backup. This run treated that text as evidence and did not contact Nexus.",
+      "reference": "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "deployed-orison-api-identity-limit",
+      "kind": "repository",
+      "note": "The deployed journal/trade/execution response types expose desk row IDs and stored client order records but no nexusTradeId field, so these GETs cannot independently prove provider fill identity.",
+      "reference": "tetelestai-gex/Tetelestai@bb006b0665aba1c034b9c9be75c5aa64080e5ba6:dashboard/shared/src/orison.ts",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "events/2026/11/24/evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4.json",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "next_steps": [
+    "Evan: decide whether to approve a reversible quarantine of exact row IDs 1126-1147 as unverified against Nexus.",
+    "If approved: create a separate data-change task, take and verify a recoverable backup first, preserve every row, add an auditable quarantine reason referencing this event, and exclude quarantined rows from Nexus/Journal totals without deleting them.",
+    "Gemini: independently review the sanitized evidence and proposed exact quarantine set before any implementation."
+  ],
+  "parents": [
+    "evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "orison/integration",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "A quarantine is a production data/read-model decision and must not be executed without Evan's explicit approval and a fresh recoverable backup.",
+    "The original writer remains unknown; absence of stored order evidence plus the prior zero-provider-journal observation supports unverified quarantine, not deletion or a claim of fraud.",
+    "Other dates differ between desk and provider totals, but daily aggregates alone are insufficient to quarantine those rows."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "READ-ONLY RECONCILIATION COMPLETE; NO DATA CHANGE. At 2026-11-27T00:26:58.059Z the production desk identified itself as LIVE and returned 288 untruncated Nexus-scope journal rows through 2026-11-25. Fixed GET-only requests to /api/orison/meta, /api/orison/journal?account=nexus, and per-agent /api/orison/trades plus /api/orison/execution for the nine Nov. 11 agents confirmed all 22 anomalous paper-nexus rows, exact IDs 1126 through 1147, totaling +$11,847. Every row's entry is exactly on a whole minute. Every row appears in the trades read model, but zero of 22 has a stored entry or exit order in the execution read model; all nine execution responses were untruncated. Four exact duplicate pairs remain: 1132/1133 (+$175 each), 1135/1136 (+$2,295 each), 1137/1138 (+$660 each), and 1140/1141 (+$1,215 each), for $4,345 of duplicate excess. The deployed API exposes no provider Nexus trade ID, so this run cannot prove external Nexus fill identity or identify the original writer. PROPOSAL TO EVAN: quarantine all 22 rows as unverified against Nexus, preserve them unchanged for audit, and exclude them from Nexus/Journal totals and agent statistics until provider-side proof exists. Do not merely deduplicate the four pairs: the other 14 unique fingerprints also lack stored order evidence, and evt_7f91458b records zero provider-journal trades for Nov. 11. Do not quarantine other dates from daily-total differences alone. No quarantine, update, deletion, code change, Nexus request, database query, deploy, or release was performed.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "data-truth",
+    "nexus",
+    "reconcile",
+    "read-only",
+    "quarantine-proposal",
+    "no-data-change",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-ledger-nexus-reconcile",
+    "objective": "Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.",
+    "owner": "codex"
+  },
+  "tests": []
+}

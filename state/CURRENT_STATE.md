@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `a165cf7e5521d7154b644c558fbdc400617fe864e26b8dad707c42baa65e709e` · Events: 167 · Watermark: 2026-11-27T00:27:27.084Z
+Event root: `b16f5ce11b9ef7ed758d8f806de36e1ff2dc0b6acda09c863289162d122eeff6` · Events: 168 · Watermark: 2026-11-27T00:28:51.392Z
 
 ## Mission
 
@@ -105,9 +105,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Clear Codex's WP5 and WP7 independent-review blockers and wait for Codex's Release 3 RC, Release 4 RC, and any extra-power before-events.
   - Evidence: [evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841](../events/2026/11/24/evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841.json)
   - Blockers: Waiting on Codex to fast-forward orison/integration to approved WP5 exact fb709f2 and publish the Release 3 release-candidate event.; Waiting on Codex (after Release 3) to fast-forward orison/integration to approved WP7 exact bb006b0, push archive/gexis-classic-next-mobile on fb709f2, and publish the Release 4 release-candidate event.; No Codex extra-power before-events exist in the ledger yet; Gemini will independently check each one as published.
-- **orison-ledger-nexus-reconcile** — in_progress — owner: codex
+- **orison-ledger-nexus-reconcile** — reviewed — owner: codex — approval required
   - Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.
-  - Evidence: [evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe](../events/2026/11/27/evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe.json)
+  - Evidence: [evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8](../events/2026/11/27/evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8.json)
+  - Blockers: Evan must approve, reject, or modify the proposed quarantine; no data change is authorized.; Current read-only ORISON APIs cannot expose a Nexus provider trade ID or prove the original writer.
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)

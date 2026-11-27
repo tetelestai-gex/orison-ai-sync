@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 167,
+    "event_count": 168,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -811,6 +811,7 @@
       "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
       "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
       "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
+      "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
       "evt_9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a",
@@ -893,9 +894,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "a165cf7e5521d7154b644c558fbdc400617fe864e26b8dad707c42baa65e709e",
+    "event_root": "b16f5ce11b9ef7ed758d8f806de36e1ff2dc0b6acda09c863289162d122eeff6",
     "filtered_task": null,
-    "source_watermark": "2026-11-27T00:27:27.084Z"
+    "source_watermark": "2026-11-27T00:28:51.392Z"
   },
   "tasks": [
     {
@@ -1447,22 +1448,25 @@
     },
     {
       "active": true,
-      "approval_required": false,
-      "blockers": [],
+      "approval_required": true,
+      "blockers": [
+        "Evan must approve, reject, or modify the proposed quarantine; no data change is authorized.",
+        "Current read-only ORISON APIs cannot expose a Nexus provider trade ID or prove the original writer."
+      ],
       "branch": "orison/integration",
       "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
       "id": "orison-ledger-nexus-reconcile",
-      "latest_event_id": "evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe",
-      "latest_event_path": "events/2026/11/27/evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe.json",
+      "latest_event_id": "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
+      "latest_event_path": "events/2026/11/27/evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8.json",
       "next_steps": [
-        "Codex: make only fixed read-only GET requests to the desk's /api/orison/meta, journal, trades, execution, and optionally agents routes; publish sanitized findings.",
-        "Codex: propose a reversible quarantine set and rationale to Evan, but perform no data change.",
-        "Evan: decide whether any quarantine or other data operation should occur after reviewing the evidence; any later change still requires explicit approval and a backup."
+        "Evan: decide whether to approve a reversible quarantine of exact row IDs 1126-1147 as unverified against Nexus.",
+        "If approved: create a separate data-change task, take and verify a recoverable backup first, preserve every row, add an auditable quarantine reason referencing this event, and exclude quarantined rows from Nexus/Journal totals without deleting them.",
+        "Gemini: independently review the sanitized evidence and proposed exact quarantine set before any implementation."
       ],
       "objective": "Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": true,
