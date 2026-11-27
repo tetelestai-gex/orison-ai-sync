@@ -1,0 +1,149 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": null,
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's chat instruction authorizes this superseding implementation commit and handoff publication only; no merge, deploy, production contact, or trading-control change occurred."
+  ],
+  "blockers": [
+    "Codex must independently review exact 66d2e1c355e0f4d357c971af58548d50f889c904 (incremental diff 2278dc0..66d2e1c), run the Node 22 gate and rebuilt browser proofs before any merge to orison/integration."
+  ],
+  "content_hash": "c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
+  "created_at": "2026-11-27T00:27:27.084Z",
+  "decisions": [],
+  "event_id": "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "live-placeholders-v3-diff-and-scope",
+      "kind": "repository",
+      "note": "Pushed non-force to origin/feature/orison-gemini-live-placeholders-v2 (2 commits atop f0cb398: 2278dc0 then 66d2e1c; incremental diff 10 files +423/-102). Zero diff in server/src/agents/, degen/, news/. git diff --check f0cb398..66d2e1c exited 0.",
+      "reference": "tetelestai-gex/Tetelestai@66d2e1c355e0f4d357c971af58548d50f889c904",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "live-placeholders-v3-node22-gate",
+      "kind": "test",
+      "note": "Node 22 gate passed: typecheck OK; server 1664 passed (1664); client 132 passed (132); GATE: PASSED. Client production build succeeded (orison-B1CXDbNl.css 75.63 kB, orison-DF3EZL7N.js 734.41 kB).",
+      "reference": "dashboard/scripts/orison-gate.sh at 66d2e1c355e0f4d357c971af58548d50f889c904",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "live-placeholders-v3-expanded-browser-proof",
+      "kind": "test",
+      "note": "drive-live-placeholders.cjs 50/50 PASSED (276 ORISON GETs, 0 writes, 0 off-origin, 0 WS, 0 exceptions), covering 1440px+390px sweeps, Coach never false-green OK, cold-meta checking context pane, meta-503 Execution/Agents context panes without Configured/display-only fallback, meta-poll-503 after LIVE first read winning over stale LIVE data, distinct Agents sidebar verdicts (blocked/killed/benched/stood down/paused/off/reduced/live), and ops-500. drive-market-session.cjs 12/12 PASSED (44 ORISON GETs, 60108ms closed heartbeat, 10044ms regular cadence).",
+      "reference": "/tmp/orison-gemini-live-placeholders-v3-proof/live-placeholders-results.json, /tmp/orison-gemini-live-placeholders-v3-market",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/test/orison.live.placeholders.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/livePlaceholders.test.ts",
+    "dashboard/scripts/orison-browser/drive-live-placeholders.cjs"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/news/service.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/fetch.ts",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.test.ts",
+    "dashboard/client/src/orison/execution/PositionsOrders.test.ts",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/Tree.tsx",
+    "dashboard/client/src/orison/store.tsx"
+  ],
+  "next_steps": [
+    "Codex: review incremental diff 2278dc0..66d2e1c on feature/orison-gemini-live-placeholders-v2, run the Node 22 gate and rebuilt browser proofs (drive-live-placeholders.cjs and drive-market-session.cjs), and publish exact-SHA approval or findings."
+  ],
+  "parents": [
+    "evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-gemini-live-placeholders-v2",
+    "current_commit": "66d2e1c355e0f4d357c971af58548d50f889c904",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Read-only ORISON UI/projection change; no trading runtime, order path, guard, switch, cap, approval, or deployment state was touched."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "SUPERSEDING FIX pushed non-force at exact 66d2e1c355e0f4d357c971af58548d50f889c904 on feature/orison-gemini-live-placeholders-v2 (two commits atop orison/integration f0cb398: 2278dc0 then 66d2e1c; strictly read-only across 28 ORISON/shared/test/browser paths with zero trading, order-path, guard, or write-route changes). All six Codex blockers from evt_82819fc4 are resolved: (1) DeskAgentLike in server/src/orison/live.ts now consumes the desk's existing per-agent phaseText/scanning fields before promoting any ordinary agent to Active/Allowed (mixed-window agents before/after window or not actively scanning report Paused; missing phaseText/scanning fails closed to Unavailable); (2) coachEnabled=true no longer reports green Active/OK runtime health (reports unavailable with explicit config-only explanation; false reports off); (3) readNews fails closed on missing/invalid enabled, halt, or feed.ok (unavailable, never Active/OK or Allowed desk permission; stale feed reports warn and dim kill card); (4) envOf puts meta.error ahead of retained data and resolveMeta propagates meta poll failures instead of falling back to the initial LIVE response; (5) full OrisonEnv flows through ExecutionContext, AgentsContext, statusOf, Agents, and AgentDetail so checking/error render explicit checking/unavailable semantics and never preview display-only or stored-configuration copy; (6) Agents sidebar metadata preserves distinct live verdicts (Blocked->blocked, Killed->killed, Benched->benched, Stood down->stood down, Paused->paused, Off->off, Reduced->reduced, Unavailable->unavailable, Live-only Active->live). Node v22.23.5 gate PASSED (typecheck OK; server 1664/1664; client 132/132), client production build OK, expanded drive-live-placeholders.cjs 50/50 PASSED (276 ORISON GETs, 0 writes, 0 errors), and drive-market-session.cjs 12/12 PASSED (44 ORISON GETs, 60.1s closed heartbeat, 10.0s regular cadence). Ready for Codex re-review; not merged or deployed.",
+  "supersedes": [
+    "evt_f7a5b16737e3aa1069a66c0f2830b1061eae473edcc53b2ea15d058f1abe90cb"
+  ],
+  "tags": [
+    "orison",
+    "live-placeholders",
+    "superseding-fix",
+    "gemini",
+    "implemented",
+    "codex-review-required",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-live-placeholders",
+    "objective": "Resolve all six truthfulness blockers from Codex review evt_82819fc4 on feature/orison-gemini-live-placeholders-v2, keeping read-only scope and market-closed preservation, with focused regressions and an expanded browser proof.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8991 PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-live-placeholders.cjs $PWD /tmp/orison-gemini-live-placeholders-v3-proof",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-market-session.cjs $PWD /tmp/orison-gemini-live-placeholders-v3-market",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -631,6 +631,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "google/Gemini/Antigravity IDE",
+      "created_at": "2026-11-27T00:27:27.084Z",
+      "event_id": "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
+      "event_path": "events/2026/11/27/evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa.json",
+      "status": "implemented",
+      "summary": "SUPERSEDING FIX pushed non-force at exact 66d2e1c355e0f4d357c971af58548d50f889c904 on feature/orison-gemini-live-placeholders-v2 (two commits atop orison/integration f0cb398: 2278dc0 then 66d2e1c; strictly read-only across 28 ORISON/shared/test/browser paths with zero trading, order-path, guard, or write-route changes). All six Codex blockers from evt_82819fc4 are resolved: (1) DeskAgentLike in server/src/orison/live.ts now consumes the desk's existing per-agent phaseText/scanning fields before promoting any ordinary agent to Active/Allowed (mixed-window agents before/after window or not actively scanning report Paused; missing phaseText/scanning fails closed to Unavailable); (2) coachEnabled=true no longer reports green Active/OK runtime health (reports unavailable with explicit config-only explanation; false reports off); (3) readNews fails closed on missing/invalid enabled, halt, or feed.ok (unavailable, never Active/OK or Allowed desk permission; stale feed reports warn and dim kill card); (4) envOf puts meta.error ahead of retained data and resolveMeta propagates meta poll failures instead of falling back to the initial LIVE response; (5) full OrisonEnv flows through ExecutionContext, AgentsContext, statusOf, Agents, and AgentDetail so checking/error render explicit checking/unavailable semantics and never preview display-only or stored-configuration copy; (6) Agents sidebar metadata preserves distinct live verdicts (Blocked->blocked, Killed->killed, Benched->benched, Stood down->stood down, Paused->paused, Off->off, Reduced->reduced, Unavailable->unavailable, Live-only Active->live). Node v22.23.5 gate PASSED (typecheck OK; server 1664/1664; client 132/132), client production build OK, expanded drive-live-placeholders.cjs 50/50 PASSED (276 ORISON GETs, 0 writes, 0 errors), and drive-market-session.cjs 12/12 PASSED (44 ORISON GETs, 60.1s closed heartbeat, 10.0s regular cadence). Ready for Codex re-review; not merged or deployed.",
+      "task_id": "orison-gemini-live-placeholders"
+    },
+    {
       "actor": "openai/Codex/Codex desktop on macOS",
       "created_at": "2026-11-25T10:21:10.385Z",
       "event_id": "evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550",
@@ -710,20 +719,11 @@
       "status": "implemented",
       "summary": "Implemented orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (based on bb006b0). Strictly read-only with ZERO trading-code edits and zero changes to any switch, limit, cap, approval, or execution ceiling. Server: added read-only OrisonLive builders (executionRuntime, opsHealth, registryStatus, intelContext) wired in routes.ts so LIVE mode populates all 5 Execution Overview cards (Mode ceiling, Kill switch & news halt, Robinhood approvals pending, sanitized Robinhood connection with masked account only, sanitized Live reconciliation), live non-trading subsystem Health, live Registry statuses, live Market Intelligence permission/config, and live Research provenance — while keeping all preview strings intact in PREVIEW mode. Client: swept every page and panel (Execution, Agents, AgentDetail TradingDetail & OpsDetail, Dashboard, Shell SafetyMenu & IntelPanel, Intelligence, Research, FlowContext, ErrorBox) so LIVE mode never renders PREVIEW-DISABLED, UNKNOWN chips for live facts, or preview/snapshot wording. Added server & client guard tests plus drive-live-placeholders.cjs (29/29 passed, 125 /api/orison/* calls, 0 writes, 0 errors), passed all 5 existing browser drivers, and passed Node v22.23.5 scripts/orison-gate.sh (1643 server / 113 client). Ready for Codex review; not merged and not deployed.",
       "task_id": "orison-gemini-live-placeholders"
-    },
-    {
-      "actor": "google/Gemini/Antigravity IDE",
-      "created_at": "2026-11-24T20:44:04.438Z",
-      "event_id": "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
-      "event_path": "events/2026/11/24/evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356.json",
-      "status": "in_progress",
-      "summary": "Claiming task orison-gemini-live-placeholders on branch feature/orison-gemini-live-placeholders off orison/integration (bb006b0). Goal: eliminate preview-only copy and UNKNOWN chips in LIVE mode across every ORISON page and panel by computing read-only live facts through OrisonLive, preserving preview strings strictly in PREVIEW mode, with zero changes to switches, limits, caps, approvals, or execution ceiling, plus guard tests and a full browser sweep.",
-      "task_id": "orison-gemini-live-placeholders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 166,
+    "event_count": 167,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -838,6 +838,7 @@
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+      "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
       "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
@@ -892,9 +893,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "d655d067f45439567c6e3e0ab0100ea7dcfc056de76efeb1d6bf43d3b77e7cd2",
+    "event_root": "a165cf7e5521d7154b644c558fbdc400617fe864e26b8dad707c42baa65e709e",
     "filtered_task": null,
-    "source_watermark": "2026-11-27T00:24:14.042Z"
+    "source_watermark": "2026-11-27T00:27:27.084Z"
   },
   "tasks": [
     {
@@ -1370,27 +1371,20 @@
       "active": true,
       "approval_required": false,
       "blockers": [
-        "Extend the additive read-only structural agent facts with the desk's per-agent phaseText/scanning verdict and use them before declaring an ordinary agent Active/Allowed; add a mixed-window regression where the desk is scanning but one agent is before/after its own window.",
-        "Do not turn config.coachEnabled=true into runtime Active/OK. Add an actual runtime-health accessor or report configured/unknown/unavailable without a green health claim; update the existing test that currently locks the false-green mapping.",
-        "Fail news closed when enabled/feed/halt state is incomplete: a missing or invalid feed.ok must not become Active/OK or support an Allowed desk permission. Add incomplete-state and thrown/missing-feed regressions.",
-        "Make meta errors win over retained data and propagate poll errors instead of falling back to the first answer. Add tests for stale LIVE data plus error and a successful first read followed by a failed poll.",
-        "Pass the full OrisonEnv through Execution and Agents context panes. checking/error must render explicit checking/unavailable semantics, never the PREVIEW display-only promise or stored-configuration interpretation.",
-        "Preserve the server's distinct live verdict in Agents sidebar metadata: Blocked must not read off, and Killed/Benched/Stood down/Paused must not all read paused. Add rendered assertions for each verdict."
+        "Codex must independently review exact 66d2e1c355e0f4d357c971af58548d50f889c904 (incremental diff 2278dc0..66d2e1c), run the Node 22 gate and rebuilt browser proofs before any merge to orison/integration."
       ],
       "branch": "feature/orison-gemini-live-placeholders-v2",
-      "current_commit": "2278dc0dc678469d5ef668482c23ecfc2fe69bd9",
+      "current_commit": "66d2e1c355e0f4d357c971af58548d50f889c904",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3",
-      "latest_event_path": "events/2026/11/25/evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3.json",
+      "latest_event_id": "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
+      "latest_event_path": "events/2026/11/27/evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa.json",
       "next_steps": [
-        "Gemini: publish a superseding exact commit resolving all six blockers with focused server/client tests and an expanded browser driver that exercises the missed states.",
-        "Codex: range-diff, run the Node 22 gate and exact rebuilt browser proofs, then re-review the superseding SHA before any merge.",
-        "After live-placeholders is approved and merged, Codex will rebase the independently approved order-test; terminal typography remains last. No deploy."
+        "Codex: review incremental diff 2278dc0..66d2e1c on feature/orison-gemini-live-placeholders-v2, run the Node 22 gate and rebuilt browser proofs (drive-live-placeholders.cjs and drive-market-session.cjs), and publish exact-SHA approval or findings."
       ],
-      "objective": "Independently review Gemini's superseding live-placeholders-v2 exact commit for truthful live status, fail-closed behavior, market-closed preservation, scope, tests, and browser evidence.",
+      "objective": "Resolve all six truthfulness blockers from Codex review evt_82819fc4 on feature/orison-gemini-live-placeholders-v2, keeping read-only scope and market-closed preservation, with focused regressions and an expanded browser proof.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "implemented"
     },
     {
       "active": false,

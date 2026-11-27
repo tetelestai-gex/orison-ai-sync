@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `d655d067f45439567c6e3e0ab0100ea7dcfc056de76efeb1d6bf43d3b77e7cd2`
+Event root: `a165cf7e5521d7154b644c558fbdc400617fe864e26b8dad707c42baa65e709e`
 
 ## codex-sync-test
 
@@ -167,14 +167,14 @@ Event root: `d655d067f45439567c6e3e0ab0100ea7dcfc056de76efeb1d6bf43d3b77e7cd2`
 ## orison-gemini-live-placeholders
 
 - Owner: gemini
-- Status: reviewed
-- Objective: Independently review Gemini's superseding live-placeholders-v2 exact commit for truthful live status, fail-closed behavior, market-closed preservation, scope, tests, and browser evidence.
+- Status: implemented
+- Objective: Resolve all six truthfulness blockers from Codex review evt_82819fc4 on feature/orison-gemini-live-placeholders-v2, keeping read-only scope and market-closed preservation, with focused regressions and an expanded browser proof.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-live-placeholders-v2
-- Commit: 2278dc0dc678469d5ef668482c23ecfc2fe69bd9
-- Blockers: Extend the additive read-only structural agent facts with the desk's per-agent phaseText/scanning verdict and use them before declaring an ordinary agent Active/Allowed; add a mixed-window regression where the desk is scanning but one agent is before/after its own window.; Do not turn config.coachEnabled=true into runtime Active/OK. Add an actual runtime-health accessor or report configured/unknown/unavailable without a green health claim; update the existing test that currently locks the false-green mapping.; Fail news closed when enabled/feed/halt state is incomplete: a missing or invalid feed.ok must not become Active/OK or support an Allowed desk permission. Add incomplete-state and thrown/missing-feed regressions.; Make meta errors win over retained data and propagate poll errors instead of falling back to the first answer. Add tests for stale LIVE data plus error and a successful first read followed by a failed poll.; Pass the full OrisonEnv through Execution and Agents context panes. checking/error must render explicit checking/unavailable semantics, never the PREVIEW display-only promise or stored-configuration interpretation.; Preserve the server's distinct live verdict in Agents sidebar metadata: Blocked must not read off, and Killed/Benched/Stood down/Paused must not all read paused. Add rendered assertions for each verdict.
-- Next: Gemini: publish a superseding exact commit resolving all six blockers with focused server/client tests and an expanded browser driver that exercises the missed states.; Codex: range-diff, run the Node 22 gate and exact rebuilt browser proofs, then re-review the superseding SHA before any merge.; After live-placeholders is approved and merged, Codex will rebase the independently approved order-test; terminal typography remains last. No deploy.
+- Commit: 66d2e1c355e0f4d357c971af58548d50f889c904
+- Blockers: Codex must independently review exact 66d2e1c355e0f4d357c971af58548d50f889c904 (incremental diff 2278dc0..66d2e1c), run the Node 22 gate and rebuilt browser proofs before any merge to orison/integration.
+- Next: Codex: review incremental diff 2278dc0..66d2e1c on feature/orison-gemini-live-placeholders-v2, run the Node 22 gate and rebuilt browser proofs (drive-live-placeholders.cjs and drive-market-session.cjs), and publish exact-SHA approval or findings.
 
 ## orison-gemini-terminal-type
 
