@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 164,
+    "event_count": 165,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -888,11 +888,12 @@
       "evt_f94d4e7352d1e359a889e750b1ba657950e334f864a9b908255381475b57a599",
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
-      "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d"
+      "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
+      "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "826b69913581d910ce4f31d2941dcac32510b32bfd7b3c8b2dcd22cdb6d8b124",
+    "event_root": "facfa2490352ce0a3cbb72abdce725ac26774aadaf57526cb3cc51d0b2fb94a9",
     "filtered_task": null,
-    "source_watermark": "2026-11-26T00:12:26.133Z"
+    "source_watermark": "2026-11-27T00:22:35.454Z"
   },
   "tasks": [
     {
@@ -1027,21 +1028,23 @@
     },
     {
       "active": true,
-      "approval_required": false,
-      "blockers": [],
-      "branch": "feature/orison-codex-daily-play-count",
+      "approval_required": true,
+      "blockers": [
+        "Production deployment requires Evan to publish a fresh human-actor approval event scoped to exact release SHA a97bb6f52a0372dc41dc30d5fb9d83c414c3101c."
+      ],
+      "branch": "orison/integration",
       "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
       "id": "orison-codex-daily-play-count",
-      "latest_event_id": "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
-      "latest_event_path": "events/2026/11/26/evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609.json",
+      "latest_event_id": "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
+      "latest_event_path": "events/2026/11/27/evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb.json",
       "next_steps": [
-        "Codex: fast-forward orison/integration to exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, gate the integrated tip, publish the release candidate, and prepare Evan's exact-SHA human release approval draft.",
-        "Evan: publish a fresh human-actor approval event scoped to the exact integrated release SHA before any production deploy."
+        "Evan: review and publish the prepared exact-SHA human approval event if he wants this release deployed.",
+        "Codex: do not deploy from this candidate; only after the human approval is present, take a fresh complete baseline, verify the desk is flat and the release window is safe, read the dry-run plan, and use the guarded release command."
       ],
-      "objective": "Independent exact-SHA re-review, Node 22 gate, client build, and browser proof verification of Codex's superseding daily-play-count commit a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.",
+      "objective": "Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "tested"
     },
     {
       "active": true,

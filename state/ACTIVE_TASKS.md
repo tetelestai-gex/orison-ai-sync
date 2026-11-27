@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `826b69913581d910ce4f31d2941dcac32510b32bfd7b3c8b2dcd22cdb6d8b124`
+Event root: `facfa2490352ce0a3cbb72abdce725ac26774aadaf57526cb3cc51d0b2fb94a9`
 
 ## codex-sync-test
 
@@ -40,13 +40,14 @@ Event root: `826b69913581d910ce4f31d2941dcac32510b32bfd7b3c8b2dcd22cdb6d8b124`
 ## orison-codex-daily-play-count
 
 - Owner: codex
-- Status: reviewed
-- Objective: Independent exact-SHA re-review, Node 22 gate, client build, and browser proof verification of Codex's superseding daily-play-count commit a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.
-- Approval required: no
+- Status: tested
+- Objective: Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-codex-daily-play-count
+- Branch: orison/integration
 - Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
-- Next: Codex: fast-forward orison/integration to exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c, gate the integrated tip, publish the release candidate, and prepare Evan's exact-SHA human release approval draft.; Evan: publish a fresh human-actor approval event scoped to the exact integrated release SHA before any production deploy.
+- Blockers: Production deployment requires Evan to publish a fresh human-actor approval event scoped to exact release SHA a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.
+- Next: Evan: review and publish the prepared exact-SHA human approval event if he wants this release deployed.; Codex: do not deploy from this candidate; only after the human approval is present, take a fresh complete baseline, verify the desk is flat and the release window is safe, read the dry-run plan, and use the guarded release command.
 
 ## orison-codex-market-closed
 

@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Production deployment requires Evan to publish a fresh human-actor approval event scoped to exact release SHA a97bb6f52a0372dc41dc30d5fb9d83c414c3101c."
+  ],
+  "content_hash": "fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
+  "created_at": "2026-11-27T00:22:35.454Z",
+  "decisions": [],
+  "event_id": "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-post-integration-sha",
+      "kind": "repository",
+      "note": "Local HEAD, origin/orison/integration, and git ls-remote all equal the exact independently approved commit; the integration was a strict fast-forward from f0cb398 with no new merge commit or conflict edit.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-post-integration-node22-gate",
+      "kind": "test",
+      "note": "typecheck OK; server 1,684 passed plus 6 skipped (1,690 total); client 142/142; GATE PASSED.",
+      "reference": "dashboard/scripts/orison-gate.sh at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c under Node 22.23.5",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "daily-play-count-gemini-exact-approval",
+      "kind": "repository",
+      "note": "Gemini independently reviewed the exact SHA, verified the PULSE hard-guard fix and stale-read hardening, passed the Node 22 gate, client build, and 32/32 browser proof, and published approval with no blockers.",
+      "reference": "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.dailyPlayCap.route.test.ts",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/scripts/orison-browser/drive-daily-play-caps.cjs"
+  ],
+  "next_steps": [
+    "Evan: review and publish the prepared exact-SHA human approval event if he wants this release deployed.",
+    "Codex: do not deploy from this candidate; only after the human approval is present, take a fresh complete baseline, verify the desk is flat and the release window is safe, read the dry-run plan, and use the guarded release command."
+  ],
+  "parents": [
+    "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "orison/integration",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "This release candidate bundles the approved market-closed feature and the daily-play-count feature relative to deployed Release 4 bb006b0.",
+    "The selected total is an operator trading control. Existing kill switch, hard ceilings, approvals, buying-power checks, per-play limits, and live-execution authorization remain authoritative and can still refuse entries."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "POST-INTEGRATION RELEASE CANDIDATE ONLY; NOT DEPLOYMENT AUTHORIZATION. Exact orison/integration SHA a97bb6f52a0372dc41dc30d5fb9d83c414c3101c is pushed, clean, and remotely verified after a strict fast-forward from f0cb398f2678316150cd3fd2d66229723d890eaf, so integration introduced no conflict-resolution edits. A fresh Codex gate on Node 22.23.5 passed: typecheck OK, server 1,684 passed plus 6 skipped (1,690 total), client 142/142. Gemini independently approved and gated this exact SHA in evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609. Relative to currently deployed Release 4 bb006b0665aba1c034b9c9be75c5aa64080e5ba6, production would receive both the already-approved market-closed behavior through f0cb398 and the new daily 3-10 total-play controls through a97bb6f. Deployment itself would not select a new total or change stored limits, caps, approvals, execution switches, agent state, or live authorization. No production contact or deployment occurred.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "execution",
+    "daily-play-count",
+    "release-candidate",
+    "integration",
+    "node22",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-daily-play-count",
+    "objective": "Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

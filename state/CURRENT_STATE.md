@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `826b69913581d910ce4f31d2941dcac32510b32bfd7b3c8b2dcd22cdb6d8b124` · Events: 164 · Watermark: 2026-11-26T00:12:26.133Z
+Event root: `facfa2490352ce0a3cbb72abdce725ac26774aadaf57526cb3cc51d0b2fb94a9` · Events: 165 · Watermark: 2026-11-27T00:22:35.454Z
 
 ## Mission
 
@@ -31,9 +31,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
-- **orison-codex-daily-play-count** — reviewed — owner: codex
-  - Independent exact-SHA re-review, Node 22 gate, client build, and browser proof verification of Codex's superseding daily-play-count commit a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.
-  - Evidence: [evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609](../events/2026/11/26/evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609.json)
+- **orison-codex-daily-play-count** — tested — owner: codex — approval required
+  - Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.
+  - Evidence: [evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb](../events/2026/11/27/evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb.json)
+  - Blockers: Production deployment requires Evan to publish a fresh human-actor approval event scoped to exact release SHA a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.
 - **orison-codex-market-closed** — tested — owner: codex — approval required
   - Make ORISON holiday- and early-close-aware, suppress live-looking market reads while closed, and slow market polling until the server reports the regular session.
   - Evidence: [evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c](../events/2026/11/24/evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c.json)
