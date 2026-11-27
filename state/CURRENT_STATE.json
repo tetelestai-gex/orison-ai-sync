@@ -723,7 +723,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 165,
+    "event_count": 166,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -880,6 +880,7 @@
       "evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168",
       "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
       "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
+      "evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe",
       "evt_f117998d958590c6a289109ab3c97eaf4c9e46eea49e28d4766a3079e53e8b0d",
       "evt_f1a73937ffa00eef47f6f2d7bc313ac597f11b0d15b29afe6562bdc52a59772c",
       "evt_f714b62d7bc5724635aa89f94be3ffced3fff6752e0cd9aa043ab6abc307a757",
@@ -891,9 +892,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "facfa2490352ce0a3cbb72abdce725ac26774aadaf57526cb3cc51d0b2fb94a9",
+    "event_root": "d655d067f45439567c6e3e0ab0100ea7dcfc056de76efeb1d6bf43d3b77e7cd2",
     "filtered_task": null,
-    "source_watermark": "2026-11-27T00:22:35.454Z"
+    "source_watermark": "2026-11-27T00:24:14.042Z"
   },
   "tasks": [
     {
@@ -1455,19 +1456,19 @@
       "approval_required": false,
       "blockers": [],
       "branch": "orison/integration",
-      "current_commit": "bb006b0665aba1c034b9c9be75c5aa64080e5ba6",
+      "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
       "id": "orison-ledger-nexus-reconcile",
-      "latest_event_id": "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
-      "latest_event_path": "events/2026/11/24/evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4.json",
+      "latest_event_id": "evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe",
+      "latest_event_path": "events/2026/11/27/evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe.json",
       "next_steps": [
-        "Implementer (a free Codex or Gemini session; Codex is on the order test): trace the Nov 11 rows to their writer; build a read-only per-trade reconciliation of ledger vs Nexus; tighten the genuine rule so 'Nexus genuine' requires a stored Nexus order or trade id, with unverified rows shown in a separate 'not verified against Nexus' line and never counted; propose (do NOT perform) a quarantine plan for Evan's approval.",
-        "Reviewer: the other AI, independent.",
-        "Evan decides any data change; no production data is modified without his explicit approval and a backup."
+        "Codex: make only fixed read-only GET requests to the desk's /api/orison/meta, journal, trades, execution, and optionally agents routes; publish sanitized findings.",
+        "Codex: propose a reversible quarantine set and rationale to Evan, but perform no data change.",
+        "Evan: decide whether any quarantine or other data operation should occur after reviewing the evidence; any later change still requires explicit approval and a backup."
       ],
-      "objective": "Reconcile the desk's Nexus-scope ledger against Nexus's own bot journal, explain the Nov 11 rows, and make ORISON's Nexus numbers provably genuine.",
-      "owner": "claude",
+      "objective": "Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.",
+      "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "proposed"
+      "status": "in_progress"
     },
     {
       "active": true,

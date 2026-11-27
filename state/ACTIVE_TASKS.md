@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `facfa2490352ce0a3cbb72abdce725ac26774aadaf57526cb3cc51d0b2fb94a9`
+Event root: `d655d067f45439567c6e3e0ab0100ea7dcfc056de76efeb1d6bf43d3b77e7cd2`
 
 ## codex-sync-test
 
@@ -201,14 +201,14 @@ Event root: `facfa2490352ce0a3cbb72abdce725ac26774aadaf57526cb3cc51d0b2fb94a9`
 
 ## orison-ledger-nexus-reconcile
 
-- Owner: claude
-- Status: proposed
-- Objective: Reconcile the desk's Nexus-scope ledger against Nexus's own bot journal, explain the Nov 11 rows, and make ORISON's Nexus numbers provably genuine.
+- Owner: codex
+- Status: in_progress
+- Objective: Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: orison/integration
-- Commit: bb006b0665aba1c034b9c9be75c5aa64080e5ba6
-- Next: Implementer (a free Codex or Gemini session; Codex is on the order test): trace the Nov 11 rows to their writer; build a read-only per-trade reconciliation of ledger vs Nexus; tighten the genuine rule so 'Nexus genuine' requires a stored Nexus order or trade id, with unverified rows shown in a separate 'not verified against Nexus' line and never counted; propose (do NOT perform) a quarantine plan for Evan's approval.; Reviewer: the other AI, independent.; Evan decides any data change; no production data is modified without his explicit approval and a backup.
+- Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
+- Next: Codex: make only fixed read-only GET requests to the desk's /api/orison/meta, journal, trades, execution, and optionally agents routes; publish sanitized findings.; Codex: propose a reversible quarantine set and rationale to Evan, but perform no data change.; Evan: decide whether any quarantine or other data operation should occur after reviewing the evidence; any later change still requires explicit approval and a backup.
 
 ## orison-m0-baseline
 

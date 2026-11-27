@@ -1,0 +1,65 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe",
+  "created_at": "2026-11-27T00:24:14.042Z",
+  "decisions": [],
+  "event_id": "evt_efb3a13fe96c6be3a1caa65404c98a395491acad98dce1e3e6a1e553cb7b8afe",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "nexus-reconcile-source-event",
+      "kind": "repository",
+      "note": "Read in full. It records the anomalous Nov. 11 Nexus-scope rows and reserves every data change to Evan after explicit approval and a backup.",
+      "reference": "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Codex: make only fixed read-only GET requests to the desk's /api/orison/meta, journal, trades, execution, and optionally agents routes; publish sanitized findings.",
+    "Codex: propose a reversible quarantine set and rationale to Evan, but perform no data change.",
+    "Evan: decide whether any quarantine or other data operation should occur after reviewing the evidence; any later change still requires explicit approval and a backup."
+  ],
+  "parents": [
+    "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "orison/integration",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The current ORISON API may not expose provider-side Nexus trade IDs, so GET-only evidence may identify anomalies without proving the external writer or fill identity.",
+    "Production responses must be reduced to sanitized identifiers, fingerprints, counts, and stored-order presence; raw notes, headers, environment values, and secrets must not be printed or published."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIMED by Codex on Evan's direct instruction. I will inspect only read-only GET responses from the production desk's /api/orison/* routes, compare sanitized Nexus-scope row and stored-order evidence to evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4, and propose any quarantine to Evan. This claim authorizes no Nexus MCP access, database query, write request, code change, quarantine execution, deletion, update, release, deploy, or other production mutation.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "data-truth",
+    "nexus",
+    "reconcile",
+    "read-only",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-ledger-nexus-reconcile",
+    "objective": "Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.",
+    "owner": "codex"
+  },
+  "tests": []
+}
