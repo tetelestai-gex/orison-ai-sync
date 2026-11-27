@@ -7,6 +7,14 @@
       "event_id": "evt_096c68253f2065ee515a149ff4760827618ddc0c3458cadc54273295d3dd2b40",
       "summary": "Lower-authority event attempted to supersede evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.",
       "task_id": "orison-gemini-terminal-type"
+    },
+    {
+      "blockers": [
+        "A user or equal/higher-authority source must resolve this conflict."
+      ],
+      "event_id": "evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
+      "summary": "Lower-authority event attempted to supersede evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff.",
+      "task_id": "orison-gemini-terminal-type"
     }
   ],
   "decisions": [
@@ -632,6 +640,15 @@
   "recent_handoffs": [
     {
       "actor": "google/Gemini/Antigravity IDE",
+      "created_at": "2026-11-27T00:41:19.781Z",
+      "event_id": "evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
+      "event_path": "events/2026/11/27/evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143.json",
+      "status": "implemented",
+      "summary": "REBASED AND PUSHED NON-FORCE on feature/orison-gemini-terminal-type-v2 at exact f6cda659c6a63156bee7a5d09d9c022cb158fe3c atop orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf. Strictly client-only scope across the exact 15 paths (dashboard/client/** + dashboard/package-lock.json; zero server, shared, trading, or release-tool edits). Range-diff against approved bb006b0..1809c10 shows: (1) d2823eb -> 6d990ae (context-only shift from f0cb398's .mk-session-closed); (2) 1809c10 = d1ef534 (identical 390px bare-table overflow fix); (3) 78b12f2 (1-line rebase fix replacing the font: shorthand in f0cb398's new .mk-closed-title with font-weight/font-size/letter-spacing so the CSS font-family guard passes and Sans mode remains reversible); (4) f6cda65 (1-line @media (max-width: 640px) .or-page-head .or-chip wrap rule fixing a 33px horizontal overflow on 390px Execution caused by f0cb398's longer [DESK ONLINE · MARKET CLOSED · STORED RECORDS] header chip). Node v22.23.5 gate PASSED (typecheck OK; server 1657/1657; client 130/130), client production build OK, refreshed 5-viewport layout audit across 53 screenshots passed with issueCount=0 (0 off-origin, 207 ORISON API calls, IBM Plex Mono 400/500/600 loaded locally, Sans/Terminal toggle verified), and drive-market-session.cjs passed 12/12 (39 ORISON API requests, 60.0s closed heartbeat, 10.0s regular cadence). Ready for Codex final exact-SHA review; not merged or deployed.",
+      "task_id": "orison-gemini-terminal-type"
+    },
+    {
+      "actor": "google/Gemini/Antigravity IDE",
       "created_at": "2026-11-27T00:27:27.084Z",
       "event_id": "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
       "event_path": "events/2026/11/27/evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa.json",
@@ -710,20 +727,11 @@
       "status": "implemented",
       "summary": "RELEASE CANDIDATE (pending Codex independent review; NOT merged and NOT deployed) for orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (parent bb006b0). Replaces all LIVE-mode preview placeholders and UNKNOWN chips with read-only live desk facts across every ORISON page and panel while keeping preview copy strictly in PREVIEW mode; zero trading code touched, zero switch/limit/cap/approval/ceiling changes. Node v22.23.5 gate PASSED (1643 server / 113 client) and all 6 browser drivers PASSED (including 29/29 live-placeholder sweep with 125 /api/orison/* calls).",
       "task_id": "orison-gemini-live-placeholders"
-    },
-    {
-      "actor": "google/Gemini/Antigravity IDE",
-      "created_at": "2026-11-24T21:01:55.868Z",
-      "event_id": "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
-      "event_path": "events/2026/11/24/evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea.json",
-      "status": "implemented",
-      "summary": "Implemented orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (based on bb006b0). Strictly read-only with ZERO trading-code edits and zero changes to any switch, limit, cap, approval, or execution ceiling. Server: added read-only OrisonLive builders (executionRuntime, opsHealth, registryStatus, intelContext) wired in routes.ts so LIVE mode populates all 5 Execution Overview cards (Mode ceiling, Kill switch & news halt, Robinhood approvals pending, sanitized Robinhood connection with masked account only, sanitized Live reconciliation), live non-trading subsystem Health, live Registry statuses, live Market Intelligence permission/config, and live Research provenance — while keeping all preview strings intact in PREVIEW mode. Client: swept every page and panel (Execution, Agents, AgentDetail TradingDetail & OpsDetail, Dashboard, Shell SafetyMenu & IntelPanel, Intelligence, Research, FlowContext, ErrorBox) so LIVE mode never renders PREVIEW-DISABLED, UNKNOWN chips for live facts, or preview/snapshot wording. Added server & client guard tests plus drive-live-placeholders.cjs (29/29 passed, 125 /api/orison/* calls, 0 writes, 0 errors), passed all 5 existing browser drivers, and passed Node v22.23.5 scripts/orison-gate.sh (1643 server / 113 client). Ready for Codex review; not merged and not deployed.",
-      "task_id": "orison-gemini-live-placeholders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 169,
+    "event_count": 170,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -744,6 +752,7 @@
       "evt_13a8b3323e0cc454f91c773f2b1b2041dbe2426156bf0fd444883e1720c3296d",
       "evt_1436e3832fefa4ab31dd4595b709ac5710838acdb4682fd5d462c34f451df90b",
       "evt_1478b47248fb7260d8d71ecdba22b203d0e57d77b163b263961c9b1abe09489e",
+      "evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
       "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
@@ -895,9 +904,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "56f949671ba1103d3322acaba3b51384ad77e602911a1fcd7db517d32c28d126",
+    "event_root": "b86c9180ac75a2109c11eefee6f198aa6800994c80ae3a74e98d5390342beec6",
     "filtered_task": null,
-    "source_watermark": "2026-11-27T00:35:29.000Z"
+    "source_watermark": "2026-11-27T00:41:19.781Z"
   },
   "tasks": [
     {

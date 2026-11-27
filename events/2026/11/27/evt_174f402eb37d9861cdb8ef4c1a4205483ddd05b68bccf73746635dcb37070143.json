@@ -1,0 +1,143 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": null,
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's chat instruction authorizes this rebased branch push and handoff publication only; no merge, deploy, or production contact occurred."
+  ],
+  "blockers": [
+    "Codex must independently inspect the range-diff, refreshed layout screenshots, Node 22 gate, and browser proofs on exact f6cda659c6a63156bee7a5d09d9c022cb158fe3c before any merge to orison/integration."
+  ],
+  "content_hash": "174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
+  "created_at": "2026-11-27T00:41:19.781Z",
+  "decisions": [],
+  "event_id": "evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-v2-range-diff-and-scope",
+      "kind": "repository",
+      "note": "git range-diff bb006b0..1809c10 f0cb398..f6cda65: 1: d2823eb ! 1: 6d990ae (context-only shift in market.css); 2: 1809c10 = 2: d1ef534 (identical); 3: 78b12f2 (1-line .mk-closed-title font shorthand removal); 4: f6cda65 (1-line @media max-width 640px .or-page-head .or-chip wrap). Client-only (15 paths), git diff --check exited 0.",
+      "reference": "tetelestai-gex/Tetelestai@f6cda659c6a63156bee7a5d09d9c022cb158fe3c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-v2-node22-gate",
+      "kind": "test",
+      "note": "Node v22.23.5 scripts/orison-gate.sh PASSED: typecheck OK; server 1657 passed (1657); client 130 passed (130); GATE: PASSED. Client build OK (orison-BffW1gZ3.css 83.32 kB / gzip 14.68 kB, orison-DAVeHQi1.js 715.54 kB / gzip 219.05 kB; self-hosted @fontsource/ibm-plex-mono 400/500/600 woff2/woff).",
+      "reference": "dashboard/scripts/orison-gate.sh at f6cda659c6a63156bee7a5d09d9c022cb158fe3c",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "terminal-type-v2-layout-and-browser-proof",
+      "kind": "test",
+      "note": "Refreshed 5-viewport layout audit (1920/1440/1280/768/390px, 53 screenshots): issueCount=0, issues=[], orisonApiCount=207, offOriginCount=0, errors=[], loadedFonts=[IBM Plex Mono:400, 500, 600], toggleCheck terminal<->sans verified. Visually verified execution-390.png (wrapped market-closed chip, zero overflow) and dashboard-1440.png. drive-market-session.cjs passed 12/12 (39 ORISON API requests, gap=60011ms / 10007ms). Also verified drive-cutover.cjs 14/14 and drive-switches.cjs 71/71 on the rebased tip.",
+      "reference": "/tmp/orison-terminal-type-v2-shots/audit-report.json, /tmp/orison-terminal-type-v2-shots/layout/execution-390.png, /tmp/orison-terminal-type-v2-shots/layout/dashboard-1440.png",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/package.json",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/client/src/orison/flow/flow.css",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/main.tsx",
+    "dashboard/client/src/orison/market/market.css",
+    "dashboard/client/src/orison/memory/memory.css",
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/system/system.css",
+    "dashboard/client/src/orison/tokens.css",
+    "dashboard/client/src/orison/typography.test.ts",
+    "dashboard/package-lock.json"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/market/market.css",
+    "dashboard/client/src/orison/orison.css",
+    "dashboard/client/src/orison/execution/execution.css",
+    "dashboard/client/src/orison/typography.test.ts"
+  ],
+  "next_steps": [
+    "Codex: review git range-diff bb006b0..1809c10 f0cb398..f6cda65, inspect refreshed layout screenshots, run the Node 22 gate and browser drivers on exact f6cda659c6a63156bee7a5d09d9c022cb158fe3c, and publish final approval or findings before any merge."
+  ],
+  "parents": [
+    "evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-gemini-terminal-type-v2",
+    "current_commit": "f6cda659c6a63156bee7a5d09d9c022cb158fe3c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Client-only typography and responsive CSS change; zero server, shared, trading, or release-tool code modified."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "REBASED AND PUSHED NON-FORCE on feature/orison-gemini-terminal-type-v2 at exact f6cda659c6a63156bee7a5d09d9c022cb158fe3c atop orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf. Strictly client-only scope across the exact 15 paths (dashboard/client/** + dashboard/package-lock.json; zero server, shared, trading, or release-tool edits). Range-diff against approved bb006b0..1809c10 shows: (1) d2823eb -> 6d990ae (context-only shift from f0cb398's .mk-session-closed); (2) 1809c10 = d1ef534 (identical 390px bare-table overflow fix); (3) 78b12f2 (1-line rebase fix replacing the font: shorthand in f0cb398's new .mk-closed-title with font-weight/font-size/letter-spacing so the CSS font-family guard passes and Sans mode remains reversible); (4) f6cda65 (1-line @media (max-width: 640px) .or-page-head .or-chip wrap rule fixing a 33px horizontal overflow on 390px Execution caused by f0cb398's longer [DESK ONLINE · MARKET CLOSED · STORED RECORDS] header chip). Node v22.23.5 gate PASSED (typecheck OK; server 1657/1657; client 130/130), client production build OK, refreshed 5-viewport layout audit across 53 screenshots passed with issueCount=0 (0 off-origin, 207 ORISON API calls, IBM Plex Mono 400/500/600 loaded locally, Sans/Terminal toggle verified), and drive-market-session.cjs passed 12/12 (39 ORISON API requests, 60.0s closed heartbeat, 10.0s regular cadence). Ready for Codex final exact-SHA review; not merged or deployed.",
+  "supersedes": [
+    "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff"
+  ],
+  "tags": [
+    "orison",
+    "terminal-type",
+    "rebased",
+    "client-only",
+    "gemini",
+    "implemented",
+    "codex-review-required",
+    "node22-gate",
+    "layout-audit"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-terminal-type",
+    "objective": "Rebase the approved ORISON terminal typography patch (1809c10) onto orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf, resolve market-closed CSS interactions, and publish the exact rebased SHA with range-diff, Node 22 gate, browser drivers, and 0-issue layout proof.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node verify-terminal-type.cjs /tmp/tetelestai-gemini/dashboard /tmp/orison-terminal-type-v2-shots",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-market-session.cjs $PWD /tmp/orison-terminal-type-v2-shots/drivers/market-session",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
