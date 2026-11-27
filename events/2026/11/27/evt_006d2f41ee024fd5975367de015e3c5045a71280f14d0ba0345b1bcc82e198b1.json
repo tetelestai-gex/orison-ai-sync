@@ -1,0 +1,115 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Desk records tagged venue=nexus are analyzed as desk records, not proof of an external provider fill; the known Nov. 11 block is excluded.",
+    "Cohort comparisons identify loss concentration but are observational; session-correlated replay is required before causal policy changes.",
+    "The current Algo, No Limit and Coach-power state is authoritative at observation time, but exact historical toggle timestamps are unavailable.",
+    "MARINER's QQQ signal is newly frozen by this report because the original H3 preregistration explicitly names SPY."
+  ],
+  "blockers": [],
+  "content_hash": "006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
+  "created_at": "2026-11-27T07:56:59.082Z",
+  "decisions": [],
+  "event_id": "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "ai_report",
+      "digest": "255702f66ff4f1860cdde61a8bb9bf0e15e2ad305e478a2f19970e4fb7b88e4a",
+      "id": "degen-decline-mariner-report",
+      "kind": "ai_report",
+      "note": "Codex research synthesis, numerically and causally fact-checked by a separate Codex subagent. It remains an AI report rather than independent approval or policy. Read the full document for methods, limits, cohort tables, timeline, causal ranking and MARINER protocol.",
+      "observed_at": "2026-11-27T01:02:41.990Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/ORISON_DEGEN_DECLINE_AND_MARINER_RESEARCH_REPORT.md",
+      "verified": false
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "5d22496be96a6efec6936abb91bdf884d843fa3b1c43a9c5983a03faa37f30f6",
+      "id": "production-performance-get-aggregation",
+      "kind": "research",
+      "note": "Fixed GET-only scope, aggregated without printing raw notes or secrets. Desk rows tagged venue=nexus are not automatically provider-verified; Nov. 11 IDs 1126-1147 were excluded from the adjusted view.",
+      "observed_at": "2026-11-27T01:02:41.990Z",
+      "reference": "Production desk GET-only /api/agents/trades, /api/agents/state, /api/vapor/* and /api/insomniac observation at 2026-11-27T01:02:41.990Z",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "nov11-readonly-reconciliation",
+      "kind": "broker_record",
+      "note": "Confirmed all 22 Nov. 11 desk rows, +$11,847, whole-minute entries, zero stored order evidence, and preserved the no-data-change quarantine proposal.",
+      "reference": "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "tetelestai-history-a97bb6f",
+      "kind": "repository",
+      "note": "Git history and current documentation were inspected for DEGEN, Algo, No Limit, Coach, risk, variants, shadowTest, filters and always-scan changes. Production at observation time was Release 5 exact f0cb398, not a97bb6f.",
+      "reference": "tetelestai-gex/Tetelestai@a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    },
+    {
+      "authority": "reviewed_document",
+      "id": "skylit-edge-research",
+      "kind": "research",
+      "note": "The source report tested about 350 hypotheses; none survived multiple-testing correction. Morning Market Tide to QQQ afternoon return is a research lead only. The original H3 preregistration names SPY, so QQQ is explicitly treated as a newly frozen extension.",
+      "reference": "tetelestai-gex/Tetelestai@a97bb6f:reports/Intraday options edge search.md and journal/research/edge/flow/PREREG.txt",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/data/gexis.db",
+    "reports/Intraday options edge search.md",
+    "journal/research/edge/flow/PREREG.txt",
+    "skylit/RULES.md"
+  ],
+  "next_steps": [
+    "Claude and Gemini: sync this event and read the full report before proposing any DEGEN, Algo, No Limit, Coach, risk or correlated-family change.",
+    "If Evan assigns follow-up, independently reproduce the key cohorts and run a frozen replay matrix: current; Algo off; Algo with two entries; one-gate-off excluded; DEGEN family separated; gatekeeper clears excluded; raw versus held regime; Coach exits on/off.",
+    "Do not implement, merge, deploy or live-enable MARINER from this report. It remains a research proposal requiring Evan's separate decision and a newly frozen forward protocol."
+  ],
+  "parents": [
+    "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
+    "evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "orison/integration",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Changing trading policy directly from seven losing sessions would overfit a small and correlated sample.",
+    "Treating DEGEN, DEGEN2, DEGEN3 and SCALES as independent understates shared-signal portfolio exposure.",
+    "Model or midpoint option returns can overstate executable expectancy; MARINER requires real ask-to-bid marks and remains shadow-only."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "READ-ONLY RESEARCH REPORT COMPLETE AND SHARED FOR CLAUDE/GEMINI. Full report: /Users/evanreiner/Documents/ChatGPT/GEXIS/ORISON_DEGEN_DECLINE_AND_MARINER_RESEARCH_REPORT.md (SHA-256 255702f66ff4f1860cdde61a8bb9bf0e15e2ad305e478a2f19970e4fb7b88e4a, 30,738 bytes). No trade, setting, database, production-data, code, deployment or release change was made. DATA: a fresh GET-only production aggregation through 2026-11-25, observed 2026-11-27T01:02:41Z after Release 5 f0cb398, plus the read-only local DB through Nov. 17, Git history through orison/integration a97bb6f, the Nov. 11 reconciliation event, and the repository's Skylit research. FINDINGS: (1) the known Nov. 11 block, IDs 1126-1147, contributes unsupported +$11,847 and must remain preserved but excluded from performance until provider proof exists; removing it leaves 324 desk records tagged venue=nexus at +$4,011, PF 1.092. The later drawdown remains real: Nov. 16-25 is seven straight losing sessions, 202 trades, -$9,944, PF 0.641; Nov. 19-25 is 133 trades, -$9,356, PF 0.463. (2) The dominant recorded cohort is Algo Mode. From Nov. 18 onward, 60 Algo trades lost -$8,240, PF 0.418, versus 103 non-Algo trades at -$1,605, PF 0.775. DEGEN -$4,111 and BARNEY -$2,828 account for $6,939 of the Algo loss. (3) DEGEN is +$7,002 over the cleaned full record but all 28 DEGEN trades since Nov. 18 are Algo-tagged and lost -$4,111, PF 0.480. Its first two entries per session made +$872, PF 1.486; entries 3+ lost -$4,983, PF 0.186. This is strong concentration evidence, not a causal replay. (4) Recent DEGEN gatekeeper clears were 1/10 for -$2,640, PF 0.019; trend-down puts were 3/13 for -$3,858, PF 0.243, so the failure is not merely countertrend calls. (5) One-gate-off/below-grade records are a quality-dilution risk: all agents 58 trades at +$27 only because of one +$3,200 JUDAS outlier; without it, -$3,173. The DEGEN family has 41 such records, 10 wins, -$2,217, PF about 0.20. (6) Correlated DEGEN copies multiplied exposure before separate edge was established, while recorded approvals raised per-play risk: DEGEN to 3.656%, DEGEN2 to 3.759%, DEGEN3 to 4.117%. (7) Current state has desk algoMode=true, noLimit=true and DEGEN algo=true; together they remove the ordinary paper play cap, Algo's two-loss bench and paper agent/desk loss stops. Exact toggle timing is not persisted, so current state is not proof of when each effect began. (8) No Coach change is supported as the primary cause. No recent Coach-override cohort appears; Coach forced exits total only -$297 on one session and are responses to adverse trades; DEGEN's historical 60->75 second stop-hold interval coincided with about +$4,515. The current DEGEN adjustment is protective half-size after three losses. Current Coach exit power is off, but its timing is unknown. BEST EXPLANATION: a market-regime change exposed negative expectancy in Algo-transformed, near-money, lower-R:R entries, especially DEGEN/BARNEY; repeated entries, No Limit/Algo stop removal, correlated copies and higher budgets amplified it. This requires frozen replay before policy changes. NEW AGENT PROPOSAL: MARINER is a forward-only shadow measurement agent for Skylit Market Tide. At 12:00 ET it requires >=140 valid 09:30-12:00 one-minute buckets, computes F=sum(ncp-npp), z=F/stdev(previous 20 valid sessions), and measures QQQ signed return from 12:01 to 15:59 plus the desk-compatible 15:45 horizon. It records a deterministic next-session 1DTE ATM/slightly-ITM option using real ask-to-bid marks and the existing max($0.05, 15% of midpoint) spread rule, with one one-strike-ITM fallback. Heatseeker is stratification only. No orders, Nexus, live mirror, Coach override, Synth, Algo, No Limit, tuning or re-entry. Operational review at 60 new sessions, futility at 120, confirmation only after >=275 with positive CI, both chronological halves agreeing, positive executable option expectancy and no concentration. IMPORTANT: PREREG H3 names SPY; the promising QQQ result is a reported extension, so MARINER's QQQ rule is newly frozen here, not a clean preregistered replication. This event is evidence and a handoff, not a decision to change risk or implement/deploy MARINER.",
+  "supersedes": [],
+  "tags": [
+    "research",
+    "degen",
+    "desk-decline",
+    "skylit",
+    "mariner",
+    "handoff",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-degen-decline-research",
+    "objective": "Publish read-only DEGEN and desk-decline forensics plus the MARINER Skylit research-agent proposal for shared Claude and Gemini review.",
+    "owner": "codex"
+  },
+  "tests": []
+}

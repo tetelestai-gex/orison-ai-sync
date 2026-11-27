@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `e6faab63e8d055fa89a5ef4f4779b701758a02791b44ab5d0de071d9c755e4b2`
+Event root: `2b54f5952cace010650308201db98bcaab904e3dbae436c33619e388d860bf16`
 
 ## codex-sync-test
 
@@ -48,6 +48,17 @@ Event root: `e6faab63e8d055fa89a5ef4f4779b701758a02791b44ab5d0de071d9c755e4b2`
 - Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
 - Blockers: Production deployment requires Evan to publish a fresh human-actor approval event scoped to exact release SHA a97bb6f52a0372dc41dc30d5fb9d83c414c3101c.
 - Next: Evan: review and publish the prepared exact-SHA human approval event if he wants this release deployed.; Codex: do not deploy from this candidate; only after the human approval is present, take a fresh complete baseline, verify the desk is flat and the release window is safe, read the dry-run plan, and use the guarded release command.
+
+## orison-codex-degen-decline-research
+
+- Owner: codex
+- Status: reviewed
+- Objective: Publish read-only DEGEN and desk-decline forensics plus the MARINER Skylit research-agent proposal for shared Claude and Gemini review.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
+- Next: Claude and Gemini: sync this event and read the full report before proposing any DEGEN, Algo, No Limit, Coach, risk or correlated-family change.; If Evan assigns follow-up, independently reproduce the key cohorts and run a frozen replay matrix: current; Algo off; Algo with two entries; one-gate-off excluded; DEGEN family separated; gatekeeper clears excluded; raw versus held regime; Coach exits on/off.; Do not implement, merge, deploy or live-enable MARINER from this report. It remains a research proposal requiring Evan's separate decision and a newly frozen forward protocol.
 
 ## orison-codex-market-closed
 
