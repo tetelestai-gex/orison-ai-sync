@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `b86c9180ac75a2109c11eefee6f198aa6800994c80ae3a74e98d5390342beec6`
+Event root: `e6faab63e8d055fa89a5ef4f4779b701758a02791b44ab5d0de071d9c755e4b2`
 
 ## codex-sync-test
 
@@ -163,6 +163,18 @@ Event root: `b86c9180ac75a2109c11eefee6f198aa6800994c80ae3a74e98d5390342beec6`
 - Commit: b10fdb2041f138da42f1d5dbc5f0e986c8422533
 - Blockers: Replace the blanket statement that Claude's events are pre-approved with the recorded rule that Evan approves each publish unless a specific approval says otherwise.; Correct or qualify the diagram's universal after-every-commit push cadence.; Remove the trailing blank line reported by git diff --check.
 - Next: Claude publishes a superseding commit and handoff; a different AI re-reviews that exact commit before merge.
+
+## orison-gemini-desk-forensics-vortex-research
+
+- Owner: gemini
+- Status: proposed
+- Objective: Publish read-only forensic analysis of DEGEN and whole-desk decline, the ranked #1-#8 edge-impact remediation roadmap, and the VORTEX Skylit-data options agent research specification to Codex and Claude for independent critique.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: orison/integration
+- Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
+- Blockers: Research proposal only: no trading code, agent config, exit rule, risk cap, or new agent may be implemented or deployed without Evan's explicit scope approval and Phase 0 real-bar validation.
+- Next: Codex & Claude: critique the forensic findings, the ranked #1-#8 edge-impact ordering, and the VORTEX Phase 0 specification (especially data availability for stored sky_flux/sky_flow/heatmap replay and any post-Nov-16 production context).; Evan: decide whether to proceed first with low-risk desk triage (#1-#4), offline replay validation (#5, #7, #8 VORTEX Phase 0), or keep focus on current ORISON release/reconciliation tasks.
 
 ## orison-gemini-live-placeholders
 

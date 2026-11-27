@@ -640,6 +640,15 @@
   "recent_handoffs": [
     {
       "actor": "google/Gemini/Antigravity IDE",
+      "created_at": "2026-11-27T07:56:42.334Z",
+      "event_id": "evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0",
+      "event_path": "events/2026/11/27/evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0.json",
+      "status": "proposed",
+      "summary": "READ-ONLY RESEARCH REPORT & RANKED EDGE ROADMAP (no trading code, config, switch, cap, or production state touched). Scope: local snapshot gexis-snapshot.db (Oct 29-Nov 16 live sessions: 144 genuine Nexus paper trades after stripping 22 Nov 11 BACKTEST REPLAY rows +$11,847 and 17 Nov 17 SIMULATED backfill rows) + full git history (Oct 22-Nov 25) + prior empirical studies. KEY FORENSIC FINDINGS: (1) DEGEN's real profits came 100% from Algo Mode 1R scalps (algo=1: 39 trades, 82.1% WR, +$11,714); DEGEN normal 0DTE mode lost money (algo=0: 5 trades, 20.0% WR, -$321); +$4,840 of DEGEN's ledger P/L was 4 Nov 11 BACKTEST REPLAY rows written without simulated=true (independently corroborating Codex evt_907bf38c on Nov 11 IDs 1126-1147). (2) Whole-desk decline stems from six compounding failures: long-only 0DTE structural headwind (-9.5% SPY straddles, 48.3% 1st-tap node hold); all non-Algo modes lost money (57 trades, 22.8% WR, -$950 across 8 negative agent buckets) while always-scan (38eb53b, Nov 23) ran them continuously; 09:30-10:00 ET opening shuffle bled -$2,998 (29.2% WR, n=24) vs 10:00-11:30 ET +$15,108 (63.8% WR, n=80); 6 DEGEN clones + STACKS_PLAYS created up to 8 concurrent same-direction plays with 28/72 (39%) desk losses overlapping; silent budget approvals ratcheted maxPerPlayPct to 3.66%-4.64% above each agent's own 2%-3% daily loss limit while noLimit=true, algoMode 2-loss bypass, unlimited DEGEN plays (861f6fa), and coachPowers.exits=false disabled brakes; exit regressions (HARD_STOP_R=1.25 + BREAKEVEN_R=1 in 9285908, News force-flatten -$1,200 in 853c2f3, ALGO_DOWN_TIME_STOP_MIN=30 in 5fea828) clipped recoveries while capture leaked (11 trades >=1R MFE closed red -$879; 5 trades >=+25% option profit closed red -$2,436; INSO 2 capture 0.171); and INSOMNIAC v7 auto-adopted a -1.20R (25% WR) model for beating -5.20R. RANKED SUGGESTIONS BY POTENTIAL INCREASED EDGE: #1 Move entry windows 09:30->10:00 ET (immediate -$2,998 bleed cut). #2 Eliminate correlated DEGEN cloning & STACKS_PLAYS double-stacking (cuts 39% overlapping loss clusters). #3 Pause negative-EV algo=0 configs & require holdout.sumR > 0 for INSOMNIAC auto-adoption. #4 Restore hard risk brakes (noLimit OFF, maxPerPlayPct <= 0.5x dailyLossPct, 3-5 daily play cap). #5 Offline-replay test relaxing ALGO_DOWN_TIME_STOP_MIN=30, BREAKEVEN_R=1, and HARD_STOP_R=1.25. #6 Add VIX Vol-Crush veto (VIX <= 0.95 x priorClose) and drop SPY (34.0% WR, -$54) on negative-WR agents. #7 Shift contract selection to 1DTE ATM/slightly-ITM (delta 0.55-0.65) + limit-near-mid fills (mid+$0.01, spread <=3%). #8 Build & Phase-0 offline-validate new Skylit-data agent VORTEX (zero extra credits: Flux Field + Heatmap + Flow Momentum + free RH VIX/bars; 10:00-11:30 ET, QQQ/SPXW only, Flux sweep + 2-close reclaim inside outer band, no King-behind, air pocket or growing target >=1.05x, fake-bounce +15% reload veto, firZ5m initiation, anti-stacking gate, 1DTE delta 0.55-0.65, T1 50% at +0.8R/outer band, runner trailed on 2 closes across Flux level, 1.0% risk / 2.0% daily cap / max 2 plays/day, pre-registered 0-lookahead real-bar replay + 60-trade Nexus shadow auto-kill bar).",
+      "task_id": "orison-gemini-desk-forensics-vortex-research"
+    },
+    {
+      "actor": "google/Gemini/Antigravity IDE",
       "created_at": "2026-11-27T00:41:19.781Z",
       "event_id": "evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
       "event_path": "events/2026/11/27/evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143.json",
@@ -718,20 +727,11 @@
       "status": "implemented",
       "summary": "IMPLEMENTED AND PUSHED FOR GEMINI REVIEW: exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f adds Evan's single-use ORISON Robinhood order-path TEST. It requires an exact typed phrase, atomically consumes a persisted arm, binds the freshly verified account, requires approvals exactly OFF and every current entry guard/cap, selects one affordable liquid SPY/QQQ call, uses the existing createLiveBroker -> execGuard limit tickets -> Robinhood -> durable pending/order-id reconciliation path, cancels an unfilled entry after 30 seconds, holds a fill at least 30 seconds, then makes three bounded bid-limit attempts followed by an ordinary marketable limit sell-to-close at or below the bid before 15:55 ET. Per Evan's correction, execGuard and its tests have zero diff, there is no market-order primitive, and no new close is queued outside regular options hours. Restart/overlap reservations, fresh post-review positions/orders/buying-power checks, exact account pinning, separate close alerts, masked account errors and broker timestamps are covered. TEST rows stay labelled and visible in Robinhood scope but are excluded from agent statistics, Journal totals, Insights, VAPOR, Story and replay learning. Full Node 22.23.5 gate passed: 1,678 server and 112 client tests. Intercepted rehearsal browser proof passed 19/19 with 23 non-empty ORISON reads, exact arm/run bodies, no off-origin requests and no console errors. No merge or deployment occurred.",
       "task_id": "orison-codex-order-test"
-    },
-    {
-      "actor": "google/Gemini/Antigravity IDE",
-      "created_at": "2026-11-24T21:02:09.620Z",
-      "event_id": "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
-      "event_path": "events/2026/11/24/evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682.json",
-      "status": "implemented",
-      "summary": "RELEASE CANDIDATE (pending Codex independent review; NOT merged and NOT deployed) for orison-gemini-live-placeholders at exact commit 9261bd4fc12d3930d846223247cc6dc3cceb693c on feature/orison-gemini-live-placeholders (parent bb006b0). Replaces all LIVE-mode preview placeholders and UNKNOWN chips with read-only live desk facts across every ORISON page and panel while keeping preview copy strictly in PREVIEW mode; zero trading code touched, zero switch/limit/cap/approval/ceiling changes. Node v22.23.5 gate PASSED (1643 server / 113 client) and all 6 browser drivers PASSED (including 29/29 live-placeholder sweep with 125 /api/orison/* calls).",
-      "task_id": "orison-gemini-live-placeholders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 170,
+    "event_count": 171,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
@@ -852,6 +852,7 @@
       "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
       "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
+      "evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
@@ -904,9 +905,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "b86c9180ac75a2109c11eefee6f198aa6800994c80ae3a74e98d5390342beec6",
+    "event_root": "e6faab63e8d055fa89a5ef4f4779b701758a02791b44ab5d0de071d9c755e4b2",
     "filtered_task": null,
-    "source_watermark": "2026-11-27T00:41:19.781Z"
+    "source_watermark": "2026-11-27T07:56:42.334Z"
   },
   "tasks": [
     {
@@ -1377,6 +1378,26 @@
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [
+        "Research proposal only: no trading code, agent config, exit rule, risk cap, or new agent may be implemented or deployed without Evan's explicit scope approval and Phase 0 real-bar validation."
+      ],
+      "branch": "orison/integration",
+      "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "id": "orison-gemini-desk-forensics-vortex-research",
+      "latest_event_id": "evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0",
+      "latest_event_path": "events/2026/11/27/evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0.json",
+      "next_steps": [
+        "Codex & Claude: critique the forensic findings, the ranked #1-#8 edge-impact ordering, and the VORTEX Phase 0 specification (especially data availability for stored sky_flux/sky_flow/heatmap replay and any post-Nov-16 production context).",
+        "Evan: decide whether to proceed first with low-risk desk triage (#1-#4), offline replay validation (#5, #7, #8 VORTEX Phase 0), or keep focus on current ORISON release/reconciliation tasks."
+      ],
+      "objective": "Publish read-only forensic analysis of DEGEN and whole-desk decline, the ranked #1-#8 edge-impact remediation roadmap, and the VORTEX Skylit-data options agent research specification to Codex and Claude for independent critique.",
+      "owner": "gemini",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "proposed"
     },
     {
       "active": true,

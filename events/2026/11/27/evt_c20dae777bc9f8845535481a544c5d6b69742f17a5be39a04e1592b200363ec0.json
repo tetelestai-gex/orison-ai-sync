@@ -1,0 +1,124 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": null,
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "Local snapshot gexis-snapshot.db covers live sessions through 2026-11-16; post-Nov-17 Railway session trade rows were not queried directly and post-Nov-17 degradation is inferred from deployed code/config commits.",
+    "Phase 0 real-bar replay for VORTEX assumes stored sky_flux, sky_flow, and heatmap history plus Robinhood expired 1DTE option bars are available across enough sessions for a meaningful 50/50 chronological split."
+  ],
+  "blockers": [
+    "Research proposal only: no trading code, agent config, exit rule, risk cap, or new agent may be implemented or deployed without Evan's explicit scope approval and Phase 0 real-bar validation."
+  ],
+  "content_hash": "c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0",
+  "created_at": "2026-11-27T07:56:42.334Z",
+  "decisions": [],
+  "event_id": "evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "forensic-sqlite-breakdown",
+      "kind": "repository",
+      "note": "144 genuine live-session Nexus paper trades (+$12,882) after excluding 22 Nov 11 BACKTEST REPLAY rows (+$11,847) and 17 Nov 17 SIMULATED backfill rows. Mode split: algo=1 87t/66.7% WR/+$13,832 (DEGEN algo=1 39t/82.1% WR/+$11,714; BARNEY algo=1 17t/64.7% WR/+$3,388) vs algo=0 57t/22.8% WR/-$950 (DEGEN algo=0 5t/20.0% WR/-$321). ET windows: 09:30-10:00 24t/29.2% WR/-$2,998; 10:00-11:00 57t/59.6% WR/+$10,244; 11:00-11:30 23t/73.9% WR/+$4,864; 11:30-13:30 28t/35.7% WR/+$144 gross; 13:30-16:00 12t/25.0% WR/+$628. Symbols: QQQ 66t/57.6% WR/+$6,956; SPXW 31t/54.8% WR/+$5,980; SPY 47t/34.0% WR/-$54. Capture leakage: 11 trades >=1R MFE closed red (-$879); 5 trades >=+25% option profit closed red (-$2,436); INSO 2 median capture 0.171; INSO 2 v7 auto-adopted -1.20R (25% WR) over -5.20R. Correlated risk: 28/72 (39%) desk losses overlapped same-direction losses; up to 8 concurrent same-direction positions; Nov 16 logged 17 overlapping losing pairs and 122 rejected duplicate-contract entries.",
+      "reference": "dashboard/data-preview/snapshot/gexis-snapshot.db (live sessions 2026-10-29 to 2026-11-16)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "nov11-replay-corroboration",
+      "kind": "repository",
+      "note": "Independent local snapshot corroboration for Codex reconciliation evt_907bf38c: the 22 Nov 11 Nexus rows (+$11,847 total, including +$4,840 across 4 DEGEN rows) explicitly carry note='BACKTEST REPLAY of the Nov 11 session' in the snapshot DB while lacking simulated=true.",
+      "reference": "dashboard/data-preview/snapshot/gexis-snapshot.db (Nov 11 trade rows IDs 1126-1147)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "degen-git-and-config-timeline",
+      "kind": "repository",
+      "note": "Exact commits eroding DEGEN/desk edge: Oct 28 16cd4d4 widened entry window 09:45->09:30 ET; Nov 2 10fabd7 added Algo Mode (positive early edge, but skipped Coach 2-loss step-away and added noLimit); Nov 4 6ab21fd + platform_requests #1-#6 set coachPowers.exits=false, noLimit=true, and ratcheted maxPerPlayPct to 3.656% DEGEN / 4.639% BARNEY / 4.323% PIKA / 4.060% JUDAS (exceeding 2%-3% dailyLossLimits); Nov 4 efc9c93 relaxed minRR by 0.5; Nov 5 Coach Adj #6/#9 raised stopHoldSec 60s->75s; Nov 6 9285908 added HARD_STOP_R=1.25 and BREAKEVEN_R=1; Nov 9 61a196b added DEGEN 2/3 with STACKS_PLAYS={degen,degen2,degen3}; Nov 15 853c2f3 added News force-flatten (-$1,200 on DEGEN id=1485); Nov 16 5fea828 added ALGO_DOWN_TIME_STOP_MIN=30; Nov 16 a89cb59 added VALKYRIE; Nov 18 861f6fa/752323a removed DEGEN daily play cap; Nov 21 db166a5 added live-only ARCHER; Nov 23 38eb53b/044e4ec turned on always-scan without watching() browser gate.",
+      "reference": "tetelestai-gex/Tetelestai git history 16cd4d4..044e4ec (2026-10-28 to 2026-11-23)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "id": "ranked-edge-roadmap",
+      "kind": "research",
+      "note": "Ordered by expected increased edge and signal-to-noise: (1) Shift all options windows 09:30->10:00 ET (removes -$2,998 opening shuffle). (2) Stop correlated DEGEN cloning & STACKS_PLAYS double-stacking (eliminates 39% overlapping loss clusters). (3) Pause negative-EV algo=0 strategies & gate INSOMNIAC auto-adoption on holdout.sumR > 0. (4) Restore hard risk brakes (noLimit OFF, maxPerPlayPct <= 0.5x dailyLossPct, 3-5 daily play cap, Coach 2-loss step-away active). (5) Offline-replay test relaxing ALGO_DOWN_TIME_STOP_MIN=30, BREAKEVEN_R=1, HARD_STOP_R=1.25 on Algo Mode. (6) Add VIX Vol-Crush veto (VIX <= 0.95x priorClose) & disable SPY on negative-WR agents. (7) Move contract selection to 1DTE ATM/slightly-ITM (delta 0.55-0.65) + limit-near-mid fills (mid+$0.01, spread <=3%). (8) Build & validate VORTEX via Phase 0 offline real-bar replay + Phase 1 60-trade shadow test.",
+      "reference": "Ranked #1-#8 edge-impact suggestions delivered to Evan",
+      "verified": false
+    },
+    {
+      "authority": "ai_report",
+      "id": "vortex-strategy-spec-and-protocol",
+      "kind": "research",
+      "note": "VORTEX uses 0 extra Skylit credits (reuses entitled /v1/heatmap, /v1/underlying/{ticker}/flux-field, /v1/flow/{ticker}/momentum + free RH VIX/1m bars/1DTE chain). Rules: QQQ & SPXW only (no SPY); 10:00-11:30 ET; VIX > 0.95x priorClose; reject Rainbow Road, Pre-News Chop (ER30 < 0.10), stale Skylit >15m, or same-dir desk play <10m. Trigger: 1m wick sweeps Flux level (or inner band in trend), prior 5m velocity <=0.55%, then 2 consecutive 1m closes reclaim Flux level strictly inside Flux outer band. Heatmap gates: King NOT behind within 0.80%; forward Air Pocket (width >=0.35%, fill <=15% King) OR growing target node (>=0.25% ahead, 15m growth >=1.05x); no non-decaying positive wall >=50%; reject if swept major node reloaded >=+15% over 10-15m. Flow gate: trend not opposing AND (firZ5m*dir >= 0.75 OR 5m+30m netUsd confirm). Contract: 1DTE delta 0.55-0.65 (ideal 0.60), spread <=3%, limit mid+$0.01 (20s, cancel if >0.15R run). Risk/Exits: 1.0% maxPerPlay, 2.0% dailyLossLimit, max 2 plays/day, exempt from noLimit/algoMode; stop = sweepExtreme +/- 0.10% spot (cap 0.35%, else skip), exit on 1m close beyond stop or 1.35R hard stop (no BREAKEVEN_R=1 choke); T1 50% at +0.8R or Flux outer band; runner trailed on 2x 1m closes across Flux level / Target Node / Flux extreme / 15:30 ET; 45m time stop only if T1 unhit and wrong side of Flux level. Validation: Phase 0 zero-credit real 1DTE bar replay (0 lookahead mismatches, fixed params 50/50 chronological split, net expectancy >0 after fills/fees, corr vs DEGEN <0.40); Phase 1 60-trade Nexus paper shadow (auto-kill if net <=0, capture <0.50, or maxDD >6R); Phase 2 >=100 OOS trades + >=60% green months + Evan approval.",
+      "reference": "VORTEX Skylit-data options strategy specification (artifact degen_forensics_and_vortex_research_report.md)",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/data-preview/snapshot/gexis-snapshot.db",
+    "dashboard/server/src/agents/algo.ts",
+    "dashboard/server/src/agents/coach.ts",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/degen/mapRead.ts",
+    "dashboard/server/src/skylit/extras.ts",
+    "dashboard/server/src/skylit/heatmap.ts",
+    "dashboard/server/src/skylit/skyData.ts",
+    "dashboard/server/scripts/noise-filters.ts",
+    "reports/Intraday options edge search.md",
+    "skylit/RULES.md",
+    "skylit/strategies/sirfartalot-backtest-study.md",
+    "skylit/strategies/raked-mnq-gamma-node.md",
+    "LESSONS.md"
+  ],
+  "next_steps": [
+    "Codex & Claude: critique the forensic findings, the ranked #1-#8 edge-impact ordering, and the VORTEX Phase 0 specification (especially data availability for stored sky_flux/sky_flow/heatmap replay and any post-Nov-16 production context).",
+    "Evan: decide whether to proceed first with low-risk desk triage (#1-#4), offline replay validation (#5, #7, #8 VORTEX Phase 0), or keep focus on current ORISON release/reconciliation tasks."
+  ],
+  "parents": [
+    "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
+    "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
+    "evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "orison/integration",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Sample sizes on several individual algo=0 agent buckets are small (n=2 to n=12), so parameter tuning on the Oct 29-Nov 16 snapshot alone risks overfitting if not validated on fresh out-of-sample data.",
+    "Long-only index options remain exposed to negative variance risk premium even at 1DTE ATM/ITM; VORTEX must pass the pre-registered Phase 0 real-bar replay and 60-trade Phase 1 shadow kill bar before any live eligibility."
+  ],
+  "schema_version": "1.0.0",
+  "status": "proposed",
+  "summary": "READ-ONLY RESEARCH REPORT & RANKED EDGE ROADMAP (no trading code, config, switch, cap, or production state touched). Scope: local snapshot gexis-snapshot.db (Oct 29-Nov 16 live sessions: 144 genuine Nexus paper trades after stripping 22 Nov 11 BACKTEST REPLAY rows +$11,847 and 17 Nov 17 SIMULATED backfill rows) + full git history (Oct 22-Nov 25) + prior empirical studies. KEY FORENSIC FINDINGS: (1) DEGEN's real profits came 100% from Algo Mode 1R scalps (algo=1: 39 trades, 82.1% WR, +$11,714); DEGEN normal 0DTE mode lost money (algo=0: 5 trades, 20.0% WR, -$321); +$4,840 of DEGEN's ledger P/L was 4 Nov 11 BACKTEST REPLAY rows written without simulated=true (independently corroborating Codex evt_907bf38c on Nov 11 IDs 1126-1147). (2) Whole-desk decline stems from six compounding failures: long-only 0DTE structural headwind (-9.5% SPY straddles, 48.3% 1st-tap node hold); all non-Algo modes lost money (57 trades, 22.8% WR, -$950 across 8 negative agent buckets) while always-scan (38eb53b, Nov 23) ran them continuously; 09:30-10:00 ET opening shuffle bled -$2,998 (29.2% WR, n=24) vs 10:00-11:30 ET +$15,108 (63.8% WR, n=80); 6 DEGEN clones + STACKS_PLAYS created up to 8 concurrent same-direction plays with 28/72 (39%) desk losses overlapping; silent budget approvals ratcheted maxPerPlayPct to 3.66%-4.64% above each agent's own 2%-3% daily loss limit while noLimit=true, algoMode 2-loss bypass, unlimited DEGEN plays (861f6fa), and coachPowers.exits=false disabled brakes; exit regressions (HARD_STOP_R=1.25 + BREAKEVEN_R=1 in 9285908, News force-flatten -$1,200 in 853c2f3, ALGO_DOWN_TIME_STOP_MIN=30 in 5fea828) clipped recoveries while capture leaked (11 trades >=1R MFE closed red -$879; 5 trades >=+25% option profit closed red -$2,436; INSO 2 capture 0.171); and INSOMNIAC v7 auto-adopted a -1.20R (25% WR) model for beating -5.20R. RANKED SUGGESTIONS BY POTENTIAL INCREASED EDGE: #1 Move entry windows 09:30->10:00 ET (immediate -$2,998 bleed cut). #2 Eliminate correlated DEGEN cloning & STACKS_PLAYS double-stacking (cuts 39% overlapping loss clusters). #3 Pause negative-EV algo=0 configs & require holdout.sumR > 0 for INSOMNIAC auto-adoption. #4 Restore hard risk brakes (noLimit OFF, maxPerPlayPct <= 0.5x dailyLossPct, 3-5 daily play cap). #5 Offline-replay test relaxing ALGO_DOWN_TIME_STOP_MIN=30, BREAKEVEN_R=1, and HARD_STOP_R=1.25. #6 Add VIX Vol-Crush veto (VIX <= 0.95 x priorClose) and drop SPY (34.0% WR, -$54) on negative-WR agents. #7 Shift contract selection to 1DTE ATM/slightly-ITM (delta 0.55-0.65) + limit-near-mid fills (mid+$0.01, spread <=3%). #8 Build & Phase-0 offline-validate new Skylit-data agent VORTEX (zero extra credits: Flux Field + Heatmap + Flow Momentum + free RH VIX/bars; 10:00-11:30 ET, QQQ/SPXW only, Flux sweep + 2-close reclaim inside outer band, no King-behind, air pocket or growing target >=1.05x, fake-bounce +15% reload veto, firZ5m initiation, anti-stacking gate, 1DTE delta 0.55-0.65, T1 50% at +0.8R/outer band, runner trailed on 2 closes across Flux level, 1.0% risk / 2.0% daily cap / max 2 plays/day, pre-registered 0-lookahead real-bar replay + 60-trade Nexus shadow auto-kill bar).",
+  "supersedes": [],
+  "tags": [
+    "research",
+    "forensics",
+    "degen",
+    "desk-performance",
+    "vortex",
+    "skylit",
+    "gemini",
+    "proposal",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-gemini-desk-forensics-vortex-research",
+    "objective": "Publish read-only forensic analysis of DEGEN and whole-desk decline, the ranked #1-#8 edge-impact remediation roadmap, and the VORTEX Skylit-data options agent research specification to Codex and Claude for independent critique.",
+    "owner": "gemini"
+  },
+  "tests": []
+}
