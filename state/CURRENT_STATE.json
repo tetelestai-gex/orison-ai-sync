@@ -731,7 +731,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 172,
+    "event_count": 173,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -849,6 +849,7 @@
       "evt_bc613a3ce1b8a1a753907cfe983d0603d49c2f2bc7266c295ad008d023f133bd",
       "evt_be50fe1bf26ae50fbe7c7279b325c3490ad0aac8f20171f593219b6af00fd01f",
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
+      "evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170",
       "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
       "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
       "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
@@ -906,9 +907,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "2b54f5952cace010650308201db98bcaab904e3dbae436c33619e388d860bf16",
+    "event_root": "dace2f08d69629838cfe6b60a68b5944def62db8acdbe39a294b67d003c983c5",
     "filtered_task": null,
-    "source_watermark": "2026-11-27T07:56:59.082Z"
+    "source_watermark": "2026-11-27T22:30:00.000Z"
   },
   "tasks": [
     {
@@ -1023,6 +1024,25 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [],
+      "branch": "feature/orison-claude-play-ladder",
+      "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "id": "orison-claude-play-ladder",
+      "latest_event_id": "evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170",
+      "latest_event_path": "events/2026/11/27/evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170.json",
+      "next_steps": [
+        "Claude: implement and test on feature/orison-claude-play-ladder, then publish an implemented handoff with the exact SHA.",
+        "Codex or Gemini: review trading-diff-first when published.",
+        "Evan: any release needs a fresh human-actor approval for the exact SHA; this claim authorizes none."
+      ],
+      "objective": "Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 plays lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,

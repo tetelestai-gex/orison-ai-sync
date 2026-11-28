@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `2b54f5952cace010650308201db98bcaab904e3dbae436c33619e388d860bf16`
+Event root: `dace2f08d69629838cfe6b60a68b5944def62db8acdbe39a294b67d003c983c5`
 
 ## codex-sync-test
 
@@ -36,6 +36,17 @@ Event root: `2b54f5952cace010650308201db98bcaab904e3dbae436c33619e388d860bf16`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-claude-play-ladder
+
+- Owner: claude
+- Status: in_progress
+- Objective: Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 plays lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-play-ladder
+- Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
+- Next: Claude: implement and test on feature/orison-claude-play-ladder, then publish an implemented handoff with the exact SHA.; Codex or Gemini: review trading-diff-first when published.; Evan: any release needs a fresh human-actor approval for the exact SHA; this claim authorizes none.
 
 ## orison-codex-daily-play-count
 

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `2b54f5952cace010650308201db98bcaab904e3dbae436c33619e388d860bf16` · Events: 172 · Watermark: 2026-11-27T07:56:59.082Z
+Event root: `dace2f08d69629838cfe6b60a68b5944def62db8acdbe39a294b67d003c983c5` · Events: 173 · Watermark: 2026-11-27T22:30:00.000Z
 
 ## Mission
 
@@ -28,6 +28,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
+- **orison-claude-play-ladder** — in_progress — owner: claude — approval required
+  - Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 plays lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.
+  - Evidence: [evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170](../events/2026/11/27/evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170.json)
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)

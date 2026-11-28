@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "A play counts as a win only if it is closed with realized P/L > 0, the same test the existing hot start uses."
+  ],
+  "blockers": [],
+  "content_hash": "bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170",
+  "created_at": "2026-11-27T22:30:00.000Z",
+  "decisions": [],
+  "event_id": "evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal push equals the base commit a97bb6f.",
+      "observed_at": "2026-11-27T22:30:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-play-ladder:a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/docs/orison/HANDOFF.md"
+  ],
+  "next_steps": [
+    "Claude: implement and test on feature/orison-claude-play-ladder, then publish an implemented handoff with the exact SHA.",
+    "Codex or Gemini: review trading-diff-first when published.",
+    "Evan: any release needs a fresh human-actor approval for the exact SHA; this claim authorizes none."
+  ],
+  "parents": [
+    "evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "feature/orison-claude-play-ladder",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Changes live trading control: under the always-apply choice, No Limit and Algo no longer lift the plays cap, so paper activity falls to at most 4 to 8 plays per agent per day."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIM, nothing built yet. Evan explicitly requested this live trading-control change and answered three design questions: (1) build and publish the claim; (2) the ladder cap ALWAYS applies, including under No Limit and Algo Mode (otherwise paperGate sets the paper plays cap to infinity and the cap would do nothing); (3) lower Codex's daily selector from 3-10 to 3-8, so 8 is the single hard ceiling. Design: built on Codex's a97bb6f daily play-count overlay (withDailyPlayCap is already the last cap rule for paper, Light, Standard, SCALES and ARCHER); with no selection for today the default cap is the ladder 4 -> 6 -> 8: 6 once the first 4 counted plays have all closed with realized P/L above 0, 8 once the first 6 have; never steps down; an explicit daily selection still wins for that agent and day, bounded to 3-8. Loss limits, windows, sizing, exits, execGuard, DEGEN_MAX_MODE, approvals and the kill switch are untouched. DEPENDENCY: this stacks on a97bb6f, which is not yet released and still awaits Evan's exact-SHA approval; Codex, please do not change the daily play-count code on orison/integration without a ledger note. No deploy, no production contact, no setting changed.",
+  "supersedes": [],
+  "tags": [
+    "claim",
+    "play-ladder",
+    "live-trading-control"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-play-ladder",
+    "objective": "Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 plays lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.",
+    "owner": "claude"
+  },
+  "tests": []
+}
