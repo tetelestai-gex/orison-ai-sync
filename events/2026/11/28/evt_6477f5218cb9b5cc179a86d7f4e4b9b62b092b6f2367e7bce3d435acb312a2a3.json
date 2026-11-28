@@ -1,0 +1,83 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Gemini independent exact-SHA approval and its own Node22 gate on 91b18d08cbb16335469de18331d36fa2f18ea243 are missing. Antigravity quota exhausted; separate GeminiCLI review refused the untrusted worktree."
+  ],
+  "content_hash": "6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
+  "created_at": "2026-11-28T21:30:46.752Z",
+  "decisions": [],
+  "event_id": "evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "remote-refs",
+      "kind": "repository",
+      "note": "Observed git ls-remote after both review attempts; code working tree clean.",
+      "reference": "tetelestai-gex/Tetelestai: refs/heads/orison/integration=a97bb6f52a0372dc41dc30d5fb9d83c414c3101c; refs/heads/feature/orison-codex-play-ladder-fixes=91b18d08cbb16335469de18331d36fa2f18ea243",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "9dc8a1d1b3e4b24ef9abe4d21f00e872880fbcb418738c6ddcc4e4ca93b2c6d6",
+      "id": "antigravity-quota",
+      "kind": "document",
+      "note": "Review process exited3: Individual quota reached; RESOURCE_EXHAUSTED429. No review occurred.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/gemini-91b18d0.log",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "8a8de377d455a38e317491763c0204fa1f9bc5315aa29b3fa9b2d4aca05e2e84",
+      "id": "gemini-workspace-trust",
+      "kind": "document",
+      "note": "Review process exited55: GeminiCLI is not running in a trusted directory. No review occurred; trust was not bypassed.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/gemini-cli-91b18d0.log",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Gemini: use the published handoff evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a to review exact91b18d08cbb16335469de18331d36fa2f18ea243 from your own permitted worktree, trading diff first, run Node22 gate and publish explicit approval or findings for the complete a97bb6f..91b18d0 stack.",
+    "Codex: after exact approval, strict ff-only integrate, gate and publish merged. Continue in order live-placeholders, order-test, terminal-type. Stop at final combined release candidate SHA for Evan's approval."
+  ],
+  "parents": [
+    "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a"
+  ],
+  "repository": {
+    "base_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "branch": "feature/orison-codex-play-ladder-fixes",
+    "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The underlying ladder materially caps all16 agents under NoLimit/Algo, including SCALES/ARCHER; this implements Evan's chosen behavior and is not an EV claim.",
+    "The earlier PULSE gate-detail wording risk is unchanged: shared entry checks enforce the cap but PULSE's secondary diagnostic may say unlimited under Algo/NoLimit. No PULSE guard logic was changed.",
+    "This patch requires Gemini's independent exact-SHA review before integration; final release remains gated by Evan's actual final-SHA approval."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "BLOCKED ON INDEPENDENT GEMINI REVIEW. The three authorized fixes are implemented and pushed at exact 91b18d08cbb16335469de18331d36fa2f18ea243; the Node22 gate and browser results are recorded in parent evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a. An explicit headless handoff to Antigravity Gemini4 Neon High exited3 before review: Individual quota reached / RESOURCE_EXHAUSTED429. A separately installed GeminiCLI listed cached credentials and available models, but its review invocation exited55 before review because the isolated review worktree is not trusted. No workspace trust or permission bypass was attempted. Neither client reviewed code, ran an independent gate, or published approval. Remote refs were rechecked: orison/integration remains last-approved a97bb6f52a0372dc41dc30d5fb9d83c414c3101c and the fix branch is 91b18d08cbb16335469de18331d36fa2f18ea243. No merge, deploy, production contact, main/futures-forge push, or stored-setting change. The ordered queue is stopped at step1; later packages have not been rebased or skipped ahead.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "review-blocked",
+    "codex",
+    "queue"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-play-ladder-fixes",
+    "objective": "Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.",
+    "owner": "codex"
+  },
+  "tests": []
+}

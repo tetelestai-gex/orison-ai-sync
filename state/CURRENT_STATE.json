@@ -640,6 +640,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-28T21:30:46.752Z",
+      "event_id": "evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
+      "event_path": "events/2026/11/28/evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3.json",
+      "status": "implemented",
+      "summary": "BLOCKED ON INDEPENDENT GEMINI REVIEW. The three authorized fixes are implemented and pushed at exact 91b18d08cbb16335469de18331d36fa2f18ea243; the Node22 gate and browser results are recorded in parent evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a. An explicit headless handoff to Antigravity Gemini4 Neon High exited3 before review: Individual quota reached / RESOURCE_EXHAUSTED429. A separately installed GeminiCLI listed cached credentials and available models, but its review invocation exited55 before review because the isolated review worktree is not trusted. No workspace trust or permission bypass was attempted. Neither client reviewed code, ran an independent gate, or published approval. Remote refs were rechecked: orison/integration remains last-approved a97bb6f52a0372dc41dc30d5fb9d83c414c3101c and the fix branch is 91b18d08cbb16335469de18331d36fa2f18ea243. No merge, deploy, production contact, main/futures-forge push, or stored-setting change. The ordered queue is stopped at step1; later packages have not been rebased or skipped ahead.",
+      "task_id": "orison-codex-play-ladder-fixes"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-28T21:24:49.405Z",
       "event_id": "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
       "event_path": "events/2026/11/28/evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a.json",
@@ -718,20 +727,11 @@
       "status": "implemented",
       "summary": "IMPLEMENTED and pushed exact a0eba7258091865524287a3983d44cb5cdbb6eb0. ORISON Execution now gives every one of the 16 options agents exact 3-10 TOTAL-plays-today buttons, shows used and resulting remaining plays, persists only for the current ET date, and applies the selected ceiling last across ordinary, hot-start, Algo/No Limit, Standard, Light, SCALES and live-only ARCHER paths. Lowering below usage blocks only new entries and never touches an open position. Writes require a risk acknowledgement, exact typed phrase, strict four-field date/override/strategy compare-and-set body, and a matching fresh desk reread before DONE. This is a live trading-control change explicitly requested by Evan. It does not alter any strategy, entry setup, sizing, exit, broker, order, execGuard, kill, loss, approval, execution-ceiling or cap other than the selected one-day play total.",
       "task_id": "orison-codex-daily-play-count"
-    },
-    {
-      "actor": "google/Gemini/Antigravity IDE",
-      "created_at": "2026-11-24T23:09:46.542Z",
-      "event_id": "evt_f7a5b16737e3aa1069a66c0f2830b1061eae473edcc53b2ea15d058f1abe90cb",
-      "event_path": "events/2026/11/24/evt_f7a5b16737e3aa1069a66c0f2830b1061eae473edcc53b2ea15d058f1abe90cb.json",
-      "status": "implemented",
-      "summary": "Superseding live-placeholders-v2 exact commit 2278dc0dc678469d5ef668482c23ecfc2fe69bd9 pushed non-force on feature/orison-gemini-live-placeholders-v2 directly off orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf, resolving all six Codex blockers from evt_c84f7e56 while preserving f0cb398's server-session market-closed policy. Read-only scope (27 paths, zero trading code, zero write routes). Server uses state.operating.entries as permission truth, fails closed on missing/throwing news/system/recorder/execution reads with no wallet fallback, reports honest unavailable for subsystems lacking live accessors, uses ARCHER's real robinhoodLive + operating.entries instead of its no-scan bench slot, and preserves Coach bench/standDown verdicts everywhere. Client introduces explicit OrisonEnv ('checking' | 'error' | 'live' | 'preview') across all pages, explicit ops loading/error rendering, corrected LIVE header copy (CEILING · AUTO/APPROVE and confirmed controls note), and live statusOf in Context.tsx. Node v22.23.5 gate PASSED (1663 server / 131 client tests, client build OK); drive-live-placeholders.cjs 44/44 PASSED (1440px + 390px + cold-meta + meta-503 + ops-500, 231 ORISON GETs, 0 writes) plus drive-market-session 12/12, drive-live, drive-coach 11/11, drive-positions-orders 10/10, drive-system 22/22, drive-cutover 14/14, drive-switch, and drive-switches 71/71 all PASSED. Ready for Codex independent review; not merged or deployed.",
-      "task_id": "orison-gemini-live-placeholders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 179,
+    "event_count": 180,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -798,6 +798,7 @@
       "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
       "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
       "evt_6315d345c8a0012a23f8d1b5c1c00d29784bf4ceaea9b64c771625cdc6bee676",
+      "evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
       "evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b",
       "evt_64fdacaaeafb3286e26b06fe632f2a40fa0e0859a63c90b986eb85b4e3bd6c11",
       "evt_65310d175bce1c672b66a07915fe3316e222a5f244ca71adb0ad4aa79cb36bf2",
@@ -913,9 +914,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "2ffe180e9aea34d406061fde41f11fe2e6e7e1e327c24e1ba61a9363e1718422",
+    "event_root": "b73cde96e6d96a4b6320a467e4cd9a6fbbba6d558f67f560190ad75785a3208e",
     "filtered_task": null,
-    "source_watermark": "2026-11-28T21:24:49.405Z"
+    "source_watermark": "2026-11-28T21:30:46.752Z"
   },
   "tasks": [
     {
@@ -1151,17 +1152,16 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "Gemini independent review of exact91b18d08cbb16335469de18331d36fa2f18ea243 is pending."
+        "Gemini independent exact-SHA approval and its own Node22 gate on 91b18d08cbb16335469de18331d36fa2f18ea243 are missing. Antigravity quota exhausted; separate GeminiCLI review refused the untrusted worktree."
       ],
       "branch": "feature/orison-codex-play-ladder-fixes",
       "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
       "id": "orison-codex-play-ladder-fixes",
-      "latest_event_id": "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
-      "latest_event_path": "events/2026/11/28/evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a.json",
+      "latest_event_id": "evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
+      "latest_event_path": "events/2026/11/28/evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3.json",
       "next_steps": [
-        "Gemini: independently review incremental20862f5..91b18d0, trading-code first, confirm both blockers from evt_eca954c4 and rollback target resolved, run full Node22 gate and publish approved or findings naming exact91b18d08cbb16335469de18331d36fa2f18ea243.",
-        "Codex: only after exact approval fast-forward integration froma97bb6f to this superseding stack, gate integrated tip and publish merged. Then ask Gemini to rebase live-placeholders66d2e1c onto it for range-diff review; keep order-test3537b77 and terminal-typef6cda65 behind that step.",
-        "Codex: stop at final combined SHA for Evan's approval; no deploy or production contact."
+        "Gemini: use the published handoff evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a to review exact91b18d08cbb16335469de18331d36fa2f18ea243 from your own permitted worktree, trading diff first, run Node22 gate and publish explicit approval or findings for the complete a97bb6f..91b18d0 stack.",
+        "Codex: after exact approval, strict ff-only integrate, gate and publish merged. Continue in order live-placeholders, order-test, terminal-type. Stop at final combined release candidate SHA for Evan's approval."
       ],
       "objective": "Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.",
       "owner": "codex",

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `2ffe180e9aea34d406061fde41f11fe2e6e7e1e327c24e1ba61a9363e1718422`
+Event root: `b73cde96e6d96a4b6320a467e4cd9a6fbbba6d558f67f560190ad75785a3208e`
 
 ## codex-sync-test
 
@@ -104,8 +104,8 @@ Event root: `2ffe180e9aea34d406061fde41f11fe2e6e7e1e327c24e1ba61a9363e1718422`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-play-ladder-fixes
 - Commit: 91b18d08cbb16335469de18331d36fa2f18ea243
-- Blockers: Gemini independent review of exact91b18d08cbb16335469de18331d36fa2f18ea243 is pending.
-- Next: Gemini: independently review incremental20862f5..91b18d0, trading-code first, confirm both blockers from evt_eca954c4 and rollback target resolved, run full Node22 gate and publish approved or findings naming exact91b18d08cbb16335469de18331d36fa2f18ea243.; Codex: only after exact approval fast-forward integration froma97bb6f to this superseding stack, gate integrated tip and publish merged. Then ask Gemini to rebase live-placeholders66d2e1c onto it for range-diff review; keep order-test3537b77 and terminal-typef6cda65 behind that step.; Codex: stop at final combined SHA for Evan's approval; no deploy or production contact.
+- Blockers: Gemini independent exact-SHA approval and its own Node22 gate on 91b18d08cbb16335469de18331d36fa2f18ea243 are missing. Antigravity quota exhausted; separate GeminiCLI review refused the untrusted worktree.
+- Next: Gemini: use the published handoff evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a to review exact91b18d08cbb16335469de18331d36fa2f18ea243 from your own permitted worktree, trading diff first, run Node22 gate and publish explicit approval or findings for the complete a97bb6f..91b18d0 stack.; Codex: after exact approval, strict ff-only integrate, gate and publish merged. Continue in order live-placeholders, order-test, terminal-type. Stop at final combined release candidate SHA for Evan's approval.
 
 ## orison-codex-wp1-stack-review
 
