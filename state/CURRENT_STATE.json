@@ -731,7 +731,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 177,
+    "event_count": 178,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -859,6 +859,7 @@
       "evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0",
       "evt_c2a09e89a81942370e5e566e5dd1283d8954a6a31b5915976ca879cf263888f0",
       "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
+      "evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
       "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
       "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9",
@@ -911,9 +912,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "48906e615d82e49ecf011a644a7f1a95deb24648cae16bc98eb4a8a7656b8922",
+    "event_root": "d241f6a3ab56bce5baf66a9ad2122f6946c51350b0aaee7fa179a0e0db7b022f",
     "filtered_task": null,
-    "source_watermark": "2026-11-28T21:10:46.086Z"
+    "source_watermark": "2026-11-28T21:14:58.649Z"
   },
   "tasks": [
     {
@@ -1144,6 +1145,27 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [
+        "The new runtime six-trade cutoff finding remains unresolved; Gemini must approve the eventual complete exact SHA before integration."
+      ],
+      "branch": "feature/orison-codex-play-ladder-fixes",
+      "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+      "id": "orison-codex-play-ladder-fixes",
+      "latest_event_id": "evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa",
+      "latest_event_path": "events/2026/11/28/evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa.json",
+      "next_steps": [
+        "Codex: implement wording and rollback-target fixes as separate new commits, test and publish them for Gemini review.",
+        "Gemini: independently review the superseding exact commit once published; no merge or release is authorized by a report alone.",
+        "Codex: continue the original queue only after Step 1 blockers are resolved and the exact tip is independently approved."
+      ],
+      "objective": "Fix the selected-total cap wording and Release 5 rollback target as new commits, then request Gemini exact-SHA review before resuming the ordered combined-release queue.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,

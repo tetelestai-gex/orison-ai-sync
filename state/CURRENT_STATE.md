@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `48906e615d82e49ecf011a644a7f1a95deb24648cae16bc98eb4a8a7656b8922` · Events: 177 · Watermark: 2026-11-28T21:10:46.086Z
+Event root: `d241f6a3ab56bce5baf66a9ad2122f6946c51350b0aaee7fa179a0e0db7b022f` · Events: 178 · Watermark: 2026-11-28T21:14:58.649Z
 
 ## Mission
 
@@ -49,6 +49,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-codex-order-test** — reviewed — owner: codex
   - Independently review Codex's guarded Robinhood order-path test exact commit 3537b771bcdb9919a1cea4bf6382f5d07899830f trading-diff-first, run the Node 22 gate and browser proof, and publish exact-SHA approval or findings.
   - Evidence: [evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37](../events/2026/11/24/evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37.json)
+- **orison-codex-play-ladder-fixes** — in_progress — owner: codex — approval required
+  - Fix the selected-total cap wording and Release 5 rollback target as new commits, then request Gemini exact-SHA review before resuming the ordered combined-release queue.
+  - Evidence: [evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa](../events/2026/11/28/evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa.json)
+  - Blockers: The new runtime six-trade cutoff finding remains unresolved; Gemini must approve the eventual complete exact SHA before integration.
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)

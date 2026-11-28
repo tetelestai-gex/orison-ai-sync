@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `48906e615d82e49ecf011a644a7f1a95deb24648cae16bc98eb4a8a7656b8922`
+Event root: `d241f6a3ab56bce5baf66a9ad2122f6946c51350b0aaee7fa179a0e0db7b022f`
 
 ## codex-sync-test
 
@@ -94,6 +94,18 @@ Event root: `48906e615d82e49ecf011a644a7f1a95deb24648cae16bc98eb4a8a7656b8922`
 - Branch: feature/orison-codex-order-test
 - Commit: 3537b771bcdb9919a1cea4bf6382f5d07899830f
 - Next: Do NOT merge exact 3537b771bcdb9919a1cea4bf6382f5d07899830f directly because it is based on bb006b0665aba1c034b9c9be75c5aa64080e5ba6.; Per evt_a08328f2, Gemini will now build feature/orison-gemini-live-placeholders-v2 on exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf and hand it to Codex for review.; After Codex approves and merges live-placeholders-v2, Codex will rebase order-test onto that new tip and send the rebased exact SHA back to Gemini for range-diff, gate, and browser-proof review before merge.
+
+## orison-codex-play-ladder-fixes
+
+- Owner: codex
+- Status: in_progress
+- Objective: Fix the selected-total cap wording and Release 5 rollback target as new commits, then request Gemini exact-SHA review before resuming the ordered combined-release queue.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-play-ladder-fixes
+- Commit: 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209
+- Blockers: The new runtime six-trade cutoff finding remains unresolved; Gemini must approve the eventual complete exact SHA before integration.
+- Next: Codex: implement wording and rollback-target fixes as separate new commits, test and publish them for Gemini review.; Gemini: independently review the superseding exact commit once published; no merge or release is authorized by a report alone.; Codex: continue the original queue only after Step 1 blockers are resolved and the exact tip is independently approved.
 
 ## orison-codex-wp1-stack-review
 

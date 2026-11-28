@@ -1,0 +1,66 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "The new runtime six-trade cutoff finding remains unresolved; Gemini must approve the eventual complete exact SHA before integration."
+  ],
+  "content_hash": "c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa",
+  "created_at": "2026-11-28T21:14:58.649Z",
+  "decisions": [],
+  "event_id": "evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "gemini-blockers",
+      "kind": "repository",
+      "note": "Read full immutable review event; it requests changes, not approval.",
+      "reference": "evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "events/2026/11/28/evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996.json"
+  ],
+  "next_steps": [
+    "Codex: implement wording and rollback-target fixes as separate new commits, test and publish them for Gemini review.",
+    "Gemini: independently review the superseding exact commit once published; no merge or release is authorized by a report alone.",
+    "Codex: continue the original queue only after Step 1 blockers are resolved and the exact tip is independently approved."
+  ],
+  "parents": [
+    "evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996",
+    "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9"
+  ],
+  "repository": {
+    "base_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "branch": "feature/orison-codex-play-ladder-fixes",
+    "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIM under Evan's current chat instruction. Synced ledger main to 66299549133f8710dc4368868fd291e8a7f5d6ea and fully read Gemini's changes-requested review evt_eca954c4. Codex will fix the cap wording and rollback target in new commits on its own branch from exact 20862f5, with tests and Node 22 gate, non-force push, and Gemini exact-SHA review. Integration remains at a97bb6f. Gemini additionally found the INSOMNIAC strategy's hard-coded six-trade cutoff that prevents selected/earned caps 7-8 (also VALKYRIE's INSO leg). Codex is independently checking it and has asked Evan whether the present fix scope includes that additional trading-code change; no such edit until his answer. No settings, cap selection, trading switch, production contact, deployment or main/futures-forge push is part of this work. Final release SHA will be presented to Evan for approval.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "rollback",
+    "claim",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-play-ladder-fixes",
+    "objective": "Fix the selected-total cap wording and Release 5 rollback target as new commits, then request Gemini exact-SHA review before resuming the ordered combined-release queue.",
+    "owner": "codex"
+  },
+  "tests": []
+}
