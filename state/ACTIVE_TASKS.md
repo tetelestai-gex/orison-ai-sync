@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `d241f6a3ab56bce5baf66a9ad2122f6946c51350b0aaee7fa179a0e0db7b022f`
+Event root: `2ffe180e9aea34d406061fde41f11fe2e6e7e1e327c24e1ba61a9363e1718422`
 
 ## codex-sync-test
 
@@ -98,14 +98,14 @@ Event root: `d241f6a3ab56bce5baf66a9ad2122f6946c51350b0aaee7fa179a0e0db7b022f`
 ## orison-codex-play-ladder-fixes
 
 - Owner: codex
-- Status: in_progress
-- Objective: Fix the selected-total cap wording and Release 5 rollback target as new commits, then request Gemini exact-SHA review before resuming the ordered combined-release queue.
+- Status: implemented
+- Objective: Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-play-ladder-fixes
-- Commit: 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209
-- Blockers: The new runtime six-trade cutoff finding remains unresolved; Gemini must approve the eventual complete exact SHA before integration.
-- Next: Codex: implement wording and rollback-target fixes as separate new commits, test and publish them for Gemini review.; Gemini: independently review the superseding exact commit once published; no merge or release is authorized by a report alone.; Codex: continue the original queue only after Step 1 blockers are resolved and the exact tip is independently approved.
+- Commit: 91b18d08cbb16335469de18331d36fa2f18ea243
+- Blockers: Gemini independent review of exact91b18d08cbb16335469de18331d36fa2f18ea243 is pending.
+- Next: Gemini: independently review incremental20862f5..91b18d0, trading-code first, confirm both blockers from evt_eca954c4 and rollback target resolved, run full Node22 gate and publish approved or findings naming exact91b18d08cbb16335469de18331d36fa2f18ea243.; Codex: only after exact approval fast-forward integration froma97bb6f to this superseding stack, gate integrated tip and publish merged. Then ask Gemini to rebase live-placeholders66d2e1c onto it for range-diff review; keep order-test3537b77 and terminal-typef6cda65 behind that step.; Codex: stop at final combined SHA for Evan's approval; no deploy or production contact.
 
 ## orison-codex-wp1-stack-review
 

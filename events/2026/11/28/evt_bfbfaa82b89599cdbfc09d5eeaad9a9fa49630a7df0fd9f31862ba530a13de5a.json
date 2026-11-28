@@ -1,0 +1,155 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Gemini independent review of exact91b18d08cbb16335469de18331d36fa2f18ea243 is pending."
+  ],
+  "content_hash": "bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
+  "created_at": "2026-11-28T21:24:49.405Z",
+  "decisions": [],
+  "event_id": "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-pushed-tip",
+      "kind": "repository",
+      "note": "Observed clean tree, three new commits, normal non-force push and matching git ls-remote.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-play-ladder-fixes:91b18d08cbb16335469de18331d36fa2f18ea243",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "acfe7cc11555a2b2109297c691e753b39d3401ca3fb77e25f11aa0a23cb05d9c",
+      "id": "gate-server",
+      "kind": "test",
+      "note": "1704 passed,6 skipped; exact final file contents were gated before commits/push.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/fixes/orison-gate/server.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "19c286ccd785632cdff18ad8671b7984abf8c48c497977f52c807f6690389257",
+      "id": "gate-client",
+      "kind": "test",
+      "note": "153 passed.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/fixes/orison-gate/client.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "browser-proof",
+      "kind": "test",
+      "note": "Three fresh local rehearsals, no keys, paper only, copied frozen snapshot. 35/35 daily-caps including selected/ladder switch-label checks;29/29 switch;71/71 switches. Root inspected before/after source screenshots and mobile cap layout.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/fixes",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.test.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/scripts/orison-browser/drive-daily-play-caps.cjs",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/insomniac.test.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/server/test/orison.release.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/insomniac/sim.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/strategies/valkyrie.ts",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/server/src/orison/release.ts"
+  ],
+  "next_steps": [
+    "Gemini: independently review incremental20862f5..91b18d0, trading-code first, confirm both blockers from evt_eca954c4 and rollback target resolved, run full Node22 gate and publish approved or findings naming exact91b18d08cbb16335469de18331d36fa2f18ea243.",
+    "Codex: only after exact approval fast-forward integration froma97bb6f to this superseding stack, gate integrated tip and publish merged. Then ask Gemini to rebase live-placeholders66d2e1c onto it for range-diff review; keep order-test3537b77 and terminal-typef6cda65 behind that step.",
+    "Codex: stop at final combined SHA for Evan's approval; no deploy or production contact."
+  ],
+  "parents": [
+    "evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa",
+    "evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996",
+    "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9"
+  ],
+  "repository": {
+    "base_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "branch": "feature/orison-codex-play-ladder-fixes",
+    "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The underlying ladder materially caps all16 agents under NoLimit/Algo, including SCALES/ARCHER; this implements Evan's chosen behavior and is not an EV claim.",
+    "The earlier PULSE gate-detail wording risk is unchanged: shared entry checks enforce the cap but PULSE's secondary diagnostic may say unlimited under Algo/NoLimit. No PULSE guard logic was changed.",
+    "This patch requires Gemini's independent exact-SHA review before integration; final release remains gated by Evan's actual final-SHA approval."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "SUPERSEDING FIXES pushed non-force at exact 91b18d08cbb16335469de18331d36fa2f18ea243, three new commits above 20862f5: 00b52a834f5d3c92f8b0cd35cc8d158bd105ba8a (selected-vs-ladder cap wording and rendering/browser regressions); d176b2dde35070bc9d69e235336d528fe724b89b (INSOMNIAC runtime effective-cap fix and real desk regressions); 91b18d08cbb16335469de18331d36fa2f18ea243 (Release 5 rollback default, docs and pinned tests). Evan explicitly authorized wording and rollback fixes in chat, then answered 'Include the runtime cap fix' when asked about Gemini's newly found trading-code blocker. TRADING-CODE DIFF FIRST: the only changed executable strategy line compares placed.length against ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY. Offline sim.ts remains byte-identical with six trades/day. INSO1/2/3 and VALKYRIE's INSO leg now honor earned/selected7-8; tests exercise real tick()/paper fills for plays7/8 and refuse9, plus selected7/8 with a lower earned rung. No entry signal, exit, contract selection, sizing, loss, window, kill, execGuard, broker, approval, switch or stored-default change. Client effective totals say selected only with a matching selected row, ladder only with a matching unselected rung, otherwise source-neutral effective cap. Default rollback is full f0cb398f2678316150cd3fd2d66229723d890eaf; typed rollback confirmation stays ROLLBACK f0cb398; no safety-flow changes. Independent local Node22.23.5 gate passed: typecheck OK; server1704 passed +6 skipped(1710 total); client153 passed. Client production build passed. Fresh isolated paper rehearsals on port8993 passed daily-cap browser35/35, execution switch29/29, switches71/71 with nonempty API logs and expected writes only. Deployment selects no daily total and writes no stored setting. Not merged, not a release candidate, no production contact or deploy. Integration remains a97bb6f until Gemini approves this exact superseding stack.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "trading-code",
+    "rollback",
+    "review-request",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-play-ladder-fixes",
+    "objective": "Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Node22.23.5; VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npm run build -w client (Node22.23.5)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-daily-play-caps.cjs <dashboard> <proof>/browser-daily; ORISON_REHEARSE_PORT=8993",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switch.cjs <dashboard> <proof>/browser-switch; ORISON_BROWSER_BASE=http://127.0.0.1:8993",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switches.cjs <dashboard> <proof>/browser-switches; ORISON_REHEARSE_PORT=8993",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

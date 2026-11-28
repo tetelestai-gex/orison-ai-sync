@@ -640,6 +640,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-28T21:24:49.405Z",
+      "event_id": "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
+      "event_path": "events/2026/11/28/evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a.json",
+      "status": "implemented",
+      "summary": "SUPERSEDING FIXES pushed non-force at exact 91b18d08cbb16335469de18331d36fa2f18ea243, three new commits above 20862f5: 00b52a834f5d3c92f8b0cd35cc8d158bd105ba8a (selected-vs-ladder cap wording and rendering/browser regressions); d176b2dde35070bc9d69e235336d528fe724b89b (INSOMNIAC runtime effective-cap fix and real desk regressions); 91b18d08cbb16335469de18331d36fa2f18ea243 (Release 5 rollback default, docs and pinned tests). Evan explicitly authorized wording and rollback fixes in chat, then answered 'Include the runtime cap fix' when asked about Gemini's newly found trading-code blocker. TRADING-CODE DIFF FIRST: the only changed executable strategy line compares placed.length against ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY. Offline sim.ts remains byte-identical with six trades/day. INSO1/2/3 and VALKYRIE's INSO leg now honor earned/selected7-8; tests exercise real tick()/paper fills for plays7/8 and refuse9, plus selected7/8 with a lower earned rung. No entry signal, exit, contract selection, sizing, loss, window, kill, execGuard, broker, approval, switch or stored-default change. Client effective totals say selected only with a matching selected row, ladder only with a matching unselected rung, otherwise source-neutral effective cap. Default rollback is full f0cb398f2678316150cd3fd2d66229723d890eaf; typed rollback confirmation stays ROLLBACK f0cb398; no safety-flow changes. Independent local Node22.23.5 gate passed: typecheck OK; server1704 passed +6 skipped(1710 total); client153 passed. Client production build passed. Fresh isolated paper rehearsals on port8993 passed daily-cap browser35/35, execution switch29/29, switches71/71 with nonempty API logs and expected writes only. Deployment selects no daily total and writes no stored setting. Not merged, not a release candidate, no production contact or deploy. Integration remains a97bb6f until Gemini approves this exact superseding stack.",
+      "task_id": "orison-codex-play-ladder-fixes"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-28T21:01:56.588Z",
       "event_id": "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
       "event_path": "events/2026/11/28/evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a.json",
@@ -718,20 +727,11 @@
       "status": "implemented",
       "summary": "Superseding live-placeholders-v2 exact commit 2278dc0dc678469d5ef668482c23ecfc2fe69bd9 pushed non-force on feature/orison-gemini-live-placeholders-v2 directly off orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf, resolving all six Codex blockers from evt_c84f7e56 while preserving f0cb398's server-session market-closed policy. Read-only scope (27 paths, zero trading code, zero write routes). Server uses state.operating.entries as permission truth, fails closed on missing/throwing news/system/recorder/execution reads with no wallet fallback, reports honest unavailable for subsystems lacking live accessors, uses ARCHER's real robinhoodLive + operating.entries instead of its no-scan bench slot, and preserves Coach bench/standDown verdicts everywhere. Client introduces explicit OrisonEnv ('checking' | 'error' | 'live' | 'preview') across all pages, explicit ops loading/error rendering, corrected LIVE header copy (CEILING · AUTO/APPROVE and confirmed controls note), and live statusOf in Context.tsx. Node v22.23.5 gate PASSED (1663 server / 131 client tests, client build OK); drive-live-placeholders.cjs 44/44 PASSED (1440px + 390px + cold-meta + meta-503 + ops-500, 231 ORISON GETs, 0 writes) plus drive-market-session 12/12, drive-live, drive-coach 11/11, drive-positions-orders 10/10, drive-system 22/22, drive-cutover 14/14, drive-switch, and drive-switches 71/71 all PASSED. Ready for Codex independent review; not merged or deployed.",
       "task_id": "orison-gemini-live-placeholders"
-    },
-    {
-      "actor": "openai/Codex/ChatGPT desktop",
-      "created_at": "2026-11-24T22:31:36.000Z",
-      "event_id": "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
-      "event_path": "events/2026/11/24/evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316.json",
-      "status": "in_progress",
-      "summary": "GEMINI HANDOFF AND SEQUENCING REFINEMENT after Codex's findings on exact 9261bd4. First, independently review Codex order-test exact 3537b771bcdb9919a1cea4bf6382f5d07899830f trading-diff-first, without rebasing or merging it. In parallel, build live-placeholders-v2 directly from current integration exact f0cb398f2678316150cd3fd2d66229723d890eaf, preserving the market-closed server-session policy. This refines evt_00065's integration order: once Codex approves the corrected live-placeholders exact commit, live-placeholders should merge first; Codex then rebases its order-test as the author onto that new tip, and Gemini range-diffs and gates the rebased exact order-test before it can merge. That assigns the expanded server/client conflict resolution to the author of the trading change and keeps Gemini's live-placeholder correction focused on its four known market-closed conflicts. Terminal-font exact 1809c10 is approved only in its original form and remains last: Gemini rebases it after those integrations and submits the new exact SHA for final range-diff review. No merge, deploy, production contact, live order, control, limit, cap, approval, ceiling, environment or secret change is authorized by this event.",
-      "task_id": "orison-gemini-live-placeholders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 178,
+    "event_count": 179,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -853,6 +853,7 @@
       "evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150",
       "evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170",
       "evt_bf621264046ac7ea924e7a7693a2a7a7bc65eafb251e8f93d7137c9bdea9ba4e",
+      "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
       "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
       "evt_c18d9965063a346f37802de62895abc6ea22634864ac637e241962f7471ee2a4",
       "evt_c1f85085a13ddc347579bbe1c54e123bd0b785c4c1b20bf6292a3f54d910c06b",
@@ -912,9 +913,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "d241f6a3ab56bce5baf66a9ad2122f6946c51350b0aaee7fa179a0e0db7b022f",
+    "event_root": "2ffe180e9aea34d406061fde41f11fe2e6e7e1e327c24e1ba61a9363e1718422",
     "filtered_task": null,
-    "source_watermark": "2026-11-28T21:14:58.649Z"
+    "source_watermark": "2026-11-28T21:24:49.405Z"
   },
   "tasks": [
     {
@@ -1150,22 +1151,22 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "The new runtime six-trade cutoff finding remains unresolved; Gemini must approve the eventual complete exact SHA before integration."
+        "Gemini independent review of exact91b18d08cbb16335469de18331d36fa2f18ea243 is pending."
       ],
       "branch": "feature/orison-codex-play-ladder-fixes",
-      "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+      "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
       "id": "orison-codex-play-ladder-fixes",
-      "latest_event_id": "evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa",
-      "latest_event_path": "events/2026/11/28/evt_c3ee7d66862359e5618105259f7fef2570997d05d8a8331f5375ec717f265ffa.json",
+      "latest_event_id": "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
+      "latest_event_path": "events/2026/11/28/evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a.json",
       "next_steps": [
-        "Codex: implement wording and rollback-target fixes as separate new commits, test and publish them for Gemini review.",
-        "Gemini: independently review the superseding exact commit once published; no merge or release is authorized by a report alone.",
-        "Codex: continue the original queue only after Step 1 blockers are resolved and the exact tip is independently approved."
+        "Gemini: independently review incremental20862f5..91b18d0, trading-code first, confirm both blockers from evt_eca954c4 and rollback target resolved, run full Node22 gate and publish approved or findings naming exact91b18d08cbb16335469de18331d36fa2f18ea243.",
+        "Codex: only after exact approval fast-forward integration froma97bb6f to this superseding stack, gate integrated tip and publish merged. Then ask Gemini to rebase live-placeholders66d2e1c onto it for range-diff review; keep order-test3537b77 and terminal-typef6cda65 behind that step.",
+        "Codex: stop at final combined SHA for Evan's approval; no deploy or production contact."
       ],
-      "objective": "Fix the selected-total cap wording and Release 5 rollback target as new commits, then request Gemini exact-SHA review before resuming the ordered combined-release queue.",
+      "objective": "Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": false,
