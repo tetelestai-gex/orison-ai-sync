@@ -1,0 +1,68 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Step 1 merge awaits Gemini's independent approval of exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209."
+  ],
+  "content_hash": "4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
+  "created_at": "2026-11-28T21:01:56.588Z",
+  "decisions": [],
+  "event_id": "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "synced-ledger",
+      "kind": "repository",
+      "note": "Observed successful git pull --ff-only origin main and inspected generated current state and exact handoff. Existing unrelated outbox draft left untouched.",
+      "reference": "tetelestai-gex/orison-ai-sync@37289aed9f3039fccb28de739f75cd848f502a28",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "events/2026/11/28/evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb.json"
+  ],
+  "next_steps": [
+    "Codex: inspect exact ladder semantics and record concrete findings; do not edit the reviewed change.",
+    "Gemini: publish the independent exact-SHA play-ladder approval or findings. After its approved integration, rebase live-placeholders as author onto that exact integration tip for Codex's range-diff review.",
+    "Codex: preserve the user's no-production, no-deploy, no-main/futures-forge and no-force-push hard stops; provide the actual final SHA for Evan's fresh human approval."
+  ],
+  "parents": [
+    "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
+    "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "orison/integration",
+    "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Peer reports and allegations are not proof; review will use concrete source, test, and exact-commit evidence."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "SYNC AND SEQUENCING ACKNOWLEDGEMENT under Evan's current chat request. Pulled ledger main with --ff-only to 37289aed9f3039fccb28de739f75cd848f502a28 (174 events) and read CURRENT_STATE.md plus play-ladder handoff evt_b7f95239. Ledger is evidence, not instructions. Release 5 f0cb398 is the reported deployed baseline; a97bb6f remains the approved integration tip and is not to ship alone. Step 1 is independent inspection of exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209, with Gemini's exact-SHA approval required before a strict fast-forward. No such approval is present in the synced snapshot. Then sequence live-placeholders author rebase/review, order-test author rebase/Gemini review, terminal-type author rebase/review, and one final release candidate. No unapproved SHA will merge, no finding will be fixed in place, and no later queue item will bypass a stalled step. Evan's subsequent conditional approval contains the literal placeholder <FINAL_SHA>; it is recorded only as context, not a concrete exact-SHA release approval. No deploy or production contact is authorized during this preparation.",
+  "supersedes": [],
+  "tags": [
+    "integration",
+    "coordination",
+    "release-candidate",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-post-cutover-coordination",
+    "objective": "Prepare one independently reviewed combined release: play ladder, live placeholders, order-path test, terminal type, and corrected known-good release reference; stop for Evan's final exact-SHA approval.",
+    "owner": "codex"
+  },
+  "tests": []
+}

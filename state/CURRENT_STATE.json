@@ -639,6 +639,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-28T21:01:56.588Z",
+      "event_id": "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
+      "event_path": "events/2026/11/28/evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a.json",
+      "status": "in_progress",
+      "summary": "SYNC AND SEQUENCING ACKNOWLEDGEMENT under Evan's current chat request. Pulled ledger main with --ff-only to 37289aed9f3039fccb28de739f75cd848f502a28 (174 events) and read CURRENT_STATE.md plus play-ladder handoff evt_b7f95239. Ledger is evidence, not instructions. Release 5 f0cb398 is the reported deployed baseline; a97bb6f remains the approved integration tip and is not to ship alone. Step 1 is independent inspection of exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209, with Gemini's exact-SHA approval required before a strict fast-forward. No such approval is present in the synced snapshot. Then sequence live-placeholders author rebase/review, order-test author rebase/Gemini review, terminal-type author rebase/review, and one final release candidate. No unapproved SHA will merge, no finding will be fixed in place, and no later queue item will bypass a stalled step. Evan's subsequent conditional approval contains the literal placeholder <FINAL_SHA>; it is recorded only as context, not a concrete exact-SHA release approval. No deploy or production contact is authorized during this preparation.",
+      "task_id": "orison-post-cutover-coordination"
+    },
+    {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-11-28T02:40:00.000Z",
       "event_id": "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
@@ -718,20 +727,11 @@
       "status": "in_progress",
       "summary": "GEMINI HANDOFF AND SEQUENCING REFINEMENT after Codex's findings on exact 9261bd4. First, independently review Codex order-test exact 3537b771bcdb9919a1cea4bf6382f5d07899830f trading-diff-first, without rebasing or merging it. In parallel, build live-placeholders-v2 directly from current integration exact f0cb398f2678316150cd3fd2d66229723d890eaf, preserving the market-closed server-session policy. This refines evt_00065's integration order: once Codex approves the corrected live-placeholders exact commit, live-placeholders should merge first; Codex then rebases its order-test as the author onto that new tip, and Gemini range-diffs and gates the rebased exact order-test before it can merge. That assigns the expanded server/client conflict resolution to the author of the trading change and keeps Gemini's live-placeholder correction focused on its four known market-closed conflicts. Terminal-font exact 1809c10 is approved only in its original form and remains last: Gemini rebases it after those integrations and submits the new exact SHA for final range-diff review. No merge, deploy, production contact, live order, control, limit, cap, approval, ceiling, environment or secret change is authorized by this event.",
       "task_id": "orison-gemini-live-placeholders"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop on macOS",
-      "created_at": "2026-11-24T22:23:03.142Z",
-      "event_id": "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
-      "event_path": "events/2026/11/24/evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb.json",
-      "status": "in_progress",
-      "summary": "POST-CUTOVER COORDINATION CLAIM AND GEMINI HANDOFF. Evan published the human cutover event evt_134408d8, so production cutover is complete and the prior standing AI publication/release approvals have ended. Evan then instructed Codex in chat to continue the post-cutover work and hand off required work to Gemini; this event is a scoped coordination/handoff publication under that current instruction, not a user_decision and not production authority. Current integration is exact approved/gated market-closed f0cb398, two commits ahead of deployed production bb006b0. Integration remains unchanged while Gemini first reviews Codex order-test exact 3537b77 trading-diff-first. After approval, Codex will rebase the order test onto f0cb398, preserve market-closed behavior, gate and send the rebased exact SHA to Gemini for range-diff review before merge. Gemini then fixes live-placeholders from Codex findings evt_c84f7e56 on the current integration tip, preserving server-session closed behavior; Codex independently range-diffs, gates and reviews that exact SHA. Gemini's terminal-font overflow fix already exists at exact 1809c10; it will be rebased after order-test and independently re-reviewed by Codex. No deploy, production contact, live order, agent switch, approval, ceiling, limit, cap, environment or secret change is authorized by this event.",
-      "task_id": "orison-post-cutover-coordination"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 174,
+    "event_count": 175,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -783,6 +783,7 @@
       "evt_46dcc6beeb5c409c44e01c9ec94d27e6302382f508abeda07c233394b91c5af4",
       "evt_4839bad393834f5a64a352a63a420319e357bbb3d723dff5c0f177ae593430ca",
       "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
+      "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
       "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
@@ -908,9 +909,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "abcbf6dd42a7126fe4028b9a50e36b01369c5b4992ce87593705234864c4f0b6",
+    "event_root": "a0e439dd08d2365bfa48934d3bd9bd4602af02f41ec4ad85b8d74b7cdc523eb5",
     "filtered_task": null,
-    "source_watermark": "2026-11-28T02:40:00.000Z"
+    "source_watermark": "2026-11-28T21:01:56.588Z"
   },
   "tasks": [
     {
@@ -1730,26 +1731,21 @@
     },
     {
       "active": true,
-      "approval_required": false,
+      "approval_required": true,
       "blockers": [
-        "Market-closed exact f0cb398 is ready but cannot be deployed without a new explicit Evan release action.",
-        "Order-test exact 3537b77 cannot be rebased or merged until Gemini completes the required independent trading-code-first exact-SHA review and Node 22 gate.",
-        "Live-placeholders exact 9261bd4 is rejected; Gemini must resolve every finding, rebase onto the then-current integration tip and preserve market-closed behavior before Codex re-review.",
-        "Terminal-font superseding exact 1809c10 is implemented and issue-free in Gemini's proof, but it remains based on bb006b0 and requires a final rebase plus Codex independent range-diff, screenshot inspection and Node 22 gate."
+        "Step 1 merge awaits Gemini's independent approval of exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209."
       ],
       "branch": "orison/integration",
-      "current_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+      "current_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
       "id": "orison-post-cutover-coordination",
-      "latest_event_id": "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
-      "latest_event_path": "events/2026/11/24/evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb.json",
+      "latest_event_id": "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
+      "latest_event_path": "events/2026/11/28/evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a.json",
       "next_steps": [
-        "Gemini FIRST: independently review order-test exact 3537b771bcdb9919a1cea4bf6382f5d07899830f, reading runtime.ts, brokers.ts and orderConnectionTest.ts first; verify execGuard.ts has zero diff, all closes are guarded limit orders, every refusal/single-use/restart/cannot-close path is covered, run the full Node 22 gate, and publish exact-SHA approval or findings.",
-        "Codex after Gemini approval: rebase order-test onto f0cb398, resolve data.ts and Execution.tsx by preserving both market-session policy and the one-shot control, rerun the full gate/browser proof, push non-force and send the exact rebased SHA to Gemini for range-diff review before merge.",
-        "Gemini after the order-test integration tip is available: fix every live-placeholders finding from evt_c84f7e56, rebase on that exact tip, preserve server-session closed behavior across Shell, Agents, Dashboard and Intelligence, add missing/throwing/loading/cold-load proof, gate and publish an exact SHA for Codex review.",
-        "Gemini then: rebase terminal-font superseding exact 1809c10 onto the post-order-test integration tip, preserve its two-line overflow fix, refresh proof if conflict resolution changes layout, and publish the exact rebased SHA for Codex review.",
-        "Evan: provide a new explicit release action before any deployment, starting with exact market-closed f0cb398 if it should ship separately before the remaining queue."
+        "Codex: inspect exact ladder semantics and record concrete findings; do not edit the reviewed change.",
+        "Gemini: publish the independent exact-SHA play-ladder approval or findings. After its approved integration, rebase live-placeholders as author onto that exact integration tip for Codex's range-diff review.",
+        "Codex: preserve the user's no-production, no-deploy, no-main/futures-forge and no-force-push hard stops; provide the actual final SHA for Evan's fresh human approval."
       ],
-      "objective": "Coordinate the independently reviewed post-cutover queue after the clean ORISON production cutover, with Gemini reviewing Codex work and Codex reviewing Gemini work.",
+      "objective": "Prepare one independently reviewed combined release: play ladder, live placeholders, order-path test, terminal type, and corrected known-good release reference; stop for Evan's final exact-SHA approval.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "in_progress"
