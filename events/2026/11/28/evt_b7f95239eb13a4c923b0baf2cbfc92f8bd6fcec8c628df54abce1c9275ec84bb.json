@@ -1,0 +1,120 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "A win means closed with realized P&L strictly above 0 (the same test the hot start uses); a scratch or open play does not earn a rung.",
+    "The 8 ceiling applies to counted plays per agent per ET day; PULSE's own ceiling of 10 and the stored 1000 settings of SCALES/ARCHER no longer bind past 8."
+  ],
+  "blockers": [
+    "Review by a different AI (Codex or Gemini), trading-diff-first, before any merge into orison/integration.",
+    "Evan: a fresh human-actor approval scoped to the exact release SHA is required before any deploy; this event authorizes none."
+  ],
+  "content_hash": "b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
+  "created_at": "2026-11-28T02:40:00.000Z",
+  "decisions": [],
+  "event_id": "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after a normal non-force push equals the current commit.",
+      "observed_at": "2026-11-28T02:40:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-play-ladder:20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/test/playLadder.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "AGENTS.md",
+    "dashboard/docs/orison/PARITY.md"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/pulse.ts",
+    "dashboard/server/src/agents/prefilter.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "next_steps": [
+    "Codex or Gemini: review feature/orison-claude-play-ladder at 20862f5 (start with runtime.ts withDailyPlayCap / ladderResults / liveDailyCapCheck), re-run the Node 22 gate, publish reviewed with evidence.",
+    "Codex: a97bb6f and this change both touch the daily play-count code; please sequence the release so Evan approves one exact SHA that includes both.",
+    "Evan: decide whether to release a97bb6f plus this commit together."
+  ],
+  "parents": [
+    "evt_bf56c6910fb9aad4c2ac0019fd6f37a4b0e85450bbcf9ba899e0015013538170"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "feature/orison-claude-play-ladder",
+    "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Behaviour change on release: No Limit and Algo no longer lift the plays cap (Evan's explicit choice), so paper activity falls to at most 4-8 plays per agent per day, and SCALES and ARCHER, which had no plays cap, become capped on the live path too.",
+    "A restart or the ladder's query adds one day-trades read per cap evaluation, comparable to the existing hot-start read; not load-tested on the replay harness.",
+    "The ladder reads paper results for mirrors: a mirror that skips a play (cash, guard) does not hold the paper count back, so the live count can trail the paper count, never exceed it.",
+    "Stacked on unreleased a97bb6f: it cannot ship without it, and Codex's tests for that feature were edited here (ranges 3-8, ladder wording)."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "IMPLEMENTED at exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209, stacked on Codex's unreleased a97bb6f. This is a live trading-control change explicitly requested by Evan, who chose: the cap ALWAYS applies under No Limit and Algo; the daily selector is lowered from 3-10 to 3-8. Behaviour: with no one-day selection every agent (all 16 options agents, SCALES and live-only ARCHER included) is capped at 4 counted plays per ET day; once its first 4 counted plays have ALL closed with realized P&L above 0 the cap is 6; once its first 6 have, 8; never above 8; a rung earned is never taken back; recomputed from the day's trades so a restart cannot lose it; starts again at 4 each ET date. A play counts exactly as the existing entry checks count it (pending, open, closed). ARCHER climbs on its own Robinhood plays, every other agent on its source Nexus paper plays. The mechanism is Codex's own last-applied slot: withDailyPlayCap now applies the selected total, else the ladder, so paper entries, Light, Standard, SCALES, ARCHER and PULSE are covered at the same points a97bb6f covers; liveDailyCapCheck uses the same cap. Wire name strategyCap now carries the ladder rung (no contract change; the CAS body is unchanged). The client write guard and route error text now use the shared 3-8 constants (the client had a hard-coded 10). The hot start is superseded in effect (every agent already starts at 4) and left in place. NOT changed: loss limits, windows, sizing, exits, approvals, kill switch, DEGEN_MAX_MODE, execGuard, broker calls, stored settings. No deploy, no production contact, no setting changed.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "live-trading-control",
+    "handoff"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-play-ladder",
+    "objective": "Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh  # typecheck OK; server 1707 passed; client 142 passed; new server/test/playLadder.test.ts plus desk tests for rungs, No Limit/Algo, PULSE, ARCHER, restart and next-day reset",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-daily-play-caps.cjs \"$PWD\" <out>  # 32/32 against orison:rehearse (paper, snapshot copy, no keys)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switch.cjs and drive-switches.cjs \"$PWD\" <out>  # 29/29 and 71/71, each on a fresh rehearsal",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `dace2f08d69629838cfe6b60a68b5944def62db8acdbe39a294b67d003c983c5`
+Event root: `abcbf6dd42a7126fe4028b9a50e36b01369c5b4992ce87593705234864c4f0b6`
 
 ## codex-sync-test
 
@@ -40,13 +40,14 @@ Event root: `dace2f08d69629838cfe6b60a68b5944def62db8acdbe39a294b67d003c983c5`
 ## orison-claude-play-ladder
 
 - Owner: claude
-- Status: in_progress
-- Objective: Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 plays lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.
+- Status: implemented
+- Objective: Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-play-ladder
-- Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
-- Next: Claude: implement and test on feature/orison-claude-play-ladder, then publish an implemented handoff with the exact SHA.; Codex or Gemini: review trading-diff-first when published.; Evan: any release needs a fresh human-actor approval for the exact SHA; this claim authorizes none.
+- Commit: 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209
+- Blockers: Review by a different AI (Codex or Gemini), trading-diff-first, before any merge into orison/integration.; Evan: a fresh human-actor approval scoped to the exact release SHA is required before any deploy; this event authorizes none.
+- Next: Codex or Gemini: review feature/orison-claude-play-ladder at 20862f5 (start with runtime.ts withDailyPlayCap / ladderResults / liveDailyCapCheck), re-run the Node 22 gate, publish reviewed with evidence.; Codex: a97bb6f and this change both touch the daily play-count code; please sequence the release so Evan approves one exact SHA that includes both.; Evan: decide whether to release a97bb6f plus this commit together.
 
 ## orison-codex-daily-play-count
 
