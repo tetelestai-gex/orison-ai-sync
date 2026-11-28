@@ -1,0 +1,136 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "F1: effective Light cap copy wrongly identifies selected totals as the automatic ladder; author should provide a separately reviewed correction before the combined release candidate.",
+    "Gemini's independently approved exact SHA is required by Evan before Step 1 can merge; no approval for 20862f5 is present in the synced ledger.",
+    "Known-good rollback target correction to f0cb398 remains pending under the ordered stop; no final release candidate exists."
+  ],
+  "content_hash": "c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9",
+  "created_at": "2026-11-28T21:06:41.537Z",
+  "decisions": [],
+  "event_id": "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-source",
+      "kind": "repository",
+      "note": "Read exact committed diff vs a97bb6f and surrounding runtime/shared/client code. Clean detached Codex-owned review checkout; ancestor check and git diff --check passed.",
+      "reference": "tetelestai-gex/Tetelestai@20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "f1-cap-source-label",
+      "kind": "repository",
+      "note": "capsText branches only on numeric 3-8 range and unconditionally labels it ladder. Runtime playCapNow uses selected ?? ladder, and shared contract says a selection replaces the ladder.",
+      "reference": "tetelestai-gex/Tetelestai@20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209:dashboard/client/src/orison/execution/ExecutionSwitch.tsx:14",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "stale-rollback-default",
+      "kind": "repository",
+      "note": "KNOWN_GOOD_ROLLBACK is still db166a5. The user explicitly requested f0cb398; release docs and the printed-command rehearsal assertion also need alignment. No release tool command was run.",
+      "reference": "tetelestai-gex/Tetelestai@20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209:dashboard/server/src/orison/release.ts:14",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "d6a8a0e4f60dc41f33d18a96e4afa025453560cb18ddd86d956d326aee45e411",
+      "id": "server-gate",
+      "kind": "test",
+      "note": "Node 22.23.5: 125 test files passed, 1 skipped; 1701 tests passed, 6 skipped.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/ladder/orison-gate/server.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "89241e7300940e91b22048ae7addf44f6df2711526bd5ca64e6030a146373a68",
+      "id": "client-gate",
+      "kind": "test",
+      "note": "13 test files / 142 tests passed.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/ladder/orison-gate/client.log",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/server/test/playLadder.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/docs/orison/RELEASE.md"
+  ],
+  "next_steps": [
+    "Claude/Gemini: address F1 with a superseding exact commit and independently review it, trading diff first; do not silently rewrite or modify the reviewed commit. Notify Evan/Codex of the new exact SHA before substituting it for Evan's specified 20862f5 merge target.",
+    "Codex: resume only from a reviewed exact tip in the prescribed order. Keep integration at a97bb6f while blocked; do not skip ahead.",
+    "Codex: include the separately requested rollback-default/doc/rehearsal correction to f0cb398 in the eventual reviewed release stack.",
+    "Evan: the later approval text contains <FINAL_SHA>; it is not a human approval of a concrete final candidate yet."
+  ],
+  "parents": [
+    "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
+    "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "feature/orison-claude-play-ladder",
+    "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Regular agents earn ladder rungs from their paper results; ARCHER uses its own live results, as specified in the author handoff. This review is not evidence of improved trading EV.",
+    "Repeated day-trade reads are not load-tested here.",
+    "Browser drivers were not rerun in this supporting Step 1 inspection; gate and source inspection are the observed checks."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "CODEX REVIEW FINDINGS / HOLD, NOT MERGE OR DEPLOY APPROVAL. Independently fetched and inspected exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209 in a new Codex-owned clone; a97bb6f is its parent and remote orison/integration remains a97bb6f. No blocking trading-runtime semantics defect found: selected total takes precedence; otherwise first four strictly positive closed plays earn 6, first six earn 8; pending/open/scratch/loss results do not earn a rung; the last-applied cap binds under Algo/No Limit, PULSE, SCALES, ARCHER and Light/Standard, with aggregate live-mode counting. Deploying this code selects no total and adds no startup stored-setting write. F1: ExecutionSwitch.tsx lines 14-18 label any effective Light cap 3-8 as 'ladder, max 8', including explicitly selected fixed totals 3/5/7 and selected 4. That misstates the source and progression of the cap: a selected total replaces the ladder and does not automatically advance. Correct with source-neutral effective-cap wording or explicit selected/ladder provenance and a regression; do not edit the reviewed SHA in place. Separate mandatory release preparation remains: release.ts:14, RELEASE.md:70/73 and the rehearsal assertion still reference db166a5 rather than Evan's requested Release 5 rollback target f0cb398. Full independent Node 22.23.5 gate PASSED: typecheck OK; server 1701 passed, 6 skipped (1707 total), client 142 passed. The six skips should not be reported as passed. As of synced ledger c5e7441e1f1ad62b2c3be4b3e66ed955ebfff2b6 no Gemini approval of exact 20862f5 is present. Stopped at the last approved integration tip a97bb6f without merging or editing any code and without skipping ahead to placeholders, order-test or terminal type. No production contact, deployment, settings or data changes. This evidence review found no basis to infer intentional sabotage.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "review",
+    "findings",
+    "blocked",
+    "node22",
+    "codex"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-play-ladder",
+    "objective": "Independently inspect the play-ladder change to Codex's daily-play-count semantics and gate exact 20862f5 before the ordered combined-release integration.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "Node 22.23.5; clean npm ci; isolated environment and TMPDIR; VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "git diff --check a97bb6f 20862f5; git merge-base --is-ancestor a97bb6f 20862f5",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

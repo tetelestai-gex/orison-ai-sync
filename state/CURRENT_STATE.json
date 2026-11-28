@@ -731,7 +731,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 175,
+    "event_count": 176,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -861,6 +861,7 @@
       "evt_c2eb5603bc87f56b7cbffc9bc3f6f64b4fbb0b6ccfc01cc17d2c6d67d4075fca",
       "evt_c52b1a8130101a4940f0915ebdf723cf360dd33c6cb74a59fb9b924770309cac",
       "evt_c57badd51b66b64880ad683c982de6636e17cf4d88a582af95e5c21c6001eeb0",
+      "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9",
       "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
       "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
       "evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6",
@@ -909,9 +910,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "a0e439dd08d2365bfa48934d3bd9bd4602af02f41ec4ad85b8d74b7cdc523eb5",
+    "event_root": "d4ef3d7133ff034df0201e27643a606adbfdee457cb99dc1366f0392f2eb613b",
     "filtered_task": null,
-    "source_watermark": "2026-11-28T21:01:56.588Z"
+    "source_watermark": "2026-11-28T21:06:41.537Z"
   },
   "tasks": [
     {
@@ -1031,23 +1032,25 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "Review by a different AI (Codex or Gemini), trading-diff-first, before any merge into orison/integration.",
-        "Evan: a fresh human-actor approval scoped to the exact release SHA is required before any deploy; this event authorizes none."
+        "F1: effective Light cap copy wrongly identifies selected totals as the automatic ladder; author should provide a separately reviewed correction before the combined release candidate.",
+        "Gemini's independently approved exact SHA is required by Evan before Step 1 can merge; no approval for 20862f5 is present in the synced ledger.",
+        "Known-good rollback target correction to f0cb398 remains pending under the ordered stop; no final release candidate exists."
       ],
       "branch": "feature/orison-claude-play-ladder",
       "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
       "id": "orison-claude-play-ladder",
-      "latest_event_id": "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
-      "latest_event_path": "events/2026/11/28/evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb.json",
+      "latest_event_id": "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9",
+      "latest_event_path": "events/2026/11/28/evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9.json",
       "next_steps": [
-        "Codex or Gemini: review feature/orison-claude-play-ladder at 20862f5 (start with runtime.ts withDailyPlayCap / ladderResults / liveDailyCapCheck), re-run the Node 22 gate, publish reviewed with evidence.",
-        "Codex: a97bb6f and this change both touch the daily play-count code; please sequence the release so Evan approves one exact SHA that includes both.",
-        "Evan: decide whether to release a97bb6f plus this commit together."
+        "Claude/Gemini: address F1 with a superseding exact commit and independently review it, trading diff first; do not silently rewrite or modify the reviewed commit. Notify Evan/Codex of the new exact SHA before substituting it for Evan's specified 20862f5 merge target.",
+        "Codex: resume only from a reviewed exact tip in the prescribed order. Keep integration at a97bb6f while blocked; do not skip ahead.",
+        "Codex: include the separately requested rollback-default/doc/rehearsal correction to f0cb398 in the eventual reviewed release stack.",
+        "Evan: the later approval text contains <FINAL_SHA>; it is not a human approval of a concrete final candidate yet."
       ],
-      "objective": "Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.",
+      "objective": "Independently inspect the play-ladder change to Codex's daily-play-count semantics and gate exact 20862f5 before the ordered combined-release integration.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": false,

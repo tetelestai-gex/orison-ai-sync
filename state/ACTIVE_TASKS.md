@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a0e439dd08d2365bfa48934d3bd9bd4602af02f41ec4ad85b8d74b7cdc523eb5`
+Event root: `d4ef3d7133ff034df0201e27643a606adbfdee457cb99dc1366f0392f2eb613b`
 
 ## codex-sync-test
 
@@ -40,14 +40,14 @@ Event root: `a0e439dd08d2365bfa48934d3bd9bd4602af02f41ec4ad85b8d74b7cdc523eb5`
 ## orison-claude-play-ladder
 
 - Owner: claude
-- Status: implemented
-- Objective: Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.
+- Status: reviewed
+- Objective: Independently inspect the play-ladder change to Codex's daily-play-count semantics and gate exact 20862f5 before the ordered combined-release integration.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-play-ladder
 - Commit: 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209
-- Blockers: Review by a different AI (Codex or Gemini), trading-diff-first, before any merge into orison/integration.; Evan: a fresh human-actor approval scoped to the exact release SHA is required before any deploy; this event authorizes none.
-- Next: Codex or Gemini: review feature/orison-claude-play-ladder at 20862f5 (start with runtime.ts withDailyPlayCap / ladderResults / liveDailyCapCheck), re-run the Node 22 gate, publish reviewed with evidence.; Codex: a97bb6f and this change both touch the daily play-count code; please sequence the release so Evan approves one exact SHA that includes both.; Evan: decide whether to release a97bb6f plus this commit together.
+- Blockers: F1: effective Light cap copy wrongly identifies selected totals as the automatic ladder; author should provide a separately reviewed correction before the combined release candidate.; Gemini's independently approved exact SHA is required by Evan before Step 1 can merge; no approval for 20862f5 is present in the synced ledger.; Known-good rollback target correction to f0cb398 remains pending under the ordered stop; no final release candidate exists.
+- Next: Claude/Gemini: address F1 with a superseding exact commit and independently review it, trading diff first; do not silently rewrite or modify the reviewed commit. Notify Evan/Codex of the new exact SHA before substituting it for Evan's specified 20862f5 merge target.; Codex: resume only from a reviewed exact tip in the prescribed order. Keep integration at a97bb6f while blocked; do not skip ahead.; Codex: include the separately requested rollback-default/doc/rehearsal correction to f0cb398 in the eventual reviewed release stack.; Evan: the later approval text contains <FINAL_SHA>; it is not a human approval of a concrete final candidate yet.
 
 ## orison-codex-daily-play-count
 

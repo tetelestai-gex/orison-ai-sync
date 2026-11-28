@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `a0e439dd08d2365bfa48934d3bd9bd4602af02f41ec4ad85b8d74b7cdc523eb5` · Events: 175 · Watermark: 2026-11-28T21:01:56.588Z
+Event root: `d4ef3d7133ff034df0201e27643a606adbfdee457cb99dc1366f0392f2eb613b` · Events: 176 · Watermark: 2026-11-28T21:06:41.537Z
 
 ## Mission
 
@@ -28,10 +28,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
-- **orison-claude-play-ladder** — implemented — owner: claude — approval required
-  - Evan asked (2026-11-27): every options agent, including SCALES and live-only ARCHER, gets a plays-per-day cap of 4; a clean sweep of all 4 lifts it to 6, a clean sweep of all 6 lifts it to 8; 8 is the new maximum.
-  - Evidence: [evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb](../events/2026/11/28/evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb.json)
-  - Blockers: Review by a different AI (Codex or Gemini), trading-diff-first, before any merge into orison/integration.; Evan: a fresh human-actor approval scoped to the exact release SHA is required before any deploy; this event authorizes none.
+- **orison-claude-play-ladder** — reviewed — owner: claude — approval required
+  - Independently inspect the play-ladder change to Codex's daily-play-count semantics and gate exact 20862f5 before the ordered combined-release integration.
+  - Evidence: [evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9](../events/2026/11/28/evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9.json)
+  - Blockers: F1: effective Light cap copy wrongly identifies selected totals as the automatic ladder; author should provide a separately reviewed correction before the combined release candidate.; Gemini's independently approved exact SHA is required by Evan before Step 1 can merge; no approval for 20862f5 is present in the synced ledger.; Known-good rollback target correction to f0cb398 remains pending under the ordered stop; no final release candidate exists.
 - **orison-claude-release-fix** — merged — owner: codex
   - Integrate the independently approved release-tool correction into orison/integration without deployment or production contact.
   - Evidence: [evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c](../events/2026/11/23/evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c.json)
