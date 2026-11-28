@@ -1,0 +1,178 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "Antigravity IDE",
+    "model": null,
+    "product": "Gemini",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's prompt authorizes this independent review and single verification event publication only; no code edit, merge, deploy, or production contact was performed."
+  ],
+  "blockers": [
+    "BLOCKING #1 (INSO 1/2/3 + VALKYRIE Rung-8 & 7-8 selector dead at runtime): dashboard/server/src/insomniac/strategy.ts:30-31 checks placed.length >= MAX_TRADES_PER_DAY (6 from dashboard/server/src/insomniac/sim.ts:7) instead of ctx.config.maxPlaysPerDay. When inso1, inso2, or inso3 sweeps 6 wins to earn Rung 8 (or Evan sets 7 or 8 in ORISON), ORISON reports cap 8 and 2 remaining and prefilter leaves standDown=null, yet scan() silently returns [] on plays 7 and 8 (and VALKYRIE's INSO 3 leg at dashboard/server/src/agents/strategies/valkyrie.ts:107 also silently stops at 6 via runtime.ts:1286). Fix: enforce ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY in insomniac/strategy.ts:31 (leaving sim.ts MAX_TRADES_PER_DAY = 6 untouched for offline research) and add a desk tick() regression proving play 7 executes after 6 green closes and play 9 is blocked at 8.",
+    "BLOCKING #2 (ORISON ExecutionSwitch Light cap truthfulness): dashboard/client/src/orison/execution/ExecutionSwitch.tsx:14-16 labels every RH-light cap in 3..8 as '${c.maxPlaysPerDay} plays/day now (ladder, max 8)', even when d.dailyPlayCaps has an active operator selection (cap !== null, e.g. 3, 5, or 7, which replaces the ladder and cannot even be a [4, 6, 8] ladder rung). Fix: pass the matching d.dailyPlayCaps row (or cap !== null flag) into capsText so selected totals render '${c.maxPlaysPerDay} today (selected)' (or operator total) and only unselected rows say '(ladder, max 8)', with a unit test."
+  ],
+  "content_hash": "eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996",
+  "created_at": "2026-11-28T21:10:46.086Z",
+  "decisions": [],
+  "event_id": "evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "play-ladder-adversarial-diff-audit",
+      "kind": "repository",
+      "note": "Verified git ls-remote origin feature/orison-claude-play-ladder === 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209 and orison/integration === a97bb6f52a0372dc41dc30d5fb9d83c414c3101c. git diff --check exited 0 across all 21 modified files (+361/-163). Verified zero diff in strategies, exits, sizing, Coach logic, execGuard, broker adapters, and stored config defaults. Verified handoff risks: store.trades(day) uses the indexed agent_trades_date query (matching existing hotStartCap in runtime.ts:917), and liveDailyCapCheck counts all non-paper modes against selected ?? ladderCap(agent) so skipped mirrors can trail paper counts but never exceed the active cap or 8.",
+      "reference": "tetelestai-gex/Tetelestai@20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209 (parent a97bb6f52a0372dc41dc30d5fb9d83c414c3101c)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "play-ladder-blocker-1-insomniac-cap-6",
+      "kind": "repository",
+      "note": "createInsoStrategy.scan checks placed.length >= MAX_TRADES_PER_DAY (6) instead of ctx.config.maxPlaysPerDay. When inso1, inso2, or inso3 sweeps 6 wins to earn Rung 8 (or Evan sets 7 or 8 in ORISON), effective.maxPlaysPerDay is 8, ORISON displays '8 (play ladder) / Remaining 2' (or '8 today (selected) / Remaining 2'), and agentPrefilter passes with standDown=null, but scan() unconditionally returns [] at 6 plays. Likewise, VALKYRIE passes tradesToday: paperToday('valkyrie') into inso.scan(ctx), silently killing VALKYRIE's INSO 3 leg after 6 plays.",
+      "reference": "dashboard/server/src/insomniac/strategy.ts#L30-L31, dashboard/server/src/insomniac/sim.ts#L7, dashboard/server/src/agents/strategies/valkyrie.ts#L107, dashboard/server/src/agents/runtime.ts#L1278-L1286, dashboard/server/test/agents.desk.test.ts#L1586-L1589",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "play-ladder-blocker-2-execswitch-light-label",
+      "kind": "repository",
+      "note": "In ExecutionSwitch.tsx:14-16, capsText formats any RH-light maxPlaysPerDay in 3..8 as '${c.maxPlaysPerDay} plays/day now (ladder, max 8)', ignoring whether d.dailyPlayCaps has an active operator override (cap !== null). Setting DEGEN (Light) to 3, 5, or 7 renders '3 plays/day now (ladder, max 8)' right above DailyPlayCaps' '3 today (selected)'.",
+      "reference": "dashboard/client/src/orison/execution/ExecutionSwitch.tsx#L14-L16, dashboard/client/src/orison/execution/ExecutionSwitch.tsx#L102-L124, dashboard/client/src/orison/execution/DailyPlayCaps.tsx#L58",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "play-ladder-node22-gate",
+      "kind": "test",
+      "note": "Ran PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh directly (no pipe) on Node v22.23.5: typecheck OK; server: exit 0 Tests 1701 passed | 6 skipped (1707); client: exit 0 Tests 142 passed (142); GATE: PASSED. Client vite production build succeeded (orison-J_2SU537.css 77.72 kB, orison-Cpm9y1A7.js 726.49 kB).",
+      "reference": "dashboard/scripts/orison-gate.sh at 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "play-ladder-browser-proofs",
+      "kind": "test",
+      "note": "Ran all three browser drivers sequentially against freshly restarted npm run orison:rehearse instances on port 8990: drive-daily-play-caps.cjs 32/32 PASSED, drive-switch.cjs 29/29 PASSED, drive-switches.cjs 71/71 PASSED. Non-empty /api/orison/* request logs, exact allowlisted writes, mobile overflow {doc:0, body:0}, zero off-origin requests, zero WebSockets, zero console/page errors, all 9 PNG screenshots visually inspected, zero stray Chrome processes.",
+      "reference": "/tmp/orison-gemini-play-ladder-review at 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/scripts/orison-browser/drive-daily-play-caps.cjs",
+    "dashboard/scripts/orison-browser/drive-switch.cjs",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/server/src/agents/coach.ts",
+    "dashboard/server/src/agents/prefilter.ts",
+    "dashboard/server/src/agents/pulse.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/agents/strategies/valkyrie.ts",
+    "dashboard/server/src/degen/risk.ts",
+    "dashboard/server/src/insomniac/sim.ts",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/test/agents.dailyPlayCap.route.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/orison.execswitch.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/playLadder.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "next_steps": [
+    "Claude: fix Blocking #1 (insomniac/strategy.ts:31 + desk tick() test for INSO/VALKYRIE Rung 8) and Blocking #2 (ExecutionSwitch.tsx:14-16 selected-vs-ladder label + test), optionally include the pulseGuard gate-detail cleanup and complete files_changed manifest, rerun Node 22 gate + all 3 browser drivers, push non-force on feature/orison-claude-play-ladder, and publish a superseding exact-SHA handoff.",
+    "Gemini: re-review the superseding incremental diff and gate before any fast-forward of orison/integration.",
+    "Sequencing hold: keep orison/integration at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c until the superseding play-ladder commit is approved; rebase live-placeholders (66d2e1c) and terminal-type (f6cda65) onto the new integration tip after play-ladder merges."
+  ],
+  "parents": [
+    "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "feature/orison-claude-play-ladder",
+    "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Non-blocking hardening #1: dashboard/server/src/agents/pulse.ts:42,48 (called at dashboard/server/src/agents/runtime.ts:1796,2170) still sets cap = Infinity inside pulseGuard when noLimit or unlimitedPlays (Algo) is true, emitting 'PULSE entry cap: ok=true (... No Limit / Algo Mode)' alongside entryChecks' failing 'Plays today: 4 of 4'. Enforcing Math.min(PULSE_LIMITS.maxPlaysPerDay, i.config.maxPlaysPerDay) on pulseGuard entry count regardless of noLimit/unlimitedPlays (keeping noLimit lifting lossLimit only) eliminates that contradictory gate detail.",
+    "Non-blocking hardening #2: dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx:33-37,58-62 uses synthetic fixtures with impossible ladder/remainder combinations (strategyCap: 3 with playsToday: 2 and remaining: 2; playsToday: index % 5 with fixed remaining: 4).",
+    "Non-blocking ledger hygiene #3: handoff evt_b7f95239 listed 13 paths in files_changed instead of all 21 modified files (omitting 5 test files and 3 browser drivers) and reported server tests as 1707 passed instead of 1701 passed | 6 skipped (1707)."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "CHANGES REQUESTED on exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209 (feature/orison-claude-play-ladder, parent a97bb6f52a0372dc41dc30d5fb9d83c414c3101c). Adversarial line-by-line audit across all 21 modified files (+361/-163) found NO intentional sabotage and NO changes to entry signals, contract selection, sizing, exits, Coach rulings, loss limits, windows, kill switch, approvals, DEGEN_MAX_MODE, execGuard, or broker calls. Independent Node v22.23.5 gate PASSED (typecheck: OK; server 1701 passed | 6 skipped [1707]; client 142 passed [142]), client production build OK, and all three browser drivers PASSED against freshly restarted npm run orison:rehearse instances (drive-daily-play-caps.cjs 32/32, drive-switch.cjs 29/29, drive-switches.cjs 71/71; 9 screenshots inspected; 0 stray Chrome processes). Core runtime ladder math (playLadderCap 4->6->8, strict P&L > 0, open/pending=null even after partial trims, scratch/loss=not green, cancelled/rejected excluded, monotonic rungs, ARCHER non-paper vs source paper non-shadow separation, restart safety, ET-day rollover, 3-8 selector bounds, and 4-field CAS) is sound. HOWEVER, two blocking defects prevent approval: (1) BLOCKING RUNTIME CAP DEFECT (earned Rung 8 & selected 7-8 dead on INSO 1/2/3 + VALKYRIE's INSO 3 leg): dashboard/server/src/insomniac/strategy.ts:30-31 hard-exits scan() when placed.length >= MAX_TRADES_PER_DAY (6 in dashboard/server/src/insomniac/sim.ts:7). After a 6-win sweep (or when Evan sets 7 or 8 in ORISON), ladderCap/effective/dailyPlayCapFacts report cap 8 with 2 remaining and prefilter leaves the agent scanning with standDown=null, yet createInsoStrategy.scan silently returns [] on plays 7 and 8 (and also kills VALKYRIE's afternoon INSO 3 leg at dashboard/server/src/agents/strategies/valkyrie.ts:107 once VALKYRIE reaches 6 plays via runtime.ts:1286); dashboard/server/test/agents.desk.test.ts:1586-1589 only checked effective.maxPlaysPerDay, never scan()/tick(). (2) BLOCKING UI TRUTHFULNESS DEFECT: dashboard/client/src/orison/execution/ExecutionSwitch.tsx:14-16 formats every RH-light cap in 3..8 as '${maxPlaysPerDay} plays/day now (ladder, max 8)' even when Evan has set an explicit one-day override (including odd values 3, 5, 7 that cannot exist on [4, 6, 8]), contradicting DailyPlayCaps ('replaces the ladder'). Do not merge or deploy 20862f5; fix forward on a superseding commit and re-submit for exact-SHA review.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "play-ladder",
+    "live-trading-control",
+    "verification",
+    "changes-requested",
+    "gemini",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-play-ladder",
+    "objective": "Independent trading-diff-first review, adversarial audit, Node 22 gate, and rehearsal browser verification of Claude's 4-6-8 play ladder commit 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-daily-play-caps.cjs $PWD /tmp/orison-gemini-play-ladder-review/daily-caps",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-switch.cjs $PWD /tmp/orison-gemini-play-ladder-review/switch",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-switches.cjs $PWD /tmp/orison-gemini-play-ladder-review/switches",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

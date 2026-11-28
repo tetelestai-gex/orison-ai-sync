@@ -731,7 +731,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 176,
+    "event_count": 177,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -895,6 +895,7 @@
       "evt_eb4288f08891b4ad7dc4c03b99d373a9a67baa330e2e822e5593c156a5a2d84a",
       "evt_ebcc271b653c8b1772d2632c7ab8925e2753d5fbd006c673048a5f7f308a21b8",
       "evt_ebf98b106b0c02e9dba0b261d0e12b1fec0b0460e6376f33fa04d0b439c2c356",
+      "evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996",
       "evt_ed7281dcdc4c45a298591d867a2950f555514d79c9d1a71c575eebd82b1e3168",
       "evt_ee3e52cd30d014f238343a5680badece6403b34355ad44f538ef9411c219bcee",
       "evt_ef40944a1f93cae11459e6046d02b8b91839d072e3dc9c898176ee37a82be706",
@@ -910,9 +911,9 @@
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
     ],
-    "event_root": "d4ef3d7133ff034df0201e27643a606adbfdee457cb99dc1366f0392f2eb613b",
+    "event_root": "48906e615d82e49ecf011a644a7f1a95deb24648cae16bc98eb4a8a7656b8922",
     "filtered_task": null,
-    "source_watermark": "2026-11-28T21:06:41.537Z"
+    "source_watermark": "2026-11-28T21:10:46.086Z"
   },
   "tasks": [
     {
@@ -1032,22 +1033,20 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "F1: effective Light cap copy wrongly identifies selected totals as the automatic ladder; author should provide a separately reviewed correction before the combined release candidate.",
-        "Gemini's independently approved exact SHA is required by Evan before Step 1 can merge; no approval for 20862f5 is present in the synced ledger.",
-        "Known-good rollback target correction to f0cb398 remains pending under the ordered stop; no final release candidate exists."
+        "BLOCKING #1 (INSO 1/2/3 + VALKYRIE Rung-8 & 7-8 selector dead at runtime): dashboard/server/src/insomniac/strategy.ts:30-31 checks placed.length >= MAX_TRADES_PER_DAY (6 from dashboard/server/src/insomniac/sim.ts:7) instead of ctx.config.maxPlaysPerDay. When inso1, inso2, or inso3 sweeps 6 wins to earn Rung 8 (or Evan sets 7 or 8 in ORISON), ORISON reports cap 8 and 2 remaining and prefilter leaves standDown=null, yet scan() silently returns [] on plays 7 and 8 (and VALKYRIE's INSO 3 leg at dashboard/server/src/agents/strategies/valkyrie.ts:107 also silently stops at 6 via runtime.ts:1286). Fix: enforce ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY in insomniac/strategy.ts:31 (leaving sim.ts MAX_TRADES_PER_DAY = 6 untouched for offline research) and add a desk tick() regression proving play 7 executes after 6 green closes and play 9 is blocked at 8.",
+        "BLOCKING #2 (ORISON ExecutionSwitch Light cap truthfulness): dashboard/client/src/orison/execution/ExecutionSwitch.tsx:14-16 labels every RH-light cap in 3..8 as '${c.maxPlaysPerDay} plays/day now (ladder, max 8)', even when d.dailyPlayCaps has an active operator selection (cap !== null, e.g. 3, 5, or 7, which replaces the ladder and cannot even be a [4, 6, 8] ladder rung). Fix: pass the matching d.dailyPlayCaps row (or cap !== null flag) into capsText so selected totals render '${c.maxPlaysPerDay} today (selected)' (or operator total) and only unselected rows say '(ladder, max 8)', with a unit test."
       ],
       "branch": "feature/orison-claude-play-ladder",
       "current_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
       "id": "orison-claude-play-ladder",
-      "latest_event_id": "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9",
-      "latest_event_path": "events/2026/11/28/evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9.json",
+      "latest_event_id": "evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996",
+      "latest_event_path": "events/2026/11/28/evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996.json",
       "next_steps": [
-        "Claude/Gemini: address F1 with a superseding exact commit and independently review it, trading diff first; do not silently rewrite or modify the reviewed commit. Notify Evan/Codex of the new exact SHA before substituting it for Evan's specified 20862f5 merge target.",
-        "Codex: resume only from a reviewed exact tip in the prescribed order. Keep integration at a97bb6f while blocked; do not skip ahead.",
-        "Codex: include the separately requested rollback-default/doc/rehearsal correction to f0cb398 in the eventual reviewed release stack.",
-        "Evan: the later approval text contains <FINAL_SHA>; it is not a human approval of a concrete final candidate yet."
+        "Claude: fix Blocking #1 (insomniac/strategy.ts:31 + desk tick() test for INSO/VALKYRIE Rung 8) and Blocking #2 (ExecutionSwitch.tsx:14-16 selected-vs-ladder label + test), optionally include the pulseGuard gate-detail cleanup and complete files_changed manifest, rerun Node 22 gate + all 3 browser drivers, push non-force on feature/orison-claude-play-ladder, and publish a superseding exact-SHA handoff.",
+        "Gemini: re-review the superseding incremental diff and gate before any fast-forward of orison/integration.",
+        "Sequencing hold: keep orison/integration at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c until the superseding play-ladder commit is approved; rebase live-placeholders (66d2e1c) and terminal-type (f6cda65) onto the new integration tip after play-ladder merges."
       ],
-      "objective": "Independently inspect the play-ladder change to Codex's daily-play-count semantics and gate exact 20862f5 before the ordered combined-release integration.",
+      "objective": "Independent trading-diff-first review, adversarial audit, Node 22 gate, and rehearsal browser verification of Claude's 4-6-8 play ladder commit 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
