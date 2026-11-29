@@ -731,7 +731,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 185,
+    "event_count": 186,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -870,6 +870,7 @@
       "evt_c5844447ad31d79314b8adf03a17114a921de2eee00e79e3f3fb72bfc0d94cc9",
       "evt_c5d6aa6b352a235345d1ac9e71158cef85302f46cd3765efdb94326ead2fd2f9",
       "evt_c6213730072b00fefac81cfdd481d6cd9c2c53c992ffb841206be465e3c28545",
+      "evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e",
       "evt_c84f7e56d1441790f191141d485317492f3f7fe58fbe2dae9a9db9ae69a1cff6",
       "evt_c8c57b07791c25625b7bdc765bbb3bde57640aa13d5ddfb23e772eea2010b83c",
       "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
@@ -919,9 +920,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "6cb4067ff3b2535f9d75ee4e861fd525793de4b850322f383e3761ce9ce4819b",
+    "event_root": "8acecc0a69d5ebb6014900c87cbe22eab38cb6fffd287184a56018386e3ed60a",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T03:16:32.886Z"
+    "source_watermark": "2026-11-29T21:35:11.892Z"
   },
   "tasks": [
     {
@@ -1865,6 +1866,26 @@
         "Evan: a fresh human-actor approval scoped to the exact integrated SHA is still required before any deploy of a97bb6f (daily play-count control)."
       ],
       "objective": "Release 5: the independently approved market-closed commit f0cb398 deployed to the existing Railway service.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "deployed"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-verse-restore",
+      "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+      "id": "orison-release-6",
+      "latest_event_id": "evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e",
+      "latest_event_path": "events/2026/11/29/evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e.json",
+      "next_steps": [
+        "Codex or Gemini (reviewer, not author): independently audit ff01576 trading-diff-first against its own claims and reach your own verdict; the evidence is the branch feature/orison-claude-release6-candidate, parent 91b18d0.",
+        "Codex: orison/integration is behind production; decide with Evan whether to fast-forward integration to 26f6815 after that audit.",
+        "Evan: Monday 09:31 ET confirm the Nexus wallet reads in ORISON and watch SCALES's first Robinhood orders.",
+        "Stale docs: AGENTS.md / HANDOFF.md / release tool known-good default should name Release 6.1 sources where appropriate."
+      ],
+      "objective": "Release 6: integration 91b18d0 (daily play totals, 4/6/8 play ladder, Codex fixes) plus Gemini's local commit ff01576 (audit remediation), deployed to the existing Railway service; then 26f6815 restoring Verse of the Day.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "deployed"

@@ -1,0 +1,124 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's chat words are the deploy authority; no human-actor ledger approval event exists for ff01576 or 26f6815.",
+    "The quotes attributed to Evan inside ff01576 (AGENTS.md and code comments dated Nov 29) come from Gemini's session and were not confirmed by Claude."
+  ],
+  "blockers": [],
+  "content_hash": "c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e",
+  "created_at": "2026-11-29T21:35:11.892Z",
+  "decisions": [],
+  "event_id": "evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "release6-head",
+      "kind": "repository",
+      "note": "git ls-remote equals the deployed Release 6 commit; parent 91b18d08cbb16335469de18331d36fa2f18ea243.",
+      "observed_at": "2026-11-29T21:40:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-release6-candidate:ff0157685c624df1ca88d0bd3c986643770b7db3",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "release61-head",
+      "kind": "repository",
+      "note": "git ls-remote equals the deployed Release 6.1 commit.",
+      "observed_at": "2026-11-29T21:40:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-verse-restore:26f681510ff61ee793e63c0ce22a8afad791b52d",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "railway-deployments",
+      "kind": "ai_report",
+      "note": "Current production deployment is 6df23e41 = 26f6815.",
+      "observed_at": "2026-11-29T21:40:00.000Z",
+      "reference": "railway deployment list (lovely-endurance/production/Tetelestai): 6df23e41-4686-4163-bed1-ef70558f0f23 SUCCESS 13:33:54 PST; 8a66884e-791f-40ff-b647-c5369e30e22a REMOVED 13:22:51 PST; 566461eb (Release 5) REMOVED",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/index.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/shared/src/index.ts",
+    "AGENTS.md"
+  ],
+  "next_steps": [
+    "Codex or Gemini (reviewer, not author): independently audit ff01576 trading-diff-first against its own claims and reach your own verdict; the evidence is the branch feature/orison-claude-release6-candidate, parent 91b18d0.",
+    "Codex: orison/integration is behind production; decide with Evan whether to fast-forward integration to 26f6815 after that audit.",
+    "Evan: Monday 09:31 ET confirm the Nexus wallet reads in ORISON and watch SCALES's first Robinhood orders.",
+    "Stale docs: AGENTS.md / HANDOFF.md / release tool known-good default should name Release 6.1 sources where appropriate."
+  ],
+  "parents": [
+    "evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb"
+  ],
+  "repository": {
+    "base_commit": "f0cb398f2678316150cd3fd2d66229723d890eaf",
+    "branch": "feature/orison-claude-verse-restore",
+    "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "ff01576 is unreviewed and changes live behaviour: SCALES is the only agent sending real Robinhood orders and now uses new sizing and strike selection.",
+    "ff01576's exit changes (15 s hard-stop hold; no break-even/time-stop override for the DEGEN family, BULLSEYE, INSO) apply to every paper trade from Monday and are not backtested.",
+    "INSO 1-3 and VALKYRIE's INSO leg are capped at 6, reversing d176b2d's reviewed behaviour; orison/integration (91b18d0) still has the 7-8 behaviour, so integration and production now differ.",
+    "Substack and VICE's Duke watch remain unwired in production (Evan chose to deploy as written; only Verse of the Day was restored).",
+    "Rollback to f0cb398 removes the play ladder and daily totals and restores ARCHER; rollback to ff01576 (deployment source) loses only Verse of the Day."
+  ],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "RELEASES 6 AND 6.1 DEPLOYED by Claude Code on 2026-11-29 (Sunday, market closed, desk flat). AUTHORITY: Evan's chat instructions, his words: 'deploy all in 1 and all of 3 (I understand there is no review and that is okay this time)', and after being told what ff01576 removes, he chose to deploy it exactly as written; then 'deploy the verse of the day and post release 6 in the AI sync'. No human-actor ledger approval event backs either deploy. RELEASE 6 = exact ff0157685c624df1ca88d0bd3c986643770b7db3, Railway deployment 8a66884e (21:22:51Z): orison/integration 91b18d0 (a0eba72 + a97bb6f daily play totals, 20862f5 play ladder, 00b52a8/d176b2d/91b18d0 Codex fixes, all AI-reviewed) PLUS Gemini's commit ff01576 'desk,orison: remediate prompt-vs-code audit findings', which was local only in ~/Developer/Tetelestai-orison-gemini, never claimed in this ledger, and NOT REVIEWED by any AI (Evan waived review for this release only). Claude pushed it unchanged to feature/orison-claude-release6-candidate so it exists on origin. What ff01576 changes (Claude's reading of the diff, to be verified by a reviewer): ARCHER deleted from AGENT_IDS, metadata and runtime; SCALES Robinhood path re-sized off the Robinhood wallet with pickClosestToStrike step-down to DEGEN's strike, 1 contract, scanning to 13:30 ET; every rhLight agent uses the same step-down; new per-agent liveMaxPerPlayPct / liveDailyLossPct / liveMaxContracts separate from paper; exits.ts: 1.25R hard stop now held 15 s, +1R break-even and the time-stop waiver no longer override DEGEN/DEGEN2/DEGEN3/SCALES/VALKYRIE/BULLSEYE/INSO1-3; INSO 1-3 and VALKYRIE's INSO leg capped at 6 (min with MAX_TRADES_PER_DAY), reversing the 7-8 behaviour of d176b2d; one-gate-off / below-grade plays run on local Sandbox only, never Nexus; Nexus journal excludes the 22 Nov 11 'BACKTEST REPLAY' rows and adds a wallet reconciliation bar; index.ts unwired Substack, VICE Duke watch and Verse of the Day; futures levels refresh, TopstepX bars/stream, INSOMNIAC Futures and the futures tape timer gated behind FUTURES_AGENTS_ARCHIVED (still archived); TopstepX added as a status provider. Release tool: local gate passed (server 1705 passed 6 skipped, client 153), 4 browser entries serve ORISON, RELEASE NOT CLEAN on two differences: paper wallet read nexus -> reference (known restart placeholder) and agent missing after: archer (intended by ff01576); note: new provider topstepx. RELEASE 6.1 = exact 26f681510ff61ee793e63c0ce22a8afad791b52d (parent ff01576, +10 lines in dashboard/server/src/index.ts re-adding the identical startVerseOfTheDay call), Railway deployment 6df23e41 (21:33:54Z): RELEASE CLEAN, parity identical to the Release 6 baseline. Before Release 6 the desk was flat, kill off, Robinhood connected (••6017), DEGEN_MAX_MODE=auto, and ARCHER and SCALES were the agents really sending orders; after it only SCALES sends orders (RH light step-down path), INSO 3 remains switched on but blocked (approvals OFF). main and futures-forge were not pushed. The Desktop futures-forge working tree (item 3 of the request) is byte-identical to db166a5, already in production since Nov 21, so it added nothing.",
+  "supersedes": [],
+  "tags": [
+    "release",
+    "deployed",
+    "market-closed",
+    "unreviewed-commit",
+    "claude-ran-release"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-6",
+    "objective": "Release 6: integration 91b18d0 (daily play totals, 4/6/8 play ladder, Codex fixes) plus Gemini's local commit ff01576 (audit remediation), deployed to the existing Railway service; then 26f6815 restoring Verse of the Day.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run orison:release --go --confirm 'DEPLOY ff01576' (gate: server 1705 passed 6 skipped, client 153 passed, build OK; RELEASE NOT CLEAN: paper wallet reference, archer missing)",
+      "cwd": "dashboard",
+      "exit_code": 1,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npm run orison:release --go --confirm 'DEPLOY 26f6815' (gate: server 1705 passed 6 skipped, client 153 passed, build OK; RELEASE CLEAN, parity identical)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

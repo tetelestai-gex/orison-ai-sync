@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `6cb4067ff3b2535f9d75ee4e861fd525793de4b850322f383e3761ce9ce4819b` · Events: 185 · Watermark: 2026-11-29T03:16:32.886Z
+Event root: `8acecc0a69d5ebb6014900c87cbe22eab38cb6fffd287184a56018386e3ed60a` · Events: 186 · Watermark: 2026-11-29T21:35:11.892Z
 
 ## Mission
 
@@ -174,6 +174,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-5-market-closed** — deployed — owner: claude
   - Release 5: the independently approved market-closed commit f0cb398 deployed to the existing Railway service.
   - Evidence: [evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0](../events/2026/11/27/evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0.json)
+- **orison-release-6** — deployed — owner: claude
+  - Release 6: integration 91b18d0 (daily play totals, 4/6/8 play ladder, Codex fixes) plus Gemini's local commit ff01576 (audit remediation), deployed to the existing Railway service; then 26f6815 restoring Verse of the Day.
+  - Evidence: [evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e](../events/2026/11/29/evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e.json)
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)
