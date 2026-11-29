@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `8acecc0a69d5ebb6014900c87cbe22eab38cb6fffd287184a56018386e3ed60a`
+Event root: `9b0f07c56dd44a9192fd575adc53da0119f87c8e06ff02a7ee3d8bdbde98c3e4`
 
 ## codex-sync-test
 
@@ -36,6 +36,17 @@ Event root: `8acecc0a69d5ebb6014900c87cbe22eab38cb6fffd287184a56018386e3ed60a`
 - Commit: dffdc7a04b069351f3d25234b82915c7b444d9f9
 - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
 - Next: Codex: re-review the stack, starting with dffdc7a (fixes) and ab86aca (the execution switch, the control that can send real orders).; Evan, when awake: read docs/orison/PARITY.md and docs/orison/RELEASE.md.
+
+## orison-claude-dashboard-charts
+
+- Owner: codex
+- Status: in_progress
+- Objective: Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-dashboard-charts
+- Commit: 26f681510ff61ee793e63c0ce22a8afad791b52d
+- Next: Audit local source and frozen recording data; report coordinate/history gaps and any approximation before implementation.; Implement isolated read-only projection and charts, Node22 gate and browser proof; publish exactSHA for Gemini review.
 
 ## orison-claude-play-ladder
 

@@ -731,7 +731,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 186,
+    "event_count": 187,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -747,6 +747,7 @@
       "evt_098cfa094e34606c08923f46d3056aea5e957ee2249649c5a04e5d4df6b6b5cd",
       "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
+      "evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b",
       "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
@@ -920,9 +921,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "8acecc0a69d5ebb6014900c87cbe22eab38cb6fffd287184a56018386e3ed60a",
+    "event_root": "9b0f07c56dd44a9192fd575adc53da0119f87c8e06ff02a7ee3d8bdbde98c3e4",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T21:35:11.892Z"
+    "source_watermark": "2026-11-29T22:50:27.585Z"
   },
   "tasks": [
     {
@@ -1037,6 +1038,24 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [],
+      "branch": "feature/orison-claude-dashboard-charts",
+      "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+      "id": "orison-claude-dashboard-charts",
+      "latest_event_id": "evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b",
+      "latest_event_path": "events/2026/11/29/evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b.json",
+      "next_steps": [
+        "Audit local source and frozen recording data; report coordinate/history gaps and any approximation before implementation.",
+        "Implement isolated read-only projection and charts, Node22 gate and browser proof; publish exactSHA for Gemini review."
+      ],
+      "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

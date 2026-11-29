@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `8acecc0a69d5ebb6014900c87cbe22eab38cb6fffd287184a56018386e3ed60a` · Events: 186 · Watermark: 2026-11-29T21:35:11.892Z
+Event root: `9b0f07c56dd44a9192fd575adc53da0119f87c8e06ff02a7ee3d8bdbde98c3e4` · Events: 187 · Watermark: 2026-11-29T22:50:27.585Z
 
 ## Mission
 
@@ -28,6 +28,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Run the rest of plan v3 alone while Evan sleeps: build everything that can be built and verified without a production touch.
   - Evidence: [evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181](../events/2026/11/23/evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181.json)
   - Blockers: Evan: decide each row of PARITY.md (Settings including the Robinhood connection, Approvals, the Coach and System Health first); M8 is not ready until then.; Evan: run the read-only production baseline (npm run orison:baseline -- --show-commands first), confirm Railway's GitHub trigger and branch, and say go for any production step.; Codex or Gemini: re-review dffdc7a, then the stack in order; nothing merges into orison/integration before that.; Evan: the first live enablement of any agent is his own click after cutover; start with one agent and small caps.
+- **orison-claude-dashboard-charts** — in_progress — owner: codex — approval required
+  - Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.
+  - Evidence: [evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b](../events/2026/11/29/evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b.json)
 - **orison-claude-play-ladder** — reviewed — owner: claude — approval required
   - Independent trading-diff-first review, adversarial audit, Node 22 gate, and rehearsal browser verification of Claude's 4-6-8 play ladder commit 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209.
   - Evidence: [evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996](../events/2026/11/28/evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996.json)

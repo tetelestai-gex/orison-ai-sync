@@ -1,0 +1,65 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b",
+  "created_at": "2026-11-29T22:50:27.585Z",
+  "decisions": [],
+  "event_id": "evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "verified-base",
+      "kind": "repository",
+      "note": "Source branch fetched and git ls-remote checked. Deployment itself is a ledger report, not independently checked by production contact.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-verse-restore:26f681510ff61ee793e63c0ce22a8afad791b52d",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "events/2026/11/29/evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e.json"
+  ],
+  "next_steps": [
+    "Audit local source and frozen recording data; report coordinate/history gaps and any approximation before implementation.",
+    "Implement isolated read-only projection and charts, Node22 gate and browser proof; publish exactSHA for Gemini review."
+  ],
+  "parents": [
+    "evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exact underlying fill coordinates may be absent in historical records; no invented candle or marker coordinates will be used."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIM by Codex under Evan's direct instruction 'I want you to build it'. Preserve Evan's requested task/branch names despite their claude prefix; actual owner/actor is Codex/OpenAI. Synced ledger main5b5d141 with186events; read CURRENT_STATE and latest release evt_c7373cef. That event reports Release6.1 production26f681510ff61ee793e63c0ce22a8afad791b52d; Git remote release-source branch independently matches26f6815, while integration remains91b18d0. Code base is26f6815 in new own worktree /Users/evanreiner/Developer/Tetelestai-orison-codex-dashboard-charts, avoiding an accidental reversal of reported deployed behavior. No branch reconciliation or inherited trading-diff approval is implied. Data audit first: existing quotes are not candles; entrySpot is pre-fill and exits have no underlying execution price. Missing data/any proposed approximation will be reported before adoption. Scope is read-only chart projection/contracts/client/tests, no trading code, provider polling, production contact, settings or deploy. Push non-force after Node22 gate and browser proofs, then ask actual Gemini to review exactSHA; no merge.",
+  "supersedes": [],
+  "tags": [
+    "dashboard-charts",
+    "claim",
+    "codex",
+    "read-only",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-dashboard-charts",
+    "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
+    "owner": "codex"
+  },
+  "tests": []
+}
