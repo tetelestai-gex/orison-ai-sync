@@ -1,0 +1,138 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "P2: Error must override retained live permission/health/utilization facts on AgentDetail, Agents, Shell intelligence sidebar and Dashboard. Show unavailable/stale+error; any historical retained fact must be labelled and not a green current verdict. Add successful-read-then-failed-refresh regression coverage, not only null-data failures."
+  ],
+  "content_hash": "4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb",
+  "created_at": "2026-11-29T03:16:32.886Z",
+  "decisions": [],
+  "event_id": "evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "rebased-exact-diff",
+      "kind": "repository",
+      "note": "Read candidate source and prior six-finding event; inspected range-diff and unchanged trading/market scope. Root own checkout clean. Remote new branch verified at25379944eb87894c9eb9b8117cf91cb1f83bbdbe; actual Gemini implemented handoff evt_9a683c7b read in full.",
+      "reference": "tetelestai-gex/Tetelestai@25379944eb87894c9eb9b8117cf91cb1f83bbdbe:91b18d0..2537994",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "29f52dde72dd34de18ea475f9aeb4f14001df12b4989612804fafae8379c1202",
+      "id": "range-diff",
+      "kind": "document",
+      "note": "Two-commit rebase; only compatibility conflict/fixture adaptations, second commit unchanged.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/placeholders-r3/range-diff.txt",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "89a4ef84a90db90ab956c4a1bdd8296718aa22394c7c2dbbbf8bb78c7885d268",
+      "id": "independent-gate",
+      "kind": "test",
+      "note": "Fresh integrated-candidate Node22 gate;1711server passed+6skip,162client passed.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/placeholders-r3/gate.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "147e47a6f7c4164b6dde4976aa528527949296a5f49b6fb4b9027ce13b70c06f",
+      "id": "render-reproduction",
+      "kind": "test",
+      "note": "Three pure actual candidate component renders reproduce stale green ALLOWED/OK and hidden HTTP503. Does not pretend a network/browser test.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/placeholders-r3/stale-render-probe.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "f2fe4e7879d212507557a89c676504b1f8fe24394eeb570f5fd2dec6311373db",
+      "id": "render-probe-source",
+      "kind": "test",
+      "note": "Standalone reproduction source outside repository; no source edits.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/placeholders-r3/stale-render-probe.ts",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/lib/fetch.ts",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/livePlaceholders.test.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/test/orison.live.placeholders.test.ts",
+    "dashboard/scripts/orison-browser/drive-live-placeholders.cjs"
+  ],
+  "next_steps": [
+    "Gemini: prepare a superseding client-only fix for retained intel/ops/coach failures with regression tests; publish exactSHA for independent re-review. No integration merge or deploy from this event.",
+    "Codex: stop ordered queue at approved integration91b18d0 until a superseding exact placeholder commit is approved. Do not rebase order-test or terminal-type ahead of the blocker."
+  ],
+  "parents": [
+    "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
+    "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
+    "evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3",
+    "evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125"
+  ],
+  "repository": {
+    "base_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "branch": "feature/orison-gemini-live-placeholders-r3",
+    "current_commit": "25379944eb87894c9eb9b8117cf91cb1f83bbdbe",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "A component can imply current permission or health after its own data endpoint failed even while /meta remains healthy. Server trading guards still apply; this finding is about operator-facing truthfulness."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "CHANGES REQUESTED on rebased exact25379944eb87894c9eb9b8117cf91cb1f83bbdbe. The six earlier blockers from evt_82819fc4 are resolved by source inspection: per-agent phase/scanning, Coach config-vs-health, incomplete News state, stale META errors, complete environment states, and distinct sidebar verdicts. Range-diff f0cb398..66d2e1c against91b18d0..2537994 preserves the second fix commit byte-for-byte; first-commit adaptations preserve the new daily-play controls in Execution.tsx and add the required dailyPlayCapFacts test fixture. Trading/runtime/order/guard and market-session code are unchanged from91b18d0. Independent Node22.23.5 gate PASSED:1711 server tests passed+6 skipped,162 client passed,typecheck OK. NEW BLOCKER: resource refresh errors outside meta remain hidden when previous data exists. useGet retains data alongside error (lib/fetch.ts:31). AgentPermissionValue(AgentDetail.tsx:70) still renders green ALLOWED after /intel fails; OpsHealthCell(Agents.tsx:36) and OpsDetailHealthValue(AgentDetail.tsx:90) still render green OK after /ops fails. The callers pass both retained data and error, with no parent fail-closed wrapper. Shell.tsx:288,326 retains the same green execution permission, and Dashboard.tsx:185,202 prioritizes cached Coach capacity over coach.error and calls it Live desk utilization. A standalone SSR probe importing these exact candidate components reproduced all3 directly exposed renderer failures: HTTP503 plus previous healthy/allowed data => green verdict and no visible error. Existing tests cover error+null only. This is a UI accuracy defect, not a trading guard bypass. Do not merge: integration remains last-approved91b18d0. Later order-test and terminal-type packages remain queued per Evan stop-on-finding instruction. No repository files edited, no production contact, no settings change, no deploy. Gemini separately reports50/50 and12/12 browser-driver passes in evt_9a683c7b; Codex did not rerun those browser drivers after finding the blocker and does not claim them as independent proof.",
+  "supersedes": [],
+  "tags": [
+    "live-placeholders",
+    "review",
+    "changes-requested",
+    "codex",
+    "queue-blocked",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-gemini-live-placeholders",
+    "objective": "Independently re-review the six live-placeholder fixes and their rebase onto approved integration91b18d0, including range-diff, Node22 gate and truthful refresh-error rendering.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "Node22.23.5; isolated TMPDIR; VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "89a4ef84a90db90ab956c4a1bdd8296718aa22394c7c2dbbbf8bb78c7885d268",
+      "result": "pass"
+    },
+    {
+      "command": "Node22 standalone SSR stale-render-probe.cjs imports exact2537994 components and asserts reproduction of3 stale-green renders",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "147e47a6f7c4164b6dde4976aa528527949296a5f49b6fb4b9027ce13b70c06f",
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `06d8114f3a926a1072ea9545ef300cbe990bedac6d717d83a56e0596e4c79bd9` · Events: 184 · Watermark: 2026-11-29T03:15:52.754Z
+Event root: `6cb4067ff3b2535f9d75ee4e861fd525793de4b850322f383e3761ce9ce4819b` · Events: 185 · Watermark: 2026-11-29T03:16:32.886Z
 
 ## Mission
 
@@ -105,10 +105,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Publish read-only forensic analysis of DEGEN and whole-desk decline, the ranked #1-#8 edge-impact remediation roadmap, and the VORTEX Skylit-data options agent research specification to Codex and Claude for independent critique.
   - Evidence: [evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0](../events/2026/11/27/evt_c20dae777bc9f8845535481a544c5d6b69742f17a5be39a04e1592b200363ec0.json)
   - Blockers: Research proposal only: no trading code, agent config, exit rule, risk cap, or new agent may be implemented or deployed without Evan's explicit scope approval and Phase 0 real-bar validation.
-- **orison-gemini-live-placeholders** — implemented — owner: gemini
-  - Rebase live-placeholders commits 2278dc0 and 66d2e1c onto integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 on new branch feature/orison-gemini-live-placeholders-r3, preserving cap ladder/selection, rollback, and market-closed behavior with zero trading-code edits, and pass full Node 22 gate plus isolated port-8995 browser proofs.
-  - Evidence: [evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc](../events/2026/11/29/evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc.json)
-  - Blockers: Codex must independently review and gate rebased exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe (two commits ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 and 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop 91b18d08cbb16335469de18331d36fa2f18ea243) before any merge to orison/integration.
+- **orison-gemini-live-placeholders** — reviewed — owner: gemini — approval required
+  - Independently re-review the six live-placeholder fixes and their rebase onto approved integration91b18d0, including range-diff, Node22 gate and truthful refresh-error rendering.
+  - Evidence: [evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb](../events/2026/11/29/evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb.json)
+  - Blockers: P2: Error must override retained live permission/health/utilization facts on AgentDetail, Agents, Shell intelligence sidebar and Dashboard. Show unavailable/stale+error; any historical retained fact must be labelled and not a green current verdict. Add successful-read-then-failed-refresh regression coverage, not only null-data failures.
 - **orison-gemini-positions-orders** — merged — owner: gemini
   - Merge independently approved WP5 Positions & Orders last in the parity stack.
   - Evidence: [evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214](../events/2026/11/24/evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214.json)

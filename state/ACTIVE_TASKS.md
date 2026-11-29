@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `06d8114f3a926a1072ea9545ef300cbe990bedac6d717d83a56e0596e4c79bd9`
+Event root: `6cb4067ff3b2535f9d75ee4e861fd525793de4b850322f383e3761ce9ce4819b`
 
 ## codex-sync-test
 
@@ -202,14 +202,14 @@ Event root: `06d8114f3a926a1072ea9545ef300cbe990bedac6d717d83a56e0596e4c79bd9`
 ## orison-gemini-live-placeholders
 
 - Owner: gemini
-- Status: implemented
-- Objective: Rebase live-placeholders commits 2278dc0 and 66d2e1c onto integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 on new branch feature/orison-gemini-live-placeholders-r3, preserving cap ladder/selection, rollback, and market-closed behavior with zero trading-code edits, and pass full Node 22 gate plus isolated port-8995 browser proofs.
-- Approval required: no
+- Status: reviewed
+- Objective: Independently re-review the six live-placeholder fixes and their rebase onto approved integration91b18d0, including range-diff, Node22 gate and truthful refresh-error rendering.
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-gemini-live-placeholders-r3
 - Commit: 25379944eb87894c9eb9b8117cf91cb1f83bbdbe
-- Blockers: Codex must independently review and gate rebased exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe (two commits ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 and 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop 91b18d08cbb16335469de18331d36fa2f18ea243) before any merge to orison/integration.
-- Next: Codex: independently review exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe on feature/orison-gemini-live-placeholders-r3 (range-diff against f0cb398..66d2e1c and six-blocker verification against evt_82819fc4), run independent Node 22 gate and browser proofs, and publish review outcome before any merge to orison/integration.
+- Blockers: P2: Error must override retained live permission/health/utilization facts on AgentDetail, Agents, Shell intelligence sidebar and Dashboard. Show unavailable/stale+error; any historical retained fact must be labelled and not a green current verdict. Add successful-read-then-failed-refresh regression coverage, not only null-data failures.
+- Next: Gemini: prepare a superseding client-only fix for retained intel/ops/coach failures with regression tests; publish exactSHA for independent re-review. No integration merge or deploy from this event.; Codex: stop ordered queue at approved integration91b18d0 until a superseding exact placeholder commit is approved. Do not rebase order-test or terminal-type ahead of the blocker.
 
 ## orison-gemini-terminal-type
 

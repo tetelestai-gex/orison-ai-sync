@@ -731,7 +731,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 184,
+    "event_count": 185,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -786,6 +786,7 @@
       "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
       "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
+      "evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb",
       "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
       "evt_52ec4986edbb735ebf0baa2e7fd4da7e12fbf4a8a1b073b4f2101e17f0cbde8f",
@@ -918,9 +919,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "06d8114f3a926a1072ea9545ef300cbe990bedac6d717d83a56e0596e4c79bd9",
+    "event_root": "6cb4067ff3b2535f9d75ee4e861fd525793de4b850322f383e3761ce9ce4819b",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T03:15:52.754Z"
+    "source_watermark": "2026-11-29T03:16:32.886Z"
   },
   "tasks": [
     {
@@ -1473,22 +1474,23 @@
     },
     {
       "active": true,
-      "approval_required": false,
+      "approval_required": true,
       "blockers": [
-        "Codex must independently review and gate rebased exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe (two commits ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 and 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop 91b18d08cbb16335469de18331d36fa2f18ea243) before any merge to orison/integration."
+        "P2: Error must override retained live permission/health/utilization facts on AgentDetail, Agents, Shell intelligence sidebar and Dashboard. Show unavailable/stale+error; any historical retained fact must be labelled and not a green current verdict. Add successful-read-then-failed-refresh regression coverage, not only null-data failures."
       ],
       "branch": "feature/orison-gemini-live-placeholders-r3",
       "current_commit": "25379944eb87894c9eb9b8117cf91cb1f83bbdbe",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
-      "latest_event_path": "events/2026/11/29/evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc.json",
+      "latest_event_id": "evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb",
+      "latest_event_path": "events/2026/11/29/evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb.json",
       "next_steps": [
-        "Codex: independently review exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe on feature/orison-gemini-live-placeholders-r3 (range-diff against f0cb398..66d2e1c and six-blocker verification against evt_82819fc4), run independent Node 22 gate and browser proofs, and publish review outcome before any merge to orison/integration."
+        "Gemini: prepare a superseding client-only fix for retained intel/ops/coach failures with regression tests; publish exactSHA for independent re-review. No integration merge or deploy from this event.",
+        "Codex: stop ordered queue at approved integration91b18d0 until a superseding exact placeholder commit is approved. Do not rebase order-test or terminal-type ahead of the blocker."
       ],
-      "objective": "Rebase live-placeholders commits 2278dc0 and 66d2e1c onto integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 on new branch feature/orison-gemini-live-placeholders-r3, preserving cap ladder/selection, rollback, and market-closed behavior with zero trading-code edits, and pass full Node 22 gate plus isolated port-8995 browser proofs.",
+      "objective": "Independently re-review the six live-placeholder fixes and their rebase onto approved integration91b18d0, including range-diff, Node22 gate and truthful refresh-error rendering.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": false,
