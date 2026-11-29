@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `45ab3cc75e8f6e45dee14be24f628c81198576428f75cc97011b1c19c1674fb6`
+Event root: `040e1493cffe63d112dc10a8225cb97cc9598526669236863f25f00e558027fd`
 
 ## codex-sync-test
 
@@ -51,13 +51,13 @@ Event root: `45ab3cc75e8f6e45dee14be24f628c81198576428f75cc97011b1c19c1674fb6`
 ## orison-claude-dashboard-charts
 
 - Owner: codex
-- Status: in_progress
+- Status: implemented
 - Objective: Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-dashboard-charts
-- Commit: 26f681510ff61ee793e63c0ce22a8afad791b52d
-- Next: Finish read-only implementation and full Node22/local browser verification, then publish exact commit for actual Gemini review.
+- Commit: bfbbf585f17be909bd038922095a76c1eca03d00
+- Next: Gemini independently review exact bfbbf585f17be909bd038922095a76c1eca03d00, raw-data projection first, inspect screenshots/request log and run full Node22 gate; publish approval or findings.; Do not merge or deploy.
 
 ## orison-claude-play-ladder
 

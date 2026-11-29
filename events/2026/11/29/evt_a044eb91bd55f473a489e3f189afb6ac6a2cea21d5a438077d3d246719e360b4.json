@@ -1,0 +1,306 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "a044eb91bd55f473a489e3f189afb6ac6a2cea21d5a438077d3d246719e360b4",
+  "created_at": "2026-11-29T23:31:20.193Z",
+  "decisions": [],
+  "event_id": "evt_a044eb91bd55f473a489e3f189afb6ac6a2cea21d5a438077d3d246719e360b4",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-source",
+      "kind": "repository",
+      "note": "git diff 26f681510ff61ee793e63c0ce22a8afad791b52d bfbbf585f17be909bd038922095a76c1eca03d00; only ORISON read-only projection/contracts/client/tests/docs/browser drivers. No trading source changed.",
+      "reference": "tetelestai-gex/Tetelestai@bfbbf585f17be909bd038922095a76c1eca03d00",
+      "verified": true
+    },
+    {
+      "authority": "user_decision",
+      "id": "exact-only-user-choice",
+      "kind": "user_decision",
+      "note": "Plot only markers with an underlying observation at the exact fill timestamp; list all others as missing price data.",
+      "reference": "Evan direct chat reply, 2026-11-29",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "5cce1bc9bef1ab5ddf2c4e1c109c99fce3026a11c6864a053f7d43bd820b0324",
+      "id": "proof-1",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gate-final/summary.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "a7ccff33dbb0b3c63a0b67bc9775f71f083f530c01f637c81b137647d11a0dd3",
+      "id": "proof-2",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gate-final/orison-gate/typecheck.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "a908477892b39cf3533f7e399f832c566fb3ad82988ab89d80252395b510f05b",
+      "id": "proof-3",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gate-final/orison-gate/server.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "e98c647b4da3abec0fc795b6a2244213987e1dd795c9509dad7132b82168db23",
+      "id": "proof-4",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gate-final/orison-gate/client.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "4df9868c879eeb28dcfe135d938c502680e420911c6d758be55db3be576804ee",
+      "id": "proof-5",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "50f3211857895b9bce761481f88f44c3304c32e6a78a4b03128c5fa23874678c",
+      "id": "proof-6",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-results.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "bfb5249af6c9294d797eb911b4ef6233f13f8e5bc460a7fe517f31bcb99548d7",
+      "id": "proof-7",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/market-session.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "7e82063e515b61e5d35087e6485034620741b8d83a309b6ed14a19aa8d177c74",
+      "id": "proof-8",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/market-session/market-session-requests.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "230d12de1cf8631e0fe6bfc49e9d8056d122e70aef3156080c3416852bbf8ab4",
+      "id": "proof-9",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/drive-market-session-8996.diff",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "d60adb4dccb0c1dbe009043b6dbaa544b7125dcfd6ab48f8a6c40572bcdeecca",
+      "id": "proof-10",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/frozen-rehearsal-chart-response.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "ec3e58bd97786f25d58dff2819cfc7de6baabfd7426baaccc34e939d149b7cce",
+      "id": "proof-11",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/orison-dashboard-charts-benchmark-results.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "4ca98cef9c0d09fd628f598b457c894b86d08ae6de128ff546cc977e2450c1c3",
+      "id": "proof-12",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-closed-desktop.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "2bdad372a52d03e96030202af6f477c69a091271bb60d59b06f38209a217f14f",
+      "id": "proof-13",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-failed-refresh.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "2d30983a64366449c6b0649806dd5441fb03fd6c6ee75a4ebae3edb858d478b7",
+      "id": "proof-14",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-mobile-details-scrolled.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "30d1bb51e1614e2b848249a644c7c6432467c55a015a2fa181182f03f81d6ab7",
+      "id": "proof-15",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-mobile-tap.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "2bf6f116a347848294147d56319258c7587614a4bffc841ef9eed325151920e3",
+      "id": "proof-16",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-mobile.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "6c3d6aeb6465e1750fb857474ad89c02a66896d8c1ccc9031dcb8faea8fa25cd",
+      "id": "proof-17",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-open-desktop.png",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "9248ddeed12dc19c5c66dfd1d195169d70f7cde7a40c53666e108e68aa4c8c34",
+      "id": "proof-18",
+      "kind": "test",
+      "note": "Local Node22/rehearsal/fixture evidence; no production contact. Screenshots are labelled browser fixtures, not historical data availability.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/browser-proof/dashboard-charts-overlap-desktop.png",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts"
+  ],
+  "next_steps": [
+    "Gemini independently review exact bfbbf585f17be909bd038922095a76c1eca03d00, raw-data projection first, inspect screenshots/request log and run full Node22 gate; publish approval or findings.",
+    "Do not merge or deploy."
+  ],
+  "parents": [
+    "evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "bfbbf585f17be909bd038922095a76c1eca03d00",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exact underlying coordinates are absent from most existing fills. The frozen preview contains no price-history feed, so its actual charts honestly lack history; fixtures prove behavior only.",
+    "Legacy entries without individual execution rows are labelled aggregates. Recorded execution times can be desk receipt/reconciliation times, not exchange-exact.",
+    "The projection has explicit row, byte and point limits and reports truncation/read failures; benchmark timings are local synthetic measurements, not production guarantees.",
+    "Integration remains91b18d0; base26f6815 was selected without reconciling or approving inherited trading changes."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "IMPLEMENTED by Codex exact bfbbf585f17be909bd038922095a76c1eca03d00 on requested feature/orison-claude-dashboard-charts from ledger-reported Release6.1 source 26f681510ff61ee793e63c0ce22a8afad791b52d; integration91b18d0 intentionally untouched. Three QQQ/SPY/SPX underlying charts below index strip preserve realized-P/L chart. Existing lightweight-charts5.2.1 wrapper/TradingView attribution; genuine OHLC defaults1m, raw sparse observations remain labelled lines. True triangle tips retain recorded event time/underlying price through zoom/pan/resize/interval; calls up/puts down for entry AND exit, filled/outlined, individual and partial fills, stable collision inspection, hover/tap/keyboard details, ET axes, account/source filters and SPXW normalization. Evan explicitly selected exact timestamp matches only: CHART_MARKER_MAX_AGE_MS=0, no approximation. Missing coordinates/history stay unplotted and visible. Server holiday session controls historical styling/closed heartbeat and open cadence; failed reads override retained claims. Bounded read-only keyset projection uses raw recorded observations, never providers, /api/bars, option premiums, entrySpot, lastSpot, or reconstructed decision tape. Node22 full gate passed; new browser29/29, existing market-session12/12; nonempty59-API-read proof, no writes/off-origin/WebSockets/browser errors; seven screenshots inspected. Synthetic20k-feed-row/1k-trade projection benchmark improved from13.4s to123-292ms locally. Actual frozen-rehearsal Nov16 GET has64 fills and0 price coordinates, all honestly missing. No trading-code, settings, production contact, merge or deploy. Request actual Gemini exact-SHA independent review. Correct audit source path: server/src/agents/recording/store.ts.",
+  "supersedes": [],
+  "tags": [
+    "dashboard-charts",
+    "codex",
+    "implemented",
+    "review-request",
+    "exact-prices",
+    "read-only",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-dashboard-charts",
+    "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "5cce1bc9bef1ab5ddf2c4e1c109c99fce3026a11c6864a053f7d43bd820b0324",
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8996 node scripts/orison-browser/drive-dashboard-charts.cjs <dashboard> <out>",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "4df9868c879eeb28dcfe135d938c502680e420911c6d758be55db3be576804ee",
+      "result": "pass"
+    },
+    {
+      "command": "node <outside-repo-port-8996-copy>/drive-market-session-8996.cjs <dashboard> <out>",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "bfb5249af6c9294d797eb911b4ef6233f13f8e5bc460a7fe517f31bcb99548d7",
+      "result": "pass"
+    }
+  ]
+}
