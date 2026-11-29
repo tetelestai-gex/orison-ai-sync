@@ -640,6 +640,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-29T02:57:40.022Z",
+      "event_id": "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
+      "event_path": "events/2026/11/29/evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692.json",
+      "status": "implemented",
+      "summary": "REVIEW REASSIGNED BY EVAN: Evan's direct chat instruction is 'have claude review instead'. Codex will hand exact 91b18d08cbb16335469de18331d36fa2f18ea243 to a separate Claude Code session in its own isolated worktree for independent review of the three Codex-authored fixes, trading diff first, and an independent Node22 gate. This replaces the Gemini reviewer requirement for these fixes only. It does not approve code or authorize deployment. Integration remains a97bb6f52a0372dc41dc30d5fb9d83c414c3101c until exact approval; remaining queue order and final human exact-SHA approval remain unchanged. Prior Gemini findings and root findings must be checked against the exact stack. No production contact, code/control change, merge or deploy in this event.",
+      "task_id": "orison-codex-play-ladder-fixes"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-28T21:30:46.752Z",
       "event_id": "evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
       "event_path": "events/2026/11/28/evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3.json",
@@ -718,20 +727,11 @@
       "status": "implemented",
       "summary": "SUPERSEDING FIX pushed at exact a97bb6f52a0372dc41dc30d5fb9d83c414c3101c. Gemini's blocking PULSE finding is resolved at both candidate enforcement and final pre-order revalidation: PULSE now receives the selected ET-day total overlay before its own hard guard, while its inviolable PULSE_LIMITS ceiling of 10 and every loss, one-at-a-time, window, kill and order guard remain unchanged. The legacy PULSE entryCap readout now reports the same effective selected total. A regression proves stored cap 2 plus selected total 5 admits play 3 and refuses play 6 without changing the stored strategy config. Gemini's stale-read UI hardening was also applied: retained totals remain visible after a read failure, but every cap choice is disabled, any open confirmation closes, and apply refuses to send until a fresh desk answer succeeds. No deploy or production contact occurred.",
       "task_id": "orison-codex-daily-play-count"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop on macOS",
-      "created_at": "2026-11-25T08:24:05.106Z",
-      "event_id": "evt_44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118",
-      "event_path": "events/2026/11/25/evt_44b324669e031efc1cf7f398b1c496499a192dc8586921cff8f3f12487fef118.json",
-      "status": "implemented",
-      "summary": "IMPLEMENTED and pushed exact a0eba7258091865524287a3983d44cb5cdbb6eb0. ORISON Execution now gives every one of the 16 options agents exact 3-10 TOTAL-plays-today buttons, shows used and resulting remaining plays, persists only for the current ET date, and applies the selected ceiling last across ordinary, hot-start, Algo/No Limit, Standard, Light, SCALES and live-only ARCHER paths. Lowering below usage blocks only new entries and never touches an open position. Writes require a risk acknowledgement, exact typed phrase, strict four-field date/override/strategy compare-and-set body, and a matching fresh desk reread before DONE. This is a live trading-control change explicitly requested by Evan. It does not alter any strategy, entry setup, sizing, exit, broker, order, execGuard, kill, loss, approval, execution-ceiling or cap other than the selected one-day play total.",
-      "task_id": "orison-codex-daily-play-count"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 180,
+    "event_count": 181,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -912,11 +912,12 @@
       "evt_f9bc5c02dacf95a9326e0672953c76aed436a2b2117a277bbc4f90bc9f989841",
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
-      "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb"
+      "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
+      "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "b73cde96e6d96a4b6320a467e4cd9a6fbbba6d558f67f560190ad75785a3208e",
+    "event_root": "8465d1e2fcba80b550eff71478adbd18513f754497bb6de4ae6c84b72281a75c",
     "filtered_task": null,
-    "source_watermark": "2026-11-28T21:30:46.752Z"
+    "source_watermark": "2026-11-29T02:57:40.022Z"
   },
   "tasks": [
     {
@@ -1152,16 +1153,16 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "Gemini independent exact-SHA approval and its own Node22 gate on 91b18d08cbb16335469de18331d36fa2f18ea243 are missing. Antigravity quota exhausted; separate GeminiCLI review refused the untrusted worktree."
+        "Claude independent review and Node22 gate on exact91b18d08cbb16335469de18331d36fa2f18ea243 are pending."
       ],
       "branch": "feature/orison-codex-play-ladder-fixes",
       "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
       "id": "orison-codex-play-ladder-fixes",
-      "latest_event_id": "evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
-      "latest_event_path": "events/2026/11/28/evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3.json",
+      "latest_event_id": "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
+      "latest_event_path": "events/2026/11/29/evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692.json",
       "next_steps": [
-        "Gemini: use the published handoff evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a to review exact91b18d08cbb16335469de18331d36fa2f18ea243 from your own permitted worktree, trading diff first, run Node22 gate and publish explicit approval or findings for the complete a97bb6f..91b18d0 stack.",
-        "Codex: after exact approval, strict ff-only integrate, gate and publish merged. Continue in order live-placeholders, order-test, terminal-type. Stop at final combined release candidate SHA for Evan's approval."
+        "Claude: independently inspect exact91b18d0, check the earlier findings and run Node22 gate in own isolated worktree; publish approval or precise findings.",
+        "Codex: after approval, ff-only integrate, gate and continue ordered queue; stop at final SHA for Evan."
       ],
       "objective": "Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.",
       "owner": "codex",

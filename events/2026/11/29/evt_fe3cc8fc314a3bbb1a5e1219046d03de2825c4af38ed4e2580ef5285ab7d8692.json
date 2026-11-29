@@ -1,0 +1,62 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Claude independent review and Node22 gate on exact91b18d08cbb16335469de18331d36fa2f18ea243 are pending."
+  ],
+  "content_hash": "fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
+  "created_at": "2026-11-29T02:57:40.022Z",
+  "decisions": [],
+  "event_id": "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "reviewer-choice",
+      "kind": "user_decision",
+      "note": "Authorizes Claude as the independent reviewer for the pending fix stack; not an exact-SHA release approval.",
+      "reference": "Evan direct chat message 2026-11-28: have claude review instead",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Claude: independently inspect exact91b18d0, check the earlier findings and run Node22 gate in own isolated worktree; publish approval or precise findings.",
+    "Codex: after approval, ff-only integrate, gate and continue ordered queue; stop at final SHA for Evan."
+  ],
+  "parents": [
+    "evt_6477f5218cb9b5cc179a86d7f4e4b9b62b092b6f2367e7bce3d435acb312a2a3",
+    "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a"
+  ],
+  "repository": {
+    "base_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "branch": "feature/orison-codex-play-ladder-fixes",
+    "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "REVIEW REASSIGNED BY EVAN: Evan's direct chat instruction is 'have claude review instead'. Codex will hand exact 91b18d08cbb16335469de18331d36fa2f18ea243 to a separate Claude Code session in its own isolated worktree for independent review of the three Codex-authored fixes, trading diff first, and an independent Node22 gate. This replaces the Gemini reviewer requirement for these fixes only. It does not approve code or authorize deployment. Integration remains a97bb6f52a0372dc41dc30d5fb9d83c414c3101c until exact approval; remaining queue order and final human exact-SHA approval remain unchanged. Prior Gemini findings and root findings must be checked against the exact stack. No production contact, code/control change, merge or deploy in this event.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "claude-review-request",
+    "codex",
+    "queue"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-play-ladder-fixes",
+    "objective": "Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.",
+    "owner": "codex"
+  },
+  "tests": []
+}
