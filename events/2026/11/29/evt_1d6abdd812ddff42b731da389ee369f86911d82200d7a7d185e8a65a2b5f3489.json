@@ -1,0 +1,68 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489",
+  "created_at": "2026-11-29T23:07:59.620Z",
+  "decisions": [],
+  "event_id": "evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "data-audit",
+      "kind": "repository",
+      "note": "Inspected raw recording OHLC/synthetic replay conversion and execution record schemas. Frozen snapshot aggregate audit saved locally at /Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/data-audit.json. No production accessed.",
+      "reference": "tetelestai-gex/Tetelestai@26f681510ff61ee793e63c0ce22a8afad791b52d",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/market.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/recording/store.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/data-preview/snapshot/gexis-snapshot.db (external frozen snapshot, mode=ro)"
+  ],
+  "next_steps": [
+    "Finish read-only implementation and full Node22/local browser verification, then publish exact commit for actual Gemini review."
+  ],
+  "parents": [
+    "evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "dirty": true,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exact underlying fill coordinates may be absent in historical records; no invented candle or marker coordinates will be used."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Data audit complete before plotting policy. Frozen snapshot opened mode=ro: 566 trade rows; no feed_events table or bars table. Genuine filled Nexus cohort has 144 plays and 146 exits; 139 modern entry executions and 141 modern exit executions, plus explicitly labelled legacy aggregates. Existing market endpoint is quotes/session only; existing trades response averages option exits and omits times. entrySpot is pre-fill and exits store no underlying price. Decision tape excluded because source recording code can reconstruct synthetic intrabar points without retained provenance. New bounded read-only projection will accept only recorded raw provider OHLC and quote/map observations, keep individual executions/partial exits, normalize SPXW, isolate genuine account sources, and never call /api/bars or providers. Proposed optional previous-observation placement (at/before fill, <=60seconds, explicitly estimated) was presented to Evan; no answer yet, so strict exact-recorded-timestamp matching is retained and missing coordinates are listed unplotted. The real frozen preview will honestly show missing history; clearly labelled browser fixtures will exercise candles/markers. No production contact or trading-code changes.",
+  "supersedes": [],
+  "tags": [
+    "dashboard-charts",
+    "data-audit",
+    "codex",
+    "read-only",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-dashboard-charts",
+    "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
+    "owner": "codex"
+  },
+  "tests": []
+}

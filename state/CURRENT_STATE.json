@@ -639,6 +639,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-29T23:07:59.620Z",
+      "event_id": "evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489",
+      "event_path": "events/2026/11/29/evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489.json",
+      "status": "in_progress",
+      "summary": "Data audit complete before plotting policy. Frozen snapshot opened mode=ro: 566 trade rows; no feed_events table or bars table. Genuine filled Nexus cohort has 144 plays and 146 exits; 139 modern entry executions and 141 modern exit executions, plus explicitly labelled legacy aggregates. Existing market endpoint is quotes/session only; existing trades response averages option exits and omits times. entrySpot is pre-fill and exits store no underlying price. Decision tape excluded because source recording code can reconstruct synthetic intrabar points without retained provenance. New bounded read-only projection will accept only recorded raw provider OHLC and quote/map observations, keep individual executions/partial exits, normalize SPXW, isolate genuine account sources, and never call /api/bars or providers. Proposed optional previous-observation placement (at/before fill, <=60seconds, explicitly estimated) was presented to Evan; no answer yet, so strict exact-recorded-timestamp matching is retained and missing coordinates are listed unplotted. The real frozen preview will honestly show missing history; clearly labelled browser fixtures will exercise candles/markers. No production contact or trading-code changes.",
+      "task_id": "orison-claude-dashboard-charts"
+    },
+    {
       "actor": "google/Antigravity CLI/Antigravity CLI on macOS",
       "created_at": "2026-11-29T03:15:52.754Z",
       "event_id": "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
@@ -718,20 +727,11 @@
       "status": "proposed",
       "summary": "READ-ONLY RESEARCH REPORT & RANKED EDGE ROADMAP (no trading code, config, switch, cap, or production state touched). Scope: local snapshot gexis-snapshot.db (Oct 29-Nov 16 live sessions: 144 genuine Nexus paper trades after stripping 22 Nov 11 BACKTEST REPLAY rows +$11,847 and 17 Nov 17 SIMULATED backfill rows) + full git history (Oct 22-Nov 25) + prior empirical studies. KEY FORENSIC FINDINGS: (1) DEGEN's real profits came 100% from Algo Mode 1R scalps (algo=1: 39 trades, 82.1% WR, +$11,714); DEGEN normal 0DTE mode lost money (algo=0: 5 trades, 20.0% WR, -$321); +$4,840 of DEGEN's ledger P/L was 4 Nov 11 BACKTEST REPLAY rows written without simulated=true (independently corroborating Codex evt_907bf38c on Nov 11 IDs 1126-1147). (2) Whole-desk decline stems from six compounding failures: long-only 0DTE structural headwind (-9.5% SPY straddles, 48.3% 1st-tap node hold); all non-Algo modes lost money (57 trades, 22.8% WR, -$950 across 8 negative agent buckets) while always-scan (38eb53b, Nov 23) ran them continuously; 09:30-10:00 ET opening shuffle bled -$2,998 (29.2% WR, n=24) vs 10:00-11:30 ET +$15,108 (63.8% WR, n=80); 6 DEGEN clones + STACKS_PLAYS created up to 8 concurrent same-direction plays with 28/72 (39%) desk losses overlapping; silent budget approvals ratcheted maxPerPlayPct to 3.66%-4.64% above each agent's own 2%-3% daily loss limit while noLimit=true, algoMode 2-loss bypass, unlimited DEGEN plays (861f6fa), and coachPowers.exits=false disabled brakes; exit regressions (HARD_STOP_R=1.25 + BREAKEVEN_R=1 in 9285908, News force-flatten -$1,200 in 853c2f3, ALGO_DOWN_TIME_STOP_MIN=30 in 5fea828) clipped recoveries while capture leaked (11 trades >=1R MFE closed red -$879; 5 trades >=+25% option profit closed red -$2,436; INSO 2 capture 0.171); and INSOMNIAC v7 auto-adopted a -1.20R (25% WR) model for beating -5.20R. RANKED SUGGESTIONS BY POTENTIAL INCREASED EDGE: #1 Move entry windows 09:30->10:00 ET (immediate -$2,998 bleed cut). #2 Eliminate correlated DEGEN cloning & STACKS_PLAYS double-stacking (cuts 39% overlapping loss clusters). #3 Pause negative-EV algo=0 configs & require holdout.sumR > 0 for INSOMNIAC auto-adoption. #4 Restore hard risk brakes (noLimit OFF, maxPerPlayPct <= 0.5x dailyLossPct, 3-5 daily play cap). #5 Offline-replay test relaxing ALGO_DOWN_TIME_STOP_MIN=30, BREAKEVEN_R=1, and HARD_STOP_R=1.25. #6 Add VIX Vol-Crush veto (VIX <= 0.95 x priorClose) and drop SPY (34.0% WR, -$54) on negative-WR agents. #7 Shift contract selection to 1DTE ATM/slightly-ITM (delta 0.55-0.65) + limit-near-mid fills (mid+$0.01, spread <=3%). #8 Build & Phase-0 offline-validate new Skylit-data agent VORTEX (zero extra credits: Flux Field + Heatmap + Flow Momentum + free RH VIX/bars; 10:00-11:30 ET, QQQ/SPXW only, Flux sweep + 2-close reclaim inside outer band, no King-behind, air pocket or growing target >=1.05x, fake-bounce +15% reload veto, firZ5m initiation, anti-stacking gate, 1DTE delta 0.55-0.65, T1 50% at +0.8R/outer band, runner trailed on 2 closes across Flux level, 1.0% risk / 2.0% daily cap / max 2 plays/day, pre-registered 0-lookahead real-bar replay + 60-trade Nexus shadow auto-kill bar).",
       "task_id": "orison-gemini-desk-forensics-vortex-research"
-    },
-    {
-      "actor": "google/Gemini/Antigravity IDE",
-      "created_at": "2026-11-27T00:41:19.781Z",
-      "event_id": "evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
-      "event_path": "events/2026/11/27/evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143.json",
-      "status": "implemented",
-      "summary": "REBASED AND PUSHED NON-FORCE on feature/orison-gemini-terminal-type-v2 at exact f6cda659c6a63156bee7a5d09d9c022cb158fe3c atop orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf. Strictly client-only scope across the exact 15 paths (dashboard/client/** + dashboard/package-lock.json; zero server, shared, trading, or release-tool edits). Range-diff against approved bb006b0..1809c10 shows: (1) d2823eb -> 6d990ae (context-only shift from f0cb398's .mk-session-closed); (2) 1809c10 = d1ef534 (identical 390px bare-table overflow fix); (3) 78b12f2 (1-line rebase fix replacing the font: shorthand in f0cb398's new .mk-closed-title with font-weight/font-size/letter-spacing so the CSS font-family guard passes and Sans mode remains reversible); (4) f6cda65 (1-line @media (max-width: 640px) .or-page-head .or-chip wrap rule fixing a 33px horizontal overflow on 390px Execution caused by f0cb398's longer [DESK ONLINE · MARKET CLOSED · STORED RECORDS] header chip). Node v22.23.5 gate PASSED (typecheck OK; server 1657/1657; client 130/130), client production build OK, refreshed 5-viewport layout audit across 53 screenshots passed with issueCount=0 (0 off-origin, 207 ORISON API calls, IBM Plex Mono 400/500/600 loaded locally, Sans/Terminal toggle verified), and drive-market-session.cjs passed 12/12 (39 ORISON API requests, 60.0s closed heartbeat, 10.0s regular cadence). Ready for Codex final exact-SHA review; not merged or deployed.",
-      "task_id": "orison-gemini-terminal-type"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 187,
+    "event_count": 188,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -759,6 +759,7 @@
       "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
       "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
+      "evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489",
       "evt_229dffd7097a559f9dc2d322bb6bc9d5d54ba104617e6edf23c2c843b9bb5adb",
       "evt_2479238109c25e13b2dee68c7bdf69e22ee162058b311318bb9a094061ade3af",
       "evt_248fd2705ec9d40194a6daf0351a4b561f364ae619106ea3fb84ece33ef91f4a",
@@ -921,9 +922,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "9b0f07c56dd44a9192fd575adc53da0119f87c8e06ff02a7ee3d8bdbde98c3e4",
+    "event_root": "26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T22:50:27.585Z"
+    "source_watermark": "2026-11-29T23:07:59.620Z"
   },
   "tasks": [
     {
@@ -1046,11 +1047,10 @@
       "branch": "feature/orison-claude-dashboard-charts",
       "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
       "id": "orison-claude-dashboard-charts",
-      "latest_event_id": "evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b",
-      "latest_event_path": "events/2026/11/29/evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b.json",
+      "latest_event_id": "evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489",
+      "latest_event_path": "events/2026/11/29/evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489.json",
       "next_steps": [
-        "Audit local source and frozen recording data; report coordinate/history gaps and any approximation before implementation.",
-        "Implement isolated read-only projection and charts, Node22 gate and browser proof; publish exactSHA for Gemini review."
+        "Finish read-only implementation and full Node22/local browser verification, then publish exact commit for actual Gemini review."
       ],
       "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
       "owner": "codex",

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9b0f07c56dd44a9192fd575adc53da0119f87c8e06ff02a7ee3d8bdbde98c3e4`
+Event root: `26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c`
 
 ## codex-sync-test
 
@@ -46,7 +46,7 @@ Event root: `9b0f07c56dd44a9192fd575adc53da0119f87c8e06ff02a7ee3d8bdbde98c3e4`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-dashboard-charts
 - Commit: 26f681510ff61ee793e63c0ce22a8afad791b52d
-- Next: Audit local source and frozen recording data; report coordinate/history gaps and any approximation before implementation.; Implement isolated read-only projection and charts, Node22 gate and browser proof; publish exactSHA for Gemini review.
+- Next: Finish read-only implementation and full Node22/local browser verification, then publish exact commit for actual Gemini review.
 
 ## orison-claude-play-ladder
 
