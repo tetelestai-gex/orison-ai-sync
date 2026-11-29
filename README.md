@@ -1,6 +1,6 @@
 # ORISON AI Sync
 
-ORISON AI Sync is a private, Git-backed coordination ledger for Claude Code, Google Antigravity, ChatGPT desktop, and Codex.
+ORISON AI Sync is a Git-backed coordination ledger for Claude Code, Google Antigravity, ChatGPT desktop, and Codex.
 
 Its workflow is:
 
