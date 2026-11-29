@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c`
+Event root: `45ab3cc75e8f6e45dee14be24f628c81198576428f75cc97011b1c19c1674fb6`
 
 ## codex-sync-test
 
@@ -24,6 +24,17 @@ Event root: `26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c`
 - Branch: main
 - Commit: 12978d99874301f0ef49847a4e12799fd564261c
 - Next: Claude verifies the event with sync
+
+## orison-4-step-quant-validation-and-backtest-audit
+
+- Owner: gemini
+- Status: tested
+- Objective: Implement the 4-step no-noise quant validation engine (Neurotrader / Timothy Masters) for INSOMNIAC and backtests, wire full stats/logic/findings/notes into the ORISON Research tab, auto-generate and publish post-backtest reports to ORISON AI Sync, and run the full quant validation backtest audit.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-gemini-audit-remediation
+- Commit: a24f39cd62b0bf379457709a1dc22469d840c89c
+- Next: Accumulate 5-10 additional recorded sessions so DEGEN Algo Scalp and INSO 3 v6 have sufficient unseen walk-forward trades to clear Gate 4 (p <= 5%).; Keep INSO 2 benched in cash until a candidate clears all 4 quant gates + parameter plateau under the 5-day walk-forward cadence.
 
 ## orison-claude-autonomous-run
 

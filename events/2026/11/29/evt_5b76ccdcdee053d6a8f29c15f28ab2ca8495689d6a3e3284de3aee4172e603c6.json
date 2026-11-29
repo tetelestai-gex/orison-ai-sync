@@ -1,0 +1,116 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "macOS Local Worktree (Tetelestai-orison-gemini)",
+    "model": "gemini",
+    "product": "Antigravity CLI",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Genuine Nexus evaluation strictly excludes the 22 Nov 11 BACKTEST REPLAY trades (+$11,847) and all Sandbox near-miss trades.",
+    "INSOMNIAC outcomes charge realistic 0DTE option bid-ask spread plus time-of-day theta decay over hold duration."
+  ],
+  "blockers": [],
+  "content_hash": "5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6",
+  "created_at": "2026-11-29T23:18:10Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "evidence_refs": [
+        "quant-audit-master-report",
+        "commit-a24f39c"
+      ],
+      "statement": "Adopted native vectorized 4-step block-permutation quant validation (Excellence + Plateau, Purged 30m Block IS MCPT, Rolling 5-Day Walk-Forward, Walk-Forward Block MCPT) with 0DTE option theta friction and Default-to-Cash Auto-Bench instead of external crypto candle libraries."
+    }
+  ],
+  "event_id": "evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "commit-a24f39c",
+      "kind": "repository",
+      "note": "15 files changed (+2033/-52) on feature/orison-gemini-audit-remediation; clean working tree; GATE: PASSED (1713/1713 server, 153/153 client, client build OK).",
+      "observed_at": "2026-11-29T23:20:22Z",
+      "reference": "tetelestai-gex/Tetelestai@a24f39cd62b0bf379457709a1dc22469d840c89c",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "id": "quant-audit-master-report",
+      "kind": "research",
+      "note": "DEGEN Nexus 3/4 gates (+$11,393, PF 2.90, IS p=0.40%, Algo p=0.24%); INSO 3 v6 3/4 gates (+48.01R, Sidak p=0.99%); INSO 2 v7 0/4 gates (-1.20R unseen -> BENCHED); Desk Nexus 144 trades +$12,882 (PF 1.68, top day 55.8%).",
+      "observed_at": "2026-11-29T23:12:06Z",
+      "reference": "quant_backtest_reports:quant_audit_2026_11_29_full",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/insomniac/outcomes.ts",
+    "dashboard/server/src/insomniac/store.ts",
+    "dashboard/server/src/insomniac/validate.ts",
+    "dashboard/server/src/insomniac/research.ts",
+    "dashboard/server/src/insomniac/service.ts",
+    "dashboard/server/src/backtest/report.ts",
+    "dashboard/server/src/backtest/routes.ts",
+    "dashboard/server/scripts/backtest-session.ts",
+    "dashboard/server/src/orison/quantResearch.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/server/test/insomniac.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/validate/core.ts",
+    "dashboard/server/src/backtest/validate.ts",
+    "dashboard/server/src/backtest/sim.ts",
+    "dashboard/server/src/insomniac/features.ts",
+    "dashboard/server/src/insomniac/dataset.ts"
+  ],
+  "next_steps": [
+    "Accumulate 5-10 additional recorded sessions so DEGEN Algo Scalp and INSO 3 v6 have sufficient unseen walk-forward trades to clear Gate 4 (p <= 5%).",
+    "Keep INSO 2 benched in cash until a candidate clears all 4 quant gates + parameter plateau under the 5-day walk-forward cadence."
+  ],
+  "parents": [],
+  "repository": {
+    "base_commit": "ff0157685c624df1ca88d0bd3c986643770b7db3",
+    "branch": "feature/orison-gemini-audit-remediation",
+    "current_commit": "a24f39cd62b0bf379457709a1dc22469d840c89c",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Current recorded history spans 8-12 sessions per track, limiting statistical power on Gate 4 (unseen walk-forward MCPT) until additional sessions record."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "Implemented the 4-step no-noise quant validation engine, Research tab integration, and automatic post-backtest reporting + ORISON AI Sync publication on feature/orison-gemini-audit-remediation (commit a24f39c), and executed the full quant validation audit across INSOMNIAC (INSO 1-3) and verified Skylit Nexus option fills (2026-10-29 to 2026-11-16).\n\n1. Engine & Safeguards Built:\n- Option-realistic 0DTE friction (optionFrictionR in outcomes.ts): deducts bid-ask spread + intraday theta decay scaled by hold duration, penalizing slow 30-minute chop.\n- Gate 1 (In-Sample Excellence + Parameter Plateau): PF > 1.20, mean > 0, best day <= 40%, WR < 90% / PF < 8 lookahead guard, plus +-1 step neighbor PF >= 1.05 checkPlateau.\n- Gate 2 (Purged 30m Cross-Market Block In-Sample MCPT): preserves 30m trade overlap and SPXW/SPY/QQQ correlation across 200-1000 re-optimizations, Sidak-adjusted p <= 1.0%.\n- Gate 3 (Rolling 5-Session Walk-Forward): replaces static 80/20 holdout reuse with unseen 5-session forward folds (PF > 1.15, mean > 0).\n- Gate 4 (Walk-Forward Block MCPT): permutes unseen blocks only (p <= 5% under 2y, <= 1% on 2y+).\n- Weekly 5-session retrain cadence (AUTO_RETRAIN_CADENCE_DAYS = 5) + Default-to-Cash Auto-Bench (retireAdopted): stops 250x/yr holdout p-hacking and retires losing incumbents to cash.\n- ORISON Research Tab (#/research and #/research/quant) + Auto AI Sync Publisher (report.ts): displays all scorecards, stats, 4-gate verdicts/p-values, plateaus, folds, logic, findings, notes, and full Markdown reports, and auto-publishes after every UI backtest, CLI backtest, or INSOMNIAC run.\n\n2. Full Quant Backtest Audit Findings (Verified Data, Excluding 22 Nov 11 Backtest Replays & Sandbox):\n- DEGEN Genuine Nexus (44 trades, 8d, +$11,393, PF 2.90, WR 75.0%, MDD -$1,582, best day 37.6%): Passed 3/4 gates (Gate 1 PASS, Gate 2 IS MCPT PASS at p=0.40%, Gate 3 WF PASS at PF 2.26 over 16 unseen trades); narrowly missed Gate 4 on sample size (p=8.38% vs <=5%). Internal mode split: DEGEN Algo Scalp (39 trades, 6d) generated +$11,714 (PF 3.07, WR 82.1%, IS MCPT p=0.24% across 5,000 sign-flips), whereas non-Algo Lotto (5 trades) lost -$321 (PF 0.06, p=87.6%).\n- INSO 2 v7 (Boosted Trees, 72 trades, 12d): BENCHED TO CASH (0/4 gates). Legacy rule had adopted v7 despite losing -1.20R out-of-sample (PF 0.54) because -1.20R beat v6 (-5.20R), with 49.9% single-day profit share and Sidak p=87.16% across 15 looks.\n- INSO 3 v6 (Claude Seeds + Search) & INSO 1 v6 (Rule Search): Both converged on gamma_neg <= 0 AND ret_open <= 0.47 AND nq_ret_15m >= -0.2258 (Target 2:1, 66 trades, +48.01R, WR 61.1%, est. PF 2.71, +10.80R unseen holdout). INSO 3 passed 3/4 gates (Sidak IS p=0.99% across 10 looks) and awaits more unseen sessions for Gate 4 (p=14.1%).\n- All Desk Agents Genuine Nexus (144 trades, 11d, +$12,882, PF 1.68, WR 49.3%): Flagged (1/4 gates) due to 55.8% single-day profit share, IS p=1.12%, WF p=5.75%; 87 Algo plays made +$13,832 while 57 non-Algo plays lost -$950.\n- BARNEY Genuine Nexus (23 trades, 8d, +$2,605, PF 1.83): Rejected (1/4 gates); best single session accounted for 130.1% of net profit (IS p=14.59%, WF p=10.78%).",
+  "supersedes": [],
+  "tags": [
+    "backtest",
+    "quant-validation",
+    "insomniac",
+    "research-tab",
+    "audit"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-4-step-quant-validation-and-backtest-audit",
+    "objective": "Implement the 4-step no-noise quant validation engine (Neurotrader / Timothy Masters) for INSOMNIAC and backtests, wire full stats/logic/findings/notes into the ORISON Research tab, auto-generate and publish post-backtest reports to ORISON AI Sync, and run the full quant validation backtest audit.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "dashboard/scripts/orison-gate.sh && npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

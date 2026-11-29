@@ -629,6 +629,18 @@
       ],
       "statement": "ORISON is the deployed production interface at all four human browser entry paths on exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6.",
       "task_id": "orison-cutover"
+    },
+    {
+      "approval_required": false,
+      "authority": "user_decision",
+      "event_id": "evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6",
+      "event_path": "events/2026/11/29/evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6.json",
+      "evidence_refs": [
+        "quant-audit-master-report",
+        "commit-a24f39c"
+      ],
+      "statement": "Adopted native vectorized 4-step block-permutation quant validation (Excellence + Plateau, Purged 30m Block IS MCPT, Rolling 5-Day Walk-Forward, Walk-Forward Block MCPT) with 0DTE option theta friction and Default-to-Cash Auto-Bench instead of external crypto candle libraries.",
+      "task_id": "orison-4-step-quant-validation-and-backtest-audit"
     }
   ],
   "generator_version": "0.1.0",
@@ -731,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 188,
+    "event_count": 189,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -798,6 +810,7 @@
       "evt_58798ec38591d30a55bcb93bb23f0836009adf1571ae7f3378f770c7d029c22f",
       "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
       "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
+      "evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
       "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
@@ -922,9 +935,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c",
+    "event_root": "45ab3cc75e8f6e45dee14be24f628c81198576428f75cc97011b1c19c1674fb6",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T23:07:59.620Z"
+    "source_watermark": "2026-11-29T23:18:10Z"
   },
   "tasks": [
     {
@@ -981,6 +994,24 @@
       "owner": "gemini",
       "repository": "tetelestai-gex/orison-ai-sync",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-gemini-audit-remediation",
+      "current_commit": "a24f39cd62b0bf379457709a1dc22469d840c89c",
+      "id": "orison-4-step-quant-validation-and-backtest-audit",
+      "latest_event_id": "evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6",
+      "latest_event_path": "events/2026/11/29/evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6.json",
+      "next_steps": [
+        "Accumulate 5-10 additional recorded sessions so DEGEN Algo Scalp and INSO 3 v6 have sufficient unseen walk-forward trades to clear Gate 4 (p <= 5%).",
+        "Keep INSO 2 benched in cash until a candidate clears all 4 quant gates + parameter plateau under the 5-day walk-forward cadence."
+      ],
+      "objective": "Implement the 4-step no-noise quant validation engine (Neurotrader / Timothy Masters) for INSOMNIAC and backtests, wire full stats/logic/findings/notes into the ORISON Research tab, auto-generate and publish post-backtest reports to ORISON AI Sync, and run the full quant validation backtest audit.",
+      "owner": "gemini",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "tested"
     },
     {
       "active": false,

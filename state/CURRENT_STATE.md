@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c` · Events: 188 · Watermark: 2026-11-29T23:07:59.620Z
+Event root: `45ab3cc75e8f6e45dee14be24f628c81198576428f75cc97011b1c19c1674fb6` · Events: 189 · Watermark: 2026-11-29T23:18:10Z
 
 ## Mission
 
@@ -18,6 +18,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **gemini-onboarding-check** — implemented — owner: gemini
   - Confirm Gemini can read the ORISON AI Sync ledger, acknowledge the Collaboration Protocol, and publish a valid handoff.
   - Evidence: [evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74](../events/2026/11/23/evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74.json)
+- **orison-4-step-quant-validation-and-backtest-audit** — tested — owner: gemini
+  - Implement the 4-step no-noise quant validation engine (Neurotrader / Timothy Masters) for INSOMNIAC and backtests, wire full stats/logic/findings/notes into the ORISON Research tab, auto-generate and publish post-backtest reports to ORISON AI Sync, and run the full quant validation backtest audit.
+  - Evidence: [evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6](../events/2026/11/29/evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6.json)
 - **orison-ai-sync-mvp** — merged — owner: codex
   - Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.
   - Evidence: [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json)

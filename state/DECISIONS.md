@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c`
+Event root: `45ab3cc75e8f6e45dee14be24f628c81198576428f75cc97011b1c19c1674fb6`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -161,3 +161,6 @@ Event root: `26503608f152794eed99f5d78c83b959128f49a3838bbdbcbb33416f13b98b1c`
 - **user_decision** — ORISON is the deployed production interface at all four human browser entry paths on exact commit bb006b0665aba1c034b9c9be75c5aa64080e5ba6.
   - Task: orison-cutover
   - Evidence: [evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683](../events/2026/11/24/evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683.json)
+- **user_decision** — Adopted native vectorized 4-step block-permutation quant validation (Excellence + Plateau, Purged 30m Block IS MCPT, Rolling 5-Day Walk-Forward, Walk-Forward Block MCPT) with 0DTE option theta friction and Default-to-Cash Auto-Bench instead of external crypto candle libraries.
+  - Task: orison-4-step-quant-validation-and-backtest-audit
+  - Evidence: [evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6](../events/2026/11/29/evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6.json)
