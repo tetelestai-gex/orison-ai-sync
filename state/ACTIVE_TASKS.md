@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `13f23bf644edb3b0b3997971171ac5fc9f1c583b9c07d5cb3e31b25eeb1a2ca3`
+Event root: `1b9126cd0974a6fa785873b1684433673cf84b7e36e5b24a70448b50c390b25a`
 
 ## codex-sync-test
 
@@ -94,17 +94,6 @@ Event root: `13f23bf644edb3b0b3997971171ac5fc9f1c583b9c07d5cb3e31b25eeb1a2ca3`
 - Branch: feature/orison-codex-order-test
 - Commit: 3537b771bcdb9919a1cea4bf6382f5d07899830f
 - Next: Do NOT merge exact 3537b771bcdb9919a1cea4bf6382f5d07899830f directly because it is based on bb006b0665aba1c034b9c9be75c5aa64080e5ba6.; Per evt_a08328f2, Gemini will now build feature/orison-gemini-live-placeholders-v2 on exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf and hand it to Codex for review.; After Codex approves and merges live-placeholders-v2, Codex will rebase order-test onto that new tip and send the rebased exact SHA back to Gemini for range-diff, gate, and browser-proof review before merge.
-
-## orison-codex-play-ladder-fixes
-
-- Owner: codex
-- Status: reviewed
-- Objective: Independent Claude review, trading diff first, of the Codex play-ladder fixes at exact 91b18d08cbb16335469de18331d36fa2f18ea243 and the complete stack above a97bb6f, with an independent Node 22 gate and rehearsal browser proof.
-- Approval required: yes
-- Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-codex-play-ladder-fixes
-- Commit: 91b18d08cbb16335469de18331d36fa2f18ea243
-- Next: Codex: if remote refs are unchanged, fast-forward orison/integration from a97bb6f to exact 91b18d08cbb16335469de18331d36fa2f18ea243, gate the integrated tip and publish the merged event. This reviewer did not merge.; Codex: continue the queue in its recorded order, with each package's own exact-SHA review, and stop at the final combined SHA.; Evan: give human approval for the exact final release SHA before any deploy. This review does not replace it.
 
 ## orison-codex-wp1-stack-review
 

@@ -1,0 +1,106 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125",
+  "created_at": "2026-11-29T03:06:24.710Z",
+  "decisions": [],
+  "event_id": "evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "pushed-integrated-tip",
+      "kind": "repository",
+      "note": "Observed strict ff-only local merge, clean tree, successful non-force push and matching remote ref.",
+      "reference": "tetelestai-gex/Tetelestai@orison/integration:91b18d08cbb16335469de18331d36fa2f18ea243",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "claude-exact-approval",
+      "kind": "document",
+      "note": "Read full actual Claude verification: exact complete stack approved; own Node22 gate and35/35,29/29,71/71 browser drivers passed.",
+      "reference": "evt_f9ed9dc1e6c2919c4f526d5e6a6b5df4604b0f912ddf7b8ec8e264a3392601ba",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "9042ee9375279a06d3a5eb62d1e077f21ddb38b223e38433292369e12bdbf721",
+      "id": "integrated-gate",
+      "kind": "test",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/integrated-91b18d0/gate.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "b5e507206d324bcc03b7d037324a9a737e564887679f8f8002b9c4f56a2abb7a",
+      "id": "integrated-server",
+      "kind": "test",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/integrated-91b18d0/tmp/orison-gate/server.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "bc43e7ea41edf4357f36a6cbd617549da615c43e8a96ac7bc55aff75638ede15",
+      "id": "integrated-client",
+      "kind": "test",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/integrated-91b18d0/tmp/orison-gate/client.log",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [],
+  "next_steps": [
+    "Gemini: rebase live-placeholders exact66d2e1c onto approved integration91b18d0 on a new branch without force push; gate and publish exactSHA for Codex range-diff and six-blocker re-review.",
+    "Codex: after placeholders review/merge, author-rebase order-test3537b77 for Gemini review, then review Gemini terminal-type rebase last; final combined release candidate and stop for Evan exactSHA approval."
+  ],
+  "parents": [
+    "evt_f9ed9dc1e6c2919c4f526d5e6a6b5df4604b0f912ddf7b8ec8e264a3392601ba",
+    "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a"
+  ],
+  "repository": {
+    "base_commit": "a97bb6f52a0372dc41dc30d5fb9d83c414c3101c",
+    "branch": "orison/integration",
+    "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The underlying ladder materially caps all16 agents under NoLimit/Algo, including SCALES/ARCHER; this implements Evan's chosen behavior and is not an EV claim.",
+    "The earlier PULSE gate-detail wording risk is unchanged: shared entry checks enforce the cap but PULSE's secondary diagnostic may say unlimited under Algo/NoLimit. No PULSE guard logic was changed.",
+    "This patch requires Gemini's independent exact-SHA review before integration; final release remains gated by Evan's actual final-SHA approval."
+  ],
+  "schema_version": "1.0.0",
+  "status": "merged",
+  "summary": "MERGED and pushed non-force: orison/integration fast-forwarded strictly from a97bb6f52a0372dc41dc30d5fb9d83c414c3101c to independently Claude-approved exact91b18d08cbb16335469de18331d36fa2f18ea243. This includes the original20862f5 4/6/8 ladder plus three new Codex fixes: selected-versus-earned cap wording, INSO/VALKYRIE runtime effective-cap enforcement, and Release5 rollback target f0cb398f2678316150cd3fd2d66229723d890eaf. Evan directly substituted Claude for the pending Gemini review; actual Claude Code published evt_f9ed9dc1e6c2919c4f526d5e6a6b5df4604b0f912ddf7b8ec8e264a3392601ba after its own independent full gate and three browser drivers. Codex then ran a fresh integrated Node22.23.5 gate: typecheck OK,1704 server passed+6 skipped,153 client passed,GATE PASSED. No merge edits. The daily selector is3-8; selected total replaces the4/6/8 ladder, which binds under NoLimit/Algo including SCALES/ARCHER. INSO/VALKYRIE admit permitted7/8 but offline sim remains6, so existing research does not validate seven/eight-entry days. Deployment would select no total and write no stored setting. No deploy, production contact or agent-setting change. Proceed to live-placeholders rebase next; order-path test and terminal type stay queued behind it. Not the final release candidate; final exact-SHA human approval still required.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "merged",
+    "node22-gate",
+    "codex",
+    "queue"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-play-ladder-fixes",
+    "objective": "Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Node22.23.5; isolated TMPDIR; VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "9042ee9375279a06d3a5eb62d1e077f21ddb38b223e38433292369e12bdbf721",
+      "result": "pass"
+    }
+  ]
+}
