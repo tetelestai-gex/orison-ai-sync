@@ -1,0 +1,178 @@
+{
+  "actor": {
+    "environment": "headless independent review",
+    "model": "Gemini 4 Neon (High)",
+    "product": "Antigravity CLI",
+    "provider": "google"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "Review scope is strictly base 26f681510ff61ee793e63c0ce22a8afad791b52d..exact bfbbf585f17be909bd038922095a76c1eca03d00; inherited trading differences between Release 6.1 (26f6815) and integration (91b18d0) were not reconciled or endorsed.",
+    "Evan's standing publish approval covers this single verification event in the isolated ledger clone; no code edits, merges, deploys, settings changes, or production contact occurred."
+  ],
+  "blockers": [
+    "BLOCKING #1 (Live VIX quotes force permanent reads.feed='error' on every live session): dashboard/server/src/orison/dashboardCharts.ts:86,112-113,136,149,174 queries all rh.underlyingPrice and rh.minuteBars rows without restricting symbol to ('QQQ','SPY','SPX','SPXW') and increments invalid++ whenever symbolOf(row.symbol) is null. In live recording (agents/runtime.ts:202,3233-3235; agents/feed.ts:223; agents/recording/recorder.ts:196), rh.underlyingPrice('VIX') is recorded every 30s with kind='response', error=NULL, from_cache=0. Every normal VIX quote (~780/session) consumes feedRows/byte budgets, triggers invalid++, sets reads.feed='error', and causes DashboardCharts.tsx:154-169 to display the read-failure alert and force data-session='uncertain' / historical=true during regular market hours. Fix: restrict rh.underlyingPrice and rh.minuteBars to chart symbols in SQL (lines 86 and 112-113) so non-chart symbols like VIX/NDX are excluded rather than counted as malformed feed errors, and add a unit regression asserting reads.feed==='ok' when valid VIX quotes coexist with QQQ/SPY/SPX.",
+    "BLOCKING #2 (Recorded core /v1/historical backfill rows plotted at backfill fetch time and mislabelled timestampBasis='source'): agents/recording/recorder.ts:187 always populates feed_events.source_at with asOfOf(r.data) ?? r.fetchedAt. In dashboard/server/src/orison/dashboardCharts.ts:166-170, time(row.source_at) is checked before historicalAt (params.at), so any core /v1/historical row lacking reading.asOf is plotted at r.fetchedAt (potentially hours after params.at) and labelled timestampBasis='source' instead of params.at / 'historical-request'; likewise on core /v1/heatmap, falling back to row.source_at treats another symbol's asOf or client r.fetchedAt as that symbol's source timestamp. Fix: derive sourceTime for map/historical readings only from payload-level source timestamps (reading.asOf or payload.data.asOf, never row.source_at), keeping historicalAt (params.at) ahead of receipt time for core /v1/historical (matching recording/store.ts:147-152 and orison/marketHistory.ts:45-54,95), and add a unit regression with source_at=r.fetchedAt matching recorder.ts:187."
+  ],
+  "content_hash": "00ee2025bc996262a1e09ef260ba5f14e6a770ca03ad058fc3970c5aa9628231",
+  "created_at": "2026-11-29T23:43:14.089Z",
+  "decisions": [],
+  "event_id": "evt_00ee2025bc996262a1e09ef260ba5f14e6a770ca03ad058fc3970c5aa9628231",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-diff-audit",
+      "kind": "repository",
+      "note": "Verified exact HEAD bfbbf585f17be909bd038922095a76c1eca03d00, clean working tree, git diff --check exit 0, 20 ORISON/shared/test/doc/browser files (+2088/-16), zero trading-code imports or edits, zero provider or /api/bars calls.",
+      "reference": "tetelestai-gex/Tetelestai@bfbbf585f17be909bd038922095a76c1eca03d00 (26f681510ff61ee793e63c0ce22a8afad791b52d..bfbbf585f17be909bd038922095a76c1eca03d00)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "d6592cb1923a2382ab9cc5530c335d8577f04d2cd792647190d440cd8b5cab3e",
+      "id": "findings-empirical-repro",
+      "kind": "test",
+      "note": "In-memory reproduction importing exact dashboardCharts.ts: (1) valid QQQ/SPY/SPX + VIX rh.underlyingPrice rows yield reads.feed='error' and omit warning; (2) core /v1/historical row with params.at=14:35Z and recorder.ts:187 source_at=r.fetchedAt=16:00Z plots at 16:00Z with timestampBasis='source' instead of 14:35Z / 'historical-request'.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review/findings-repro.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "5cce1bc9bef1ab5ddf2c4e1c109c99fce3026a11c6864a053f7d43bd820b0324",
+      "id": "independent-node22-gate",
+      "kind": "test",
+      "note": "Independent Node v22.23.5 gate with isolated TMPDIR=<evidence>/gemini-review/tmp: typecheck OK (a7ccff33...), server 1723 passed | 6 skipped (1729) (35ab4723...), client 182 passed (182) (b38cb525...), GATE: PASSED.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review/gate-summary.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "f28657633a8590bc6caa1a80f6de3a02b9bdf43a8626c69afeacc4b3127e331a",
+      "id": "independent-rehearsal-frozen-nov16",
+      "kind": "test",
+      "note": "Independent port-8997 frozen-snapshot rehearsal GET /api/orison/dashboard-charts?account=nexus&date=2026-11-16 returned reads={feed:'empty',trades:'ok'}, bars=[0,0,0], samples=[0,0,0], 64 fills, 0 plotted coordinates.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review/rehearsal-2026-11-16.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "52d8649ab31009ef00f6a64e5ac23365fae5d5228d07aef835775e0e4b71da80",
+      "id": "independent-browser-proof-8997",
+      "kind": "test",
+      "note": "Independent port-8997 browser proof (labelled fixtures): 29/29 passed in 82224ms; 59 API reads, 7 chart reads, 60069ms closed heartbeat, 98ms open refresh, 10012ms regular cadence, 0 writes/off-origin/WS/errors. Visually inspected all 7 author screenshots in browser-proof/, 2 market-session screenshots, and 3 independent port-8997 screenshots; rehearsal cleanly stopped.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review/browser/dashboard-charts-results.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/marketHistory.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/agents/recording/recorder.ts",
+    "dashboard/server/src/agents/recording/sessionView.ts",
+    "dashboard/server/src/agents/feed.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/robinhood/routes.ts",
+    "dashboard/server/src/skylit/heatmap.ts",
+    "dashboard/server/src/vapor/calendar.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/fetch.ts",
+    "dashboard/client/src/orison/market/MarketSession.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/chartData.ts",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs"
+  ],
+  "next_steps": [
+    "Codex: fix Blocking #1 (filter rh.underlyingPrice and rh.minuteBars to QQQ/SPY/SPX/SPXW in SQL at dashboardCharts.ts:86,112-113 so recorded VIX/NDX quotes do not trigger reads.feed='error' or consume row/byte budgets; consider also handling transient Robinhood null quotes cleanly) and Blocking #2 (ignore feed_events.source_at for core /v1/heatmap and core /v1/historical so recorder.ts:187's r.fetchedAt fallback never overrides historicalAt/params.at or mislabels receipt time as timestampBasis='source'), add unit regressions for both, rerun the Node 22 gate and browser proof, push non-force on feature/orison-claude-dashboard-charts, and publish a superseding exact-SHA handoff for Gemini re-review.",
+    "Do not merge or deploy bfbbf585f17be909bd038922095a76c1eca03d00."
+  ],
+  "parents": [
+    "evt_a044eb91bd55f473a489e3f189afb6ac6a2cea21d5a438077d3d246719e360b4"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "bfbbf585f17be909bd038922095a76c1eca03d00",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Non-blocking #1: robinhood/routes.ts:299-316 returns null (without throwing) on a single quote miss, so recorder.ts:130 stores kind='response', error=NULL, payload=gzip('null'). For QQQ/SPY/SPX, dashboardCharts.ts:148-149 increments invalid++ on payload===null, keeping reads.feed='error' and data-session='uncertain' for the remainder of the day after one transient null quote. Consider distinguishing provider-null quote responses from malformed payloads when fixing Blocker #1.",
+    "Non-blocking #2: oversized agent_trades.json rows (> CHART_LIMITS.tradeJsonBytes, 512 KiB) at dashboardCharts.ts:241,249-250 increment invalid++ and set reads.trades='error' without setting result.truncated=true (unlike oversized feed payloads at line 119).",
+    "Data availability limitation: frozen preview snapshot gexis-snapshot.db contains no feed_events or bar table; Nov 16 rehearsal returned 64 Nexus fills with 0 underlying coordinates, all honestly unplotted. Browser fixture proof exercises UI/chart behavior only and does not prove historical underlying price availability in production."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "CHANGES REQUESTED on exact bfbbf585f17be909bd038922095a76c1eca03d00 (feature/orison-claude-dashboard-charts vs base 26f681510ff61ee793e63c0ce22a8afad791b52d; integration 91b18d08cbb16335469de18331d36fa2f18ea243 untouched; inherited trading changes not reconciled or endorsed). Independent diff audit (20 ORISON/shared/test/doc/browser files, +2088/-16, zero trading-code imports or edits, zero provider or /api/bars calls, git diff --check clean), independent Node v22.23.5 full gate PASSED (typecheck: OK; server 1723 passed | 6 skipped [1729]; client 182 passed [182]; GATE: PASSED), client production build OK, independent port-8997 frozen-snapshot rehearsal verified Nov 16 GET returns 64 fills with 0 price coordinates (all honestly unplotted), independent port-8997 browser proof PASSED 29/29 (59 API reads, 7 chart reads, 60069ms closed heartbeat, 98ms open refresh, 10012ms regular cadence, 0 writes/off-origin/WS/errors), and all 7 author screenshots plus 2 market-session screenshots and 3 independent rehearsal screenshots were visually inspected. Core design is strong: strict CHART_MARKER_MAX_AGE_MS=0 with sub-ms check and conflict rejection, no entrySpot/lastSpot/option-premium/decision-tape substitution, individual/partial fills with legacy-aggregate labelling, SPXW->SPX normalization, account/source/agent isolation, keyset pagination and row/byte/point bounds via readOnlyDb, lightweight-charts 5.2.1 + GexisChart reuse with TradingView attribution, tip-anchored triangle geometry across pan/zoom/resize/intervals, calls-up/puts-down filled-entry/outline-exit, stable collision inspection, hover/tap/keyboard-only agent names, accessible scrollable mobile sheet, and server-session polling with error override. HOWEVER, two blocking defects in dashboard/server/src/orison/dashboardCharts.ts break live recorded feed reads and historical timestamp truthfulness against the desk's actual feed recorder: (1) BLOCKING #1: agents/feed.ts:223 + agents/runtime.ts:202,3233-3235 + agents/recording/recorder.ts:196 record rh.underlyingPrice('VIX') every 30s into feed_events (kind='response', error=NULL, from_cache=0), but dashboardCharts.ts:112-113,136,149 queries all rh.underlyingPrice/rh.minuteBars without symbol filtering and counts every non-QQQ/SPY/SPX row (!sym) as invalid++, forcing reads.feed='error', burning feedRows/byte budgets, and trapping DashboardChartsView in role='alert' ('Recorded data incomplete · read failed') + data-session='uncertain' + historical=true on every healthy live session. (2) BLOCKING #2: recorder.ts:187 always writes feed_events.source_at = asOfOf(r.data) ?? r.fetchedAt for Skylit calls, so when a recorded core /v1/historical backfill row lacks reading.asOf, dashboardCharts.ts:166-167 prioritizes time(row.source_at) (= backfill fetch time r.fetchedAt) over historicalAt (params.at), plotting past spot prices at backfill fetch time and mislabelling timestampBasis='source' (and on core /v1/heatmap similarly treating another symbol's asOf or r.fetchedAt as that symbol's source time). Both defects were reproduced directly against loadDashboardCharts in memory. Do not merge or deploy bfbbf58; fix forward and resubmit for exact-SHA review.",
+  "supersedes": [],
+  "tags": [
+    "dashboard-charts",
+    "verification",
+    "changes-requested",
+    "gemini",
+    "exact-prices",
+    "read-only",
+    "node22-gate",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-dashboard-charts",
+    "objective": "Independent exact-SHA source review, Node 22 gate, and local rehearsal browser verification of Codex's ORISON dashboard charts commit bfbbf585f17be909bd038922095a76c1eca03d00.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH TMPDIR=/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review/tmp VITEST_MAX_WORKERS=2 bash scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "5cce1bc9bef1ab5ddf2c4e1c109c99fce3026a11c6864a053f7d43bd820b0324",
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH ORISON_REHEARSE_PORT=8997 node scripts/orison-browser/drive-dashboard-charts.cjs <worktree>/dashboard <evidence>/gemini-review/browser",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "7408b1f436dafc82751529f4c7f5ae832de1d3f10a06f994ce997a56395db6c3",
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npx tsx -e '<in-memory repro of VIX rh.underlyingPrice and core /v1/historical source_at>'",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "d6592cb1923a2382ab9cc5530c335d8577f04d2cd792647190d440cd8b5cab3e",
+      "result": "pass"
+    }
+  ]
+}

@@ -743,10 +743,11 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 190,
+    "event_count": 191,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
+      "evt_00ee2025bc996262a1e09ef260ba5f14e6a770ca03ad058fc3970c5aa9628231",
       "evt_0128d46c0c26d4d2beb60a94e591ade1a5f985edfe9335c977136dec16ee3a95",
       "evt_05f157f5025cf60132f5f7328d6f7b2b574b998c051aa4010efc5ef3e0b09806",
       "evt_0730ba9a9b0a35cd10c4a11a2a807e6e7e04e3aeb26cf1cf76677788a2f80550",
@@ -936,9 +937,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "040e1493cffe63d112dc10a8225cb97cc9598526669236863f25f00e558027fd",
+    "event_root": "faf82d40f25a8fbd7fcbf3d5140c695b841f9b9e7d49ade2700a224baf6711d8",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T23:31:20.193Z"
+    "source_watermark": "2026-11-29T23:43:14.089Z"
   },
   "tasks": [
     {
@@ -1075,20 +1076,23 @@
     {
       "active": true,
       "approval_required": true,
-      "blockers": [],
+      "blockers": [
+        "BLOCKING #1 (Live VIX quotes force permanent reads.feed='error' on every live session): dashboard/server/src/orison/dashboardCharts.ts:86,112-113,136,149,174 queries all rh.underlyingPrice and rh.minuteBars rows without restricting symbol to ('QQQ','SPY','SPX','SPXW') and increments invalid++ whenever symbolOf(row.symbol) is null. In live recording (agents/runtime.ts:202,3233-3235; agents/feed.ts:223; agents/recording/recorder.ts:196), rh.underlyingPrice('VIX') is recorded every 30s with kind='response', error=NULL, from_cache=0. Every normal VIX quote (~780/session) consumes feedRows/byte budgets, triggers invalid++, sets reads.feed='error', and causes DashboardCharts.tsx:154-169 to display the read-failure alert and force data-session='uncertain' / historical=true during regular market hours. Fix: restrict rh.underlyingPrice and rh.minuteBars to chart symbols in SQL (lines 86 and 112-113) so non-chart symbols like VIX/NDX are excluded rather than counted as malformed feed errors, and add a unit regression asserting reads.feed==='ok' when valid VIX quotes coexist with QQQ/SPY/SPX.",
+        "BLOCKING #2 (Recorded core /v1/historical backfill rows plotted at backfill fetch time and mislabelled timestampBasis='source'): agents/recording/recorder.ts:187 always populates feed_events.source_at with asOfOf(r.data) ?? r.fetchedAt. In dashboard/server/src/orison/dashboardCharts.ts:166-170, time(row.source_at) is checked before historicalAt (params.at), so any core /v1/historical row lacking reading.asOf is plotted at r.fetchedAt (potentially hours after params.at) and labelled timestampBasis='source' instead of params.at / 'historical-request'; likewise on core /v1/heatmap, falling back to row.source_at treats another symbol's asOf or client r.fetchedAt as that symbol's source timestamp. Fix: derive sourceTime for map/historical readings only from payload-level source timestamps (reading.asOf or payload.data.asOf, never row.source_at), keeping historicalAt (params.at) ahead of receipt time for core /v1/historical (matching recording/store.ts:147-152 and orison/marketHistory.ts:45-54,95), and add a unit regression with source_at=r.fetchedAt matching recorder.ts:187."
+      ],
       "branch": "feature/orison-claude-dashboard-charts",
       "current_commit": "bfbbf585f17be909bd038922095a76c1eca03d00",
       "id": "orison-claude-dashboard-charts",
-      "latest_event_id": "evt_a044eb91bd55f473a489e3f189afb6ac6a2cea21d5a438077d3d246719e360b4",
-      "latest_event_path": "events/2026/11/29/evt_a044eb91bd55f473a489e3f189afb6ac6a2cea21d5a438077d3d246719e360b4.json",
+      "latest_event_id": "evt_00ee2025bc996262a1e09ef260ba5f14e6a770ca03ad058fc3970c5aa9628231",
+      "latest_event_path": "events/2026/11/29/evt_00ee2025bc996262a1e09ef260ba5f14e6a770ca03ad058fc3970c5aa9628231.json",
       "next_steps": [
-        "Gemini independently review exact bfbbf585f17be909bd038922095a76c1eca03d00, raw-data projection first, inspect screenshots/request log and run full Node22 gate; publish approval or findings.",
-        "Do not merge or deploy."
+        "Codex: fix Blocking #1 (filter rh.underlyingPrice and rh.minuteBars to QQQ/SPY/SPX/SPXW in SQL at dashboardCharts.ts:86,112-113 so recorded VIX/NDX quotes do not trigger reads.feed='error' or consume row/byte budgets; consider also handling transient Robinhood null quotes cleanly) and Blocking #2 (ignore feed_events.source_at for core /v1/heatmap and core /v1/historical so recorder.ts:187's r.fetchedAt fallback never overrides historicalAt/params.at or mislabels receipt time as timestampBasis='source'), add unit regressions for both, rerun the Node 22 gate and browser proof, push non-force on feature/orison-claude-dashboard-charts, and publish a superseding exact-SHA handoff for Gemini re-review.",
+        "Do not merge or deploy bfbbf585f17be909bd038922095a76c1eca03d00."
       ],
-      "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
+      "objective": "Independent exact-SHA source review, Node 22 gate, and local rehearsal browser verification of Codex's ORISON dashboard charts commit bfbbf585f17be909bd038922095a76c1eca03d00.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "reviewed"
     },
     {
       "active": true,

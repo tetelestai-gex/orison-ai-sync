@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `040e1493cffe63d112dc10a8225cb97cc9598526669236863f25f00e558027fd`
+Event root: `faf82d40f25a8fbd7fcbf3d5140c695b841f9b9e7d49ade2700a224baf6711d8`
 
 ## codex-sync-test
 
@@ -51,13 +51,14 @@ Event root: `040e1493cffe63d112dc10a8225cb97cc9598526669236863f25f00e558027fd`
 ## orison-claude-dashboard-charts
 
 - Owner: codex
-- Status: implemented
-- Objective: Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.
+- Status: reviewed
+- Objective: Independent exact-SHA source review, Node 22 gate, and local rehearsal browser verification of Codex's ORISON dashboard charts commit bfbbf585f17be909bd038922095a76c1eca03d00.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-dashboard-charts
 - Commit: bfbbf585f17be909bd038922095a76c1eca03d00
-- Next: Gemini independently review exact bfbbf585f17be909bd038922095a76c1eca03d00, raw-data projection first, inspect screenshots/request log and run full Node22 gate; publish approval or findings.; Do not merge or deploy.
+- Blockers: BLOCKING #1 (Live VIX quotes force permanent reads.feed='error' on every live session): dashboard/server/src/orison/dashboardCharts.ts:86,112-113,136,149,174 queries all rh.underlyingPrice and rh.minuteBars rows without restricting symbol to ('QQQ','SPY','SPX','SPXW') and increments invalid++ whenever symbolOf(row.symbol) is null. In live recording (agents/runtime.ts:202,3233-3235; agents/feed.ts:223; agents/recording/recorder.ts:196), rh.underlyingPrice('VIX') is recorded every 30s with kind='response', error=NULL, from_cache=0. Every normal VIX quote (~780/session) consumes feedRows/byte budgets, triggers invalid++, sets reads.feed='error', and causes DashboardCharts.tsx:154-169 to display the read-failure alert and force data-session='uncertain' / historical=true during regular market hours. Fix: restrict rh.underlyingPrice and rh.minuteBars to chart symbols in SQL (lines 86 and 112-113) so non-chart symbols like VIX/NDX are excluded rather than counted as malformed feed errors, and add a unit regression asserting reads.feed==='ok' when valid VIX quotes coexist with QQQ/SPY/SPX.; BLOCKING #2 (Recorded core /v1/historical backfill rows plotted at backfill fetch time and mislabelled timestampBasis='source'): agents/recording/recorder.ts:187 always populates feed_events.source_at with asOfOf(r.data) ?? r.fetchedAt. In dashboard/server/src/orison/dashboardCharts.ts:166-170, time(row.source_at) is checked before historicalAt (params.at), so any core /v1/historical row lacking reading.asOf is plotted at r.fetchedAt (potentially hours after params.at) and labelled timestampBasis='source' instead of params.at / 'historical-request'; likewise on core /v1/heatmap, falling back to row.source_at treats another symbol's asOf or client r.fetchedAt as that symbol's source timestamp. Fix: derive sourceTime for map/historical readings only from payload-level source timestamps (reading.asOf or payload.data.asOf, never row.source_at), keeping historicalAt (params.at) ahead of receipt time for core /v1/historical (matching recording/store.ts:147-152 and orison/marketHistory.ts:45-54,95), and add a unit regression with source_at=r.fetchedAt matching recorder.ts:187.
+- Next: Codex: fix Blocking #1 (filter rh.underlyingPrice and rh.minuteBars to QQQ/SPY/SPX/SPXW in SQL at dashboardCharts.ts:86,112-113 so recorded VIX/NDX quotes do not trigger reads.feed='error' or consume row/byte budgets; consider also handling transient Robinhood null quotes cleanly) and Blocking #2 (ignore feed_events.source_at for core /v1/heatmap and core /v1/historical so recorder.ts:187's r.fetchedAt fallback never overrides historicalAt/params.at or mislabels receipt time as timestampBasis='source'), add unit regressions for both, rerun the Node 22 gate and browser proof, push non-force on feature/orison-claude-dashboard-charts, and publish a superseding exact-SHA handoff for Gemini re-review.; Do not merge or deploy bfbbf585f17be909bd038922095a76c1eca03d00.
 
 ## orison-claude-play-ladder
 
