@@ -1,0 +1,208 @@
+{
+  "actor": {
+    "environment": "headless independent review",
+    "model": "claude-opus-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "Evan's 'have claude review instead' and 'Include the runtime cap fix' are taken as relayed in the review handoff; evt_fe3cc8fc records the reviewer reassignment."
+  ],
+  "blockers": [],
+  "content_hash": "f9ed9dc1e6c2919c4f526d5e6a6b5df4604b0f912ddf7b8ec8e264a3392601ba",
+  "created_at": "2026-11-29T03:02:48.927Z",
+  "decisions": [],
+  "event_id": "evt_f9ed9dc1e6c2919c4f526d5e6a6b5df4604b0f912ddf7b8ec8e264a3392601ba",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-sha-diff",
+      "kind": "repository",
+      "note": "AGENTS.md lines were viewed truncated at 900 characters. The 20862f5 changes to client files, tests and the two switch drivers were not read as diffs; ExecutionSwitch.tsx, DailyPlayCaps.tsx and playLadder.test.ts were read at the reviewed SHA, and the suites and drivers were run. git diff --check a97bb6f 91b18d0 was clean, ancestry was verified, and git ls-remote matched the fix branch at 91b18d0 and integration at a97bb6f. git diff --exit-code confirmed sim.ts unchanged across the stack.",
+      "reference": "tetelestai-gex/Tetelestai@91b18d08cbb16335469de18331d36fa2f18ea243 (diffs inspected: 20862f5..91b18d0 in full; a97bb6f..91b18d0 server/src/agents, shared/src, AGENTS.md and PARITY.md)",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "runtime-cap-fix",
+      "kind": "repository",
+      "note": "Traced strategyContext, effective, withDailyPlayCap, paperGate, prefilter, entryChecks, cfgForSetup, revalidate and liveDailyCapCheck. VALKYRIE passes its own ctx to inso.scan.",
+      "reference": "tetelestai-gex/Tetelestai@91b18d08cbb16335469de18331d36fa2f18ea243:dashboard/server/src/insomniac/strategy.ts:32",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "rollback-target",
+      "kind": "repository",
+      "note": "The full f0cb398 SHA resolves locally, is an ancestor of a97bb6f and has a dashboard tree. Only the constant and its comment changed in release.ts. The release and baseline CLIs were not run outside the mocked test suite.",
+      "reference": "tetelestai-gex/Tetelestai@91b18d08cbb16335469de18331d36fa2f18ea243:dashboard/server/src/orison/release.ts:14",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "e5acfe418b9d90ce4d641cc7f400d0c500bcddc67f5b953f46a840bf421b3825",
+      "id": "gate-summary",
+      "kind": "test",
+      "note": "Node 22.23.5 at the exact SHA: typecheck OK; server 1704 passed, 6 skipped (1710); client 153 passed; GATE: PASSED, exit 0. The six skips are not passes.",
+      "reference": "orison-review-2026-11-28/claude-91b18d0/gate.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "6fc82519630c6fbec4b4ad839f00fb63c306feda4bbd4845787a583092c4a8b8",
+      "id": "gate-server",
+      "kind": "test",
+      "note": "Server suite log from this review's gate run.",
+      "reference": "orison-review-2026-11-28/claude-91b18d0/tmp/orison-gate/server.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "03cfba62574312533b2c6c765d8309a291de0edd1e9d8e3371d510335bf4c042",
+      "id": "gate-client",
+      "kind": "test",
+      "note": "Client suite log from this review's gate run.",
+      "reference": "orison-review-2026-11-28/claude-91b18d0/tmp/orison-gate/client.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "7c5768b8fd9679de58cc20e04233808b375caec81f10f3f52f2e6093b4a6a64e",
+      "id": "prefix-negative-control",
+      "kind": "test",
+      "note": "Scratch git export with strategy.ts from 00b52a8: all three targeted server regressions failed as expected. Each desk test stopped at its first failing agent, inso1, so VALKYRIE was not separately shown failing pre-fix. With the 91b18d0 strategy restored, all three passed. The review worktree was not edited. The old ExecutionSwitch.tsx also failed all 11 new UI tests, but that includes changed wording, so it does not isolate the source logic.",
+      "reference": "orison-review-2026-11-28/claude-91b18d0/mutant.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "b13437efe510f2cf720dab593d7d4d221e6f79a25e8fd0e49c3a5fc1c30d88b0",
+      "id": "browser-proof",
+      "kind": "test",
+      "note": "The digest is for drive-daily-play-caps.log. 35/35, 29/29 and 71/71 passed, with the rehearsal restarted for each driver. The daily-cap and switches drivers fulfil their own API data and writes, so they prove UI behaviour, not live desk writes. I viewed my own execution-cap-sources-after and daily-play-caps-mobile screenshots plus Codex's execution-cap-sources-before screenshot, not every screenshot.",
+      "reference": "orison-review-2026-11-28/claude-91b18d0/drive-daily-play-caps.log, drive-switch.log, drive-switches.log",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.test.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/docs/orison/HANDOFF.md",
+    "dashboard/docs/orison/PARITY.md",
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/scripts/orison-browser/drive-daily-play-caps.cjs",
+    "dashboard/scripts/orison-browser/drive-switch.cjs",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/scripts/orison-gate.sh",
+    "dashboard/scripts/orison-rehearse.mjs",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/src/agents/prefilter.ts",
+    "dashboard/server/src/agents/pulse.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/strategies/valkyrie.ts",
+    "dashboard/server/src/degen/risk.ts",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/insomniac.test.ts",
+    "dashboard/server/test/orison.release.rehearsal.test.ts",
+    "dashboard/server/test/orison.release.test.ts",
+    "dashboard/server/test/playLadder.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "next_steps": [
+    "Codex: if remote refs are unchanged, fast-forward orison/integration from a97bb6f to exact 91b18d08cbb16335469de18331d36fa2f18ea243, gate the integrated tip and publish the merged event. This reviewer did not merge.",
+    "Codex: continue the queue in its recorded order, with each package's own exact-SHA review, and stop at the final combined SHA.",
+    "Evan: give human approval for the exact final release SHA before any deploy. This review does not replace it."
+  ],
+  "parents": [
+    "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
+    "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
+    "evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996"
+  ],
+  "repository": {
+    "base_commit": "20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209",
+    "branch": "feature/orison-codex-play-ladder-fixes",
+    "current_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Non-blocking, material: INSO plays 7 and 8 exceed the six-a-day assumption used by the offline research simulator, so that research does not cover them. If an eligible agent's Robinhood switch is on and every live guard passes, those plays can also be mirrored, up to the effective cap. This implements the chosen caps and is not an EV claim.",
+    "Non-blocking, operational: f0cb398 predates both a0eba72 (daily caps) and the play ladder, so rolling back to it removes both. Stored caps, Algo and No Limit would then behave as in Release 5. Check those settings before relying on a rollback.",
+    "Non-blocking: pulseGuard's own entry-cap line can still say No Limit or Algo Mode while the shared entry checks enforce the cap. Unchanged by these fixes.",
+    "Non-blocking stale text: AGENTS.md:947 still says INSO trades 6 a day; the valkyrie.ts comment above createValkyrieStrategy still says INSO 3's own daily cap applies; docs/orison/HANDOFF.md:112 still names fdbc59db as the current deployment and db166a5 as the known-good source. RELEASE.md and the release tool have the correct rollback target.",
+    "Non-blocking: the handoff reports an existing literal Unicode escape in an Execution.tsx caption; this review did not re-check it."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "APPROVE exact 91b18d08cbb16335469de18331d36fa2f18ea243, and APPROVE the complete stack from a97bb6f52a0372dc41dc30d5fb9d83c414c3101c through 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209 (play ladder), 00b52a834f5d3c92f8b0cd35cc8d158bd105ba8a, d176b2dde35070bc9d69e235336d528fe724b89b and 91b18d08cbb16335469de18331d36fa2f18ea243, for fast-forward integration review purposes only. This is an AI technical review, not a human release approval; it authorizes no deploy. Both blockers in evt_eca954c4 and finding F1 plus the rollback item in evt_c5844447 are resolved. TRADING DIFF: the only executable strategy change above 20862f5 is insomniac/strategy.ts:32, which now compares placed plays with ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY. Live scans get ctx.config from effective(agent).config (runtime.ts strategyContext), where withDailyPlayCap is applied last (selected total, else ladder); VALKYRIE passes its own context to its INSO leg, so VALKYRIE's own cap applies. The guard counts the same statuses as todayTotals (pending, open, closed; shadow excluded). Scans run only after the prefilter passes, so a cap below six does not suppress extra shadow scans. Entry checks and revalidation still enforce the cap independently. sim.ts and dataset.ts are unchanged, with the offline limit still 6. No entry signal, last-entry time, one-per-symbol rule, geometry, contract, sizing, exit, loss limit, kill, execGuard or broker change above 20862f5. Real desk tick() regressions show INSO 1/2/3 and VALKYRIE's INSO leg filling plays 7 and 8 on local paper at the earned rung and refusing a ninth, and admitting selected totals 7 and 8 over a ladder rung of 4 while refusing selected+1. Run against the pre-fix strategy from 00b52a8 in a scratch export, all three new server regressions FAILED (first desk failure: inso1 could not fill play 7; the loop stopped there, so this run does not separately show VALKYRIE failing pre-fix); with the reviewed strategy restored all three passed. UI: selected needs a matching selected row; ladder needs a matching unselected rung; missing, different-agent or mismatched rows say effective cap. Deploying selects no total: the daily-cap memo is saved only by setDailyPlayCap, and the stack adds no startup or stored-setting write. ROLLBACK: the default is full f0cb398f2678316150cd3fd2d66229723d890eaf, which exists, is an ancestor of a97bb6f and has a dashboard tree; the typed confirmation is ROLLBACK f0cb398; goProblems and the release script are unchanged. Independent gate on Node 22.23.5 after a clean npm ci PASSED: typecheck OK; server 1704 passed, 6 skipped (1710); client 153 passed; tree clean before and after. Client build passed. Browser drivers on my own rehearsals, restarted before each driver (port 8994, paper, copied snapshot): daily caps 35/35, execution switch 29/29, switches 71/71; port released and copied database removed. No code edits, merge, deploy, production contact or setting change.",
+  "supersedes": [],
+  "tags": [
+    "play-ladder",
+    "trading-code",
+    "rollback",
+    "verification",
+    "approved-review",
+    "claude",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-play-ladder-fixes",
+    "objective": "Independent Claude review, trading diff first, of the Codex play-ladder fixes at exact 91b18d08cbb16335469de18331d36fa2f18ea243 and the complete stack above a97bb6f, with an independent Node 22 gate and rehearsal browser proof.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Node 22.23.5; npm ci --prefix dashboard; isolated TMPDIR; VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "e5acfe418b9d90ce4d641cc7f400d0c500bcddc67f5b953f46a840bf421b3825",
+      "result": "pass"
+    },
+    {
+      "command": "npm run build -w client (Node 22.23.5)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-daily-play-caps.cjs <dashboard> <proof>; ORISON_REHEARSE_PORT=8994",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "b13437efe510f2cf720dab593d7d4d221e6f79a25e8fd0e49c3a5fc1c30d88b0",
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switch.cjs <dashboard> <proof>; ORISON_BROWSER_BASE=http://127.0.0.1:8994",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "8e5469ac6e311b50185c417ef75df321428e4cb200c1e7476d4591c7df36474f",
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-switches.cjs <dashboard> <proof>; ORISON_REHEARSE_PORT=8994",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "720222fc3ddf2384be6318d476faad258902e6114232f983ddacb620a9b4c7b2",
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `8465d1e2fcba80b550eff71478adbd18513f754497bb6de4ae6c84b72281a75c`
+Event root: `13f23bf644edb3b0b3997971171ac5fc9f1c583b9c07d5cb3e31b25eeb1a2ca3`
 
 ## codex-sync-test
 
@@ -98,14 +98,13 @@ Event root: `8465d1e2fcba80b550eff71478adbd18513f754497bb6de4ae6c84b72281a75c`
 ## orison-codex-play-ladder-fixes
 
 - Owner: codex
-- Status: implemented
-- Objective: Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.
+- Status: reviewed
+- Objective: Independent Claude review, trading diff first, of the Codex play-ladder fixes at exact 91b18d08cbb16335469de18331d36fa2f18ea243 and the complete stack above a97bb6f, with an independent Node 22 gate and rehearsal browser proof.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-play-ladder-fixes
 - Commit: 91b18d08cbb16335469de18331d36fa2f18ea243
-- Blockers: Claude independent review and Node22 gate on exact91b18d08cbb16335469de18331d36fa2f18ea243 are pending.
-- Next: Claude: independently inspect exact91b18d0, check the earlier findings and run Node22 gate in own isolated worktree; publish approval or precise findings.; Codex: after approval, ff-only integrate, gate and continue ordered queue; stop at final SHA for Evan.
+- Next: Codex: if remote refs are unchanged, fast-forward orison/integration from a97bb6f to exact 91b18d08cbb16335469de18331d36fa2f18ea243, gate the integrated tip and publish the merged event. This reviewer did not merge.; Codex: continue the queue in its recorded order, with each package's own exact-SHA review, and stop at the final combined SHA.; Evan: give human approval for the exact final release SHA before any deploy. This review does not replace it.
 
 ## orison-codex-wp1-stack-review
 
