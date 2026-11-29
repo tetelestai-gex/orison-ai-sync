@@ -8,7 +8,6 @@ ORISON AI Sync is an engineering coordination system. It must never import, call
 - trading agents or schedulers;
 - risk controls or permission switches;
 - market-data or paid model services;
-- Tetelestai production databases;
 - production deployment systems.
 
 References to trading work may appear only as untrusted evidence strings or repository-relative source references.
