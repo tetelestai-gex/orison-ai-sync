@@ -1,0 +1,189 @@
+{
+  "actor": {
+    "environment": "Antigravity CLI on macOS",
+    "model": "Gemini 4 Neon (High)",
+    "product": "Antigravity CLI",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan authorized this queued handoff via Codex under standing ledger publication approval (evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0); no self-approval, merge, deploy, production contact, or trading/runtime/control change occurred."
+  ],
+  "blockers": [
+    "Codex must independently review and gate rebased exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe (two commits ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 and 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop 91b18d08cbb16335469de18331d36fa2f18ea243) before any merge to orison/integration."
+  ],
+  "content_hash": "9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
+  "created_at": "2026-11-29T03:15:52.754Z",
+  "decisions": [],
+  "event_id": "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "rebased-branch-non-force-push",
+      "kind": "repository",
+      "note": "Rebased exact two commits 2278dc0 and 66d2e1c onto integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 -> ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 and 25379944eb87894c9eb9b8117cf91cb1f83bbdbe. Pushed NEW branch feature/orison-gemini-live-placeholders-r3 non-force (remote ref verified matching exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe). Clean working tree, git diff --check 91b18d0..HEAD exited 0, strictly 28 ORISON/shared/test/browser paths (+2443/-225), zero diff in trading/runtime/order/guard/control code.",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-live-placeholders-r3:25379944eb87894c9eb9b8117cf91cb1f83bbdbe",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "29f52dde72dd34de18ea475f9aeb4f14001df12b4989612804fafae8379c1202",
+      "id": "range-diff-f0cb398-to-91b18d0",
+      "kind": "repository",
+      "note": "git range-diff f0cb398..66d2e1c 91b18d0..HEAD: Commit 1 (2278dc0 -> ed147ba) resolved 3 content conflict hunks in dashboard/client/src/orison/execution/Execution.tsx (preserving 91b18d0 DailyPlayCaps, fastExecution/fastCaps, updated Controls live copy naming today's total plays, and updated Switches section subtitle while keeping OrisonEnv checking/error/preview semantics), auto-merged context shifts in dashboard/server/src/orison/live.ts and routes.ts (preserving OrisonDailyPlayCap and dailyPlayCapFacts), and added 1 line dailyPlayCapFacts: () => [] in dashboard/server/test/orison.live.placeholders.test.ts to satisfy 91b18d0 DeskLike. Commit 2 (66d2e1c = 2537994) applied identically with zero conflicts.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/gemini-placeholders-r3/range-diff.txt",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "89a4ef84a90db90ab956c4a1bdd8296718aa22394c7c2dbbbf8bb78c7885d268",
+      "id": "node22-orison-gate",
+      "kind": "test",
+      "note": "Node v22.23.5 npm ci + isolated TMPDIR + VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh: typecheck OK (digest a7ccff33dbb0b3c63a0b67bc9775f71f083f530c01f637c81b137647d11a0dd3); server 126 passed + 1 skipped test files, 1711 passed + 6 skipped tests (1717 total; digest cf40a3efe812016a9c3c8cebae64c2fc87a550df082ef0c94324be2290ae6c49); client 15 passed test files, 162 passed + 0 skipped tests (162 total; digest 7b913330bc5833fa581dc98f41ec52b6d374e12cf2b38d523970989102cd7872); GATE: PASSED.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/gemini-placeholders-r3/gate.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "9df0e1f55ced1810984f5eceaf002335c2a21966f1886e663f5fb5b515bb10bf",
+      "id": "node22-client-build",
+      "kind": "test",
+      "note": "Node v22.23.5 npm run build -w client succeeded: dist/orison.html (0.53 kB), dist/assets/orison-J_2SU537.css (77.72 kB), dist/assets/orison-BVgopQ4c.js (746.06 kB).",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/gemini-placeholders-r3/client-build.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "0275141b17e44e2f4131df0ae43b9c53ff9db5092bd2d6b2364320f2a38452a4",
+      "id": "browser-live-placeholders-port8995",
+      "kind": "test",
+      "note": "Clean isolated rehearsal #1 on port 8995 (paper mode, copied frozen snapshot via ORISON_PREVIEW_DATA, no .env): drive-live-placeholders.cjs 50/50 PASSED (284 ORISON GETs, 0 writes, 0 off-origin, 0 WebSockets, 0 uncaught runtime exceptions). Results JSON digest b297442c20a086d0fdd8e581cb3bf12948e7fa186e47b5b73f29f1ce531b7e55. Rehearsal stopped and temp DB cleaned before rehearsal #2.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/gemini-placeholders-r3/drive-live-placeholders.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "760197934385ced6ce75e88925b1a90c5b54bd6c5ede7acf5ffe6c8d1cf9d188",
+      "id": "browser-market-session-port8995",
+      "kind": "test",
+      "note": "Clean isolated rehearsal #2 on port 8995 (restarted fresh after rehearsal #1; stopped and cleaned afterward; port 8995 verified free). Because tracked drive-market-session.cjs hardcodes 127.0.0.1:8990 on lines 10 and 146, ran an outside-repo copy in the artifact directory with only those two port literals substituted 8990->8995 (diff digest e057beafe69212e06524cbb2525cd22aee5d18a13ad34620e1f105313b8ba323) so neither the repo nor port 8990 was touched: 12/12 PASSED (43 ORISON API requests, 60007ms closed heartbeat, 10016ms regular cadence, 0 page errors). Requests JSON digest e2185f0b5bf7995e061e48994400828fdf8da5cf3bb4406e8125fb4c7dce1e31.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-review-2026-11-28/gemini-placeholders-r3/drive-market-session.log",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/agentsModel.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/ExecutionContext.tsx",
+    "dashboard/client/src/orison/flow/FlowContext.tsx",
+    "dashboard/client/src/orison/journal/Journal.tsx",
+    "dashboard/client/src/orison/journal/JournalCalendar.tsx",
+    "dashboard/client/src/orison/livePlaceholders.test.ts",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/client/src/orison/scopeText.ts",
+    "dashboard/client/src/orison/store.tsx",
+    "dashboard/client/src/orison/ui.tsx",
+    "dashboard/scripts/orison-browser/drive-live-placeholders.cjs",
+    "dashboard/server/src/orison/execution.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.live.placeholders.test.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.live.placeholders.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/scripts/orison-gate.sh",
+    "dashboard/scripts/orison-rehearse.mjs",
+    "dashboard/scripts/orison-browser/drive-live-placeholders.cjs",
+    "dashboard/scripts/orison-browser/drive-market-session.cjs"
+  ],
+  "next_steps": [
+    "Codex: independently review exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe on feature/orison-gemini-live-placeholders-r3 (range-diff against f0cb398..66d2e1c and six-blocker verification against evt_82819fc4), run independent Node 22 gate and browser proofs, and publish review outcome before any merge to orison/integration."
+  ],
+  "parents": [
+    "evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125",
+    "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa"
+  ],
+  "repository": {
+    "base_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "branch": "feature/orison-gemini-live-placeholders-r3",
+    "current_commit": "25379944eb87894c9eb9b8117cf91cb1f83bbdbe",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Read-only ORISON UI/projection rebase; zero trading, runtime, order-path, guard, switch, cap, rollback, approval, or deployment files were modified. Tracked drive-market-session.cjs hardcodes port 8990, so the port-8995 verification used an outside-repo copy with only the two 8990->8995 port literals changed (diff archived)."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "REBASED AND PUSHED NON-FORCE on new branch feature/orison-gemini-live-placeholders-r3 at exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 (two commits: ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 then 25379944eb87894c9eb9b8117cf91cb1f83bbdbe; strictly 28 ORISON/shared/test/browser paths +2443/-225; zero edits to trading, runtime, order, guard, control, or rollback code). Range-diff f0cb398..66d2e1c vs 91b18d0..HEAD shows only necessary rebase resolution in commit 1: (1) Execution.tsx merged 3 hunks preserving 91b18d0's DailyPlayCaps, fastExecution/fastCaps, updated live Controls wording naming today's total plays, and updated Switches section subtitle while retaining explicit OrisonEnv checking/error/preview handling; (2) live.ts and routes.ts auto-merged context shifts preserving OrisonDailyPlayCap and dailyPlayCapFacts; (3) orison.live.placeholders.test.ts added 1 line dailyPlayCapFacts: () => [] to match 91b18d0's DeskLike interface. Commit 2 (66d2e1c = 2537994, resolving all six blockers from evt_82819fc4) applied identically with zero conflicts. Node v22.23.5 npm ci and isolated-TMPDIR VITEST_MAX_WORKERS=2 orison-gate.sh PASSED: typecheck OK; server 1711 passed + 6 skipped (1717 total, 126 passed + 1 skipped test files); client 162 passed + 0 skipped (162 total, 15 passed test files); GATE: PASSED. Client production build succeeded. Two clean isolated port-8995 paper rehearsals (copied frozen gexis-snapshot.db via ORISON_PREVIEW_DATA, restarted between drivers and stopped/cleaned afterward) passed drive-live-placeholders.cjs 50/50 (284 ORISON GETs, 0 writes, 0 off-origin, 0 WS, 0 exceptions) and an outside-repo port-8995 copy of drive-market-session.cjs 12/12 (43 ORISON GETs, 60007ms closed heartbeat, 10016ms regular cadence, 0 page errors). Ready for independent Codex review and gating; not self-approved, merged, or deployed.",
+  "supersedes": [],
+  "tags": [
+    "orison",
+    "live-placeholders",
+    "rebase",
+    "r3",
+    "gemini",
+    "implemented",
+    "codex-review-required",
+    "node22-gate",
+    "browser-proof"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-gemini-live-placeholders",
+    "objective": "Rebase live-placeholders commits 2278dc0 and 66d2e1c onto integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 on new branch feature/orison-gemini-live-placeholders-r3, preserving cap ladder/selection, rollback, and market-closed behavior with zero trading-code edits, and pass full Node 22 gate plus isolated port-8995 browser proofs.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH TMPDIR=<artifacts>/tmp VITEST_MAX_WORKERS=2 bash dashboard/scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "89a4ef84a90db90ab956c4a1bdd8296718aa22394c7c2dbbbf8bb78c7885d268",
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build -w client",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "9df0e1f55ced1810984f5eceaf002335c2a21966f1886e663f5fb5b515bb10bf",
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8995 ORISON_PREVIEW_DATA=<frozen-snapshot> PATH=/opt/homebrew/opt/node@22/bin:$PATH node scripts/orison-browser/drive-live-placeholders.cjs <dashboard> <artifacts>/browser-live-placeholders",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "0275141b17e44e2f4131df0ae43b9c53ff9db5092bd2d6b2364320f2a38452a4",
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8995 ORISON_PREVIEW_DATA=<frozen-snapshot> PATH=/opt/homebrew/opt/node@22/bin:$PATH node <artifacts>/drive-market-session-8995.cjs <dashboard> <artifacts>/browser-market-session",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "760197934385ced6ce75e88925b1a90c5b54bd6c5ede7acf5ffe6c8d1cf9d188",
+      "result": "pass"
+    }
+  ]
+}

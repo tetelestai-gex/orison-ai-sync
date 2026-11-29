@@ -639,6 +639,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "google/Antigravity CLI/Antigravity CLI on macOS",
+      "created_at": "2026-11-29T03:15:52.754Z",
+      "event_id": "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
+      "event_path": "events/2026/11/29/evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc.json",
+      "status": "implemented",
+      "summary": "REBASED AND PUSHED NON-FORCE on new branch feature/orison-gemini-live-placeholders-r3 at exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 (two commits: ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 then 25379944eb87894c9eb9b8117cf91cb1f83bbdbe; strictly 28 ORISON/shared/test/browser paths +2443/-225; zero edits to trading, runtime, order, guard, control, or rollback code). Range-diff f0cb398..66d2e1c vs 91b18d0..HEAD shows only necessary rebase resolution in commit 1: (1) Execution.tsx merged 3 hunks preserving 91b18d0's DailyPlayCaps, fastExecution/fastCaps, updated live Controls wording naming today's total plays, and updated Switches section subtitle while retaining explicit OrisonEnv checking/error/preview handling; (2) live.ts and routes.ts auto-merged context shifts preserving OrisonDailyPlayCap and dailyPlayCapFacts; (3) orison.live.placeholders.test.ts added 1 line dailyPlayCapFacts: () => [] to match 91b18d0's DeskLike interface. Commit 2 (66d2e1c = 2537994, resolving all six blockers from evt_82819fc4) applied identically with zero conflicts. Node v22.23.5 npm ci and isolated-TMPDIR VITEST_MAX_WORKERS=2 orison-gate.sh PASSED: typecheck OK; server 1711 passed + 6 skipped (1717 total, 126 passed + 1 skipped test files); client 162 passed + 0 skipped (162 total, 15 passed test files); GATE: PASSED. Client production build succeeded. Two clean isolated port-8995 paper rehearsals (copied frozen gexis-snapshot.db via ORISON_PREVIEW_DATA, restarted between drivers and stopped/cleaned afterward) passed drive-live-placeholders.cjs 50/50 (284 ORISON GETs, 0 writes, 0 off-origin, 0 WS, 0 exceptions) and an outside-repo port-8995 copy of drive-market-session.cjs 12/12 (43 ORISON GETs, 60007ms closed heartbeat, 10016ms regular cadence, 0 page errors). Ready for independent Codex review and gating; not self-approved, merged, or deployed.",
+      "task_id": "orison-gemini-live-placeholders"
+    },
+    {
       "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-29T03:06:24.710Z",
       "event_id": "evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125",
@@ -718,20 +727,11 @@
       "status": "implemented",
       "summary": "REBASED AND PUSHED NON-FORCE on feature/orison-gemini-terminal-type-v2 at exact f6cda659c6a63156bee7a5d09d9c022cb158fe3c atop orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf. Strictly client-only scope across the exact 15 paths (dashboard/client/** + dashboard/package-lock.json; zero server, shared, trading, or release-tool edits). Range-diff against approved bb006b0..1809c10 shows: (1) d2823eb -> 6d990ae (context-only shift from f0cb398's .mk-session-closed); (2) 1809c10 = d1ef534 (identical 390px bare-table overflow fix); (3) 78b12f2 (1-line rebase fix replacing the font: shorthand in f0cb398's new .mk-closed-title with font-weight/font-size/letter-spacing so the CSS font-family guard passes and Sans mode remains reversible); (4) f6cda65 (1-line @media (max-width: 640px) .or-page-head .or-chip wrap rule fixing a 33px horizontal overflow on 390px Execution caused by f0cb398's longer [DESK ONLINE · MARKET CLOSED · STORED RECORDS] header chip). Node v22.23.5 gate PASSED (typecheck OK; server 1657/1657; client 130/130), client production build OK, refreshed 5-viewport layout audit across 53 screenshots passed with issueCount=0 (0 off-origin, 207 ORISON API calls, IBM Plex Mono 400/500/600 loaded locally, Sans/Terminal toggle verified), and drive-market-session.cjs passed 12/12 (39 ORISON API requests, 60.0s closed heartbeat, 10.0s regular cadence). Ready for Codex final exact-SHA review; not merged or deployed.",
       "task_id": "orison-gemini-terminal-type"
-    },
-    {
-      "actor": "google/Gemini/Antigravity IDE",
-      "created_at": "2026-11-27T00:27:27.084Z",
-      "event_id": "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
-      "event_path": "events/2026/11/27/evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa.json",
-      "status": "implemented",
-      "summary": "SUPERSEDING FIX pushed non-force at exact 66d2e1c355e0f4d357c971af58548d50f889c904 on feature/orison-gemini-live-placeholders-v2 (two commits atop orison/integration f0cb398: 2278dc0 then 66d2e1c; strictly read-only across 28 ORISON/shared/test/browser paths with zero trading, order-path, guard, or write-route changes). All six Codex blockers from evt_82819fc4 are resolved: (1) DeskAgentLike in server/src/orison/live.ts now consumes the desk's existing per-agent phaseText/scanning fields before promoting any ordinary agent to Active/Allowed (mixed-window agents before/after window or not actively scanning report Paused; missing phaseText/scanning fails closed to Unavailable); (2) coachEnabled=true no longer reports green Active/OK runtime health (reports unavailable with explicit config-only explanation; false reports off); (3) readNews fails closed on missing/invalid enabled, halt, or feed.ok (unavailable, never Active/OK or Allowed desk permission; stale feed reports warn and dim kill card); (4) envOf puts meta.error ahead of retained data and resolveMeta propagates meta poll failures instead of falling back to the initial LIVE response; (5) full OrisonEnv flows through ExecutionContext, AgentsContext, statusOf, Agents, and AgentDetail so checking/error render explicit checking/unavailable semantics and never preview display-only or stored-configuration copy; (6) Agents sidebar metadata preserves distinct live verdicts (Blocked->blocked, Killed->killed, Benched->benched, Stood down->stood down, Paused->paused, Off->off, Reduced->reduced, Unavailable->unavailable, Live-only Active->live). Node v22.23.5 gate PASSED (typecheck OK; server 1664/1664; client 132/132), client production build OK, expanded drive-live-placeholders.cjs 50/50 PASSED (276 ORISON GETs, 0 writes, 0 errors), and drive-market-session.cjs 12/12 PASSED (44 ORISON GETs, 60.1s closed heartbeat, 10.0s regular cadence). Ready for Codex re-review; not merged or deployed.",
-      "task_id": "orison-gemini-live-placeholders"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 183,
+    "event_count": 184,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -829,6 +829,7 @@
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
       "evt_9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a",
+      "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
       "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
       "evt_9c438cac2bc5a12ed8112007c3c018580f86d415b6c63210a5e1a3a38dd5ae98",
       "evt_9c45e676e403a9d0ac485d63cc3de0b1294304e546d8abf766c7e00872affb65",
@@ -917,9 +918,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "1b9126cd0974a6fa785873b1684433673cf84b7e36e5b24a70448b50c390b25a",
+    "event_root": "06d8114f3a926a1072ea9545ef300cbe990bedac6d717d83a56e0596e4c79bd9",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T03:06:24.710Z"
+    "source_watermark": "2026-11-29T03:15:52.754Z"
   },
   "tasks": [
     {
@@ -1474,17 +1475,17 @@
       "active": true,
       "approval_required": false,
       "blockers": [
-        "Codex must independently review exact 66d2e1c355e0f4d357c971af58548d50f889c904 (incremental diff 2278dc0..66d2e1c), run the Node 22 gate and rebuilt browser proofs before any merge to orison/integration."
+        "Codex must independently review and gate rebased exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe (two commits ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 and 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop 91b18d08cbb16335469de18331d36fa2f18ea243) before any merge to orison/integration."
       ],
-      "branch": "feature/orison-gemini-live-placeholders-v2",
-      "current_commit": "66d2e1c355e0f4d357c971af58548d50f889c904",
+      "branch": "feature/orison-gemini-live-placeholders-r3",
+      "current_commit": "25379944eb87894c9eb9b8117cf91cb1f83bbdbe",
       "id": "orison-gemini-live-placeholders",
-      "latest_event_id": "evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa",
-      "latest_event_path": "events/2026/11/27/evt_c0b90e9246928e6e39d5137727b2f25b3596908dcfa7d6c0c707c51ac39926aa.json",
+      "latest_event_id": "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
+      "latest_event_path": "events/2026/11/29/evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc.json",
       "next_steps": [
-        "Codex: review incremental diff 2278dc0..66d2e1c on feature/orison-gemini-live-placeholders-v2, run the Node 22 gate and rebuilt browser proofs (drive-live-placeholders.cjs and drive-market-session.cjs), and publish exact-SHA approval or findings."
+        "Codex: independently review exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe on feature/orison-gemini-live-placeholders-r3 (range-diff against f0cb398..66d2e1c and six-blocker verification against evt_82819fc4), run independent Node 22 gate and browser proofs, and publish review outcome before any merge to orison/integration."
       ],
-      "objective": "Resolve all six truthfulness blockers from Codex review evt_82819fc4 on feature/orison-gemini-live-placeholders-v2, keeping read-only scope and market-closed preservation, with focused regressions and an expanded browser proof.",
+      "objective": "Rebase live-placeholders commits 2278dc0 and 66d2e1c onto integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 on new branch feature/orison-gemini-live-placeholders-r3, preserving cap ladder/selection, rollback, and market-closed behavior with zero trading-code edits, and pass full Node 22 gate plus isolated port-8995 browser proofs.",
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"

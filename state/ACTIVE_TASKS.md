@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1b9126cd0974a6fa785873b1684433673cf84b7e36e5b24a70448b50c390b25a`
+Event root: `06d8114f3a926a1072ea9545ef300cbe990bedac6d717d83a56e0596e4c79bd9`
 
 ## codex-sync-test
 
@@ -203,13 +203,13 @@ Event root: `1b9126cd0974a6fa785873b1684433673cf84b7e36e5b24a70448b50c390b25a`
 
 - Owner: gemini
 - Status: implemented
-- Objective: Resolve all six truthfulness blockers from Codex review evt_82819fc4 on feature/orison-gemini-live-placeholders-v2, keeping read-only scope and market-closed preservation, with focused regressions and an expanded browser proof.
+- Objective: Rebase live-placeholders commits 2278dc0 and 66d2e1c onto integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 on new branch feature/orison-gemini-live-placeholders-r3, preserving cap ladder/selection, rollback, and market-closed behavior with zero trading-code edits, and pass full Node 22 gate plus isolated port-8995 browser proofs.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
-- Branch: feature/orison-gemini-live-placeholders-v2
-- Commit: 66d2e1c355e0f4d357c971af58548d50f889c904
-- Blockers: Codex must independently review exact 66d2e1c355e0f4d357c971af58548d50f889c904 (incremental diff 2278dc0..66d2e1c), run the Node 22 gate and rebuilt browser proofs before any merge to orison/integration.
-- Next: Codex: review incremental diff 2278dc0..66d2e1c on feature/orison-gemini-live-placeholders-v2, run the Node 22 gate and rebuilt browser proofs (drive-live-placeholders.cjs and drive-market-session.cjs), and publish exact-SHA approval or findings.
+- Branch: feature/orison-gemini-live-placeholders-r3
+- Commit: 25379944eb87894c9eb9b8117cf91cb1f83bbdbe
+- Blockers: Codex must independently review and gate rebased exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe (two commits ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 and 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop 91b18d08cbb16335469de18331d36fa2f18ea243) before any merge to orison/integration.
+- Next: Codex: independently review exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe on feature/orison-gemini-live-placeholders-r3 (range-diff against f0cb398..66d2e1c and six-blocker verification against evt_82819fc4), run independent Node 22 gate and browser proofs, and publish review outcome before any merge to orison/integration.
 
 ## orison-gemini-terminal-type
 
