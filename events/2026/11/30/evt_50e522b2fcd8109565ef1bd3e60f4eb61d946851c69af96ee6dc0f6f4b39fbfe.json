@@ -1,0 +1,121 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Release tool returned RELEASE NOT CLEAN: unexpected missing live-wallet read, plus expected SCALES readiness correction. Further production work is stopped."
+  ],
+  "content_hash": "50e522b2fcd8109565ef1bd3e60f4eb61d946851c69af96ee6dc0f6f4b39fbfe",
+  "created_at": "2026-11-30T04:24:12.325Z",
+  "decisions": [],
+  "event_id": "evt_50e522b2fcd8109565ef1bd3e60f4eb61d946851c69af96ee6dc0f6f4b39fbfe",
+  "event_type": "incident",
+  "evidence": [
+    {
+      "authority": "authoritative_record",
+      "id": "railway-deployment",
+      "kind": "ci",
+      "note": "Railway CLI reported Deploy complete for this id from a clean git export of d7108d1:dashboard. Tool health and all four ORISON entry probes passed; parity did not.",
+      "observed_at": "2026-11-30T04:24:12.173110Z",
+      "reference": "https://railway.com/project/959546e1-a99b-4224-a592-65743618659e/service/e1a02009-8d98-46bd-a5e9-765c4d31356d?id=24dce418-2bf6-4d37-9269-e8931aa32033",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "81e74674d3b5804e893966d8e3f2b092f1650f8e4a01ed1a6716e1b5b6e00608",
+      "id": "full-release-output",
+      "kind": "ci",
+      "note": "Complete exact command output, including local gate, build, deployment URL and NOT CLEAN result.",
+      "observed_at": "2026-11-30T04:24:12.173110Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/release.log",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "a6aabbacca85b95ad4fa63b199491e49e02fa9cb96a3b1f2dac2a8dcdf47519c",
+      "id": "exact-terminal-output",
+      "kind": "document",
+      "note": "Exact verification failure and printed rollback command; command was not executed.",
+      "observed_at": "2026-11-30T04:24:12.173110Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/release-terminal-output.txt",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "9f28c98ef09efa110c66597df0c6ff358c6acceca181a8cd74919aea352fc19a",
+      "id": "baseline-before",
+      "kind": "document",
+      "note": "Complete pre-release baseline.",
+      "observed_at": "2026-11-30T04:24:12.173110Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/baseline-before.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "25fa5172a2d8fc144523ed4f29370c3ec41bbb0594bc4d7b287485ae19a2124a",
+      "id": "baseline-after",
+      "kind": "document",
+      "note": "Tool-captured after-baseline. Live wallet unread; SCALES readiness corrected; stored settings unchanged.",
+      "observed_at": "2026-11-30T04:24:12.173110Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/baseline-after.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/scripts/orison-baseline.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/src/orison/baseline.ts"
+  ],
+  "next_steps": [
+    "Evan: direct the next read-only investigation or other action. No rollback is authorized."
+  ],
+  "parents": [
+    "evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783"
+  ],
+  "repository": {
+    "base_commit": "91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6",
+    "branch": "HEAD (detached release worktree)",
+    "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Live wallet read unavailable at the immediate post-deployment verification; persistence and cause have not been checked after the mandated stop.",
+    "Historical unlabelled Coach lessons/adjustments remain untouched."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "DEPLOYED, BUT VERIFICATION IS NOT CLEAN — STOPPED. Guarded release uploaded exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a to the existing Railway service; CLI reported Deploy complete with deployment 24dce418-2bf6-4d37-9269-e8931aa32033. Node 22.23.5 release gate passed (typecheck, 1793 server tests plus 6 skipped, 189 client tests, production build). Health is OK and /, /index.html, /orison, /orison.html all return 200 ORISON. The release command exited 1 after the parity check.\n\nFresh after-baseline at 2026-11-30T04:22:45Z retains Robinhood connected/OK to masked account6017, kill false, ceiling auto, DEGEN_MAX_MODE auto, 0 open positions and 0 pending orders, and all stored agent switches/modes and variable names unchanged. Two compared differences: live wallet was previously read from Robinhood, but after restart was unavailable with no read; SCALES allowed true -> false is the explicitly approved readiness correction for its unchanged Standard selection. The paper wallet stayed the same reference placeholder. No other semantic baseline differences were found by a separate local-only audit. The after-baseline does not itself record a deployment id; the new id comes from the Railway deployment URL in the release command output.\n\nExact terminal output:\n4. Waiting for the desk to answer /api/health ...\n5. ORISON-only browser entries: / 200 (ORISON); /index.html 200 (ORISON); /orison 200 (ORISON); /orison.html 200 (ORISON).\n6. Connection parity: 2 difference(s).\n     DIFFERENT  live wallet read: {\"source\":\"robinhood\",\"read\":true} -> {\"source\":\"unavailable\",\"read\":false}\n     DIFFERENT  agent scales can send orders: true -> false\n\nRELEASE NOT CLEAN. Nothing was rolled back automatically: that is your decision.\nRoll back with:  npm run orison-release -w server -- --rollback --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --known-good f0cb398f2678316150cd3fd2d66229723d890eaf --go --confirm \"ROLLBACK f0cb398\"\n\nPer Evan's stop rule, no further production contact or action followed the non-clean result. No rollback, retry, setting/variable/secret/volume/connection change, data change, integration/main/futures-forge push or merge occurred. Live-wallet recovery, post-release desk feed and timers have not been rechecked after this stop. The cause/duration of the missing wallet read is unverified. This event records actual deployment and failed verification; it does not certify RELEASE CLEAN. Prior deployment was de3fc9a4 / reported source91d9406. Designated known-good source f0cb398 remains recorded, but rollback requires Evan's explicit direction.",
+  "supersedes": [],
+  "tags": [
+    "codex",
+    "release",
+    "incident",
+    "not-clean",
+    "deployed-unverified",
+    "no-rollback"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-release6-fixes-deploy",
+    "objective": "Deploy Evan-approved exact d7108d1 through the guarded release procedure, verify the result, and publish the evidence without changing settings or rolling back.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "npm run orison:release -- --commit d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a --known-good f0cb398f2678316150cd3fd2d66229723d890eaf --baseline-before <baseline-before.json> --go --confirm \"DEPLOY d7108d1\" (explicit existing Railway project/service/environment)",
+      "cwd": "dashboard",
+      "exit_code": 1,
+      "observed_by_cli": true,
+      "output_digest": "81e74674d3b5804e893966d8e3f2b092f1650f8e4a01ed1a6716e1b5b6e00608",
+      "result": "fail"
+    }
+  ]
+}

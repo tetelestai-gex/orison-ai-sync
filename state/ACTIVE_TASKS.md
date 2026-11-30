@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `bcd8d231e9f7013bc40c2794fe787feb433a8de0225f90503055b21e8a5a9915`
+Event root: `2c483462a48ac5b67beedd6163dd2916bfe93b4c47af93fcbcbc53a86d390a3f`
 
 ## codex-sync-test
 
@@ -408,13 +408,14 @@ Event root: `bcd8d231e9f7013bc40c2794fe787feb433a8de0225f90503055b21e8a5a9915`
 ## orison-release6-fixes-deploy
 
 - Owner: codex
-- Status: in_progress
+- Status: implemented
 - Objective: Deploy Evan-approved exact d7108d1 through the guarded release procedure, verify the result, and publish the evidence without changing settings or rolling back.
-- Approval required: no
+- Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: HEAD (detached release worktree)
 - Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
-- Next: Run the guarded release once with --go --confirm DEPLOY d7108d1; publish exact outcome and stop on a non-clean result.
+- Blockers: Release tool returned RELEASE NOT CLEAN: unexpected missing live-wallet read, plus expected SCALES readiness correction. Further production work is stopped.
+- Next: Evan: direct the next read-only investigation or other action. No rollback is authorized.
 
 ## orison-release6-independent-review
 

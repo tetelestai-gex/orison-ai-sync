@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `bcd8d231e9f7013bc40c2794fe787feb433a8de0225f90503055b21e8a5a9915` · Events: 208 · Watermark: 2026-11-30T04:20:43.172Z
+Event root: `2c483462a48ac5b67beedd6163dd2916bfe93b4c47af93fcbcbc53a86d390a3f` · Events: 209 · Watermark: 2026-11-30T04:24:12.325Z
 
 ## Mission
 
@@ -197,9 +197,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-quant-research-engine** — deployed — owner: gemini
   - Rebase the 4-step quant validation engine and interactive ORISON Research & Backtest Engine onto deployed charts commit 2f2bd25, verify Node 22 gate and baseline flatness, and deploy exact 91d9406 to Railway ORISON under Evan's direct deploy instruction.
   - Evidence: [evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70](../events/2026/11/30/evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70.json)
-- **orison-release6-fixes-deploy** — in_progress — owner: codex
+- **orison-release6-fixes-deploy** — implemented — owner: codex — approval required
   - Deploy Evan-approved exact d7108d1 through the guarded release procedure, verify the result, and publish the evidence without changing settings or rolling back.
-  - Evidence: [evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783](../events/2026/11/30/evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783.json)
+  - Evidence: [evt_50e522b2fcd8109565ef1bd3e60f4eb61d946851c69af96ee6dc0f6f4b39fbfe](../events/2026/11/30/evt_50e522b2fcd8109565ef1bd3e60f4eb61d946851c69af96ee6dc0f6f4b39fbfe.json)
+  - Blockers: Release tool returned RELEASE NOT CLEAN: unexpected missing live-wallet read, plus expected SCALES readiness correction. Further production work is stopped.
 - **orison-release6-independent-review** — reviewed — owner: codex
   - Independent exact-commit review of Claude Release 6/6.1 handoff, with source verification, Node 22 gate, and reproducible findings.
   - Evidence: [evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1](../events/2026/11/30/evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1.json)
