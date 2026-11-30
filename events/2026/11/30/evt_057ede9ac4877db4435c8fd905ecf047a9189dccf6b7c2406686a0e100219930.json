@@ -1,0 +1,87 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "057ede9ac4877db4435c8fd905ecf047a9189dccf6b7c2406686a0e100219930",
+  "created_at": "2026-11-30T00:39:16.851Z",
+  "decisions": [],
+  "event_id": "evt_057ede9ac4877db4435c8fd905ecf047a9189dccf6b7c2406686a0e100219930",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "direct-chat",
+      "kind": "user_decision",
+      "note": "Authorizes release work on exact chart commit2f2bd25 last presented. No human actor impersonation.",
+      "reference": "Evan direct chat, November29 Pacific: deploy now",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/docs/vendor/skylit/openapi.yaml",
+    "dashboard/server/src/agents/recording/recorder.ts"
+  ],
+  "next_steps": [
+    "Verify Railway target and current deployment; take complete read-only baseline and job/approval safety check; dryrun exact2f2bd25.",
+    "Upload only after release prerequisites are resolved, then read-only parity, health, feed/timers and ORISON/chart verification."
+  ],
+  "parents": [
+    "evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Gemini final verdict pending due quota; independently executed gate/browser passed.",
+    "Fresh production flatness, no pending approvals and no nightly job in progress still must be verified before write."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIM: Evan directly instructed \"deploy now\" after Codex reported pushed exact2f2bd25 and Gemini final review quota-blocked. Preparing exact clean release checkout under Node22 and read-only baseline/dryrun for existing lovely-endurance/Tetelestai/production only. Deployment scope is the two chart commits on reported current production26f6815; no integration reconciliation, main/futures-forge push, settings/secrets/connections or trading changes. Ledger reports current deployment6df23e41; verify before upload. Gemini independent gate1730server+6skipped/182client and browser29/29 passed, but final verdict remains pending; additional actual Gemini attempt is also quota-blocked. This event is Codex recording chat authority, not a human approval event or invented Gemini approval. Immediate rollback reference must be freshly confirmed current26f6815, not stale defaultf0cb398; no rollback authorized.",
+  "supersedes": [],
+  "tags": [
+    "dashboard-charts",
+    "release",
+    "codex",
+    "claim"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-dashboard-charts",
+    "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
+    "owner": "codex"
+  },
+  "tests": []
+}

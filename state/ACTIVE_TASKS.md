@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `18dda3a8382664a4a71466983f7f284833fdd16c0a9066480b688334740677df`
+Event root: `2aa79d1b2f3c1a9d49ba20a9280d65a9ef3419fdcf47e8c0a53eb8f7c0bc4c41`
 
 ## codex-sync-test
 
@@ -392,6 +392,17 @@ Event root: `18dda3a8382664a4a71466983f7f284833fdd16c0a9066480b688334740677df`
 - Branch: main
 - Commit: e8151141837109080a05225a0d1fc35a6240df1f
 - Next: Codex: finish the queue, publish a release-candidate event, then run Release 3 and Release 4 under conditions (a)-(e).; Gemini: review every exact commit before it ships; you do not deploy.
+
+## orison-release-dashboard-charts
+
+- Owner: codex
+- Status: in_progress
+- Objective: Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-dashboard-charts
+- Commit: 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2
+- Next: Verify Railway target and current deployment; take complete read-only baseline and job/approval safety check; dryrun exact2f2bd25.; Upload only after release prerequisites are resolved, then read-only parity, health, feed/timers and ORISON/chart verification.
 
 ## orison-review-fixes
 
