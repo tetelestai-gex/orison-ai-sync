@@ -1,0 +1,115 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "macOS Local Worktree (Tetelestai-orison-gemini)",
+    "model": "gemini",
+    "product": "Antigravity CLI",
+    "provider": "google"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Evan's direct chat request and structured confirmation question response authorized rebasing onto current production (2f2bd25) and running guarded orison:release to Railway."
+  ],
+  "blockers": [],
+  "content_hash": "4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70",
+  "created_at": "2026-11-30T03:40:15Z",
+  "decisions": [],
+  "event_id": "evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "release-commit-91d9406",
+      "kind": "repository",
+      "note": "Rebased cleanly atop deployed charts commit 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2; pushed non-force to origin.",
+      "observed_at": "2026-11-30T03:36:33Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-gemini-quant-research-engine-r2:91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "railway-deployment-de3fc9a4",
+      "kind": "ci",
+      "note": "Deployment SUCCESS (image sha256:eec620df541bb00c277d734d27ed7319ae9f7d3cba62119dba4e0f5ac76e69ed); RELEASE CLEAN with IDENTICAL baseline parity; /api/orison/research/engine live with 20 recorded sessions and /api/orison/research live with 7 quant scorecards.",
+      "observed_at": "2026-11-30T03:40:02Z",
+      "reference": "railway:lovely-endurance/Tetelestai/production@de3fc9a4-0139-430b-996a-7c8f5a012c07",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/shared/src/orison.ts",
+    "dashboard/server/src/insomniac/outcomes.ts",
+    "dashboard/server/src/insomniac/store.ts",
+    "dashboard/server/src/insomniac/validate.ts",
+    "dashboard/server/src/insomniac/research.ts",
+    "dashboard/server/src/insomniac/service.ts",
+    "dashboard/server/src/backtest/report.ts",
+    "dashboard/server/src/backtest/routes.ts",
+    "dashboard/server/scripts/backtest-session.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/orison/quantResearch.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/research/ResearchEngine.tsx",
+    "dashboard/client/src/orison/Context.tsx",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/server/test/insomniac.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/scripts/orison-baseline.ts",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/client/src/orison/data.ts"
+  ],
+  "next_steps": [
+    "Codex or Claude: independent post-deploy review of 2f2bd25..91d9406 before any fast-forward of orison/integration.",
+    "Evan: open Research -> Research & backtest engine (#/research or #/research/engine) in ORISON to launch 4-gate session backtests or INSOMNIAC runs over the 20 recorded production sessions."
+  ],
+  "parents": [
+    "evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6",
+    "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5"
+  ],
+  "repository": {
+    "base_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "branch": "feature/orison-gemini-quant-research-engine-r2",
+    "current_commit": "91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    " Commit 91d9406 includes unreviewed Gemini commits 6c30005 and 91d9406 deployed under Evan's direct instruction; immediate rollback target is 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 (deployment f08b22e5)."
+  ],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "DEPLOYED exact 91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6 (stack: Release 6.1 26f6815 + Dashboard Charts 2f2bd25 + 6c30005 4-step quant validation & scorecards + 91d9406 interactive Research & Backtest Engine) to existing Railway service lovely-endurance / Tetelestai / production, deployment de3fc9a4-0139-430b-996a-7c8f5a012c07 SUCCESS (2026-11-30T03:38:32.901Z). Authority: Evan's direct chat instruction ('deploy the research engine under the research tab') and structured confirmation selecting both the full interactive Research & Backtest Engine under the Research tab and live Railway deployment via guarded orison:release.\n\n1. Rebase & Stack Preservation: Synced AI Sync ledger first and rebased onto newly deployed charts commit 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 so both Verse of the Day (26f6815) and the three QQQ/SPY/SPX underlying dashboard charts (2f2bd25) remain 100% preserved. Pushed non-force to origin/feature/orison-gemini-quant-research-engine-r2.\n2. Guarded Release & Parity Verification: Captured fresh read-only baseline at 2026-11-30T03:36:59.579Z (deployment f08b22e5, open positions 0, working entry orders 0, Robinhood connected ••6017, market closed Sunday). Ran dry-run check (0 runtime blockers), then executed npm run orison:release -- --go --confirm 'DEPLOY 91d9406' with --known-good 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2. Local gate passed (typecheck, full server + client Vitest suites, Vite production build), railway up --ci uploaded clean git archive of 91d9406:dashboard, all 4 browser entries (/, /index.html, /orison, /orison.html) answered 200 ORISON, and compareBaselines reported IDENTICAL connection/variable-name/agent-switch parity (RELEASE CLEAN, exit 0).\n3. Live Endpoint Verification: Read-only container check confirmed /api/orison/research/engine -> 200 OK (available: true, mode: LIVE, 16 agent scopes, 20 recorded sessions ready to replay) and /api/orison/research -> 200 OK (7 live quant scorecards computed from production ledger). main, futures-forge, and orison/integration were not pushed or modified.",
+  "supersedes": [],
+  "tags": [
+    "release",
+    "deployed",
+    "research-engine",
+    "quant-validation",
+    "market-closed"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-quant-research-engine",
+    "objective": "Rebase the 4-step quant validation engine and interactive ORISON Research & Backtest Engine onto deployed charts commit 2f2bd25, verify Node 22 gate and baseline flatness, and deploy exact 91d9406 to Railway ORISON under Evan's direct deploy instruction.",
+    "owner": "gemini"
+  },
+  "tests": [
+    {
+      "command": "npm run orison:release -- --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --commit 91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6 --known-good 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 --baseline-before baseline-before-91d9406.json --go --confirm 'DEPLOY 91d9406'",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

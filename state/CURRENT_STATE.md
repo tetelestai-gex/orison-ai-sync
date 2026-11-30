@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `2edf10f00b3901dc0c15c09d3704cc918ef3b17ec2a2c1fe1f03e0719c1e9160` · Events: 202 · Watermark: 2026-11-30T03:35:26.822Z
+Event root: `45896cedcb7b8e2d52833ad87ac47bd666a943175514428dfdeca3fffffe0cc5` · Events: 203 · Watermark: 2026-11-30T03:40:15Z
 
 ## Mission
 
@@ -193,6 +193,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-dashboard-charts** — deployed — owner: codex
   - Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.
   - Evidence: [evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5](../events/2026/11/30/evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5.json)
+- **orison-release-quant-research-engine** — deployed — owner: gemini
+  - Rebase the 4-step quant validation engine and interactive ORISON Research & Backtest Engine onto deployed charts commit 2f2bd25, verify Node 22 gate and baseline flatness, and deploy exact 91d9406 to Railway ORISON under Evan's direct deploy instruction.
+  - Evidence: [evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70](../events/2026/11/30/evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70.json)
 - **orison-release6-independent-review** — reviewed — owner: codex
   - Independent exact-commit review of Claude Release 6/6.1 handoff, with source verification, Node 22 gate, and reproducible findings.
   - Evidence: [evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1](../events/2026/11/30/evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1.json)

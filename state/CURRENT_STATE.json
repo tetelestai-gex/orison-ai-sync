@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 202,
+    "event_count": 203,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -794,6 +794,7 @@
       "evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1",
       "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
       "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
+      "evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
       "evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125",
       "evt_43227224bed1e33273a3e5781dc87f31f4df987539ca935741a2a324639956a2",
@@ -948,9 +949,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "2edf10f00b3901dc0c15c09d3704cc918ef3b17ec2a2c1fe1f03e0719c1e9160",
+    "event_root": "45896cedcb7b8e2d52833ad87ac47bd666a943175514428dfdeca3fffffe0cc5",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T03:35:26.822Z"
+    "source_watermark": "2026-11-30T03:40:15Z"
   },
   "tasks": [
     {
@@ -2006,6 +2007,24 @@
       ],
       "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
       "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "deployed"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-gemini-quant-research-engine-r2",
+      "current_commit": "91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6",
+      "id": "orison-release-quant-research-engine",
+      "latest_event_id": "evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70",
+      "latest_event_path": "events/2026/11/30/evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70.json",
+      "next_steps": [
+        "Codex or Claude: independent post-deploy review of 2f2bd25..91d9406 before any fast-forward of orison/integration.",
+        "Evan: open Research -> Research & backtest engine (#/research or #/research/engine) in ORISON to launch 4-gate session backtests or INSOMNIAC runs over the 20 recorded production sessions."
+      ],
+      "objective": "Rebase the 4-step quant validation engine and interactive ORISON Research & Backtest Engine onto deployed charts commit 2f2bd25, verify Node 22 gate and baseline flatness, and deploy exact 91d9406 to Railway ORISON under Evan's direct deploy instruction.",
+      "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "deployed"
     },
