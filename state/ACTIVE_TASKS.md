@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `85b591115483a0c77e67904481113ea80188f45728b4dd296e6003c53ba7af2c`
+Event root: `23e45a215144db4f666186d9f799a106bd87fbd9c4afbd691793d9b0e5109cbb`
 
 ## codex-sync-test
 
@@ -128,7 +128,7 @@ Event root: `85b591115483a0c77e67904481113ea80188f45728b4dd296e6003c53ba7af2c`
 - Branch: feature/orison-codex-release6-fixes-r2
 - Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
 - Blockers: Deployment intentionally awaits Evan approval of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a.
-- Next: Publish release candidate and stop for Evan exact-SHA deployment approval.
+- Next: Evan: approve or decline deployment of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a. No release action is currently authorized.
 
 ## orison-codex-wp1-stack-review
 

@@ -1,0 +1,161 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Deployment intentionally awaits Evan approval of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a."
+  ],
+  "content_hash": "665f2160a2f552f69f3abc9f4eef0cb708eb8c6d987a92bf22241e1141a8696f",
+  "created_at": "2026-11-30T04:13:31.436Z",
+  "decisions": [],
+  "event_id": "evt_665f2160a2f552f69f3abc9f4eef0cb708eb8c6d987a92bf22241e1141a8696f",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "reviewed-final-commit",
+      "kind": "repository",
+      "note": "Own clean branch. Parent601718d; only2AGENTS.mdlines changed; dashboard treeverifiedidentical.",
+      "observed_at": "2026-11-30T04:12:55.231653Z",
+      "reference": "https://github.com/tetelestai-gex/Tetelestai/commit/d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "83725814238c7a578df0cb464a264702b00f521652b2f86d8e215b99c321bd8e",
+      "id": "claude-code-review",
+      "kind": "ai_report",
+      "note": "Actual Claude Code independent fullreview and gate on601718d.",
+      "observed_at": "2026-11-30T04:12:55.231653Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/claude-review-601718d.md",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "7740dfb2047f45285111709d68997e6b47071ab3cc1a79d49484d37883b45677",
+      "id": "claude-exact-final-approval",
+      "kind": "ai_report",
+      "note": "Actual Claude Code explicitlyAPPROVEDd7108d1 after docs-only comparison; no deploymentauthority.",
+      "observed_at": "2026-11-30T04:12:55.231653Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/claude-review-final.md",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "0be6429970d281a555d35de9e59e7be2dbd064f8f5ece617dbb696bd56dd8151",
+      "id": "final-gate",
+      "kind": "test",
+      "note": "Author observedexit0 afterfinaldocsedits; Node22.23.5,1793server+6skip,189client.",
+      "observed_at": "2026-11-30T04:12:55.231653Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/gate-release-candidate/summary.log",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "98b97e425a134fd65a2d29f8cda970175dd838d5a41911104973a1a49721b22f",
+      "id": "browser-exact",
+      "kind": "test",
+      "note": "24/24on601718d, finalchilddashboardtreeidentical;77requests;desktop/mobileimagesinspected.",
+      "observed_at": "2026-11-30T04:12:55.231653Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/browser-exact/results.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "82d225895cf602b3dbf86cebdc16c01727a060da95616aaed5741ebf049b9f12",
+      "id": "verification-manifest",
+      "kind": "document",
+      "note": "Hashes and exact executable tree linkage.",
+      "observed_at": "2026-11-30T04:12:55.231653Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/verification-manifest.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/journal/JournalCalendar.tsx",
+    "dashboard/client/src/orison/journal/NexusBalanceLine.test.tsx",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/drive-release6-fixes.cjs",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/preNews.ts",
+    "dashboard/server/src/agents/recording/service.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/stats.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/insights/scorecard.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/story/assemble.ts",
+    "dashboard/server/src/vapor/sources.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.release6.exits.test.ts",
+    "dashboard/server/test/agents.release6.sandbox.test.ts",
+    "dashboard/server/test/agents.release6.scales.test.ts",
+    "dashboard/server/test/fixtures/agentDesk.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.nexusReconciliation.test.ts",
+    "dashboard/server/test/release6.sandboxConsumers.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "next_steps": [
+    "Evan: approve or decline deployment of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a. No release action is currently authorized."
+  ],
+  "parents": [
+    "evt_02ad758a25b4efd87896f01a11473a5835400d3aca7f00cef7be6af9ad433c15"
+  ],
+  "repository": {
+    "base_commit": "91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6",
+    "branch": "feature/orison-codex-release6-fixes-r2",
+    "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Existing unlabelled historical lessons/Coach adjustments remain unchanged; provenance is insufficient for an automatic cleanup. A separate read-only audit may be appropriate.",
+    "Approval covers six fixes only; newly deployed research91d9406 is preserved without broader certification."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "RELEASE CANDIDATE — STOP FOR EVAN APPROVAL: exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a on feature/orison-codex-release6-fixes-r2. Base is reporteddeployed91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6; researchengine and dashboardcharts preserved. Commit list relativebase:\n5eeec398eccc4d9029bb45681b8ed323f5bc8afb fix(orison): correct six Release 6 runtime and journal regressions\n601718d132ea2e4948b7068e55dad04f428e2877 fix(orison): complete Sandbox isolation and strike provenance\nd7108d1de9e151fae1ed64dd6ccaf3135be3fc2a docs(orison): clarify SCALES reference budget and local Sandbox\n\nBehavior changes: (1) SCALES legacyStandard showsblocked; onlyexplicitLight showsselected, no automatic settingchange. (2) Sandbox, includinglegacyshadowTest rows, is excluded from genuine capacity, P/L/stats, Coachinputs and reporting; genuine risklessons stayeffective and Sandbox history staysvisible. (3) SCALES uses same-opportunity recordedDEGENstrike or a clearlylabelled actual-budget rulereference, with provenance onpaper/live mirror; no invented50kbudget. (4) Structural time-stop waiver is independent of breakevenAfterTrim, retaining named-agent exemptions. (5) Observedhard-stophold begins afterquote reads, so latencycannotbackdateit. (6) Nexus reconciliation usesactualproviderrealized, separates partial exits/historicalSandbox, and labelsstale/missingdata; marked equitynevermasqueradesasrealized. MobileJournal overflowcorrected.\n\nVerification: Node22.23.5 finalauthorgatePASSED(typecheck,1793server+6skipped,189client). ActualClaudeindependentlyreviewedandgated601718d thenAPPROVEDfinald7108d1 after verifying docs-onlychildandidenticaldashboardtree57dde8ef7da775f4677c70bb22bc8942194fb373. Browser24/24,77GETrequests,zeroexternalrequests/writes/JSerrors; desktop/mobileimagesinspected. Review evidence and exactlinkedartifacthashes are in parentverificationevent.\n\nNo deploy, productioncontact, integration/main/futures-forgepush or merge, storedsettingchanges or historymigration. Deploying this candidate selects no mode or cap and changes no storedsetting. HistoricalunlabelledCoachlessons/adjustmentsmayretainpre-fixSandboxinfluence; theywerepreservedandrequireseparateprovenanceaudit, not automaticreset. Await Evan exact-SHA approval before any guardedrelease; freshproductionbaseline/flatnesschecks occur only afterthatapproval.",
+  "supersedes": [],
+  "tags": [
+    "codex",
+    "release-candidate",
+    "release6",
+    "claude-reviewed",
+    "approval-required"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-release6-fixes",
+    "objective": "Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "bash scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "0be6429970d281a555d35de9e59e7be2dbd064f8f5ece617dbb696bd56dd8151",
+      "result": "pass"
+    },
+    {
+      "command": "ORISON_REHEARSE_PORT=8990 node scripts/orison-browser/drive-release6-fixes.cjs <dashboardDir> <outDir>",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "98b97e425a134fd65a2d29f8cda970175dd838d5a41911104973a1a49721b22f",
+      "result": "pass"
+    }
+  ]
+}
