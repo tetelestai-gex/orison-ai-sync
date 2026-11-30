@@ -652,6 +652,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-30T00:48:00.655Z",
+      "event_id": "evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197",
+      "event_path": "events/2026/11/30/evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197.json",
+      "status": "tested",
+      "summary": "FRESH BASELINE + DRYRUN exact2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 after explicit Evan reviewwaiver evt_63e15af2. Baseline2026-11-30T00:46:53Z complete with no warnings,healthtrue,Robinhood••6017connected,deskopen0/working0. SafetyGET00:47:10Z actualbrokerpositions0/orders0; ORISONopen0/working0/approvals0/pendingrefs0/unresolved0; INSOMNIACandVAPORidle,schedulednextNov30; Sundayclosed. One existingVAPORresearchproposal is notatradeapproval. CurrentRailwaydeployment6df23e41SUCCESS/root/dashboard independentlyverified. Explicit immediate known-goodsource26f681510ff61ee793e63c0ce22a8afad791b52d. CleanownreleasecheckoutNode22.23.5. Dryrun has no runtimeblocker; plan:mandatorylocaltypecheck/tests/build,recordcurrentdeployment,ONEproductionwrite railwayup--ci cleanexport2f2bd25:dashboard under/dashboard,healthbaseline/all4ORISONentries/parity. TargetUUIDs verifiedexistinglovely-endurance/Tetelestai/production. Will execute guarded--go--confirm DEPLOY2f2bd25; no rollback,settings,secrets,volumes,connections,main/futures-forge/integration changes.",
+      "task_id": "orison-release-dashboard-charts"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-30T00:42:35.438Z",
       "event_id": "evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add",
       "event_path": "events/2026/11/30/evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add.json",
@@ -730,20 +739,11 @@
       "status": "implemented",
       "summary": "BLOCKED ON INDEPENDENT GEMINI REVIEW. The three authorized fixes are implemented and pushed at exact 91b18d08cbb16335469de18331d36fa2f18ea243; the Node22 gate and browser results are recorded in parent evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a. An explicit headless handoff to Antigravity Gemini4 Neon High exited3 before review: Individual quota reached / RESOURCE_EXHAUSTED429. A separately installed GeminiCLI listed cached credentials and available models, but its review invocation exited55 before review because the isolated review worktree is not trusted. No workspace trust or permission bypass was attempted. Neither client reviewed code, ran an independent gate, or published approval. Remote refs were rechecked: orison/integration remains last-approved a97bb6f52a0372dc41dc30d5fb9d83c414c3101c and the fix branch is 91b18d08cbb16335469de18331d36fa2f18ea243. No merge, deploy, production contact, main/futures-forge push, or stored-setting change. The ordered queue is stopped at step1; later packages have not been rebased or skipped ahead.",
       "task_id": "orison-codex-play-ladder-fixes"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-28T21:24:49.405Z",
-      "event_id": "evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a",
-      "event_path": "events/2026/11/28/evt_bfbfaa82b89599cdbfc09d5eeaad9a9fa49630a7df0fd9f31862ba530a13de5a.json",
-      "status": "implemented",
-      "summary": "SUPERSEDING FIXES pushed non-force at exact 91b18d08cbb16335469de18331d36fa2f18ea243, three new commits above 20862f5: 00b52a834f5d3c92f8b0cd35cc8d158bd105ba8a (selected-vs-ladder cap wording and rendering/browser regressions); d176b2dde35070bc9d69e235336d528fe724b89b (INSOMNIAC runtime effective-cap fix and real desk regressions); 91b18d08cbb16335469de18331d36fa2f18ea243 (Release 5 rollback default, docs and pinned tests). Evan explicitly authorized wording and rollback fixes in chat, then answered 'Include the runtime cap fix' when asked about Gemini's newly found trading-code blocker. TRADING-CODE DIFF FIRST: the only changed executable strategy line compares placed.length against ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY. Offline sim.ts remains byte-identical with six trades/day. INSO1/2/3 and VALKYRIE's INSO leg now honor earned/selected7-8; tests exercise real tick()/paper fills for plays7/8 and refuse9, plus selected7/8 with a lower earned rung. No entry signal, exit, contract selection, sizing, loss, window, kill, execGuard, broker, approval, switch or stored-default change. Client effective totals say selected only with a matching selected row, ladder only with a matching unselected rung, otherwise source-neutral effective cap. Default rollback is full f0cb398f2678316150cd3fd2d66229723d890eaf; typed rollback confirmation stays ROLLBACK f0cb398; no safety-flow changes. Independent local Node22.23.5 gate passed: typecheck OK; server1704 passed +6 skipped(1710 total); client153 passed. Client production build passed. Fresh isolated paper rehearsals on port8993 passed daily-cap browser35/35, execution switch29/29, switches71/71 with nonempty API logs and expected writes only. Deployment selects no daily total and writes no stored setting. Not merged, not a release candidate, no production contact or deploy. Integration remains a97bb6f until Gemini approves this exact superseding stack.",
-      "task_id": "orison-codex-play-ladder-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 196,
+    "event_count": 197,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -898,6 +898,7 @@
       "evt_ca97a0a44eb83d1e3cfb74d20c88d4e7a2ae6423f7209ab1be36b25e66761a6b",
       "evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c",
       "evt_ce13e2afb640df8573d50fc46eb0fe4e5929e6b527c3082dbc058e79df03c9e6",
+      "evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197",
       "evt_cef5926165ff81f40f893098d21c9c4612a7eaed24ad64634c027adb71ba20fb",
       "evt_cf97f4fd95dc2dd441d46dcfd48ef754fa9471de6cfc006518cc02dd26d64e72",
       "evt_d04aa1e451b0c660bdec778117999d0b04db823633680078cb3e7a0dda885629",
@@ -942,9 +943,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "9a40cd64b97b7cd2a2fc586a30776f400f7c628d71b472f515b61a9a72ae26f6",
+    "event_root": "71aae8c483aec917b0ab928eed1233d5c6848e8a66e67c5759b94548ad074959",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T00:46:50.121Z"
+    "source_watermark": "2026-11-30T00:48:00.655Z"
   },
   "tasks": [
     {
@@ -1975,15 +1976,15 @@
       "branch": "feature/orison-claude-dashboard-charts",
       "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
       "id": "orison-release-dashboard-charts",
-      "latest_event_id": "evt_63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37",
-      "latest_event_path": "events/2026/11/30/evt_63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37.json",
+      "latest_event_id": "evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197",
+      "latest_event_path": "events/2026/11/30/evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197.json",
       "next_steps": [
-        "Fresh read-only baseline/safety/dryrun then guardeddeploy exactSHA and publishverifiedresult."
+        "Run guardedrelease exactlyasdryrun plus--go; stop on unexplainedNOTCLEAN,neverautorollback; publish exactdeploymentwithparityandpostflight."
       ],
       "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "tested"
     },
     {
       "active": true,

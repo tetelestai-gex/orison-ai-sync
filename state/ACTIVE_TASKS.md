@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `9a40cd64b97b7cd2a2fc586a30776f400f7c628d71b472f515b61a9a72ae26f6`
+Event root: `71aae8c483aec917b0ab928eed1233d5c6848e8a66e67c5759b94548ad074959`
 
 ## codex-sync-test
 
@@ -396,13 +396,13 @@ Event root: `9a40cd64b97b7cd2a2fc586a30776f400f7c628d71b472f515b61a9a72ae26f6`
 ## orison-release-dashboard-charts
 
 - Owner: codex
-- Status: in_progress
+- Status: tested
 - Objective: Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-dashboard-charts
 - Commit: 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2
-- Next: Fresh read-only baseline/safety/dryrun then guardeddeploy exactSHA and publishverifiedresult.
+- Next: Run guardedrelease exactlyasdryrun plus--go; stop on unexplainedNOTCLEAN,neverautorollback; publish exactdeploymentwithparityandpostflight.
 
 ## orison-review-fixes
 

@@ -1,0 +1,142 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197",
+  "created_at": "2026-11-30T00:48:00.655Z",
+  "decisions": [],
+  "event_id": "evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "59dc862ec96a5e7b6b51c995094ce63770661b07ca44969fe0261270de410f61",
+      "id": "fresh-0",
+      "kind": "test",
+      "note": "Observed read-only production or local dryrun before any deployment write.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/deployments-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "44ffca5c06f7c8999f5ec6d98b120a43642fa49daebbff8f8e40450b7ff2f895",
+      "id": "fresh-1",
+      "kind": "test",
+      "note": "Observed read-only production or local dryrun before any deployment write.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/baseline-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "a9d453b1c12a9e5e5fe83b6764ce9e62e2b2da60101817df50acfd45807af518",
+      "id": "fresh-2",
+      "kind": "test",
+      "note": "Observed read-only production or local dryrun before any deployment write.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/baseline-before.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "b5ae7059cd39e89e17cc1a174577f21279f326c09fef02108b70c5a255c34edd",
+      "id": "fresh-3",
+      "kind": "test",
+      "note": "Observed read-only production or local dryrun before any deployment write.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/safety-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "29714c64b972c96dbb84a044a5e73550a8dfa13510a5ec9bb0ed9f906d2c6b8c",
+      "id": "fresh-4",
+      "kind": "test",
+      "note": "Observed read-only production or local dryrun before any deployment write.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/safety-program.js",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "2122ff2c55576145854928b266295d28a829d82be293a44a5c5bcf88af257d83",
+      "id": "fresh-5",
+      "kind": "test",
+      "note": "Observed read-only production or local dryrun before any deployment write.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/dry-run.log",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/docs/vendor/skylit/openapi.yaml",
+    "dashboard/server/src/agents/recording/recorder.ts"
+  ],
+  "next_steps": [
+    "Run guardedrelease exactlyasdryrun plus--go; stop on unexplainedNOTCLEAN,neverautorollback; publish exactdeploymentwithparityandpostflight."
+  ],
+  "parents": [
+    "evt_63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37",
+    "evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Final independentreview explicitlywaived; priorindependentGeminigate/browserpassed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "FRESH BASELINE + DRYRUN exact2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 after explicit Evan reviewwaiver evt_63e15af2. Baseline2026-11-30T00:46:53Z complete with no warnings,healthtrue,Robinhood••6017connected,deskopen0/working0. SafetyGET00:47:10Z actualbrokerpositions0/orders0; ORISONopen0/working0/approvals0/pendingrefs0/unresolved0; INSOMNIACandVAPORidle,schedulednextNov30; Sundayclosed. One existingVAPORresearchproposal is notatradeapproval. CurrentRailwaydeployment6df23e41SUCCESS/root/dashboard independentlyverified. Explicit immediate known-goodsource26f681510ff61ee793e63c0ce22a8afad791b52d. CleanownreleasecheckoutNode22.23.5. Dryrun has no runtimeblocker; plan:mandatorylocaltypecheck/tests/build,recordcurrentdeployment,ONEproductionwrite railwayup--ci cleanexport2f2bd25:dashboard under/dashboard,healthbaseline/all4ORISONentries/parity. TargetUUIDs verifiedexistinglovely-endurance/Tetelestai/production. Will execute guarded--go--confirm DEPLOY2f2bd25; no rollback,settings,secrets,volumes,connections,main/futures-forge/integration changes.",
+  "supersedes": [],
+  "tags": [
+    "release-candidate",
+    "dashboard-charts",
+    "baseline",
+    "dry-run",
+    "review-pending"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-dashboard-charts",
+    "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "npm run orison:release -- --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --commit 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 --known-good 26f681510ff61ee793e63c0ce22a8afad791b52d --baseline-before <go/baseline-before.json> --confirm \"DEPLOY 2f2bd25\"",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "2122ff2c55576145854928b266295d28a829d82be293a44a5c5bcf88af257d83",
+      "result": "pass"
+    }
+  ]
+}
