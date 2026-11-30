@@ -1,0 +1,85 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37",
+  "created_at": "2026-11-30T00:46:50.121Z",
+  "decisions": [],
+  "event_id": "evt_63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "evan-exact-waiver",
+      "kind": "user_decision",
+      "note": "Waive final review; deploy 2f2bd25. Applies to exact2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 only.",
+      "reference": "Evan direct chat reply, November29 Pacific",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/docs/vendor/skylit/openapi.yaml",
+    "dashboard/server/src/agents/recording/recorder.ts"
+  ],
+  "next_steps": [
+    "Fresh read-only baseline/safety/dryrun then guardeddeploy exactSHA and publishverifiedresult."
+  ],
+  "parents": [
+    "evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Remaining independent review verdict explicitly waived by Evan; successful prior Gemini gate/browser evidence remains available."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "DEPLOY AUTHORITY CONFIRMED by direct Evan chat: \"Waive final review; deploy 2f2bd25\". Exact authorized source2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2, existing lovely-endurance/Tetelestai/production only. Codex records the user decision, does not impersonate a human actor and does not invent Gemini approval. Gemini independently passed full Node22 gate and browser29/29; final verdict was quota-blocked and Evan explicitly waived ONLY that remaining review. Refreshing complete baseline, actualbrokerflatness/zeroorders/zeroapprovals, idleINSOMNIAC/VAPOR and currentdeployment; then guardedrelease no --skip-gate, cleanexportdashboard, explicit known-good26f6815 as immediate rollbackreference. No rollback is authorized; no variable/secret/volume/connection changes, no integration/main/futures-forge updates. Mandatory postreleasehealth/ORISON/parity/feed/timer/chart verification and evidenceevent.",
+  "supersedes": [],
+  "tags": [
+    "release",
+    "dashboard-charts",
+    "exact-user-waiver",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-dashboard-charts",
+    "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
+    "owner": "codex"
+  },
+  "tests": []
+}

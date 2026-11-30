@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `4c4f314d54fe7879063f3ad9a9a5dc0a2c4f601547a90633e35303c926b18d81` · Events: 195 · Watermark: 2026-11-30T00:42:35.438Z
+Event root: `9a40cd64b97b7cd2a2fc586a30776f400f7c628d71b472f515b61a9a72ae26f6` · Events: 196 · Watermark: 2026-11-30T00:46:50.121Z
 
 ## Mission
 
@@ -187,10 +187,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-approval** — approved — owner: evan
   - Record Evan's written approval for Codex to run the two remaining ORISON releases (parity ports, then the cutover) under stated conditions.
   - Evidence: [evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de](../events/2026/11/24/evt_07b4c93cc942afc0d70b3e552159bc5489fb26432f1c5b80654514ad3dd825de.json)
-- **orison-release-dashboard-charts** — tested — owner: codex
+- **orison-release-dashboard-charts** — in_progress — owner: codex
   - Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.
-  - Evidence: [evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add](../events/2026/11/30/evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add.json)
-  - Blockers: No independent exact-SHA approval verdict because Geminiquota; user review-choice question pending. No deployment until resolved.
+  - Evidence: [evt_63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37](../events/2026/11/30/evt_63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37.json)
 - **orison-review-fixes** — implemented — owner: claude
   - Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.
   - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)

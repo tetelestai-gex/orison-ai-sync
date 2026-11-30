@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `4c4f314d54fe7879063f3ad9a9a5dc0a2c4f601547a90633e35303c926b18d81`
+Event root: `9a40cd64b97b7cd2a2fc586a30776f400f7c628d71b472f515b61a9a72ae26f6`
 
 ## codex-sync-test
 
@@ -396,14 +396,13 @@ Event root: `4c4f314d54fe7879063f3ad9a9a5dc0a2c4f601547a90633e35303c926b18d81`
 ## orison-release-dashboard-charts
 
 - Owner: codex
-- Status: tested
+- Status: in_progress
 - Objective: Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-dashboard-charts
 - Commit: 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2
-- Blockers: No independent exact-SHA approval verdict because Geminiquota; user review-choice question pending. No deployment until resolved.
-- Next: Resolve pendingreviewchoice: actualClaude independentreview, explicitEvanwaiver, orwaitGeminiquota.; Refreshbaseline/safetyifstale, thenmandatoryguardedreleasewithoutskipgate, verifyproductionandpublishexactdeploymentresult.
+- Next: Fresh read-only baseline/safety/dryrun then guardeddeploy exactSHA and publishverifiedresult.
 
 ## orison-review-fixes
 
