@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `2c483462a48ac5b67beedd6163dd2916bfe93b4c47af93fcbcbc53a86d390a3f`
+Event root: `93916cdd611ca28c798bfa6634adba79ec5b964dc109e00873a78881c774dbbe`
 
 ## codex-sync-test
 
@@ -59,6 +59,17 @@ Event root: `2c483462a48ac5b67beedd6163dd2916bfe93b4c47af93fcbcbc53a86d390a3f`
 - Commit: 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2
 - Blockers: Gemini review incomplete: CLI RESOURCE_EXHAUSTED429 individual quota, exit3, after successful gate/browser run but before final review verdict. No independent approval of2f2bd25 yet.
 - Next: Resume actual Gemini review of unchanged exact2f2bd25 after quota resets; inspect screenshots/source and publish approval or findings. Existing independent gate and browser evidence available.; Do not merge or deploy.
+
+## orison-claude-logic-engine
+
+- Owner: gemini
+- Status: in_progress
+- Objective: Build a read-only ORISON 'Logic Engine' tab with a deterministic chronological live feed (agent/Coach observations, evaluations, accepts, rejects, management, exits) and a responsive rule-widget grid grounded strictly in recorded observations, setup gates, decision records, and Coach actions.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-logic-engine
+- Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
+- Next: Audit WebSocket hub, decision_events, agent_setups, Coach notes, runtime state, and ORISON browser-driver guards before designing the Logic Engine projection and UI.
 
 ## orison-claude-play-ladder
 

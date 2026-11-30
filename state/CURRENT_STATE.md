@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `2c483462a48ac5b67beedd6163dd2916bfe93b4c47af93fcbcbc53a86d390a3f` · Events: 209 · Watermark: 2026-11-30T04:24:12.325Z
+Event root: `93916cdd611ca28c798bfa6634adba79ec5b964dc109e00873a78881c774dbbe` · Events: 210 · Watermark: 2026-11-30T04:45:05Z
 
 ## Mission
 
@@ -35,6 +35,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.
   - Evidence: [evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04](../events/2026/11/30/evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04.json)
   - Blockers: Gemini review incomplete: CLI RESOURCE_EXHAUSTED429 individual quota, exit3, after successful gate/browser run but before final review verdict. No independent approval of2f2bd25 yet.
+- **orison-claude-logic-engine** — in_progress — owner: gemini — approval required
+  - Build a read-only ORISON 'Logic Engine' tab with a deterministic chronological live feed (agent/Coach observations, evaluations, accepts, rejects, management, exits) and a responsive rule-widget grid grounded strictly in recorded observations, setup gates, decision records, and Coach actions.
+  - Evidence: [evt_6dc62e8ff3a232cf6db82e0dc5da881c3280a32f3c029e370f4ee1e28009bacd](../events/2026/11/30/evt_6dc62e8ff3a232cf6db82e0dc5da881c3280a32f3c029e370f4ee1e28009bacd.json)
 - **orison-claude-play-ladder** — reviewed — owner: claude — approval required
   - Independent trading-diff-first review, adversarial audit, Node 22 gate, and rehearsal browser verification of Claude's 4-6-8 play ladder commit 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209.
   - Evidence: [evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996](../events/2026/11/28/evt_eca954c45e4f0f1c303eea4f2c13b1b31c5f0c2a0a42c42369248a84e80e1996.json)
