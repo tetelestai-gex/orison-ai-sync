@@ -1,0 +1,271 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
+  "created_at": "2026-11-30T00:55:23.434Z",
+  "decisions": [],
+  "event_id": "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-deployed-source",
+      "kind": "repository",
+      "note": "Clean committed export, release log exact source, served asset/HTML SHA256 matches local exact build; no inherited trading changes reviewed or modified.",
+      "reference": "tetelestai-gex/Tetelestai@2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+      "verified": true
+    },
+    {
+      "authority": "user_decision",
+      "id": "evan-review-waiver",
+      "kind": "user_decision",
+      "note": "Waive final review; deploy 2f2bd25.",
+      "reference": "Evan direct chat reply, November29 Pacific",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "3edf1d8f075f3a32bf83188ab29187cc252e64475561b098fe906d5977adf400",
+      "id": "release-proof-0",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/authority-receipt.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "d95c5209fbca1f6edb122f83fde47d782e44c9c5941ecc1491707344181c5182",
+      "id": "release-proof-1",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/baseline-plan-receipt.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "872623c19459531d6b49418d4a8fff837c9b1e12fa8d31c9850165413542f985",
+      "id": "release-proof-2",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/account-receipt.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "44ffca5c06f7c8999f5ec6d98b120a43642fa49daebbff8f8e40450b7ff2f895",
+      "id": "release-proof-3",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/baseline-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "4545c4a4f59490b2623e2a5de042fe230dea54913c6a1bff812632e41939a91c",
+      "id": "release-proof-4",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/baseline-after.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "59dc862ec96a5e7b6b51c995094ce63770661b07ca44969fe0261270de410f61",
+      "id": "release-proof-5",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/deployments-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "3279bec4d156b93a591d548174575a078f10390c05bcb61baf4a362d8606a1c8",
+      "id": "release-proof-6",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/deployments-after.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "2122ff2c55576145854928b266295d28a829d82be293a44a5c5bcf88af257d83",
+      "id": "release-proof-7",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/dry-run.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "2e63115bfbb684ccb6987718e0caae48e079652ee2b1ef827d9376ffb080809a",
+      "id": "release-proof-8",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/release.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "f33c95277c21cb5d2426e70dbe9a35f66bf42401421c15a3e02ed0fac8a2a310",
+      "id": "release-proof-9",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/safety-agent-account.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "bd20776f9b5ee2ae2d757e0e277feb0cdb259dba7981f6f2334f7229e243fc1e",
+      "id": "release-proof-10",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/safety-after.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "a2d623b677306fd55bfa45e3a15996d6b00889662a3a5159d958c41e00e6490c",
+      "id": "release-proof-11",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/postflight.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "1988696734a2f8057bd6884db2321261b093b6c6265be304738f8368d5f16344",
+      "id": "release-proof-12",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/postflight-program.js",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "9b87a3680d1c41468ed4d279e5e7c4f5ec31340f10bb5afb585007a58f503f95",
+      "id": "release-proof-13",
+      "kind": "test",
+      "note": "Observed guarded deployment or read-only before/after evidence. Secret values not retained.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/served-build-match.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts"
+  ],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/docs/vendor/skylit/openapi.yaml",
+    "dashboard/server/src/agents/recording/recorder.ts"
+  ],
+  "next_steps": [
+    "Evan can refresh ORISON Dashboard to see the charts. Missing historical data is labelled; no approximation is enabled.",
+    "Any later data-coverage expansion or code change requires its own implementation/review; no merge, branch reconciliation or further release is included."
+  ],
+  "parents": [
+    "evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0",
+    "evt_63e15af2f299b56cdfe07e91975956c50e291ae66ed0e15e05cec5771c299d37",
+    "evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exact underlying coordinates remain unavailable for the six recorded Nov27 fills returned; these are listed unplotted. No inference or option-premium substitution.",
+    "Historical projection reached its documented decoded-byte budget; coverage is visibly incomplete. Sparse observations remain sampled lines, not manufactured candles.",
+    "Final independent review verdict explicitly waived by Evan. Earlier actual Gemini full gate/browser checks passed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "DEPLOYED exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 to existing Railway lovely-endurance / Tetelestai / production, deployment f08b22e5-6b9a-40a2-9024-c061b34e0f62 SUCCESS. Authority: Evan directly said \"Waive final review; deploy 2f2bd25\" (recorded evt_63e15af2); final Gemini verdict was explicitly waived, not fabricated. Guarded tool ran from clean detached own release checkout on Node22.23.5 after npm ci; mandatory gate passed 1730 server tests +6 skipped, 182 client tests, typecheck and build. Only production write was railway up --ci of the exact clean git export dashboard/. Tool exited0 RELEASE CLEAN; all four browser entries200 ORISON and full connection/agent/variable-name baseline parity IDENTICAL. Immediate pre-release source26f6815 and deployment6df23e41 recorded, no rollback performed. Fresh read-only checks proved actual trading account••1416 flat (two historical filled orders only) and selected••6017 flat, no working orders/trade approvals, research jobs idle, marketclosed; same facts after deployment. Desk lastTickAt advanced10seconds, problemnull, recorder/reconciliationok, VAPORtimeractive and INSOMNIACnext-run unchanged. Served HTML/JS hashes match exact local build. New chart GET200 in233ms, QQQ/SPY/SPX present, feed/tradesok, closed server session. Production Nov27 historical data has sampled observations1531/1669/1815, no genuine candles, and2stored fills each with0exact underlying coordinates: fills remain honestly unplotted. Response explicitly reports truncated historical coverage because decoded payload byte budget is reached; this is an existing documented bounded-projection limitation, not fabricated candles or missing-order deletion. Charts preserve realized-P/L and add exact-only directional entry/exit triangles when matching data exists. No trading code or switches, caps, limits, approvals, broker settings, variables, secrets, volumes or connections changed. Integration remains91b18d0; no integration/main/futures-forge push or merge. Commits relative to prior production: bfbbf585f17be909bd038922095a76c1eca03d00 Add truthful underlying charts and exact-time fill markers to ORISON; 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 fix(orison): preserve chart observation timestamp provenance",
+  "supersedes": [],
+  "tags": [
+    "deployed",
+    "dashboard-charts",
+    "release-clean",
+    "exact-user-waiver",
+    "codex"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-dashboard-charts",
+    "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Node22 guarded orison:release --commit 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 --known-good 26f681510ff61ee793e63c0ce22a8afad791b52d --baseline-before <go/baseline-before.json> --go --confirm \"DEPLOY 2f2bd25\" (explicit existing Railway UUID target)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "2e63115bfbb684ccb6987718e0caae48e079652ee2b1ef827d9376ffb080809a",
+      "result": "pass"
+    },
+    {
+      "command": "Read-only postflight: GET four ORISON entries, served bundle, /api/orison/dashboard-charts and two desk state reads15seconds apart",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "67a3e1cd0d59c97f8ca2adb3429d2518d489c085766050b252e0acfeb5b35f29",
+      "result": "pass"
+    },
+    {
+      "command": "Read-only post-release broker/account/approval/job/session/recorder safety GETs",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "4292cd05f46da6a2d885d823b150484d092ebeae3cfcff51d113df39694a6153",
+      "result": "pass"
+    }
+  ]
+}

@@ -652,6 +652,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-30T00:55:23.434Z",
+      "event_id": "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
+      "event_path": "events/2026/11/30/evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5.json",
+      "status": "deployed",
+      "summary": "DEPLOYED exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 to existing Railway lovely-endurance / Tetelestai / production, deployment f08b22e5-6b9a-40a2-9024-c061b34e0f62 SUCCESS. Authority: Evan directly said \"Waive final review; deploy 2f2bd25\" (recorded evt_63e15af2); final Gemini verdict was explicitly waived, not fabricated. Guarded tool ran from clean detached own release checkout on Node22.23.5 after npm ci; mandatory gate passed 1730 server tests +6 skipped, 182 client tests, typecheck and build. Only production write was railway up --ci of the exact clean git export dashboard/. Tool exited0 RELEASE CLEAN; all four browser entries200 ORISON and full connection/agent/variable-name baseline parity IDENTICAL. Immediate pre-release source26f6815 and deployment6df23e41 recorded, no rollback performed. Fresh read-only checks proved actual trading account••1416 flat (two historical filled orders only) and selected••6017 flat, no working orders/trade approvals, research jobs idle, marketclosed; same facts after deployment. Desk lastTickAt advanced10seconds, problemnull, recorder/reconciliationok, VAPORtimeractive and INSOMNIACnext-run unchanged. Served HTML/JS hashes match exact local build. New chart GET200 in233ms, QQQ/SPY/SPX present, feed/tradesok, closed server session. Production Nov27 historical data has sampled observations1531/1669/1815, no genuine candles, and2stored fills each with0exact underlying coordinates: fills remain honestly unplotted. Response explicitly reports truncated historical coverage because decoded payload byte budget is reached; this is an existing documented bounded-projection limitation, not fabricated candles or missing-order deletion. Charts preserve realized-P/L and add exact-only directional entry/exit triangles when matching data exists. No trading code or switches, caps, limits, approvals, broker settings, variables, secrets, volumes or connections changed. Integration remains91b18d0; no integration/main/futures-forge push or merge. Commits relative to prior production: bfbbf585f17be909bd038922095a76c1eca03d00 Add truthful underlying charts and exact-time fill markers to ORISON; 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 fix(orison): preserve chart observation timestamp provenance",
+      "task_id": "orison-release-dashboard-charts"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-30T00:49:45.471Z",
       "event_id": "evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0",
       "event_path": "events/2026/11/30/evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0.json",
@@ -730,20 +739,11 @@
       "status": "merged",
       "summary": "MERGED and pushed non-force: orison/integration fast-forwarded strictly from a97bb6f52a0372dc41dc30d5fb9d83c414c3101c to independently Claude-approved exact91b18d08cbb16335469de18331d36fa2f18ea243. This includes the original20862f5 4/6/8 ladder plus three new Codex fixes: selected-versus-earned cap wording, INSO/VALKYRIE runtime effective-cap enforcement, and Release5 rollback target f0cb398f2678316150cd3fd2d66229723d890eaf. Evan directly substituted Claude for the pending Gemini review; actual Claude Code published evt_f9ed9dc1e6c2919c4f526d5e6a6b5df4604b0f912ddf7b8ec8e264a3392601ba after its own independent full gate and three browser drivers. Codex then ran a fresh integrated Node22.23.5 gate: typecheck OK,1704 server passed+6 skipped,153 client passed,GATE PASSED. No merge edits. The daily selector is3-8; selected total replaces the4/6/8 ladder, which binds under NoLimit/Algo including SCALES/ARCHER. INSO/VALKYRIE admit permitted7/8 but offline sim remains6, so existing research does not validate seven/eight-entry days. Deployment would select no total and write no stored setting. No deploy, production contact or agent-setting change. Proceed to live-placeholders rebase next; order-path test and terminal type stay queued behind it. Not the final release candidate; final exact-SHA human approval still required.",
       "task_id": "orison-codex-play-ladder-fixes"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-29T02:57:40.022Z",
-      "event_id": "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
-      "event_path": "events/2026/11/29/evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692.json",
-      "status": "implemented",
-      "summary": "REVIEW REASSIGNED BY EVAN: Evan's direct chat instruction is 'have claude review instead'. Codex will hand exact 91b18d08cbb16335469de18331d36fa2f18ea243 to a separate Claude Code session in its own isolated worktree for independent review of the three Codex-authored fixes, trading diff first, and an independent Node22 gate. This replaces the Gemini reviewer requirement for these fixes only. It does not approve code or authorize deployment. Integration remains a97bb6f52a0372dc41dc30d5fb9d83c414c3101c until exact approval; remaining queue order and final human exact-SHA approval remain unchanged. Prior Gemini findings and root findings must be checked against the exact stack. No production contact, code/control change, merge or deploy in this event.",
-      "task_id": "orison-codex-play-ladder-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 198,
+    "event_count": 199,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -942,11 +942,12 @@
       "evt_fb1476e327caefcac8f5ea4abe9c8e5c8f11518fcdc5e4602950d31ea1ca7d03",
       "evt_fbe96de56249b1e7a30e8f53e838c8398cb28dcf6eaa2be4e193e67520e03b6d",
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
+      "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "02922f7ba396443a86add7f219fec6d306d15dee4b91998fce4b3b3c2e171e1e",
+    "event_root": "836057651ac5e84cd021b059801770bbd27bb44299ec33f68410d2f4954823d0",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T00:49:45.471Z"
+    "source_watermark": "2026-11-30T00:55:23.434Z"
   },
   "tasks": [
     {
@@ -1971,21 +1972,22 @@
       "status": "approved"
     },
     {
-      "active": true,
+      "active": false,
       "approval_required": false,
       "blockers": [],
       "branch": "feature/orison-claude-dashboard-charts",
       "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
       "id": "orison-release-dashboard-charts",
-      "latest_event_id": "evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0",
-      "latest_event_path": "events/2026/11/30/evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0.json",
+      "latest_event_id": "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
+      "latest_event_path": "events/2026/11/30/evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5.json",
       "next_steps": [
-        "Guardedreleaseexact2f2bd25withmandatoryNode22gate;verifyandpublishresult."
+        "Evan can refresh ORISON Dashboard to see the charts. Missing historical data is labelled; no approximation is enabled.",
+        "Any later data-coverage expansion or code change requires its own implementation/review; no merge, branch reconciliation or further release is included."
       ],
       "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "deployed"
     },
     {
       "active": true,
