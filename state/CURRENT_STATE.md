@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `e0926cfd65fb7237971ffe3fc3dec5d5763afb3dc21c6194709b662c40d26220` · Events: 205 · Watermark: 2026-11-30T04:06:41.738Z
+Event root: `85b591115483a0c77e67904481113ea80188f45728b4dd296e6003c53ba7af2c` · Events: 206 · Watermark: 2026-11-30T04:12:55.382Z
 
 ## Mission
 
@@ -59,9 +59,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-codex-play-ladder-fixes** — merged — owner: codex — approval required
   - Resolve the play-ladder blockers and pin the Release 5 rollback target in new commits for Gemini's independent exact-SHA review.
   - Evidence: [evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125](../events/2026/11/29/evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125.json)
-- **orison-codex-release6-fixes** — implemented — owner: codex — approval required
+- **orison-codex-release6-fixes** — reviewed — owner: codex — approval required
   - Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.
-  - Evidence: [evt_c912357f412f1b10eb4614423044a1460c9c19d15a26f1668471d4786f44d99e](../events/2026/11/30/evt_c912357f412f1b10eb4614423044a1460c9c19d15a26f1668471d4786f44d99e.json)
+  - Evidence: [evt_02ad758a25b4efd87896f01a11473a5835400d3aca7f00cef7be6af9ad433c15](../events/2026/11/30/evt_02ad758a25b4efd87896f01a11473a5835400d3aca7f00cef7be6af9ad433c15.json)
+  - Blockers: Deployment intentionally awaits Evan approval of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a.
 - **orison-codex-switches** — merged — owner: codex
   - Merge independently approved WP2 Switches into orison/integration in the recorded order.
   - Evidence: [evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b](../events/2026/11/23/evt_64c9010a0dd90aed3eaa70081a1e35d175520e312f51b303c0153294f5b9e04b.json)

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `e0926cfd65fb7237971ffe3fc3dec5d5763afb3dc21c6194709b662c40d26220`
+Event root: `85b591115483a0c77e67904481113ea80188f45728b4dd296e6003c53ba7af2c`
 
 ## codex-sync-test
 
@@ -121,13 +121,14 @@ Event root: `e0926cfd65fb7237971ffe3fc3dec5d5763afb3dc21c6194709b662c40d26220`
 ## orison-codex-release6-fixes
 
 - Owner: codex
-- Status: implemented
+- Status: reviewed
 - Objective: Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-release6-fixes-r2
-- Commit: 601718d132ea2e4948b7068e55dad04f428e2877
-- Next: Receive Claude final exactcommitreview and gate; publish review/releasecandidate ifapproved; stop for Evan approval.
+- Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
+- Blockers: Deployment intentionally awaits Evan approval of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a.
+- Next: Publish release candidate and stop for Evan exact-SHA deployment approval.
 
 ## orison-codex-wp1-stack-review
 
