@@ -1,0 +1,154 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [
+    "No independent exact-SHA approval verdict because Geminiquota; user review-choice question pending. No deployment until resolved."
+  ],
+  "content_hash": "7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add",
+  "created_at": "2026-11-30T00:42:35.438Z",
+  "decisions": [],
+  "event_id": "evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "59dc862ec96a5e7b6b51c995094ce63770661b07ca44969fe0261270de410f61",
+      "id": "preflight-0",
+      "kind": "test",
+      "note": "Observed authorized read-only production preflight or local dryrun; no production mutation.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/deployments-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "bc928eb3d4d9a3318550dee2ee97f838f52b3be67d0c100996c90213b484d63f",
+      "id": "preflight-1",
+      "kind": "test",
+      "note": "Observed authorized read-only production preflight or local dryrun; no production mutation.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/baseline-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "26ed8f8a2637416e854f39aa6dfea92910e5a1c5d7946a339e7c22e8070aaa44",
+      "id": "preflight-2",
+      "kind": "test",
+      "note": "Observed authorized read-only production preflight or local dryrun; no production mutation.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/baseline-before-ids.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "07debaa03e91c4f837e11c157c6638d7f40562d70a7bd70e3bcda402f7f2dc4a",
+      "id": "preflight-3",
+      "kind": "test",
+      "note": "Observed authorized read-only production preflight or local dryrun; no production mutation.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/safety-before.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "19c129fd1e74ff389f72c2714980215e096081ce4aec1cf8e07887e418627dea",
+      "id": "preflight-4",
+      "kind": "test",
+      "note": "Observed authorized read-only production preflight or local dryrun; no production mutation.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/safety-program.js",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "6c0ac14108b5380639d473a543f573d6d67d38e15184ee6608e6dd2d0a5da239",
+      "id": "preflight-5",
+      "kind": "test",
+      "note": "Observed authorized read-only production preflight or local dryrun; no production mutation.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/dry-run.log",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/docs/vendor/skylit/openapi.yaml",
+    "dashboard/server/src/agents/recording/recorder.ts"
+  ],
+  "next_steps": [
+    "Resolve pendingreviewchoice: actualClaude independentreview, explicitEvanwaiver, orwaitGeminiquota.",
+    "Refreshbaseline/safetyifstale, thenmandatoryguardedreleasewithoutskipgate, verifyproductionandpublishexactdeploymentresult."
+  ],
+  "parents": [
+    "evt_057ede9ac4877db4435c8fd905ecf047a9189dccf6b7c2406686a0e100219930",
+    "evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Gemini final verdict pending due quota; independently executed gate/browser passed.",
+    "Fresh production flatness, no pending approvals and no nightly job in progress still must be verified before write."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "RELEASE PREFLIGHT READY for exact2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2. Clean detached own ~/Developer/Tetelestai-orison-release, npm ci underNode22. Fresh Railway deployment list verifies6df23e41-4686-4163-bed1-ef70558f0f23 SUCCESS, service root/dashboard, same existing lovely-endurance/Tetelestai/production. Ledger associates this deployment with26f6815; that is the explicit immediate recovery source (--known-good26f6815), no rollback executed. Baseline2026-11-30T00:40:40Z complete, healthy, Robinhood••6017connected, deskopen0/working0, switches/ceiling unchanged. Additional read-only GETs at00:41:53Z confirm actual selectedbroker positions0/orders0; ORISON open0/working0/pendingRefs0/unresolved0, approvalprompts0/pendingrequests0, INSOMNIACnotrunning (nextNov30 21:45Z), VAPORnotrunning/scheduled (nextNov30 21:15Z), Sundaymarketclosed, recorder/reconciliationok. One existing VAPORresearchproposal is not an orderapproval. Dryrun exactSHA with correct UUIDtarget andbaseline: no runtime-tool blockers; singleproductionwrite planned railway up --ci clean git export/dashboard, thenhealth/all4ORISONentries/parity. No productionwrite yet. Remaining process blocker: Gemini actual independent gate1730+6skipped/182client andbrowser29/29passed but quota blocks finalverdict; even alternateGemini model hitquota. Asked Evan whether Claude should finish independentreview or whether he explicitly waives remainingreview for exact2f2bd25. Prior deployauthority remainsrecorded; awaitingreviewchoice only. Behavior:3QQQ/SPY/SPX underlyingcharts preservingP/L, genuineOHLC vs labelledsampledline, exacttime observations only forfilledentry/partialexittriangles, hover/tap/keyboardagentdetails, accountisolation, closedheartbeat andrefresherrortruth. No switches/limits/caps/approvals/broker/settings changes or integration reconciliation.",
+  "supersedes": [],
+  "tags": [
+    "release-candidate",
+    "dashboard-charts",
+    "baseline",
+    "dry-run",
+    "review-pending"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-dashboard-charts",
+    "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Node22 npm ci in exact release checkout",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "npm run orison:release -- --commit2f2bd25 --baseline-before <fresh-baseline> --confirm DEPLOY2f2bd25 (no --go; UUIDtarget; known-good26f6815)",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "6c0ac14108b5380639d473a543f573d6d67d38e15184ee6608e6dd2d0a5da239",
+      "result": "pass"
+    }
+  ]
+}
