@@ -1,0 +1,105 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0",
+  "created_at": "2026-11-30T00:49:45.471Z",
+  "decisions": [],
+  "event_id": "evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "f33c95277c21cb5d2426e70dbe9a35f66bf42401421c15a3e02ed0fac8a2a310",
+      "id": "account-proof-0",
+      "kind": "test",
+      "note": "Existing read-only production GET; masked account and counts only.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/safety-agent-account.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "20dadec7655530380e64f579731eda5312ba57cc5a24b323434b212ae9e671b3",
+      "id": "account-proof-1",
+      "kind": "test",
+      "note": "Existing read-only production GET; masked account and counts only.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/safety-accounts-program.js",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/docs/vendor/skylit/openapi.yaml",
+    "dashboard/server/src/agents/recording/recorder.ts"
+  ],
+  "next_steps": [
+    "Guardedreleaseexact2f2bd25withmandatoryNode22gate;verifyandpublishresult."
+  ],
+  "parents": [
+    "evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Final independentreview explicitlywaived; priorindependentGeminigate/browserpassed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "ACCOUNT SAFETY CLARIFICATION beforedeploy2f2bd25: independent local artifactaudit noticed UIselectedRobinhood••6017 differs fromdesk executionaccount••1416 namedin SCALESreadiness. Existing read-onlyGET/api/agents/accounts was verified in source to use agenticAccountFrom(get_accounts) and freshgetPortfolio/getPositions/getOrders for executingaccount withoutchangingselection. At2026-11-30T00:48:45Z it confirms ••1416connected, portfolio/positions/ordersread, messagenull, positions0, twohistoricalordersbothfilled/nonterminal0, approvalssettingOFF unchanged. UIselected••6017 also positions0/orders0. Deskopen/working/approvals/pendingrefs/unresolved0; INSOMNIAC/VAPORidle; Sundayclosed. Bothaccountsflatnessnowproven. Noaccount,setting,approval,switch,caporlimit changed. Freshbaseline/dryrun remainvalid. Evan exactreviewwaiver/deployauthority evt_63e15af2 applies. Proceedguardedrelease2f2bd25; noautorollback.",
+  "supersedes": [],
+  "tags": [
+    "release-candidate",
+    "dashboard-charts",
+    "baseline",
+    "dry-run",
+    "review-pending"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release-dashboard-charts",
+    "objective": "Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Read-only Railway SSH GET /api/agents/accounts and ORISON safety endpoints; safety-agent-account.json",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "01ae8b48e5e451fc7022ef76e721438470431f40af41e93cea92f8a68ba4ffe8",
+      "result": "pass"
+    }
+  ]
+}

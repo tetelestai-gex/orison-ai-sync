@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `71aae8c483aec917b0ab928eed1233d5c6848e8a66e67c5759b94548ad074959`
+Event root: `02922f7ba396443a86add7f219fec6d306d15dee4b91998fce4b3b3c2e171e1e`
 
 ## codex-sync-test
 
@@ -402,7 +402,7 @@ Event root: `71aae8c483aec917b0ab928eed1233d5c6848e8a66e67c5759b94548ad074959`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-claude-dashboard-charts
 - Commit: 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2
-- Next: Run guardedrelease exactlyasdryrun plus--go; stop on unexplainedNOTCLEAN,neverautorollback; publish exactdeploymentwithparityandpostflight.
+- Next: Guardedreleaseexact2f2bd25withmandatoryNode22gate;verifyandpublishresult.
 
 ## orison-review-fixes
 
