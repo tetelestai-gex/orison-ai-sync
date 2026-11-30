@@ -652,6 +652,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-30T03:57:34.391Z",
+      "event_id": "evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9",
+      "event_path": "events/2026/11/30/evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9.json",
+      "status": "implemented",
+      "summary": "IMPLEMENTED all six Release 6 fixes in exact 8c99ea35795345c6d1e6ac84d70a25660c663132, non-force pushed. R6-1 blocks misleading persisted SCALES Standard readiness and requires explicit Light, without changing stored switches. R6-2 unifies Sandbox classification (including legacy shadowTest), separating genuine admission, caps, stats, Coach and restart/duplicate handling. R6-3 uses the recorded same-opportunity DEGEN contract, else a clearly labelled actual-budget rule reference; removes invented $50,000 budget. R6-4 separates structural time-stop exemption from break-even toggle. R6-5 starts observed hard-stop hold after awaited quotes return. R6-6 carries provider realized P/L, reconciles partial exits and historical Nexus Sandbox separately, never infers realized from equity, and labels stale/missing data. Phone reconciliation layout corrected. Node 22.23.5 gate PASSED: 1775 server, 6 skipped, 187 client. All 24 local rehearsal/browser checks passed, with 74 requests including 21 Journal GETs, zero external requests/writes/errors and no horizontal overflow. Actual Claude CLI exact-commit review is running in a dedicated detached worktree. No source changes to execGuard, stored settings, production contact, merge or deployment. During final sync, Gemini published a newer production report for 91d9406; this commit is based on 2f2bd25 and is NOT a release candidate. Preserve 91d9406 on a new branch, re-gate, and obtain Claude review of the final exact commit before Evan approval.",
+      "task_id": "orison-codex-release6-fixes"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-30T00:55:23.434Z",
       "event_id": "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "event_path": "events/2026/11/30/evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5.json",
@@ -730,20 +739,11 @@
       "status": "implemented",
       "summary": "REBASED AND PUSHED NON-FORCE on new branch feature/orison-gemini-live-placeholders-r3 at exact 25379944eb87894c9eb9b8117cf91cb1f83bbdbe atop integrated tip 91b18d08cbb16335469de18331d36fa2f18ea243 (two commits: ed147ba69db6d94e2d9e0d2c82efd0c2ac467af9 then 25379944eb87894c9eb9b8117cf91cb1f83bbdbe; strictly 28 ORISON/shared/test/browser paths +2443/-225; zero edits to trading, runtime, order, guard, control, or rollback code). Range-diff f0cb398..66d2e1c vs 91b18d0..HEAD shows only necessary rebase resolution in commit 1: (1) Execution.tsx merged 3 hunks preserving 91b18d0's DailyPlayCaps, fastExecution/fastCaps, updated live Controls wording naming today's total plays, and updated Switches section subtitle while retaining explicit OrisonEnv checking/error/preview handling; (2) live.ts and routes.ts auto-merged context shifts preserving OrisonDailyPlayCap and dailyPlayCapFacts; (3) orison.live.placeholders.test.ts added 1 line dailyPlayCapFacts: () => [] to match 91b18d0's DeskLike interface. Commit 2 (66d2e1c = 2537994, resolving all six blockers from evt_82819fc4) applied identically with zero conflicts. Node v22.23.5 npm ci and isolated-TMPDIR VITEST_MAX_WORKERS=2 orison-gate.sh PASSED: typecheck OK; server 1711 passed + 6 skipped (1717 total, 126 passed + 1 skipped test files); client 162 passed + 0 skipped (162 total, 15 passed test files); GATE: PASSED. Client production build succeeded. Two clean isolated port-8995 paper rehearsals (copied frozen gexis-snapshot.db via ORISON_PREVIEW_DATA, restarted between drivers and stopped/cleaned afterward) passed drive-live-placeholders.cjs 50/50 (284 ORISON GETs, 0 writes, 0 off-origin, 0 WS, 0 exceptions) and an outside-repo port-8995 copy of drive-market-session.cjs 12/12 (43 ORISON GETs, 60007ms closed heartbeat, 10016ms regular cadence, 0 page errors). Ready for independent Codex review and gating; not self-approved, merged, or deployed.",
       "task_id": "orison-gemini-live-placeholders"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-29T03:06:24.710Z",
-      "event_id": "evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125",
-      "event_path": "events/2026/11/29/evt_421486e2438dba7a0e9a4362517b189a24e2880c20ab7e1a5506ddbf7f540125.json",
-      "status": "merged",
-      "summary": "MERGED and pushed non-force: orison/integration fast-forwarded strictly from a97bb6f52a0372dc41dc30d5fb9d83c414c3101c to independently Claude-approved exact91b18d08cbb16335469de18331d36fa2f18ea243. This includes the original20862f5 4/6/8 ladder plus three new Codex fixes: selected-versus-earned cap wording, INSO/VALKYRIE runtime effective-cap enforcement, and Release5 rollback target f0cb398f2678316150cd3fd2d66229723d890eaf. Evan directly substituted Claude for the pending Gemini review; actual Claude Code published evt_f9ed9dc1e6c2919c4f526d5e6a6b5df4604b0f912ddf7b8ec8e264a3392601ba after its own independent full gate and three browser drivers. Codex then ran a fresh integrated Node22.23.5 gate: typecheck OK,1704 server passed+6 skipped,153 client passed,GATE PASSED. No merge edits. The daily selector is3-8; selected total replaces the4/6/8 ladder, which binds under NoLimit/Algo including SCALES/ARCHER. INSO/VALKYRIE admit permitted7/8 but offline sim remains6, so existing research does not validate seven/eight-entry days. Deployment would select no total and write no stored setting. No deploy, production contact or agent-setting change. Proceed to live-placeholders rebase next; order-path test and terminal type stay queued behind it. Not the final release candidate; final exact-SHA human approval still required.",
-      "task_id": "orison-codex-play-ladder-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 203,
+    "event_count": 204,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -846,6 +846,7 @@
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
       "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
       "evt_86f2c0387cf2b60d27d7c22e744714863c7ada4e54deb1ce1275dfb71a754a74",
+      "evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9",
       "evt_8bb6bf0a600b7051745cc4e61b3d498219deb8212e8565ad6fe9777b476d5cd4",
       "evt_8cfcdce52f718bcdaa1b7a2de0f7087414febc4c4f4a3a2929d763782cbff5e0",
       "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
@@ -949,9 +950,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "45896cedcb7b8e2d52833ad87ac47bd666a943175514428dfdeca3fffffe0cc5",
+    "event_root": "a6702a481e7ce8ca482604187b185c7590917f76de332a46d0b25fd0e02f6f52",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T03:40:15Z"
+    "source_watermark": "2026-11-30T03:57:34.391Z"
   },
   "tasks": [
     {
@@ -1241,20 +1242,20 @@
     },
     {
       "active": true,
-      "approval_required": false,
+      "approval_required": true,
       "blockers": [],
       "branch": "feature/orison-codex-release6-fixes",
-      "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+      "current_commit": "8c99ea35795345c6d1e6ac84d70a25660c663132",
       "id": "orison-codex-release6-fixes",
-      "latest_event_id": "evt_9dc79a441627a1527c2e886491c4478ec9e0a38fdf0bccfb04bb4714dedd7296",
-      "latest_event_path": "events/2026/11/30/evt_9dc79a441627a1527c2e886491c4478ec9e0a38fdf0bccfb04bb4714dedd7296.json",
+      "latest_event_id": "evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9",
+      "latest_event_path": "events/2026/11/30/evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9.json",
       "next_steps": [
-        "Implement regression-covered corrections, gate, non-force push, publish exact handoff, have Claude independently review, stop for Evan approval."
+        "Preserve newly reported production91d9406 on a new non-force branch, re-run gate, obtain final exact-SHA Claude review, stop for Evan approval."
       ],
       "objective": "Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "implemented"
     },
     {
       "active": false,

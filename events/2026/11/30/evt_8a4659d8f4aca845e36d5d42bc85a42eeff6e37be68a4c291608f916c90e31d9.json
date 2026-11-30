@@ -1,0 +1,143 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9",
+  "created_at": "2026-11-30T03:57:34.391Z",
+  "decisions": [],
+  "event_id": "evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "exact-fix-commit",
+      "kind": "repository",
+      "note": "Verified own clean branch and normal push.",
+      "observed_at": "2026-11-30T03:57:34.242511Z",
+      "reference": "https://github.com/tetelestai-gex/Tetelestai/commit/8c99ea35795345c6d1e6ac84d70a25660c663132",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "c69f6e7bccf5b2893c0948a00ef3d84ec6ac612ed149b70da47d5803487fb756",
+      "id": "node22-gate",
+      "kind": "test",
+      "note": "Full Node22 gate: typecheck OK, server1775 +6skip, client187.",
+      "observed_at": "2026-11-30T03:57:34.242511Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/gate-frozen/summary.log",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "4fa7412eca198e036742a03455d1c9c733d01cf9c3edd277b80e6fd932efbb57",
+      "id": "browser-proof",
+      "kind": "test",
+      "note": "24/24; visually inspected screenshots; GET-only nonempty request log.",
+      "observed_at": "2026-11-30T03:57:34.242511Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/browser-final/results.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/journal/JournalCalendar.tsx",
+    "dashboard/client/src/orison/journal/NexusBalanceLine.test.tsx",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/drive-release6-fixes.cjs",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/stats.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.release6.exits.test.ts",
+    "dashboard/server/test/agents.release6.sandbox.test.ts",
+    "dashboard/server/test/agents.release6.scales.test.ts",
+    "dashboard/server/test/fixtures/agentDesk.ts",
+    "dashboard/server/test/orison.nexusReconciliation.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/journal/JournalCalendar.tsx",
+    "dashboard/client/src/orison/journal/NexusBalanceLine.test.tsx",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/drive-release6-fixes.cjs",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/stats.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.release6.exits.test.ts",
+    "dashboard/server/test/agents.release6.sandbox.test.ts",
+    "dashboard/server/test/agents.release6.scales.test.ts",
+    "dashboard/server/test/fixtures/agentDesk.ts",
+    "dashboard/server/test/orison.nexusReconciliation.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "next_steps": [
+    "Preserve newly reported production91d9406 on a new non-force branch, re-run gate, obtain final exact-SHA Claude review, stop for Evan approval."
+  ],
+  "parents": [
+    "evt_9dc79a441627a1527c2e886491c4478ec9e0a38fdf0bccfb04bb4714dedd7296",
+    "evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1",
+    "evt_4185cda341a2a25adbc26ddb1254d6875c05c008502d1ec5fcfe3a3920369e70"
+  ],
+  "repository": {
+    "base_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "branch": "feature/orison-codex-release6-fixes",
+    "current_commit": "8c99ea35795345c6d1e6ac84d70a25660c663132",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Current production is reported by Gemini as 91d9406; preserve that research stack before final candidate. No production verification performed by Codex.",
+    "Claude review pending; Evan deployment approval is required for the final exact SHA."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "IMPLEMENTED all six Release 6 fixes in exact 8c99ea35795345c6d1e6ac84d70a25660c663132, non-force pushed. R6-1 blocks misleading persisted SCALES Standard readiness and requires explicit Light, without changing stored switches. R6-2 unifies Sandbox classification (including legacy shadowTest), separating genuine admission, caps, stats, Coach and restart/duplicate handling. R6-3 uses the recorded same-opportunity DEGEN contract, else a clearly labelled actual-budget rule reference; removes invented $50,000 budget. R6-4 separates structural time-stop exemption from break-even toggle. R6-5 starts observed hard-stop hold after awaited quotes return. R6-6 carries provider realized P/L, reconciles partial exits and historical Nexus Sandbox separately, never infers realized from equity, and labels stale/missing data. Phone reconciliation layout corrected. Node 22.23.5 gate PASSED: 1775 server, 6 skipped, 187 client. All 24 local rehearsal/browser checks passed, with 74 requests including 21 Journal GETs, zero external requests/writes/errors and no horizontal overflow. Actual Claude CLI exact-commit review is running in a dedicated detached worktree. No source changes to execGuard, stored settings, production contact, merge or deployment. During final sync, Gemini published a newer production report for 91d9406; this commit is based on 2f2bd25 and is NOT a release candidate. Preserve 91d9406 on a new branch, re-gate, and obtain Claude review of the final exact commit before Evan approval.",
+  "supersedes": [],
+  "tags": [
+    "codex",
+    "release6",
+    "fixes",
+    "trading-code",
+    "claude-review"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-release6-fixes",
+    "objective": "Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "bash scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "c69f6e7bccf5b2893c0948a00ef3d84ec6ac612ed149b70da47d5803487fb756",
+      "result": "pass"
+    },
+    {
+      "command": "node scripts/orison-browser/drive-release6-fixes.cjs",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "4fa7412eca198e036742a03455d1c9c733d01cf9c3edd277b80e6fd932efbb57",
+      "result": "pass"
+    }
+  ]
+}
