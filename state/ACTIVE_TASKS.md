@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `93916cdd611ca28c798bfa6634adba79ec5b964dc109e00873a78881c774dbbe`
+Event root: `bd31efc07f3bbafccb03ada93c044aaf502b0dcb8371939942b8b27f8d4efa7b`
 
 ## codex-sync-test
 

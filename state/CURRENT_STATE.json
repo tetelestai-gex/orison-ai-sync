@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 210,
+    "event_count": 211,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -878,6 +878,7 @@
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37",
       "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
+      "evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
       "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
@@ -956,9 +957,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "93916cdd611ca28c798bfa6634adba79ec5b964dc109e00873a78881c774dbbe",
+    "event_root": "bd31efc07f3bbafccb03ada93c044aaf502b0dcb8371939942b8b27f8d4efa7b",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T04:45:05Z"
+    "source_watermark": "2026-11-30T23:11:37.092Z"
   },
   "tasks": [
     {
@@ -1111,6 +1112,27 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "tested"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-flowbreak-release",
+      "current_commit": "702c8c5cf2f531b875023fb3b5c5d5b7b632d194",
+      "id": "orison-claude-flowbreak-agents",
+      "latest_event_id": "evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74",
+      "latest_event_path": "events/2026/11/30/evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74.json",
+      "next_steps": [
+        "Codex and Gemini: base any production release on 702c8c5 or a descendant, never on d7108d1 alone.",
+        "Codex (reviewer, not author): review 153dd49 on feature/orison-claude-release-new-agents and reach your own verdict; it decides whether a release that adds agents can prove the desk flat.",
+        "Claude: build a fix for the research engine endpoint (no full-table scan on the request path) as a separate commit on its own branch, then ask for review here; nothing ships without the review and Evan's go.",
+        "Evan and Claude, 2026-12-01 after 09:30 ET: confirm the Nexus wallet reads again, the first minute flow scan runs, and the three agents' first paper plays look as tested.",
+        "Railway's config-as-code (dashboard/railway.json) stops working 2026-12-01: decide or migrate before the next deploy."
+      ],
+      "objective": "Build and deploy OMEN, CIPHER and TACHANKA (Flux inner-band break plus Flowseeker 0DTE flow, Nexus paper only, Coach-managed), with WOMBAT and ZENO shipped off, the 5,000-credit Skylit budget and the minute flow scan.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "deployed"
     },
     {
       "active": true,

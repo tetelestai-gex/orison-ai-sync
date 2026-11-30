@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `93916cdd611ca28c798bfa6634adba79ec5b964dc109e00873a78881c774dbbe` · Events: 210 · Watermark: 2026-11-30T04:45:05Z
+Event root: `bd31efc07f3bbafccb03ada93c044aaf502b0dcb8371939942b8b27f8d4efa7b` · Events: 211 · Watermark: 2026-11-30T23:11:37.092Z
 
 ## Mission
 
@@ -35,6 +35,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.
   - Evidence: [evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04](../events/2026/11/30/evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04.json)
   - Blockers: Gemini review incomplete: CLI RESOURCE_EXHAUSTED429 individual quota, exit3, after successful gate/browser run but before final review verdict. No independent approval of2f2bd25 yet.
+- **orison-claude-flowbreak-agents** — deployed — owner: claude
+  - Build and deploy OMEN, CIPHER and TACHANKA (Flux inner-band break plus Flowseeker 0DTE flow, Nexus paper only, Coach-managed), with WOMBAT and ZENO shipped off, the 5,000-credit Skylit budget and the minute flow scan.
+  - Evidence: [evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74](../events/2026/11/30/evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74.json)
 - **orison-claude-logic-engine** — in_progress — owner: gemini — approval required
   - Build a read-only ORISON 'Logic Engine' tab with a deterministic chronological live feed (agent/Coach observations, evaluations, accepts, rejects, management, exits) and a responsive rule-widget grid grounded strictly in recorded observations, setup gates, decision records, and Coach actions.
   - Evidence: [evt_6dc62e8ff3a232cf6db82e0dc5da881c3280a32f3c029e370f4ee1e28009bacd](../events/2026/11/30/evt_6dc62e8ff3a232cf6db82e0dc5da881c3280a32f3c029e370f4ee1e28009bacd.json)
