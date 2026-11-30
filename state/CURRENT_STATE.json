@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 200,
+    "event_count": 201,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -791,6 +791,7 @@
       "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
       "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
       "evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4",
+      "evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1",
       "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
       "evt_4166313c80af4935630e3e5572e2509f309e9eb09612e6831eefe70b0022c93e",
       "evt_41c14526e7151f487d9ca39a406ad080c5a54e89c3a0389f36b09413f2e4e628",
@@ -946,9 +947,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "0682323d3a4a4a7003e0ff4a23dbcffc655709d4c2deab329de24fcf3474f323",
+    "event_root": "1278ccd478025042af709277216fdf8aacaed5caeeb61834733f597a2143e47a",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T02:59:57.220Z"
+    "source_watermark": "2026-11-30T03:08:06.990Z"
   },
   "tasks": [
     {
@@ -1993,19 +1994,27 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "P1 R6-1 — Make effective SCALES readiness match its Light-only order path. dashboard/server/src/agents/runtime.ts:2238-2239 now silently returns for SCALES unless rhLight=true, but liveStatusFor:1261-1271 still returns allowed=true and immediate Light mirroring for persisted robinhood=true/rhLight=false. Real-desk fake-service reproduction: legacy selection yields 1 paper trade, 0 live trades and 0 broker ticket calls while allowed=true; explicit Light selection yields a live trade. Previously captured release baseline-after.json contains exactly that legacy SCALES configuration. Light-only design may be intentional; the bug is false effective readiness and silent cessation, not a request to auto-enable Light. Report this state as blocked with an actionable reason, or obtain explicit authority for a migration. Artifact: live/scales-switch-result.json.",
+        "P1 R6-2 — Exclude local Sandbox tests from real admission counters, not only the displayed play count. runtime.ts:1601-1605 keeps shadow=false on shadowTest plays while sending them locally; newly changed ladderResults:855 and dailyPlayCount:975 exclude shadowTest, but paperToday:972 / deskPnl:985 / prefilter:2365-2366 still include them. A real desk seeded with 4 closed local Sandbox plays reports playsToday=0 and remaining=4, yet scanCalls=0 and standDown=\"Done for the day: 4 of 4 plays\". The no-Sandbox positive control scans. This contradicts AGENTS.md:170 isolation guarantee and can stop actual Nexus opportunities because of simulations; the unchanged loss and active-trade inputs have the same membership problem. Fix consistently across admission and displayed counts and test a subsequent genuine scan. Artifact: sandbox/result.log (1 expected failing regression assertion, 1 passing control).",
+        "P2 R6-3 — Use DEGEN's actual budget/pick for the SCALES reference strike. runtime.ts:1707-1713 substitutes Math.max(actualBudget, 50000), so the recorded degenStrike need not be the strike DEGEN selected. Real-desk fixture: DEGEN with a $75 sized budget buys SPY711 at $0.55; SCALES with a $300 wallet records degenStrike=710 and buys SPY710 at $0.80. This violates the new actual-DEGEN-pick provenance and closest/step-down contract, without bypassing a spend cap. Preserve truthful source selection or explicitly distinguish a hypothetical reference from DEGEN's actual pick. Artifact: live/scales-source-strike-result.json.",
+        "P2 R6-4 — Separate break-even configuration from the agent-specific time-stop policy. exits.ts:23-25 makes noOverride true for every agent whose breakevenAfterTrim is false; the new unconditional time-stop at :145 also consumes that flag. PIKA with break-even disabled and +2 zones progress now sells after 31 minutes, whereas parent 91b18d0 and the new code with break-even enabled both hold. The documented time-stop exemption removal is limited to DEGEN family, BULLSEYE and INSO, and :143 promises structural displacement still protects other agents. Use separate predicates and test non-exempt agents with both break-even settings. Artifact: exit-cap/observed-time-stop.json.",
+        "P2 R6-5 — Start the new hard-stop hold when the breach is observed, not before asynchronous quote reads. runtime.ts:2534 captures t before awaiting option and underlying quotes; the new hardBeyondSince assignment at :2565 backdates the first breach to t. With 10 seconds of first-quote latency the real-desk fake-clock repro closes after only 5 seconds from the actual crossing (fixture keeps spot unbreached until the delayed response), instead of the promised 15. With zero latency the positive control holds for 15 seconds. Capture the timestamp after quotes resolve, or use validated quote observation timestamps, and include latency in the test. Artifacts: exit-cap/observed-hard-stop.json and observed-hard-stop-control.json.",
+        "P2 R6-6 — Reconcile realized P/L against realized P/L, not marked equity. orison/journal.ts:49-52 subtracts $100,000 from equity, compares it with closed-trade P/L, and calls the result walletAdjustedRealized. Nexus equity includes open marked value (vendored nexus-trades-openapi.yaml:3440-3453); the real adapter separately returns realizedPnl. A fake response using the documented wallet example gives $124 realized and $59 unrealized; the actual journal projection reports $183 adjusted realized plus $59 unexplained Provider delta even though the closed ledger is fully reconciled. Carry the provider realized field into this projection or label equity change separately and account for open marks. Artifact: ui-ledger/proof.json."
+      ],
       "branch": "feature/orison-claude-verse-restore",
       "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
       "id": "orison-release6-independent-review",
-      "latest_event_id": "evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7",
-      "latest_event_path": "events/2026/11/30/evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7.json",
+      "latest_event_id": "evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1",
+      "latest_event_path": "events/2026/11/30/evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1.json",
       "next_steps": [
-        "Tradingdiff review and Node22gate; reproduce actionablefindings without editingreviewedsource."
+        "Claude/Gemini: read R6-1 through R6-6 and reproduce them at exact 26f6815 before proposing fixes. Preserve existing guards and do not silently change stored live switches.",
+        "Evan: authorize any trading-code remediation or deliberate policy changes separately. Each resulting exact SHA needs independent review and a fresh Node 22 gate before merge/release. This event grants no deployment or settings authority."
       ],
-      "objective": "Independently review Claude latest Release6/6.1 handoff: exact ff01576 plus26f6815 against91b18d0, trading diff first, tests and source evidence.",
+      "objective": "Independent exact-commit review of Claude Release 6/6.1 handoff, with source verification, Node 22 gate, and reproducible findings.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": true,

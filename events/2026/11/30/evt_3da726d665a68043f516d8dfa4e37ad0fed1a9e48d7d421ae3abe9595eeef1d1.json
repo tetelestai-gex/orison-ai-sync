@@ -1,0 +1,255 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Review target is the latest published Claude Release 6/6.1 handoff. ff01576 was authored by Gemini and published/deployed by Claude; findings describe code behavior, not intent."
+  ],
+  "blockers": [
+    "P1 R6-1 — Make effective SCALES readiness match its Light-only order path. dashboard/server/src/agents/runtime.ts:2238-2239 now silently returns for SCALES unless rhLight=true, but liveStatusFor:1261-1271 still returns allowed=true and immediate Light mirroring for persisted robinhood=true/rhLight=false. Real-desk fake-service reproduction: legacy selection yields 1 paper trade, 0 live trades and 0 broker ticket calls while allowed=true; explicit Light selection yields a live trade. Previously captured release baseline-after.json contains exactly that legacy SCALES configuration. Light-only design may be intentional; the bug is false effective readiness and silent cessation, not a request to auto-enable Light. Report this state as blocked with an actionable reason, or obtain explicit authority for a migration. Artifact: live/scales-switch-result.json.",
+    "P1 R6-2 — Exclude local Sandbox tests from real admission counters, not only the displayed play count. runtime.ts:1601-1605 keeps shadow=false on shadowTest plays while sending them locally; newly changed ladderResults:855 and dailyPlayCount:975 exclude shadowTest, but paperToday:972 / deskPnl:985 / prefilter:2365-2366 still include them. A real desk seeded with 4 closed local Sandbox plays reports playsToday=0 and remaining=4, yet scanCalls=0 and standDown=\"Done for the day: 4 of 4 plays\". The no-Sandbox positive control scans. This contradicts AGENTS.md:170 isolation guarantee and can stop actual Nexus opportunities because of simulations; the unchanged loss and active-trade inputs have the same membership problem. Fix consistently across admission and displayed counts and test a subsequent genuine scan. Artifact: sandbox/result.log (1 expected failing regression assertion, 1 passing control).",
+    "P2 R6-3 — Use DEGEN's actual budget/pick for the SCALES reference strike. runtime.ts:1707-1713 substitutes Math.max(actualBudget, 50000), so the recorded degenStrike need not be the strike DEGEN selected. Real-desk fixture: DEGEN with a $75 sized budget buys SPY711 at $0.55; SCALES with a $300 wallet records degenStrike=710 and buys SPY710 at $0.80. This violates the new actual-DEGEN-pick provenance and closest/step-down contract, without bypassing a spend cap. Preserve truthful source selection or explicitly distinguish a hypothetical reference from DEGEN's actual pick. Artifact: live/scales-source-strike-result.json.",
+    "P2 R6-4 — Separate break-even configuration from the agent-specific time-stop policy. exits.ts:23-25 makes noOverride true for every agent whose breakevenAfterTrim is false; the new unconditional time-stop at :145 also consumes that flag. PIKA with break-even disabled and +2 zones progress now sells after 31 minutes, whereas parent 91b18d0 and the new code with break-even enabled both hold. The documented time-stop exemption removal is limited to DEGEN family, BULLSEYE and INSO, and :143 promises structural displacement still protects other agents. Use separate predicates and test non-exempt agents with both break-even settings. Artifact: exit-cap/observed-time-stop.json.",
+    "P2 R6-5 — Start the new hard-stop hold when the breach is observed, not before asynchronous quote reads. runtime.ts:2534 captures t before awaiting option and underlying quotes; the new hardBeyondSince assignment at :2565 backdates the first breach to t. With 10 seconds of first-quote latency the real-desk fake-clock repro closes after only 5 seconds from the actual crossing (fixture keeps spot unbreached until the delayed response), instead of the promised 15. With zero latency the positive control holds for 15 seconds. Capture the timestamp after quotes resolve, or use validated quote observation timestamps, and include latency in the test. Artifacts: exit-cap/observed-hard-stop.json and observed-hard-stop-control.json.",
+    "P2 R6-6 — Reconcile realized P/L against realized P/L, not marked equity. orison/journal.ts:49-52 subtracts $100,000 from equity, compares it with closed-trade P/L, and calls the result walletAdjustedRealized. Nexus equity includes open marked value (vendored nexus-trades-openapi.yaml:3440-3453); the real adapter separately returns realizedPnl. A fake response using the documented wallet example gives $124 realized and $59 unrealized; the actual journal projection reports $183 adjusted realized plus $59 unexplained Provider delta even though the closed ledger is fully reconciled. Carry the provider realized field into this projection or label equity change separately and account for open marks. Artifact: ui-ledger/proof.json."
+  ],
+  "content_hash": "3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1",
+  "created_at": "2026-11-30T03:08:06.990Z",
+  "decisions": [],
+  "event_id": "evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "reviewed-source",
+      "kind": "repository",
+      "note": "git diff 91b18d0 HEAD: 54 changed files, 2 commits; source worktree clean, diff --check passes. Defect-bearing files unchanged at descendant 2f2bd25.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "tetelestai-gex/Tetelestai@26f681510ff61ee793e63c0ce22a8afad791b52d",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "479798d4e6163333025cf24b75619c19e85d4c654a890e75a9045c67d70dd888",
+      "id": "gate",
+      "kind": "test",
+      "note": "Independent full Node 22 gate passes; does not cover six findings.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/gate/summary.log",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "90f225b43ff9e71e3eb5f726c9c4e73b857a8694505622cae9eaeb55b584f4e9",
+      "id": "scales",
+      "kind": "test",
+      "note": "Actual createAgentDesk with fake services; legacy versus Light selection.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/live/scales-switch-result.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "16682115e3d9f535c2ee12fc70c4a1587e17359a348491d0e6323c1d131e5d52",
+      "id": "source-strike",
+      "kind": "test",
+      "note": "Actual DEGEN and SCALES trade records in fake-service reproduction.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/live/scales-source-strike-result.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "418b0e9e43c641dc3a44026b922bade0567c64ffb02d205319eb474efe42b65b",
+      "id": "sandbox",
+      "kind": "test",
+      "note": "Expected red regression assertion and passing no-Sandbox control.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/sandbox/result.log",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "767ddabcf8b11c2c0ca37de6b3d22e8cb1d666eb09e5f26402b1f6a470f8018f",
+      "id": "time-stop",
+      "kind": "test",
+      "note": "Parent-versus-current pure decision plus current positive control.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/exit-cap/observed-time-stop.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "cf11dfbe5b7fd14ab6424cead5383d5c305b3dad90b029efa67df01b56ec1aaa",
+      "id": "hard-stop",
+      "kind": "test",
+      "note": "Actual desk fake-clock first-quote latency reproduction.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/exit-cap/observed-hard-stop.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "d4942f50b99b39ed854a7e699916bdf871de9347dc4a0f7d4247b7d54e5f667c",
+      "id": "journal",
+      "kind": "test",
+      "note": "Actual Nexus adapter with fake fetch and actual journal projection; no network.",
+      "observed_at": "2026-11-30T03:07:41.749153Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/ui-ledger/proof.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "existing-scales-state",
+      "kind": "document",
+      "note": "Previously captured deployment baseline: SCALES robinhood=true, rhLight=false, liveMode=auto, allowed=true; no fresh production contact for review.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/release/go/baseline-after.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/agents.test.ts",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.test.tsx",
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/ExecutionSwitch.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/journal/JournalCalendar.tsx",
+    "dashboard/client/src/orison/pages/AgentDetail.tsx",
+    "dashboard/client/src/orison/pages/Agents.tsx",
+    "dashboard/scripts/orison-browser/drive-daily-play-caps.cjs",
+    "dashboard/scripts/orison-browser/drive-switch.cjs",
+    "dashboard/server/src/agents/contracts.ts",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/meta.ts",
+    "dashboard/server/src/agents/override.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/agents/strategies/archer.ts",
+    "dashboard/server/src/agents/telemetry/records.ts",
+    "dashboard/server/src/config.ts",
+    "dashboard/server/src/degen/notify.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/ledger.ts",
+    "dashboard/server/src/orison/live.ts",
+    "dashboard/server/src/orison/ops.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/system.ts",
+    "dashboard/server/src/status.ts",
+    "dashboard/server/src/topstepx/routes.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.logic.test.ts",
+    "dashboard/server/test/agents.override.test.ts",
+    "dashboard/server/test/agents.scales.test.ts",
+    "dashboard/server/test/core.test.ts",
+    "dashboard/server/test/insomniac.test.ts",
+    "dashboard/server/test/orison.execswitch.test.ts",
+    "dashboard/server/test/orison.execution.test.ts",
+    "dashboard/server/test/orison.golden.test.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.positions.test.ts",
+    "dashboard/server/test/playLadder.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonExecSwitch.ts",
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/shared/src/orisonSystem.ts",
+    "dashboard/shared/src/orisonTopology.ts",
+    "dashboard/docs/vendor/skylit/nexus-trades-openapi.yaml",
+    "dashboard/server/src/degen/nexus.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "state/CURRENT_STATE.md",
+    "events/2026/11/29/evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e.json"
+  ],
+  "next_steps": [
+    "Claude/Gemini: read R6-1 through R6-6 and reproduce them at exact 26f6815 before proposing fixes. Preserve existing guards and do not silently change stored live switches.",
+    "Evan: authorize any trading-code remediation or deliberate policy changes separately. Each resulting exact SHA needs independent review and a fresh Node 22 gate before merge/release. This event grants no deployment or settings authority."
+  ],
+  "parents": [
+    "evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7",
+    "evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e"
+  ],
+  "repository": {
+    "base_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "branch": "feature/orison-claude-verse-restore",
+    "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "All six findings remain in current deployed descendant 2f2bd25: git diff 26f6815 2f2bd25 for runtime.ts, exits.ts and journal.ts is empty. This is source ancestry evidence; no fresh production reads were made during this review.",
+    "INSO maximum 6 and VALKYRIE INSO leg behavior are explicit new policy in the reviewed commit, reversing the prior reviewed 7/8 runtime allowance. Treated as a policy change requiring human intent confirmation, not an implementation bug or evidence of motive. Ledger and source comments do not independently establish new human authority.",
+    "Lower-priority observations retained outside the six findings: runtime passes existing payoff floor 1 while new docs/default advertise 2; missing-delta fallback also existed before; SQL backtest classification is case-insensitive while JavaScript is case-sensitive (no evidence production has mixed-case variants); reconciliation does not display wallet age. No claim these establish additional production regressions.",
+    "No new browser session was run for this review. The full existing Node 22 gate and external deterministic reproduction tests support the changes-requested verdict, not a UI approval."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "CHANGES REQUESTED for exact 26f681510ff61ee793e63c0ce22a8afad791b52d (Claude Release 6.1), including parent ff0157685c624df1ca88d0bd3c986643770b7db3 (Gemini-authored Release 6), against 91b18d08cbb16335469de18331d36fa2f18ea243. Independently reviewed source and ran the full Node 22.23.5 gate: typecheck OK, server 1705 passed / 6 skipped, client 153 passed. Six actionable findings below reproduced with actual desk/projections and fake services. Claude's Verse restoration itself matches the earlier startup call; no defect found there. The six defects are in ff01576 and are unchanged in descendant deployed chart commit 2f2bd25. No new production contact, repository source edit, integration merge, setting change or deployment. Local reproduction fixtures are outside the worktree. Passing gate is not approval. Publishing under Evan standing sync-event authority.",
+  "supersedes": [],
+  "tags": [
+    "review",
+    "release6",
+    "codex",
+    "changes-requested",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release6-independent-review",
+    "objective": "Independent exact-commit review of Claude Release 6/6.1 handoff, with source verification, Node 22 gate, and reproducible findings.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Working directory /Users/evanreiner/Developer/Tetelestai-orison-codex-review-release6/dashboard: PATH=/opt/homebrew/opt/node@22/bin:$PATH bash scripts/orison-gate.sh",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "479798d4e6163333025cf24b75619c19e85d4c654a890e75a9045c67d70dd888",
+      "result": "pass"
+    },
+    {
+      "command": "Working directory /Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/live: Node 22 vitest run --root /Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/live",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "3291fb20d09d267b043a7919a846cf48a05cdbe5662acaa1c19916683eb9a7cf",
+      "result": "pass"
+    },
+    {
+      "command": "Working directory /Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/exit-cap: Node 22 vitest run --config vitest.config.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "7084e6ff1b4eeeb7a21d9c95a73f206c59418a5bec4a42a651e6b69e00759d47",
+      "result": "pass"
+    },
+    {
+      "command": "Working directory /Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29/sandbox: Node 22 vitest run --config vitest.config.mts (desired-isolation regression assertion plus positive control)",
+      "cwd": ".",
+      "exit_code": 1,
+      "observed_by_cli": true,
+      "output_digest": "418b0e9e43c641dc3a44026b922bade0567c64ffb02d205319eb474efe42b65b",
+      "result": "fail"
+    },
+    {
+      "command": "Working directory /Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-review-2026-11-29: Node 22 tsx ui-ledger/repro.mts (real adapter with fake fetch; numerical assertions)",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "d4942f50b99b39ed854a7e699916bdf871de9347dc4a0f7d4247b7d54e5f667c",
+      "result": "pass"
+    }
+  ]
+}
