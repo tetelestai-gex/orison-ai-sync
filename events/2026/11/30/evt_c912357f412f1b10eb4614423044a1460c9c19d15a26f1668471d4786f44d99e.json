@@ -1,0 +1,164 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "c912357f412f1b10eb4614423044a1460c9c19d15a26f1668471d4786f44d99e",
+  "created_at": "2026-11-30T04:06:41.738Z",
+  "decisions": [],
+  "event_id": "evt_c912357f412f1b10eb4614423044a1460c9c19d15a26f1668471d4786f44d99e",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-fix-commit",
+      "kind": "repository",
+      "note": "Clean own branch, non-force push. Descendant of reportedproduction91d9406.",
+      "observed_at": "2026-11-30T04:06:41.481758Z",
+      "reference": "https://github.com/tetelestai-gex/Tetelestai/commit/601718d132ea2e4948b7068e55dad04f428e2877",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "0be6429970d281a555d35de9e59e7be2dbd064f8f5ece617dbb696bd56dd8151",
+      "id": "final-node22-gate",
+      "kind": "test",
+      "note": "Node22.23.5 typecheckOK,1793server+6skipped,189client.",
+      "observed_at": "2026-11-30T04:06:41.481758Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/gate-final-r2/summary.log",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "0714b88b139d89496f1300e83d0abdd0ff0ad4c4099c1d44b55c981f0bad9658",
+      "id": "claude-initial-review",
+      "kind": "ai_report",
+      "note": "Actual Claude Code sonnet5.5 APPROVED prior8c99ea3 with4P3; independentgate. This is not final601718d approval.",
+      "observed_at": "2026-11-30T04:06:41.481758Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/claude-review-initial.md",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "46366550c23fffd8c9da265421291524cb6361c27df3c5674917fd5049f902ee",
+      "id": "browser-r2-proof",
+      "kind": "test",
+      "note": "24/24;77requests; unchangedclient, screenshots visuallyinspected.",
+      "observed_at": "2026-11-30T04:06:41.481758Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/browser-r2/results.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/journal/JournalCalendar.tsx",
+    "dashboard/client/src/orison/journal/NexusBalanceLine.test.tsx",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/drive-release6-fixes.cjs",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/preNews.ts",
+    "dashboard/server/src/agents/recording/service.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/stats.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/insights/scorecard.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/story/assemble.ts",
+    "dashboard/server/src/vapor/sources.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.release6.exits.test.ts",
+    "dashboard/server/test/agents.release6.sandbox.test.ts",
+    "dashboard/server/test/agents.release6.scales.test.ts",
+    "dashboard/server/test/fixtures/agentDesk.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.nexusReconciliation.test.ts",
+    "dashboard/server/test/release6.sandboxConsumers.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/journal/JournalCalendar.tsx",
+    "dashboard/client/src/orison/journal/NexusBalanceLine.test.tsx",
+    "dashboard/client/src/orison/journal/journal.css",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/drive-release6-fixes.cjs",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/preNews.ts",
+    "dashboard/server/src/agents/recording/service.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/stats.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/insights/scorecard.ts",
+    "dashboard/server/src/orison/balances.ts",
+    "dashboard/server/src/orison/journal.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/story/assemble.ts",
+    "dashboard/server/src/vapor/sources.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.release6.exits.test.ts",
+    "dashboard/server/test/agents.release6.sandbox.test.ts",
+    "dashboard/server/test/agents.release6.scales.test.ts",
+    "dashboard/server/test/fixtures/agentDesk.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/orison.nexusReconciliation.test.ts",
+    "dashboard/server/test/release6.sandboxConsumers.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orison.ts"
+  ],
+  "next_steps": [
+    "Receive Claude final exactcommitreview and gate; publish review/releasecandidate ifapproved; stop for Evan approval."
+  ],
+  "parents": [
+    "evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9"
+  ],
+  "repository": {
+    "base_commit": "91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6",
+    "branch": "feature/orison-codex-release6-fixes-r2",
+    "current_commit": "601718d132ea2e4948b7068e55dad04f428e2877",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Claude final exact-SHA review is running; priorapproval applies only8c99ea3.",
+    "Unlabelled historical lessons have no trustworthy Sandbox provenance and remain unchanged; explicitly tagged legacy notes are excluded from decision inputs.",
+    "Research engine91d9406 is preserved as deployed/reportedinledger; unrelated research feature correctness is not certified by this six-fix review.",
+    "Evan approval required before deployment. No production contact in this task."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "SUPERSEDING IMPLEMENTED exact 601718d132ea2e4948b7068e55dad04f428e2877 on own branch feature/orison-codex-release6-fixes-r2, non-force pushed. Preserves newly reported production91d9406 research engine and existing charts. Commits relative91d9406: 5eeec39 (six Release6 fixes, range-diff identical to8c99ea3) then601718d (complete isolation and review follow-ups). The original six corrections remain: honest SCALES readiness; separate genuine/Sandbox admission, stats and Coach; actual recorded DEGEN strike or explicit budgeted rule reference; separate structural time stop and break-even predicate; hard-stop hold measured after quote reads; actual provider realized P/L with partial exits, historical Sandbox and stale/unavailable labeling. Actual Claude Code independently APPROVED prior8c99ea3 after its own Node22 gate and listed4P3 findings. All4 addressed: preserve original Sandbox setup outcome on repeats; retain explicit strike provenance/fallback sizing and label failure/mirror messages; registry SCALES tags require Light; all identified legacy-only analytics/history filters now recognize shadowTest. Additional reproduced Sandbox lesson sizing leak fixed: read-only lesson query excludes tagged Sandbox BEFORE LIMIT; genuine risk lessons remain effective and history stays visible. No schema/data migration or stored-setting changes. Final Node22.23.5 gate PASSED:1793server+6skipped,189client. Browser proof on unchanged client24/24 with77requests and no writes/off-origin/JS errors; exactcommit rerun in progress. Claude is now re-reviewing final exact601718d in its dedicated detached worktree and running its own gate. No integration/main/futures-forge change, production contact or deploy; stop for Evan approval after finalreview.",
+  "supersedes": [
+    "evt_8a4659d8f4aca845e36d5d42bc85a42eeff6e37be68a4c291608f916c90e31d9"
+  ],
+  "tags": [
+    "codex",
+    "release6",
+    "fixes",
+    "trading-code",
+    "claude-review"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-release6-fixes",
+    "objective": "Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "bash scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "0be6429970d281a555d35de9e59e7be2dbd064f8f5ece617dbb696bd56dd8151",
+      "result": "pass"
+    }
+  ]
+}
