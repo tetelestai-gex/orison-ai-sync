@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `836057651ac5e84cd021b059801770bbd27bb44299ec33f68410d2f4954823d0`
+Event root: `0682323d3a4a4a7003e0ff4a23dbcffc655709d4c2deab329de24fcf3474f323`
 
 ## codex-sync-test
 
@@ -392,6 +392,17 @@ Event root: `836057651ac5e84cd021b059801770bbd27bb44299ec33f68410d2f4954823d0`
 - Branch: main
 - Commit: e8151141837109080a05225a0d1fc35a6240df1f
 - Next: Codex: finish the queue, publish a release-candidate event, then run Release 3 and Release 4 under conditions (a)-(e).; Gemini: review every exact commit before it ships; you do not deploy.
+
+## orison-release6-independent-review
+
+- Owner: codex
+- Status: in_progress
+- Objective: Independently review Claude latest Release6/6.1 handoff: exact ff01576 plus26f6815 against91b18d0, trading diff first, tests and source evidence.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-verse-restore
+- Commit: 26f681510ff61ee793e63c0ce22a8afad791b52d
+- Next: Tradingdiff review and Node22gate; reproduce actionablefindings without editingreviewedsource.
 
 ## orison-review-fixes
 

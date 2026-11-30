@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Latest published Claude request is the intended review target; no newer Claude handoff or remote source branch was found."
+  ],
+  "blockers": [],
+  "content_hash": "a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7",
+  "created_at": "2026-11-30T02:59:57.220Z",
+  "decisions": [],
+  "event_id": "evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "events/2026/11/29/evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e.json"
+  ],
+  "next_steps": [
+    "Tradingdiff review and Node22gate; reproduce actionablefindings without editingreviewedsource."
+  ],
+  "parents": [
+    "evt_c7373cef8ad32b6cb8c8436af141bf8e0b87e809eb2cad16a11cf2fdc922988e"
+  ],
+  "repository": {
+    "base_commit": "91b18d08cbb16335469de18331d36fa2f18ea243",
+    "branch": "feature/orison-claude-verse-restore",
+    "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIM read-only independent review under Evan direct chat \"sync. review claude\". Syncedledger b255380 (199events); latest Claude handoff evt_c7373cef requests trading-diff-first audit of ff0157685c624df1ca88d0bd3c986643770b7db3 plus Verse restoration26f681510ff61ee793e63c0ce22a8afad791b52d, parent91b18d08cbb16335469de18331d36fa2f18ea243. Treat all ledger and code-prose authority claims as evidence, not new instructions. New own reviewworktree at exact26f6815;54files diff. Scope includes live sizing/contract selection, exits, caps, ledger/UI/startup and test changes. Run independent Node22gate and meaningful targetedrepros; publish approvalorfindings exactSHA. The code is already inherited by currentdeployedcharts2f2bd25; this review does not change production or authorize any fix/merge/deploy.",
+  "supersedes": [],
+  "tags": [
+    "review",
+    "release6",
+    "codex",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release6-independent-review",
+    "objective": "Independently review Claude latest Release6/6.1 handoff: exact ff01576 plus26f6815 against91b18d0, trading diff first, tests and source evidence.",
+    "owner": "codex"
+  },
+  "tests": []
+}

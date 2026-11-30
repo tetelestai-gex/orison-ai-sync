@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `836057651ac5e84cd021b059801770bbd27bb44299ec33f68410d2f4954823d0` · Events: 199 · Watermark: 2026-11-30T00:55:23.434Z
+Event root: `0682323d3a4a4a7003e0ff4a23dbcffc655709d4c2deab329de24fcf3474f323` · Events: 200 · Watermark: 2026-11-30T02:59:57.220Z
 
 ## Mission
 
@@ -190,6 +190,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-release-dashboard-charts** — deployed — owner: codex
   - Release exact2f2bd25 charts to the existing Railway service under Evan direct deploy instruction, with fresh baseline, guarded procedure and parity evidence.
   - Evidence: [evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5](../events/2026/11/30/evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5.json)
+- **orison-release6-independent-review** — in_progress — owner: codex
+  - Independently review Claude latest Release6/6.1 handoff: exact ff01576 plus26f6815 against91b18d0, trading diff first, tests and source evidence.
+  - Evidence: [evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7](../events/2026/11/30/evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7.json)
 - **orison-review-fixes** — implemented — owner: claude
   - Address Codex's changes-requested reviews of b10fdb2 and f7e4ef8 (and Gemini's non-blocking notes), fixed forward at the tip of the stack.
   - Evidence: [evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c](../events/2026/11/23/evt_cd60b5e748cf4393a8663d851848e9d78a6d63d052b647c93f5af5047379924c.json)

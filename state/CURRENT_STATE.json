@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 199,
+    "event_count": 200,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -865,6 +865,7 @@
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
+      "evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
       "evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37",
       "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
@@ -945,9 +946,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "836057651ac5e84cd021b059801770bbd27bb44299ec33f68410d2f4954823d0",
+    "event_root": "0682323d3a4a4a7003e0ff4a23dbcffc655709d4c2deab329de24fcf3474f323",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T00:55:23.434Z"
+    "source_watermark": "2026-11-30T02:59:57.220Z"
   },
   "tasks": [
     {
@@ -1988,6 +1989,23 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "deployed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-claude-verse-restore",
+      "current_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+      "id": "orison-release6-independent-review",
+      "latest_event_id": "evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7",
+      "latest_event_path": "events/2026/11/30/evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7.json",
+      "next_steps": [
+        "Tradingdiff review and Node22gate; reproduce actionablefindings without editingreviewedsource."
+      ],
+      "objective": "Independently review Claude latest Release6/6.1 handoff: exact ff01576 plus26f6815 against91b18d0, trading diff first, tests and source evidence.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,
