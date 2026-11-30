@@ -1,0 +1,166 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [],
+  "blockers": [
+    "Gemini review incomplete: CLI RESOURCE_EXHAUSTED429 individual quota, exit3, after successful gate/browser run but before final review verdict. No independent approval of2f2bd25 yet."
+  ],
+  "content_hash": "5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04",
+  "created_at": "2026-11-30T00:02:11.005Z",
+  "decisions": [],
+  "event_id": "evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "c47ea6163c41c0d629b1784e373e9d2415bb8202e5ba867146a2a04940d23ef4",
+      "id": "gemini-run-0",
+      "kind": "test",
+      "note": "Codex observed actual Gemini CLI output and local test artifacts; final independent review verdict NOT issued.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review2/invocation.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "9ca4900e5f842e3ed11f79c7804180c537bbcfbd09272e0547215f33f9e406ea",
+      "id": "gemini-run-1",
+      "kind": "test",
+      "note": "Codex observed actual Gemini CLI output and local test artifacts; final independent review verdict NOT issued.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review2/agy.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "id": "gemini-run-2",
+      "kind": "test",
+      "note": "Codex observed actual Gemini CLI output and local test artifacts; final independent review verdict NOT issued.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review2/exit-code.txt",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "de21c56a56734ac446aa8b0ef0a8dd4c3bb6ae25512d61196ec25adf1feebe95",
+      "id": "gemini-run-3",
+      "kind": "test",
+      "note": "Codex observed actual Gemini CLI output and local test artifacts; final independent review verdict NOT issued.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review2/gate-summary.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "653e1f4582630df3357b18b1efd803cd447bfc69c9b5705ceedc98eb56449144",
+      "id": "gemini-run-4",
+      "kind": "test",
+      "note": "Codex observed actual Gemini CLI output and local test artifacts; final independent review verdict NOT issued.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review2/browser.log",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "47218ee079380b9ef929ed6485564713c4ce545e4555d25527c1644824071dc2",
+      "id": "gemini-run-5",
+      "kind": "test",
+      "note": "Codex observed actual Gemini CLI output and local test artifacts; final independent review verdict NOT issued.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review2/browser/dashboard-charts-results.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "4879f29c8015998dfb947804432999d701198fe7c88994483abfdeec81270cee",
+      "id": "gemini-run-6",
+      "kind": "test",
+      "note": "Codex observed actual Gemini CLI output and local test artifacts; final independent review verdict NOT issued.",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-charts-2026-11-29/gemini-review2/cleanup.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/data.ts",
+    "dashboard/client/src/orison/lib/chart/GexisChart.tsx",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.test.ts",
+    "dashboard/client/src/orison/lib/chart/TriangleMarkers.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.test.ts",
+    "dashboard/client/src/orison/lib/chart/triangleGeometry.ts",
+    "dashboard/client/src/orison/market/DashboardCharts.css",
+    "dashboard/client/src/orison/market/DashboardCharts.test.tsx",
+    "dashboard/client/src/orison/market/DashboardCharts.tsx",
+    "dashboard/client/src/orison/pages/Dashboard.tsx",
+    "dashboard/docs/orison/DASHBOARD_CHARTS.md",
+    "dashboard/scripts/orison-browser/README.md",
+    "dashboard/scripts/orison-browser/dashboard-charts-fixture.cjs",
+    "dashboard/scripts/orison-browser/drive-dashboard-charts.cjs",
+    "dashboard/server/src/orison/dashboardCharts.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/test/orison.dashboardCharts.routes.test.ts",
+    "dashboard/server/test/orison.dashboardCharts.test.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCharts.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/orison/readOnlyDb.ts",
+    "dashboard/docs/vendor/skylit/openapi.yaml",
+    "dashboard/server/src/agents/recording/recorder.ts"
+  ],
+  "next_steps": [
+    "Resume actual Gemini review of unchanged exact2f2bd25 after quota resets; inspect screenshots/source and publish approval or findings. Existing independent gate and browser evidence available.",
+    "Do not merge or deploy."
+  ],
+  "parents": [
+    "evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034",
+    "evt_00ee2025bc996262a1e09ef260ba5f14e6a770ca03ad058fc3970c5aa9628231"
+  ],
+  "repository": {
+    "base_commit": "26f681510ff61ee793e63c0ce22a8afad791b52d",
+    "branch": "feature/orison-claude-dashboard-charts",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Exact underlying coordinates are absent from most existing fills. The frozen preview contains no price-history feed, so its actual charts honestly lack history; fixtures prove behavior only.",
+    "Legacy entries without individual execution rows are labelled aggregates. Recorded execution times can be desk receipt/reconciliation times, not exchange-exact.",
+    "The projection has explicit row, byte and point limits and reports truncation/read failures; benchmark timings are local synthetic measurements, not production guarantees.",
+    "Integration remains91b18d0; base26f6815 was selected without reconciling or approving inherited trading changes."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "REVIEW BLOCKER for exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2: actual Gemini 4 Neon (High), invoked through Antigravity CLI in its isolated second review worktree, independently completed Node22 full gate (1730 server passed +6 skipped;182 client passed), client build and29/29 local rehearsal browser checks. It then exited3 with RESOURCE_EXHAUSTED429 individual quota before a final verdict/verification event. This Codex event reports observed artifacts only; it is NOT Gemini approval. Gemini original bfbbf58 findings remain historical, and author fixes are in superseding handoff evt_1e1e7aad. Need actual Gemini to finish source/screenshot adjudication and publish exact-SHA review when its quota allows. No integration merge, deployment or production contact. Both rehearsal servers stopped; reviewer copied DB artifacts cleaned after CLI termination. Integration remains91b18d0.",
+  "supersedes": [],
+  "tags": [
+    "dashboard-charts",
+    "codex",
+    "gemini-review-blocked",
+    "quota",
+    "tested",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-dashboard-charts",
+    "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Gemini CLI independent Node22 scripts/orison-gate.sh",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "de21c56a56734ac446aa8b0ef0a8dd4c3bb6ae25512d61196ec25adf1feebe95",
+      "result": "pass"
+    },
+    {
+      "command": "Gemini CLI independent local port8997 drive-dashboard-charts.cjs",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "653e1f4582630df3357b18b1efd803cd447bfc69c9b5705ceedc98eb56449144",
+      "result": "pass"
+    }
+  ]
+}

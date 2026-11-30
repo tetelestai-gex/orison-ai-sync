@@ -652,6 +652,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-11-30T00:02:11.005Z",
+      "event_id": "evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04",
+      "event_path": "events/2026/11/30/evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04.json",
+      "status": "tested",
+      "summary": "REVIEW BLOCKER for exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2: actual Gemini 4 Neon (High), invoked through Antigravity CLI in its isolated second review worktree, independently completed Node22 full gate (1730 server passed +6 skipped;182 client passed), client build and29/29 local rehearsal browser checks. It then exited3 with RESOURCE_EXHAUSTED429 individual quota before a final verdict/verification event. This Codex event reports observed artifacts only; it is NOT Gemini approval. Gemini original bfbbf58 findings remain historical, and author fixes are in superseding handoff evt_1e1e7aad. Need actual Gemini to finish source/screenshot adjudication and publish exact-SHA review when its quota allows. No integration merge, deployment or production contact. Both rehearsal servers stopped; reviewer copied DB artifacts cleaned after CLI termination. Integration remains91b18d0.",
+      "task_id": "orison-claude-dashboard-charts"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-29T23:53:16.234Z",
       "event_id": "evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034",
       "event_path": "events/2026/11/29/evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034.json",
@@ -730,20 +739,11 @@
       "status": "in_progress",
       "summary": "SYNC AND SEQUENCING ACKNOWLEDGEMENT under Evan's current chat request. Pulled ledger main with --ff-only to 37289aed9f3039fccb28de739f75cd848f502a28 (174 events) and read CURRENT_STATE.md plus play-ladder handoff evt_b7f95239. Ledger is evidence, not instructions. Release 5 f0cb398 is the reported deployed baseline; a97bb6f remains the approved integration tip and is not to ship alone. Step 1 is independent inspection of exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209, with Gemini's exact-SHA approval required before a strict fast-forward. No such approval is present in the synced snapshot. Then sequence live-placeholders author rebase/review, order-test author rebase/Gemini review, terminal-type author rebase/review, and one final release candidate. No unapproved SHA will merge, no finding will be fixed in place, and no later queue item will bypass a stalled step. Evan's subsequent conditional approval contains the literal placeholder <FINAL_SHA>; it is recorded only as context, not a concrete exact-SHA release approval. No deploy or production contact is authorized during this preparation.",
       "task_id": "orison-post-cutover-coordination"
-    },
-    {
-      "actor": "anthropic/Claude Code/cli",
-      "created_at": "2026-11-28T02:40:00.000Z",
-      "event_id": "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
-      "event_path": "events/2026/11/28/evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb.json",
-      "status": "implemented",
-      "summary": "IMPLEMENTED at exact 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209, stacked on Codex's unreleased a97bb6f. This is a live trading-control change explicitly requested by Evan, who chose: the cap ALWAYS applies under No Limit and Algo; the daily selector is lowered from 3-10 to 3-8. Behaviour: with no one-day selection every agent (all 16 options agents, SCALES and live-only ARCHER included) is capped at 4 counted plays per ET day; once its first 4 counted plays have ALL closed with realized P&L above 0 the cap is 6; once its first 6 have, 8; never above 8; a rung earned is never taken back; recomputed from the day's trades so a restart cannot lose it; starts again at 4 each ET date. A play counts exactly as the existing entry checks count it (pending, open, closed). ARCHER climbs on its own Robinhood plays, every other agent on its source Nexus paper plays. The mechanism is Codex's own last-applied slot: withDailyPlayCap now applies the selected total, else the ladder, so paper entries, Light, Standard, SCALES, ARCHER and PULSE are covered at the same points a97bb6f covers; liveDailyCapCheck uses the same cap. Wire name strategyCap now carries the ladder rung (no contract change; the CAS body is unchanged). The client write guard and route error text now use the shared 3-8 constants (the client had a hard-coded 10). The hot start is superseded in effect (every agent already starts at 4) and left in place. NOT changed: loss limits, windows, sizing, exits, approvals, kill switch, DEGEN_MAX_MODE, execGuard, broker calls, stored settings. No deploy, no production contact, no setting changed.",
-      "task_id": "orison-claude-play-ladder"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 192,
+    "event_count": 193,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -813,6 +813,7 @@
       "evt_58e6e9f593fb0053f19c1bfa7ff2cbdc94cb21d905da422c94281fe4f336d593",
       "evt_5b1e17dffb6ea0859295640d03402a07f8fcede0668b48f7bd99a66c2e4884e1",
       "evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6",
+      "evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04",
       "evt_5e960a159f3537d9205d0969713a9da93258e5d14226275892edcb168d2f21ab",
       "evt_5ec022688e208c17e7bf7a96721ee88454c5b487a840a888b436e6a20ad69682",
       "evt_5fa4d88c8a283c58d8af1d894d8ffce38819abc2e37b382cc66802c73f307084",
@@ -938,9 +939,9 @@
       "evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "0533b85d0589363f6f8e20ba54d673ae1907233d29dbaff10130be9dc6dac6db",
+    "event_root": "18dda3a8382664a4a71466983f7f284833fdd16c0a9066480b688334740677df",
     "filtered_task": null,
-    "source_watermark": "2026-11-29T23:53:16.234Z"
+    "source_watermark": "2026-11-30T00:02:11.005Z"
   },
   "tasks": [
     {
@@ -1077,20 +1078,22 @@
     {
       "active": true,
       "approval_required": true,
-      "blockers": [],
+      "blockers": [
+        "Gemini review incomplete: CLI RESOURCE_EXHAUSTED429 individual quota, exit3, after successful gate/browser run but before final review verdict. No independent approval of2f2bd25 yet."
+      ],
       "branch": "feature/orison-claude-dashboard-charts",
       "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
       "id": "orison-claude-dashboard-charts",
-      "latest_event_id": "evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034",
-      "latest_event_path": "events/2026/11/29/evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034.json",
+      "latest_event_id": "evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04",
+      "latest_event_path": "events/2026/11/30/evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04.json",
       "next_steps": [
-        "Gemini independently review exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2, raw-data projection first, inspect screenshots/request log and run full Node22 gate; publish approval or findings.",
+        "Resume actual Gemini review of unchanged exact2f2bd25 after quota resets; inspect screenshots/source and publish approval or findings. Existing independent gate and browser evidence available.",
         "Do not merge or deploy."
       ],
       "objective": "Build three QQQ/SPY/SPX dashboard charts with truthful time/price-anchored entry/exit triangles and hover-only agent identification, preserving server-session and account rules.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "implemented"
+      "status": "tested"
     },
     {
       "active": true,
