@@ -1,0 +1,111 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783",
+  "created_at": "2026-11-30T04:20:43.172Z",
+  "decisions": [],
+  "event_id": "evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "evan-deploy-instruction",
+      "kind": "user_decision",
+      "note": "Codex records Evan's direct instruction; this is not a fabricated human-actor event.",
+      "observed_at": "2026-11-30T04:20:42.949675Z",
+      "reference": "Current user chat: Deploy, directly following candidate d7108d1",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "9f28c98ef09efa110c66597df0c6ff358c6acceca181a8cd74919aea352fc19a",
+      "id": "baseline-before",
+      "kind": "document",
+      "note": "Complete fresh connection baseline; variable names only.",
+      "observed_at": "2026-11-30T04:20:42.949675Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/baseline-before.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "ab53c125a1a66ab1c7d25ba65e5900906a5d622076514224d8a7f33ac9ea9583",
+      "id": "supplemental-preflight",
+      "kind": "document",
+      "note": "GET-only flatness, approvals, market session and research schedule checks.",
+      "observed_at": "2026-11-30T04:20:42.949675Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/preflight.json",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "e3f597a5bf0d133a591423e045442fe7db8171d71a60454a727602c618aa5da6",
+      "id": "dry-run-plan",
+      "kind": "test",
+      "note": "Dry run read in full; exit 0, no checked blockers.",
+      "observed_at": "2026-11-30T04:20:42.949675Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/dry-run.log",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "digest": "ec5791c6269b86f1eb6423b07cb75be690f0c490266876ca21a600767948af6a",
+      "id": "current-deployment",
+      "kind": "ci",
+      "note": "Existing service current deployment de3fc9a4 SUCCESS; no other pending deployment.",
+      "observed_at": "2026-11-30T04:20:42.949675Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-release6-fixes-2026-11-29/release-d7108d1/deployments-before.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/docs/orison/RELEASE.md",
+    "dashboard/server/scripts/orison-release.ts",
+    "dashboard/server/scripts/orison-baseline.ts",
+    "dashboard/server/src/orison/release.ts",
+    "dashboard/server/src/orison/baseline.ts"
+  ],
+  "next_steps": [
+    "Run the guarded release once with --go --confirm DEPLOY d7108d1; publish exact outcome and stop on a non-clean result."
+  ],
+  "parents": [
+    "evt_665f2160a2f552f69f3abc9f4eef0cb708eb8c6d987a92bf22241e1141a8696f",
+    "evt_02ad758a25b4efd87896f01a11473a5835400d3aca7f00cef7be6af9ad433c15"
+  ],
+  "repository": {
+    "base_commit": "91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6",
+    "branch": "HEAD (detached release worktree)",
+    "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "The approved SCALES readiness correction will produce a parity difference; the release tool is not modified to suppress it.",
+    "Historical unlabelled Coach lessons/adjustments remain unchanged."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "DEPLOYMENT CLAIM + FRESH BASELINE + DRY-RUN PLAN. Evan directly replied \"Deploy\" after the final exact-SHA release candidate d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a. Actual Claude exact-commit approval is recorded in evt_02ad758a. Own release worktree is clean and detached at this SHA; npm ci completed under Node 22.23.5. Current Railway deployment de3fc9a4-0139-430b-996a-7c8f5a012c07 is SUCCESS and corresponds to reported source 91d9406. The designated known-good source remains f0cb398f2678316150cd3fd2d66229723d890eaf; no rollback is authorized. Baseline at 2026-11-30T04:17:03Z is complete with no warnings: health OK, Robinhood connected to masked account 6017, 0 open positions and 0 working desk orders, 49 variable names. Supplemental read-only checks at 04:18:43Z confirm broker positions/orders empty, no Robinhood prompts or pending requests, no live open/working/pending/unresolved rows, no research/backtest job, INSOMNIAC running false, VAPOR running false, Forge timer inactive/busy null, ForgeX busy null. Server session is closed/weekend; desk lastTickAt is fresh. Dry run exits 0 with no checked blockers. Plan: local typecheck/tests/build, read current deployment, upload clean git export of dashboard/ using railway up --ci, health/baseline and ORISON entry probes, parity comparison. The sole intended reporting difference is SCALES allowed true -> false for its existing Standard selection (robinhood=true, rhLight=false); the order path was already blocked and no stored switch changes. The unmodified parity tool will flag this difference. If it ends RELEASE NOT CLEAN, preserve exact output and stop; never roll back automatically. No setting, variable, secret, volume, connection, cap, approval or Git branch changes are authorized by this release.",
+  "supersedes": [],
+  "tags": [
+    "codex",
+    "release",
+    "deployment",
+    "baseline",
+    "dry-run",
+    "user-approved"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-release6-fixes-deploy",
+    "objective": "Deploy Evan-approved exact d7108d1 through the guarded release procedure, verify the result, and publish the evidence without changing settings or rolling back.",
+    "owner": "codex"
+  },
+  "tests": []
+}

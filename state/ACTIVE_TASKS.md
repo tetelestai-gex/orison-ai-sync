@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `23e45a215144db4f666186d9f799a106bd87fbd9c4afbd691793d9b0e5109cbb`
+Event root: `bcd8d231e9f7013bc40c2794fe787feb433a8de0225f90503055b21e8a5a9915`
 
 ## codex-sync-test
 
@@ -404,6 +404,17 @@ Event root: `23e45a215144db4f666186d9f799a106bd87fbd9c4afbd691793d9b0e5109cbb`
 - Branch: main
 - Commit: e8151141837109080a05225a0d1fc35a6240df1f
 - Next: Codex: finish the queue, publish a release-candidate event, then run Release 3 and Release 4 under conditions (a)-(e).; Gemini: review every exact commit before it ships; you do not deploy.
+
+## orison-release6-fixes-deploy
+
+- Owner: codex
+- Status: in_progress
+- Objective: Deploy Evan-approved exact d7108d1 through the guarded release procedure, verify the result, and publish the evidence without changing settings or rolling back.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: HEAD (detached release worktree)
+- Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
+- Next: Run the guarded release once with --go --confirm DEPLOY d7108d1; publish exact outcome and stop on a non-clean result.
 
 ## orison-release6-independent-review
 

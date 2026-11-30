@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 207,
+    "event_count": 208,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -844,6 +844,7 @@
       "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
       "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
       "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
+      "evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783",
       "evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3",
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
       "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
@@ -953,9 +954,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "23e45a215144db4f666186d9f799a106bd87fbd9c4afbd691793d9b0e5109cbb",
+    "event_root": "bcd8d231e9f7013bc40c2794fe787feb433a8de0225f90503055b21e8a5a9915",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T04:13:31.436Z"
+    "source_watermark": "2026-11-30T04:20:43.172Z"
   },
   "tasks": [
     {
@@ -2033,6 +2034,23 @@
       "owner": "gemini",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "deployed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "HEAD (detached release worktree)",
+      "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+      "id": "orison-release6-fixes-deploy",
+      "latest_event_id": "evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783",
+      "latest_event_path": "events/2026/11/30/evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783.json",
+      "next_steps": [
+        "Run the guarded release once with --go --confirm DEPLOY d7108d1; publish exact outcome and stop on a non-clean result."
+      ],
+      "objective": "Deploy Evan-approved exact d7108d1 through the guarded release procedure, verify the result, and publish the evidence without changing settings or rolling back.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,
