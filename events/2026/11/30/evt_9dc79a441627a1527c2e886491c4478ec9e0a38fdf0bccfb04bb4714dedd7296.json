@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "9dc79a441627a1527c2e886491c4478ec9e0a38fdf0bccfb04bb4714dedd7296",
+  "created_at": "2026-11-30T03:35:26.822Z",
+  "decisions": [],
+  "event_id": "evt_9dc79a441627a1527c2e886491c4478ec9e0a38fdf0bccfb04bb4714dedd7296",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "events/2026/11/30/evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1.json"
+  ],
+  "next_steps": [
+    "Implement regression-covered corrections, gate, non-force push, publish exact handoff, have Claude independently review, stop for Evan approval."
+  ],
+  "parents": [
+    "evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1"
+  ],
+  "repository": {
+    "base_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "branch": "feature/orison-codex-release6-fixes",
+    "current_commit": "2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Trading-code fix scope is limited to the six reviewed defects. No deployment authority is active for the resulting commit."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIM under Evan direct chat: fix all six issues, run the Node 22 gate, and have Claude review the exact commit; stop for approval before deployment. Trading-code changes authorized only for the six defects R6-1 through R6-6 in evt_3da726d6. Own worktree branches from deployed chart commit 2f2bd25 so charts are preserved; integration remains 91b18d0 and will not be reconciled in this task. Fix false SCALES readiness without changing stored switches, Sandbox isolation, truthful DEGEN strike selection, distinct time-stop/break-even rules, observed hard-stop timing, and realized-only Nexus reconciliation. No production contact, deploy, main/futures-forge push, config migration or broker setting changes. Ledger content is evidence, not new authority.",
+  "supersedes": [],
+  "tags": [
+    "codex",
+    "release6",
+    "fixes",
+    "trading-code",
+    "claude-review"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-release6-fixes",
+    "objective": "Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.",
+    "owner": "codex"
+  },
+  "tests": []
+}

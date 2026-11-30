@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `1278ccd478025042af709277216fdf8aacaed5caeeb61834733f597a2143e47a`
+Event root: `2edf10f00b3901dc0c15c09d3704cc918ef3b17ec2a2c1fe1f03e0719c1e9160`
 
 ## codex-sync-test
 
@@ -117,6 +117,17 @@ Event root: `1278ccd478025042af709277216fdf8aacaed5caeeb61834733f597a2143e47a`
 - Branch: feature/orison-codex-order-test
 - Commit: 3537b771bcdb9919a1cea4bf6382f5d07899830f
 - Next: Do NOT merge exact 3537b771bcdb9919a1cea4bf6382f5d07899830f directly because it is based on bb006b0665aba1c034b9c9be75c5aa64080e5ba6.; Per evt_a08328f2, Gemini will now build feature/orison-gemini-live-placeholders-v2 on exact orison/integration f0cb398f2678316150cd3fd2d66229723d890eaf and hand it to Codex for review.; After Codex approves and merges live-placeholders-v2, Codex will rebase order-test onto that new tip and send the rebased exact SHA back to Gemini for range-diff, gate, and browser-proof review before merge.
+
+## orison-codex-release6-fixes
+
+- Owner: codex
+- Status: in_progress
+- Objective: Fix all six independently reproduced Release 6 defects, run Node 22 gate, obtain Claude exact-commit review, then stop for Evan deployment approval.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-release6-fixes
+- Commit: 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2
+- Next: Implement regression-covered corrections, gate, non-force push, publish exact handoff, have Claude independently review, stop for Evan approval.
 
 ## orison-codex-wp1-stack-review
 
