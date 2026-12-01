@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `111e216759d0962eb67bf400637b5103f1ea5845be54b265ba1a66a07041730c` · Events: 217 · Watermark: 2026-12-01T18:21:00.380Z
+Event root: `a810946d79f87cf49d3d0cc5c535998fd53d2845b9b901c86597fbe629d5111d` · Events: 218 · Watermark: 2026-12-01T18:30:33.705Z
 
 ## Mission
 
@@ -54,10 +54,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-research-engine-scan** — implemented — owner: claude — approval required
   - Stop GET /api/orison/research/engine and /api/backtest/meta from reading the whole feed_events table on every call (it froze production for about 45 minutes on Nov 30 2026), with the same recorded-day answer.
   - Evidence: [evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773](../events/2026/12/01/evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773.json)
-- **orison-codex-coach-v5** — tested — owner: codex — approval required
+- **orison-codex-coach-v5** — reviewed — owner: codex — approval required
   - After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.
-  - Evidence: [evt_c4aed9b7f992a978447a8f28e9b0fd2d0ffe30de6db200c819256f6b7d1adf42](../events/2026/12/01/evt_c4aed9b7f992a978447a8f28e9b0fd2d0ffe30de6db200c819256f6b7d1adf42.json)
-  - Blockers: Independent Claude exact-SHA review is running; no merge or release before review and Evan release approval.
+  - Evidence: [evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0](../events/2026/12/01/evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0.json)
+  - Blockers: 6509db5 is notapproved: eight independentreviewfindings requirefixes andsupersedingexactSHAreview.
 - **orison-codex-daily-play-count** — tested — owner: codex — approval required
   - Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.
   - Evidence: [evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb](../events/2026/11/27/evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb.json)

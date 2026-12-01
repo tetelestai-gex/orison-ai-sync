@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 217,
+    "event_count": 218,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -845,6 +845,7 @@
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
       "evt_7c2c31fb0f083030ce7c59322e7cc4d3b1f022ec097d06d6a1114d9ccbec9d7c",
       "evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0",
+      "evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
       "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
@@ -963,9 +964,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "111e216759d0962eb67bf400637b5103f1ea5845be54b265ba1a66a07041730c",
+    "event_root": "a810946d79f87cf49d3d0cc5c535998fd53d2845b9b901c86597fbe629d5111d",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T18:21:00.380Z"
+    "source_watermark": "2026-12-01T18:30:33.705Z"
   },
   "tasks": [
     {
@@ -1237,22 +1238,20 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "Independent Claude exact-SHA review is running; no merge or release before review and Evan release approval."
+        "6509db5 is notapproved: eight independentreviewfindings requirefixes andsupersedingexactSHAreview."
       ],
       "branch": "feature/orison-codex-coach-v5",
       "current_commit": "6509db5418bd7952aa282063df857c17993e7d17",
       "id": "orison-codex-coach-v5",
-      "latest_event_id": "evt_c4aed9b7f992a978447a8f28e9b0fd2d0ffe30de6db200c819256f6b7d1adf42",
-      "latest_event_path": "events/2026/12/01/evt_c4aed9b7f992a978447a8f28e9b0fd2d0ffe30de6db200c819256f6b7d1adf42.json",
+      "latest_event_id": "evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0",
+      "latest_event_path": "events/2026/12/01/evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0.json",
       "next_steps": [
-        "Claude: independently review exact6509db5418bd7952aa282063df857c17993e7d17, trading-code diff first, and report findings or approval; Codex is running read-only ClaudeCode review locally.",
-        "If approved, Evan can decide integration/release and later opt-in; no deployment by this task.",
-        "Use frozen authentic observations and predeclared untouched sessions for predictive validation before claiming improvement."
+        "Codexauthorfixes allconfirmedfindings, preservesV3/V4, rerunsNode22fullgate/localbrowserproof, pushesnonforce supersedingchild, obtainsClaudeexactSHA re-review."
       ],
       "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "tested"
+      "status": "reviewed"
     },
     {
       "active": true,
