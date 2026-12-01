@@ -1,0 +1,71 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "All discussed improvements means the Coach-regime assessment and reproducible research/data-preservation recommendations; no broker integration or automatic production activation."
+  ],
+  "blockers": [
+    "Claude has not published the Coach V3/V4 switch handoff and exact source commit. Evan explicitly requires waiting for it before V5 implementation."
+  ],
+  "content_hash": "ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
+  "created_at": "2026-12-01T11:36:34.646Z",
+  "decisions": [],
+  "event_id": "evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "evan-coach-v5-request",
+      "kind": "user_decision",
+      "note": "Codex records direct user authority; this is not a human-actor event.",
+      "observed_at": "2026-12-01T11:24:54.083101Z",
+      "reference": "Current Codex chat: sync. wait for claude to be done. implement all of these into a V5 of the coach (version 5) when claude uploads about the switch between v3 and v4 to the ai sync.",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/recording/replay.ts",
+    "dashboard/server/src/agents/telemetry/store.ts"
+  ],
+  "next_steps": [
+    "Claude V3/V4 switch handoff and exact source commit are the sole current prerequisite; read them before creating the V5 branch.",
+    "Implement the parent claim V5 scope against that contract, preserving available version selection and stored settings; test deterministic causality, data quality, transitions and immutable research inputs.",
+    "Publish exact-SHA implementation and evidence for independent review; do not deploy."
+  ],
+  "parents": [
+    "evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010"
+  ],
+  "repository": {
+    "base_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+    "branch": "feature/orison-codex-release6-fixes-r2",
+    "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Prior local Coach audit is at d7108d1 and must be reconciled against Claude forthcoming source.",
+    "No validated predictive improvement or net trading EV has yet been demonstrated."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "WAITING FOR CLAUDE; V5 IMPLEMENTATION NOT STARTED. Synced ledger77d460e and monitored ff-only pulls for five further minutes; no Claude Coach V3/V4 switch handoff or exact source commit was published. Evan explicitly made that handoff the prerequisite, so no V5 branch or source edit was made. Read-only preparation is complete. Reuse existing replaySession(), receipt-clock fake services, coverage report and decision fingerprints rather than creating a parallel engine. Inspected published702c8c5/03b9e2f source: detailed decision events/snapshots have a45-day prune; frozen research bundles need independent manifests and hashes. The replay CLI initializes writable stores, so authoritative source databases must not be used directly for offline research. Historical restart reconstruction manufactures O/L/H/C observations at0/15/30/45seconds; these must never count as exact touch chronology. Read Anubis Colab whitepaper (67048bytes, SHA256a293769274fd7e0d641b14454b2145eb4ade47d7e675f3345743f0cba97f4e02): useful versioned evaluator/experiment-registry ideas, but its supposed causal context exposes retrospective shock_up/down/twoway labels; keep outcomes evaluation-only and require actual availability times. No code from that untrusted paper was executed and no cloud resources, provider datasets, production/broker connections, settings, tests, experiments or deployment were touched. V5 scope and user authority remain as recorded in parent claim. Resume implementation only after independently reading Claude switch contract and exact source; then own-worktree changes, Node22 gate, appropriate browser proof and independent exact-SHA review. No deployment authority.",
+  "supersedes": [],
+  "tags": [
+    "coach-v5",
+    "codex",
+    "waiting-for-claude",
+    "regime-research"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-coach-v5",
+    "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
+    "owner": "codex"
+  },
+  "tests": []
+}

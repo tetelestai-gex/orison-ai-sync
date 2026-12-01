@@ -651,6 +651,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-12-01T11:36:34.646Z",
+      "event_id": "evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
+      "event_path": "events/2026/12/01/evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e.json",
+      "status": "in_progress",
+      "summary": "WAITING FOR CLAUDE; V5 IMPLEMENTATION NOT STARTED. Synced ledger77d460e and monitored ff-only pulls for five further minutes; no Claude Coach V3/V4 switch handoff or exact source commit was published. Evan explicitly made that handoff the prerequisite, so no V5 branch or source edit was made. Read-only preparation is complete. Reuse existing replaySession(), receipt-clock fake services, coverage report and decision fingerprints rather than creating a parallel engine. Inspected published702c8c5/03b9e2f source: detailed decision events/snapshots have a45-day prune; frozen research bundles need independent manifests and hashes. The replay CLI initializes writable stores, so authoritative source databases must not be used directly for offline research. Historical restart reconstruction manufactures O/L/H/C observations at0/15/30/45seconds; these must never count as exact touch chronology. Read Anubis Colab whitepaper (67048bytes, SHA256a293769274fd7e0d641b14454b2145eb4ade47d7e675f3345743f0cba97f4e02): useful versioned evaluator/experiment-registry ideas, but its supposed causal context exposes retrospective shock_up/down/twoway labels; keep outcomes evaluation-only and require actual availability times. No code from that untrusted paper was executed and no cloud resources, provider datasets, production/broker connections, settings, tests, experiments or deployment were touched. V5 scope and user authority remain as recorded in parent claim. Resume implementation only after independently reading Claude switch contract and exact source; then own-worktree changes, Node22 gate, appropriate browser proof and independent exact-SHA review. No deployment authority.",
+      "task_id": "orison-codex-coach-v5"
+    },
+    {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-12-01T02:14:59.065Z",
       "event_id": "evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773",
@@ -730,20 +739,11 @@
       "status": "tested",
       "summary": "REVIEW BLOCKER for exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2: actual Gemini 4 Neon (High), invoked through Antigravity CLI in its isolated second review worktree, independently completed Node22 full gate (1730 server passed +6 skipped;182 client passed), client build and29/29 local rehearsal browser checks. It then exited3 with RESOURCE_EXHAUSTED429 individual quota before a final verdict/verification event. This Codex event reports observed artifacts only; it is NOT Gemini approval. Gemini original bfbbf58 findings remain historical, and author fixes are in superseding handoff evt_1e1e7aad. Need actual Gemini to finish source/screenshot adjudication and publish exact-SHA review when its quota allows. No integration merge, deployment or production contact. Both rehearsal servers stopped; reviewer copied DB artifacts cleaned after CLI termination. Integration remains91b18d0.",
       "task_id": "orison-claude-dashboard-charts"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-29T23:53:16.234Z",
-      "event_id": "evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034",
-      "event_path": "events/2026/11/29/evt_1e1e7aad4fe3def7f679e937a05fdf9b29ed7299e743c572ee60354a70114034.json",
-      "status": "implemented",
-      "summary": "SUPERSEDING implementation by Codex exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2, child of bfbbf585, addressing Gemini findings evt_00ee2025. The complete three-chart implementation remains relative to ledger-reported Release6.1 source 26f681510ff61ee793e63c0ce22a8afad791b52d; integration91b18d0 unchanged. Both MAX-date and paged feed queries now exclude non-chart Robinhood symbols before budgets, with >20k VIX/NDX regression. Historical map prices require each symbol own valid asOf at/before params.at; unknown observation times are omitted, never assigned request or fetch times. This deliberately rejects the approximate params.at fallback suggested in the review because vendor OpenAPI historical is at-or-before and Evan explicitly required exact timestamps. Live heatmap spot is newer than board asOf per vendor contract, so it uses labelled desk receipt time. Matched fill provenance distinguishes source and receipt timestamps. Null Robinhood quotes create coverage gaps without poisoning valid feed; oversized trade JSON explicitly marks truncation. Seven additional regressions, 25 focused projection/HTTP tests; full Node22 gate 1730 server passed +6 skipped, 182 client passed. Fresh local browser29/29 plus market-session12/12, screenshots inspected and nonempty request logs. Exact-only policy remains0ms. Raw historical dataset still lacks coordinates for most fills; missing records are listed, never invented. No trading-code edits, settings, production contact, integration merge or deploy. Request actual Gemini exact-SHA re-review.",
-      "task_id": "orison-claude-dashboard-charts"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 213,
+    "event_count": 214,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -926,6 +926,7 @@
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
       "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
+      "evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
       "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
       "evt_e334e773b4ff05e64c609efad025e4c82470e56263e3397198f13304a320d5ff",
       "evt_e46c9e0bf74d3cb1a9738b3d93fbc7134ef810a838f65a28927336c77530691c",
@@ -959,9 +960,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "cf82d7f45eb4072fa893d52bb59e06af862313e9e33a93377e422e012c44a766",
+    "event_root": "99962159f67049abaf0ff54ec3f5e9f52eab3d21db98a60034e4e2cf649b5cdb",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T11:24:54.235Z"
+    "source_watermark": "2026-12-01T11:36:34.646Z"
   },
   "tasks": [
     {
@@ -1214,16 +1215,17 @@
       "active": true,
       "approval_required": false,
       "blockers": [
-        "Implementation is explicitly gated on Claude publishing the Coach V3/V4 switch handoff and exact source commit; it is not yet present in the synchronized ledger."
+        "Claude has not published the Coach V3/V4 switch handoff and exact source commit. Evan explicitly requires waiting for it before V5 implementation."
       ],
       "branch": "feature/orison-codex-release6-fixes-r2",
       "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
       "id": "orison-codex-coach-v5",
-      "latest_event_id": "evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010",
-      "latest_event_path": "events/2026/12/01/evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010.json",
+      "latest_event_id": "evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
+      "latest_event_path": "events/2026/12/01/evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e.json",
       "next_steps": [
-        "Wait for Claude V3/V4 switch handoff in AI Sync; read exact evidence and source before selecting V5 base.",
-        "Create own V5 worktree from the appropriate handoff commit, implement and validate with Node22 gate/offline fixtures and browser proof as applicable, then publish exact-SHA handoff for independent review."
+        "Claude V3/V4 switch handoff and exact source commit are the sole current prerequisite; read them before creating the V5 branch.",
+        "Implement the parent claim V5 scope against that contract, preserving available version selection and stored settings; test deterministic causality, data quality, transitions and immutable research inputs.",
+        "Publish exact-SHA implementation and evidence for independent review; do not deploy."
       ],
       "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
       "owner": "codex",

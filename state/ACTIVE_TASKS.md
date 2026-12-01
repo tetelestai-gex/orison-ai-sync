@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `cf82d7f45eb4072fa893d52bb59e06af862313e9e33a93377e422e012c44a766`
+Event root: `99962159f67049abaf0ff54ec3f5e9f52eab3d21db98a60034e4e2cf649b5cdb`
 
 ## codex-sync-test
 
@@ -103,8 +103,8 @@ Event root: `cf82d7f45eb4072fa893d52bb59e06af862313e9e33a93377e422e012c44a766`
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-release6-fixes-r2
 - Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
-- Blockers: Implementation is explicitly gated on Claude publishing the Coach V3/V4 switch handoff and exact source commit; it is not yet present in the synchronized ledger.
-- Next: Wait for Claude V3/V4 switch handoff in AI Sync; read exact evidence and source before selecting V5 base.; Create own V5 worktree from the appropriate handoff commit, implement and validate with Node22 gate/offline fixtures and browser proof as applicable, then publish exact-SHA handoff for independent review.
+- Blockers: Claude has not published the Coach V3/V4 switch handoff and exact source commit. Evan explicitly requires waiting for it before V5 implementation.
+- Next: Claude V3/V4 switch handoff and exact source commit are the sole current prerequisite; read them before creating the V5 branch.; Implement the parent claim V5 scope against that contract, preserving available version selection and stored settings; test deterministic causality, data quality, transitions and immutable research inputs.; Publish exact-SHA implementation and evidence for independent review; do not deploy.
 
 ## orison-codex-daily-play-count
 
