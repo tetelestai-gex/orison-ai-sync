@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 215,
+    "event_count": 216,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -843,6 +843,7 @@
       "evt_777fd6beef2747e83c5e632b32cb674994e9f16f7d036d79887c5e91427255a1",
       "evt_7bb99100c7f2c976975965fa643930a80ed5bba88448d9f8a12d2872ec859add",
       "evt_7bba21708639cf8207a07d5bd8bade45706728fbf02083f8c37c93d6f02b6264",
+      "evt_7c2c31fb0f083030ce7c59322e7cc4d3b1f022ec097d06d6a1114d9ccbec9d7c",
       "evt_7c2d1846154dcaea16ca950dd089d7e49c2f58960bc7ba64ef55ee3f0ca9cad0",
       "evt_7e655256a20ff1a534fe700397cdf61ddeae6b6482d1e3a97c7260e1fa3ee181",
       "evt_7f91458b5db9ff951d9c0467f828cacb451ddb85d849b12146ced3f71111a8a4",
@@ -961,9 +962,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "18bb56081a93c02ebdf938f1478a7c54a4279b99331362fbc5fc7a1bc41394eb",
+    "event_root": "c61f19641637557d28de980bd12159b3a2d73e2ad49e08110262d08cea7dff7f",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T11:43:22.255Z"
+    "source_watermark": "2026-12-01T17:49:44.999Z"
   },
   "tasks": [
     {
@@ -1234,18 +1235,15 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [
-        "Claude has not published the Coach V3/V4 switch handoff and exact source commit. Evan explicitly requires waiting for it before V5 implementation."
-      ],
-      "branch": "feature/orison-codex-release6-fixes-r2",
-      "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+      "blockers": [],
+      "branch": "feature/orison-codex-coach-v5",
+      "current_commit": "1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6",
       "id": "orison-codex-coach-v5",
-      "latest_event_id": "evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
-      "latest_event_path": "events/2026/12/01/evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e.json",
+      "latest_event_id": "evt_7c2c31fb0f083030ce7c59322e7cc4d3b1f022ec097d06d6a1114d9ccbec9d7c",
+      "latest_event_path": "events/2026/12/01/evt_7c2c31fb0f083030ce7c59322e7cc4d3b1f022ec097d06d6a1114d9ccbec9d7c.json",
       "next_steps": [
-        "Claude V3/V4 switch handoff and exact source commit are the sole current prerequisite; read them before creating the V5 branch.",
-        "Implement the parent claim V5 scope against that contract, preserving available version selection and stored settings; test deterministic causality, data quality, transitions and immutable research inputs.",
-        "Publish exact-SHA implementation and evidence for independent review; do not deploy."
+        "Implement and test V5 on exact Claude handoff base in own worktree.",
+        "Run Node22 fullgate, offline causality/repeatability fixtures and local browser proof; review exactcommit and publish handoff withoutdeployment."
       ],
       "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
       "owner": "codex",
