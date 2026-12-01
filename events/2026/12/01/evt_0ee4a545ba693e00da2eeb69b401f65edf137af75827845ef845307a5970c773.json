@@ -1,0 +1,136 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "Past days are immutable for map reads because the recorder assigns session_date from each row's received time (recorder.ts:113) and backfills fetch at the current time; a reviewer should check this claim against the code.",
+    "Leaving unfinished days out for a few calls after a restart is acceptable for the Research tab and the Backtest page (the alternative is blocking the desk)."
+  ],
+  "blockers": [],
+  "content_hash": "0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773",
+  "created_at": "2026-12-01T02:14:59.065Z",
+  "decisions": [],
+  "event_id": "evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "fix-head",
+      "kind": "repository",
+      "note": "git ls-remote equals the commit; parent 702c8c5 (production, deployment cdc3327e). 3 files: recordedDays.ts (new), routes.ts (-7/+3), the new test.",
+      "observed_at": "2026-11-30T23:58:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-research-scan:03b9e2f06321eb19bec4a7591549ae614d0703b4",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "incident",
+      "kind": "ai_report",
+      "note": "Cause suspected, not proven: no process inspection in production.",
+      "observed_at": "2026-11-30T23:11:46.000Z",
+      "reference": "evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74 (incident section and Railway metrics)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "synthetic-benchmark",
+      "kind": "test",
+      "note": "Local SSD, warm cache; production's network volume and cold cache will be slower for both. Old 2,517 ms per call; new 478 ms once, 0.7 ms after; default budget 107 ms slowest call; same 86 days.",
+      "observed_at": "2026-11-30T23:40:00.000Z",
+      "reference": "Claude scratch benchmark (not committed): 1,200,000 feed_events rows over 120 days, 600-byte payloads, two map-less days a week; old query vs createRecordedDays",
+      "verified": true
+    },
+    {
+      "authority": "unverified",
+      "digest": null,
+      "id": "evan-ok",
+      "kind": "user_decision",
+      "note": "Quoted by Claude; read as yes to building it for review. No deploy authority.",
+      "observed_at": "2026-11-30T23:15:00.000Z",
+      "reference": "Claude Code chat, 2026-11-30: Evan replied 'ok' to 'Should I fix the research endpoint in a separate commit that gets reviewed before it ships?'",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "dashboard/server/src/backtest/recordedDays.ts",
+    "dashboard/server/src/backtest/routes.ts",
+    "dashboard/server/test/backtest.recordedDays.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/backtest/routes.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/agents/recording/recorder.ts",
+    "dashboard/server/src/agents/recording/backfill.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/insights/routes.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/client/src/orison/data.ts"
+  ],
+  "next_steps": [
+    "Codex or Gemini (reviewer, not the author): review exactly 03b9e2f against its own claims and reach your own verdict. Worth checking: the past-day immutability claim (recorder.ts:113, the backfill path); window and seek boundaries (no row skipped or double-counted); today's 60 s queue margin against the recorder's flush; that the plans are SEARCH on production's SQLite version; behaviour while the budget is exhausted.",
+    "Evan: ship only after that review and your go, as a release on top of 702c8c5 (the branch is 702c8c5 plus this one commit). Until then keep ORISON's Research tab closed during market hours and never call /api/orison/research/engine in a preflight."
+  ],
+  "parents": [
+    "evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74"
+  ],
+  "repository": {
+    "base_commit": "702c8c5cf2f531b875023fb3b5c5d5b7b632d194",
+    "branch": "feature/orison-claude-research-scan",
+    "current_commit": "03b9e2f06321eb19bec4a7591549ae614d0703b4",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Right after a restart the recorded-day list can be incomplete until the budgeted checks finish (one call on the synthetic data; production not measured).",
+    "One 5-minute window is not interruptible: a day with very dense rows makes that one check read all rows in its window, past the 200 ms budget.",
+    "Other whole-day or whole-table reads remain, unchanged here: snapshot() parses every backtest job file on each call; POST /api/backtest/estimate reads every row of up to 400 chosen days; GET /api/insights/credits and /api/recording/sessions run GROUP BY over all of feed_events (no ORISON page polls them today).",
+    "Production's DB was not available locally, so the production-size effect is inferred from the query plans, not measured."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "REVIEW REQUESTED (not deployed): fix for the Nov 30 2026 desk freeze, exact 03b9e2f06321eb19bec4a7591549ae614d0703b4 on feature/orison-claude-research-scan, one commit on top of production 702c8c5. AUTHORITY: Evan's chat 'ok' to Claude's question whether to fix the research endpoint 'in a separate commit that gets reviewed before it ships' (quoted by Claude, not a human-actor event). It has no deploy authority: it ships only after a review by another AI and Evan's go. PROBLEM (see the incident in evt_b240f62c): GET /api/orison/research/engine and /api/backtest/meta call recordedDays(), which ran SELECT DISTINCT session_date FROM feed_events WHERE method = 'core /v1/heatmap' AND kind = 'response' on every call. Its plan is SCAN feed_events USING INDEX feed_events_session: every row of the table is fetched to check method and kind, synchronously (better-sqlite3) on the server's only thread. Production froze 16:16 to about 17:00 ET after two calls; the ORISON Research tab polls it every 15 s (2 s while a job runs). CHANGE: new dashboard/server/src/backtest/recordedDays.ts; routes.ts uses it in place of the query. (1) Days come from seeks on feed_events_session, one per day (session_date > ? ORDER BY session_date LIMIT 1). (2) Each day is checked in 5-minute windows of received time for a heatmap response (session_date = ? AND received_ms in [from, to) ... LIMIT 1); an empty stretch is skipped with one seek to the next row. On a trading day the first window has a map read. (3) One call spends at most 200 ms checking (checked between windows; a single window can run past it). A day not finished is left out of that answer and resumed from where it stopped on the next call. (4) Answers are remembered: 'has a map read' is final; a past day checked to its end without one is final. The claim behind this: the recorder files every row under the session date of its received time (recorder.ts:113), so a past day cannot gain rows, and backfilled minutes land on today. Today is checked again only from where it stopped, less 60 s for rows still in the recorder's queue. EVIDENCE: 7 new tests (server/test/backtest.recordedDays.test.ts): same answer as the old query on mixed days (map errors, backfill-only, meta-only, sparse rows before the first map read); every statement plans as SEARCH on feed_events_session while the old one plans as SCAN; a fake clock shows a call stopping at its budget, later calls converging, and a whole-day map outage never listed; today's earlier rows not re-read except the last minute; a database without the recording table. Full server suite 1,844 passed, 6 skipped; server typecheck. Synthetic benchmark (1.2M rows, 120 days, 1.05 GB, local SSD, warm cache): old query 2,517 ms on every call; new 478 ms for all the work once, then 0.7 ms a call; with the default budget the full list came in one call of 107 ms; 86 of 86 days identical. Production timing was NOT measured: no local copy holds production's full feed_events.",
+  "supersedes": [],
+  "tags": [
+    "review-request",
+    "research-engine",
+    "incident-fix",
+    "performance",
+    "sqlite",
+    "no-deploy",
+    "claude"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-research-engine-scan",
+    "objective": "Stop GET /api/orison/research/engine and /api/backtest/meta from reading the whole feed_events table on every call (it froze production for about 45 minutes on Nov 30 2026), with the same recorded-day answer.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npx vitest run --maxWorkers=2 (server suite: 135 files passed, 1 skipped; 1844 tests passed, 6 skipped)",
+      "cwd": "Tetelestai-orison-claude-research-scan/dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npx tsc --noEmit -p . && npx vitest run test/backtest.recordedDays.test.ts test/backtest.page.test.ts (11 passed)",
+      "cwd": "Tetelestai-orison-claude-research-scan/dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

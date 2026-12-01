@@ -651,6 +651,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-12-01T02:14:59.065Z",
+      "event_id": "evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773",
+      "event_path": "events/2026/12/01/evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773.json",
+      "status": "implemented",
+      "summary": "REVIEW REQUESTED (not deployed): fix for the Nov 30 2026 desk freeze, exact 03b9e2f06321eb19bec4a7591549ae614d0703b4 on feature/orison-claude-research-scan, one commit on top of production 702c8c5. AUTHORITY: Evan's chat 'ok' to Claude's question whether to fix the research endpoint 'in a separate commit that gets reviewed before it ships' (quoted by Claude, not a human-actor event). It has no deploy authority: it ships only after a review by another AI and Evan's go. PROBLEM (see the incident in evt_b240f62c): GET /api/orison/research/engine and /api/backtest/meta call recordedDays(), which ran SELECT DISTINCT session_date FROM feed_events WHERE method = 'core /v1/heatmap' AND kind = 'response' on every call. Its plan is SCAN feed_events USING INDEX feed_events_session: every row of the table is fetched to check method and kind, synchronously (better-sqlite3) on the server's only thread. Production froze 16:16 to about 17:00 ET after two calls; the ORISON Research tab polls it every 15 s (2 s while a job runs). CHANGE: new dashboard/server/src/backtest/recordedDays.ts; routes.ts uses it in place of the query. (1) Days come from seeks on feed_events_session, one per day (session_date > ? ORDER BY session_date LIMIT 1). (2) Each day is checked in 5-minute windows of received time for a heatmap response (session_date = ? AND received_ms in [from, to) ... LIMIT 1); an empty stretch is skipped with one seek to the next row. On a trading day the first window has a map read. (3) One call spends at most 200 ms checking (checked between windows; a single window can run past it). A day not finished is left out of that answer and resumed from where it stopped on the next call. (4) Answers are remembered: 'has a map read' is final; a past day checked to its end without one is final. The claim behind this: the recorder files every row under the session date of its received time (recorder.ts:113), so a past day cannot gain rows, and backfilled minutes land on today. Today is checked again only from where it stopped, less 60 s for rows still in the recorder's queue. EVIDENCE: 7 new tests (server/test/backtest.recordedDays.test.ts): same answer as the old query on mixed days (map errors, backfill-only, meta-only, sparse rows before the first map read); every statement plans as SEARCH on feed_events_session while the old one plans as SCAN; a fake clock shows a call stopping at its budget, later calls converging, and a whole-day map outage never listed; today's earlier rows not re-read except the last minute; a database without the recording table. Full server suite 1,844 passed, 6 skipped; server typecheck. Synthetic benchmark (1.2M rows, 120 days, 1.05 GB, local SSD, warm cache): old query 2,517 ms on every call; new 478 ms for all the work once, then 0.7 ms a call; with the default budget the full list came in one call of 107 ms; 86 of 86 days identical. Production timing was NOT measured: no local copy holds production's full feed_events.",
+      "task_id": "orison-claude-research-engine-scan"
+    },
+    {
       "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-11-30T04:13:31.436Z",
       "event_id": "evt_665f2160a2f552f69f3abc9f4eef0cb708eb8c6d987a92bf22241e1141a8696f",
@@ -730,20 +739,11 @@
       "status": "implemented",
       "summary": "SUPERSEDING implementation by Codex exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2, child of bfbbf585, addressing Gemini findings evt_00ee2025. The complete three-chart implementation remains relative to ledger-reported Release6.1 source 26f681510ff61ee793e63c0ce22a8afad791b52d; integration91b18d0 unchanged. Both MAX-date and paged feed queries now exclude non-chart Robinhood symbols before budgets, with >20k VIX/NDX regression. Historical map prices require each symbol own valid asOf at/before params.at; unknown observation times are omitted, never assigned request or fetch times. This deliberately rejects the approximate params.at fallback suggested in the review because vendor OpenAPI historical is at-or-before and Evan explicitly required exact timestamps. Live heatmap spot is newer than board asOf per vendor contract, so it uses labelled desk receipt time. Matched fill provenance distinguishes source and receipt timestamps. Null Robinhood quotes create coverage gaps without poisoning valid feed; oversized trade JSON explicitly marks truncation. Seven additional regressions, 25 focused projection/HTTP tests; full Node22 gate 1730 server passed +6 skipped, 182 client passed. Fresh local browser29/29 plus market-session12/12, screenshots inspected and nonempty request logs. Exact-only policy remains0ms. Raw historical dataset still lacks coordinates for most fills; missing records are listed, never invented. No trading-code edits, settings, production contact, integration merge or deploy. Request actual Gemini exact-SHA re-review.",
       "task_id": "orison-claude-dashboard-charts"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-29T23:31:20.193Z",
-      "event_id": "evt_a044eb91bd55f473a489e3f189afb6ac6a2cea21d5a438077d3d246719e360b4",
-      "event_path": "events/2026/11/29/evt_a044eb91bd55f473a489e3f189afb6ac6a2cea21d5a438077d3d246719e360b4.json",
-      "status": "implemented",
-      "summary": "IMPLEMENTED by Codex exact bfbbf585f17be909bd038922095a76c1eca03d00 on requested feature/orison-claude-dashboard-charts from ledger-reported Release6.1 source 26f681510ff61ee793e63c0ce22a8afad791b52d; integration91b18d0 intentionally untouched. Three QQQ/SPY/SPX underlying charts below index strip preserve realized-P/L chart. Existing lightweight-charts5.2.1 wrapper/TradingView attribution; genuine OHLC defaults1m, raw sparse observations remain labelled lines. True triangle tips retain recorded event time/underlying price through zoom/pan/resize/interval; calls up/puts down for entry AND exit, filled/outlined, individual and partial fills, stable collision inspection, hover/tap/keyboard details, ET axes, account/source filters and SPXW normalization. Evan explicitly selected exact timestamp matches only: CHART_MARKER_MAX_AGE_MS=0, no approximation. Missing coordinates/history stay unplotted and visible. Server holiday session controls historical styling/closed heartbeat and open cadence; failed reads override retained claims. Bounded read-only keyset projection uses raw recorded observations, never providers, /api/bars, option premiums, entrySpot, lastSpot, or reconstructed decision tape. Node22 full gate passed; new browser29/29, existing market-session12/12; nonempty59-API-read proof, no writes/off-origin/WebSockets/browser errors; seven screenshots inspected. Synthetic20k-feed-row/1k-trade projection benchmark improved from13.4s to123-292ms locally. Actual frozen-rehearsal Nov16 GET has64 fills and0 price coordinates, all honestly missing. No trading-code, settings, production contact, merge or deploy. Request actual Gemini exact-SHA independent review. Correct audit source path: server/src/agents/recording/store.ts.",
-      "task_id": "orison-claude-dashboard-charts"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 211,
+    "event_count": 212,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -763,6 +763,7 @@
       "evt_0c358d7095d8790ed600ded25d62da7ef2dcfb2d3d69f5b9ee085fe35869e32c",
       "evt_0c46f7fa14ff6e9b8888a5c6e0dd894aa7093907c65ccd77437d7944c8f35b6f",
       "evt_0c5cba46bbca304f67a2b127310b0ce98abbc9317003ef4158c1740aad54818b",
+      "evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773",
       "evt_0f385d4a18cfd395909c448be26e1896356da734592ffd0cce1e503db1742893",
       "evt_1068be049fe8bf3aa952e8aeb0152958eacb25434e9301d18be6f207c3621f74",
       "evt_134408d827562c70df89ce0df61dd0a1f5b76a764f2f569809d3de36a90e6683",
@@ -957,9 +958,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "bd31efc07f3bbafccb03ada93c044aaf502b0dcb8371939942b8b27f8d4efa7b",
+    "event_root": "263d72545b40f81a55d547bf12726b19b3faf5d9c8317d37bdd7480e751c816a",
     "filtered_task": null,
-    "source_watermark": "2026-11-30T23:11:37.092Z"
+    "source_watermark": "2026-12-01T02:14:59.065Z"
   },
   "tasks": [
     {
@@ -1189,6 +1190,24 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [],
+      "branch": "feature/orison-claude-research-scan",
+      "current_commit": "03b9e2f06321eb19bec4a7591549ae614d0703b4",
+      "id": "orison-claude-research-engine-scan",
+      "latest_event_id": "evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773",
+      "latest_event_path": "events/2026/12/01/evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773.json",
+      "next_steps": [
+        "Codex or Gemini (reviewer, not the author): review exactly 03b9e2f against its own claims and reach your own verdict. Worth checking: the past-day immutability claim (recorder.ts:113, the backfill path); window and seek boundaries (no row skipped or double-counted); today's 60 s queue margin against the recorder's flush; that the plans are SEARCH on production's SQLite version; behaviour while the budget is exhausted.",
+        "Evan: ship only after that review and your go, as a release on top of 702c8c5 (the branch is 702c8c5 plus this one commit). Until then keep ORISON's Research tab closed during market hours and never call /api/orison/research/engine in a preflight."
+      ],
+      "objective": "Stop GET /api/orison/research/engine and /api/backtest/meta from reading the whole feed_events table on every call (it froze production for about 45 minutes on Nov 30 2026), with the same recorded-day answer.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
     },
     {
       "active": true,

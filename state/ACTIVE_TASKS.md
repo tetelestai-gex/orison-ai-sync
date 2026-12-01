@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `bd31efc07f3bbafccb03ada93c044aaf502b0dcb8371939942b8b27f8d4efa7b`
+Event root: `263d72545b40f81a55d547bf12726b19b3faf5d9c8317d37bdd7480e751c816a`
 
 ## codex-sync-test
 
@@ -82,6 +82,17 @@ Event root: `bd31efc07f3bbafccb03ada93c044aaf502b0dcb8371939942b8b27f8d4efa7b`
 - Commit: 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209
 - Blockers: BLOCKING #1 (INSO 1/2/3 + VALKYRIE Rung-8 & 7-8 selector dead at runtime): dashboard/server/src/insomniac/strategy.ts:30-31 checks placed.length >= MAX_TRADES_PER_DAY (6 from dashboard/server/src/insomniac/sim.ts:7) instead of ctx.config.maxPlaysPerDay. When inso1, inso2, or inso3 sweeps 6 wins to earn Rung 8 (or Evan sets 7 or 8 in ORISON), ORISON reports cap 8 and 2 remaining and prefilter leaves standDown=null, yet scan() silently returns [] on plays 7 and 8 (and VALKYRIE's INSO 3 leg at dashboard/server/src/agents/strategies/valkyrie.ts:107 also silently stops at 6 via runtime.ts:1286). Fix: enforce ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY in insomniac/strategy.ts:31 (leaving sim.ts MAX_TRADES_PER_DAY = 6 untouched for offline research) and add a desk tick() regression proving play 7 executes after 6 green closes and play 9 is blocked at 8.; BLOCKING #2 (ORISON ExecutionSwitch Light cap truthfulness): dashboard/client/src/orison/execution/ExecutionSwitch.tsx:14-16 labels every RH-light cap in 3..8 as '${c.maxPlaysPerDay} plays/day now (ladder, max 8)', even when d.dailyPlayCaps has an active operator selection (cap !== null, e.g. 3, 5, or 7, which replaces the ladder and cannot even be a [4, 6, 8] ladder rung). Fix: pass the matching d.dailyPlayCaps row (or cap !== null flag) into capsText so selected totals render '${c.maxPlaysPerDay} today (selected)' (or operator total) and only unselected rows say '(ladder, max 8)', with a unit test.
 - Next: Claude: fix Blocking #1 (insomniac/strategy.ts:31 + desk tick() test for INSO/VALKYRIE Rung 8) and Blocking #2 (ExecutionSwitch.tsx:14-16 selected-vs-ladder label + test), optionally include the pulseGuard gate-detail cleanup and complete files_changed manifest, rerun Node 22 gate + all 3 browser drivers, push non-force on feature/orison-claude-play-ladder, and publish a superseding exact-SHA handoff.; Gemini: re-review the superseding incremental diff and gate before any fast-forward of orison/integration.; Sequencing hold: keep orison/integration at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c until the superseding play-ladder commit is approved; rebase live-placeholders (66d2e1c) and terminal-type (f6cda65) onto the new integration tip after play-ladder merges.
+
+## orison-claude-research-engine-scan
+
+- Owner: claude
+- Status: implemented
+- Objective: Stop GET /api/orison/research/engine and /api/backtest/meta from reading the whole feed_events table on every call (it froze production for about 45 minutes on Nov 30 2026), with the same recorded-day answer.
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-research-scan
+- Commit: 03b9e2f06321eb19bec4a7591549ae614d0703b4
+- Next: Codex or Gemini (reviewer, not the author): review exactly 03b9e2f against its own claims and reach your own verdict. Worth checking: the past-day immutability claim (recorder.ts:113, the backfill path); window and seek boundaries (no row skipped or double-counted); today's 60 s queue margin against the recorder's flush; that the plans are SEARCH on production's SQLite version; behaviour while the budget is exhausted.; Evan: ship only after that review and your go, as a release on top of 702c8c5 (the branch is 702c8c5 plus this one commit). Until then keep ORISON's Research tab closed during market hours and never call /api/orison/research/engine in a preflight.
 
 ## orison-codex-daily-play-count
 
