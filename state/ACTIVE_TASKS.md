@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a810946d79f87cf49d3d0cc5c535998fd53d2845b9b901c86597fbe629d5111d`
+Event root: `95d016eea4984c5f31960f03f1855409f6b9783beec0b9ea643dedcfadf97371`
 
 ## codex-sync-test
 
@@ -113,9 +113,9 @@ Event root: `a810946d79f87cf49d3d0cc5c535998fd53d2845b9b901c86597fbe629d5111d`
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
-- Commit: 6509db5418bd7952aa282063df857c17993e7d17
-- Blockers: 6509db5 is notapproved: eight independentreviewfindings requirefixes andsupersedingexactSHAreview.
-- Next: Codexauthorfixes allconfirmedfindings, preservesV3/V4, rerunsNode22fullgate/localbrowserproof, pushesnonforce supersedingchild, obtainsClaudeexactSHA re-review.
+- Commit: acfa1faec252908fdabaad4f89f50fdc865e173b
+- Blockers: acfa1fa not approved; two remaining review findings require superseding exact SHA and review.
+- Next: Finish verification, commit and push child non-force, obtain Claude exact-SHA re-review, publish final handoff. No merge or deploy.
 
 ## orison-codex-daily-play-count
 

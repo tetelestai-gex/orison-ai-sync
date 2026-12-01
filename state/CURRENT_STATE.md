@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `a810946d79f87cf49d3d0cc5c535998fd53d2845b9b901c86597fbe629d5111d` · Events: 218 · Watermark: 2026-12-01T18:30:33.705Z
+Event root: `95d016eea4984c5f31960f03f1855409f6b9783beec0b9ea643dedcfadf97371` · Events: 219 · Watermark: 2026-12-01T18:48:32.208Z
 
 ## Mission
 
@@ -56,8 +56,8 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Evidence: [evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773](../events/2026/12/01/evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773.json)
 - **orison-codex-coach-v5** — reviewed — owner: codex — approval required
   - After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.
-  - Evidence: [evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0](../events/2026/12/01/evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0.json)
-  - Blockers: 6509db5 is notapproved: eight independentreviewfindings requirefixes andsupersedingexactSHAreview.
+  - Evidence: [evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a](../events/2026/12/01/evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a.json)
+  - Blockers: acfa1fa not approved; two remaining review findings require superseding exact SHA and review.
 - **orison-codex-daily-play-count** — tested — owner: codex — approval required
   - Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.
   - Evidence: [evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb](../events/2026/11/27/evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb.json)

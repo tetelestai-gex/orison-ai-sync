@@ -1,0 +1,111 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "No V5 activation, production contact or deployment is authorized by this implementation task.",
+    "Existing standard guard and Coach consumers remain authoritative when the operator explicitly selects a version."
+  ],
+  "blockers": [
+    "acfa1fa not approved; two remaining review findings require superseding exact SHA and review."
+  ],
+  "content_hash": "4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a",
+  "created_at": "2026-12-01T18:48:32.208Z",
+  "decisions": [],
+  "event_id": "evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "ai_report",
+      "digest": "5fb85cbc5eed77f4560e26d371af29b5dbfae7939325db785dd3a52d3a683734",
+      "id": "claude-second-source-review",
+      "kind": "ai_report",
+      "note": "Actual Claude CLI exit0, explicit NOT APPROVED acfa1fa; read-only source review and four screenshots, no independently executed tests.",
+      "observed_at": "2026-12-01T18:48:31.786777Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-coach-v5-proof/review-fixes/claude-rereview.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/RegimeSelector.test.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/CoachV5Read.test.tsx",
+    "dashboard/client/src/orison/pages/CoachV5Read.tsx",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/docs/research/COACH_V5.md",
+    "dashboard/scripts/orison-browser/drive-coach-v5.cjs",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/server/scripts/coach-regime-research.ts",
+    "dashboard/server/src/agents/coachResearch.ts",
+    "dashboard/server/src/agents/dayRegimeV5.ts",
+    "dashboard/server/src/agents/feed.ts",
+    "dashboard/server/src/agents/recording/recorder.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/agents/regimeV5.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/degen/mapRead.ts",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/test/agents.coachResearch.test.ts",
+    "dashboard/server/test/agents.dayRegimeV5.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.feedV5.test.ts",
+    "dashboard/server/test/agents.regimeV5.test.ts",
+    "dashboard/server/test/orison.intel.regime.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/orison.switches.test.ts",
+    "dashboard/shared/src/coachV5.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonCoach.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "next_steps": [
+    "Finish verification, commit and push child non-force, obtain Claude exact-SHA re-review, publish final handoff. No merge or deploy."
+  ],
+  "parents": [
+    "evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0"
+  ],
+  "repository": {
+    "base_commit": "6509db5418bd7952aa282063df857c17993e7d17",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "acfa1faec252908fdabaad4f89f50fdc865e173b",
+    "dirty": true,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Uncalibrated experimental thresholds; no validated predictive improvement, calibrated probability or net trading EV.",
+    "Vanna, composite-expiry comparisons and timestamp-qualified VIX unavailable; unknown provenance cannot vote.",
+    "Regime projection is not a full execution replay; sampled paths cannot prove intrabar ordering or exact option outcomes.",
+    "Holdout use is declared rather than globally enforced; repeated final_once runs become selection data. Existing45-day retention is unchanged: freeze authoritative data before expiration.",
+    "Claude exact-SHA review pending. This branch is based on unreleased Claude switch1f8cd55, not integration91b18d0; no branch reconciliation performed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Second Claude read-only exact-SHA review: acfa1faec252908fdabaad4f89f50fdc865e173b NOT APPROVED. Prior five P2 and three P3 original cases were fixed; two remaining findings: P2 rotating three-index pairs can double-count confirmation/unsupported intervals and carry pre-challenge progress; P3 session version metadata can be overwritten after close or infer current date from last closed trade. Codex reproduced and fixed both in dirty superseding source: candidate/unsupported clocks now have shared nonoverlap source and elapsed-time bounds plus reset baselines; regular-session timestamped version changes preserve mixed days and cannot overwrite after-close/prior-date history; Intel receives actual server calendar session through existing read-only accessor. Targeted tests pass; rerunning full Node22 gate and local browser drivers before superseding commit and Claude review. No merge, deployment, production/provider/broker contact, risk/cap/guard/order change.",
+  "supersedes": [],
+  "tags": [
+    "coach-v5",
+    "codex",
+    "claude-review",
+    "findings",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-coach-v5",
+    "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
+    "owner": "codex"
+  },
+  "tests": []
+}

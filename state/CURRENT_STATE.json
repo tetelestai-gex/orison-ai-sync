@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 218,
+    "event_count": 219,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -809,6 +809,7 @@
       "evt_48fe3700954b438f51f9ba90b68e41413cabad9cca97c9f9e3949ddc1bb07c01",
       "evt_4ac2606ba9edda151392c5e46a019c7798a2ef933a2fd941f6fb8ada05a3420a",
       "evt_4c2c0f8eacdda309161bb75b1d68611081bbed665b62872d2fddfedd896a015c",
+      "evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a",
       "evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb",
       "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
       "evt_50e522b2fcd8109565ef1bd3e60f4eb61d946851c69af96ee6dc0f6f4b39fbfe",
@@ -964,9 +965,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "a810946d79f87cf49d3d0cc5c535998fd53d2845b9b901c86597fbe629d5111d",
+    "event_root": "95d016eea4984c5f31960f03f1855409f6b9783beec0b9ea643dedcfadf97371",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T18:30:33.705Z"
+    "source_watermark": "2026-12-01T18:48:32.208Z"
   },
   "tasks": [
     {
@@ -1238,15 +1239,15 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "6509db5 is notapproved: eight independentreviewfindings requirefixes andsupersedingexactSHAreview."
+        "acfa1fa not approved; two remaining review findings require superseding exact SHA and review."
       ],
       "branch": "feature/orison-codex-coach-v5",
-      "current_commit": "6509db5418bd7952aa282063df857c17993e7d17",
+      "current_commit": "acfa1faec252908fdabaad4f89f50fdc865e173b",
       "id": "orison-codex-coach-v5",
-      "latest_event_id": "evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0",
-      "latest_event_path": "events/2026/12/01/evt_7d8ff46b41fa7ecbcda270b0983b010f25d6a9f0835188c92ef8c8a009682fd0.json",
+      "latest_event_id": "evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a",
+      "latest_event_path": "events/2026/12/01/evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a.json",
       "next_steps": [
-        "Codexauthorfixes allconfirmedfindings, preservesV3/V4, rerunsNode22fullgate/localbrowserproof, pushesnonforce supersedingchild, obtainsClaudeexactSHA re-review."
+        "Finish verification, commit and push child non-force, obtain Claude exact-SHA re-review, publish final handoff. No merge or deploy."
       ],
       "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
       "owner": "codex",
