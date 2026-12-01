@@ -652,6 +652,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-12-01T19:15:55.609Z",
+      "event_id": "evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718",
+      "event_path": "events/2026/12/01/evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718.json",
+      "status": "tested",
+      "summary": "Superseding tested Coach V5 candidate e44ad8f8ab7a71ad903f6727a50b7145322bbaa4, non-force pushed on feature/orison-codex-coach-v5, based on Claude switch1f8cd55. The last Claude P2 is fixed: unsupported expiry counts every eligible known non-held index candidate while candidate confirmation stays exact-kind; independent bounded clocks prevent overlapping credit. Exact alternating fixture expires220s, rotating opposition180s, neither falsely confirms. Codex final audit also fixed missing receipt timestamps incorrectly qualifying offline sampled outcomes and corrected Intel's NDX wording. Earlier review fixes preserve causal real/replay provenance, null-held restart history, truthful timestamped session-version history and held/read freshness. V5 remains explicit opt-in; V3 default and V4 behavior from the Claude base remain intact. Actual Node22 gate passed1950 server/200 client with6 existing server skips;124 browser checks passed,218 localhost browser requests, screenshots inspected. Clean exact-SHA offline synthetic bundle and hash verification passed. Claude's fourth exact-SHA read-only review is running. No merge, deploy, production/provider/broker contact or live setting changes. Scope is experimental Coach evaluation, provenance, offline research and UI; no strategy, guard, cap, approval or order-path edits. Metadata correction: evt_fe566a's dirty:true was recorded prematurely; b403245 was clean at that publication, and edits followed. This event's dirty:false is derived from git status.",
+      "task_id": "orison-codex-coach-v5"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-12-01T18:21:00.380Z",
       "event_id": "evt_c4aed9b7f992a978447a8f28e9b0fd2d0ffe30de6db200c819256f6b7d1adf42",
       "event_path": "events/2026/12/01/evt_c4aed9b7f992a978447a8f28e9b0fd2d0ffe30de6db200c819256f6b7d1adf42.json",
@@ -730,20 +739,11 @@
       "status": "tested",
       "summary": "ACCOUNT SAFETY CLARIFICATION beforedeploy2f2bd25: independent local artifactaudit noticed UIselectedRobinhood••6017 differs fromdesk executionaccount••1416 namedin SCALESreadiness. Existing read-onlyGET/api/agents/accounts was verified in source to use agenticAccountFrom(get_accounts) and freshgetPortfolio/getPositions/getOrders for executingaccount withoutchangingselection. At2026-11-30T00:48:45Z it confirms ••1416connected, portfolio/positions/ordersread, messagenull, positions0, twohistoricalordersbothfilled/nonterminal0, approvalssettingOFF unchanged. UIselected••6017 also positions0/orders0. Deskopen/working/approvals/pendingrefs/unresolved0; INSOMNIAC/VAPORidle; Sundayclosed. Bothaccountsflatnessnowproven. Noaccount,setting,approval,switch,caporlimit changed. Freshbaseline/dryrun remainvalid. Evan exactreviewwaiver/deployauthority evt_63e15af2 applies. Proceedguardedrelease2f2bd25; noautorollback.",
       "task_id": "orison-release-dashboard-charts"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-30T00:48:00.655Z",
-      "event_id": "evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197",
-      "event_path": "events/2026/11/30/evt_cec418a6f9e1422a53865fffa27c57055b0f8482ea2d8321e6323374504d6197.json",
-      "status": "tested",
-      "summary": "FRESH BASELINE + DRYRUN exact2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 after explicit Evan reviewwaiver evt_63e15af2. Baseline2026-11-30T00:46:53Z complete with no warnings,healthtrue,Robinhood••6017connected,deskopen0/working0. SafetyGET00:47:10Z actualbrokerpositions0/orders0; ORISONopen0/working0/approvals0/pendingrefs0/unresolved0; INSOMNIACandVAPORidle,schedulednextNov30; Sundayclosed. One existingVAPORresearchproposal is notatradeapproval. CurrentRailwaydeployment6df23e41SUCCESS/root/dashboard independentlyverified. Explicit immediate known-goodsource26f681510ff61ee793e63c0ce22a8afad791b52d. CleanownreleasecheckoutNode22.23.5. Dryrun has no runtimeblocker; plan:mandatorylocaltypecheck/tests/build,recordcurrentdeployment,ONEproductionwrite railwayup--ci cleanexport2f2bd25:dashboard under/dashboard,healthbaseline/all4ORISONentries/parity. TargetUUIDs verifiedexistinglovely-endurance/Tetelestai/production. Will execute guarded--go--confirm DEPLOY2f2bd25; no rollback,settings,secrets,volumes,connections,main/futures-forge/integration changes.",
-      "task_id": "orison-release-dashboard-charts"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 220,
+    "event_count": 221,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -864,6 +864,7 @@
       "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
+      "evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718",
       "evt_9a407e54e02b956892311147f3bdf30ade3d041b0e143bd6d64522f7ee011d3a",
       "evt_9a683c7b6e9b5b38f17f561b916c9f3b60477f413c5b3616bbc0458ddb4397fc",
       "evt_9ba1718d8604ca735de673632468e225648d05145e786bb88d7d1c0da2ea1a9c",
@@ -966,9 +967,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "eebf7211411be7d9b7c0cdcf2fcb60f6dc0db9c7b093298e0a385eac7524c7a8",
+    "event_root": "116da43e29d4c6872e7687341661ff4a6fff762b17e4212cb1a01ad3f63e4799",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T18:57:18.449Z"
+    "source_watermark": "2026-12-01T19:15:55.609Z"
   },
   "tasks": [
     {
@@ -1240,20 +1241,22 @@
       "active": true,
       "approval_required": true,
       "blockers": [
-        "b403245 not approved: remaining unsupported-regime expiry stall requires superseding fix and exact review."
+        "Claude exact-SHA final review running. Integration and release require a separate decision; no deployment authorized here."
       ],
       "branch": "feature/orison-codex-coach-v5",
-      "current_commit": "b403245cf9acc68b9fc9d2887e29cdb5436bb0b0",
+      "current_commit": "e44ad8f8ab7a71ad903f6727a50b7145322bbaa4",
       "id": "orison-codex-coach-v5",
-      "latest_event_id": "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b",
-      "latest_event_path": "events/2026/12/01/evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b.json",
+      "latest_event_id": "evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718",
+      "latest_event_path": "events/2026/12/01/evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718.json",
       "next_steps": [
-        "Finish verification, commit and push child non-force, obtain Claude exact-SHA re-review, publish final handoff. No merge or deploy."
+        "Complete Claude independent exact-SHA review and publish its verdict with evidence.",
+        "After review, Evan decides integration/release and any later V5 activation.",
+        "Validate frozen authentic observations on declared untouched sessions before efficacy claims."
       ],
       "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "reviewed"
+      "status": "tested"
     },
     {
       "active": true,
