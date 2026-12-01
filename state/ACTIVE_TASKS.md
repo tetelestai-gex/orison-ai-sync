@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `99962159f67049abaf0ff54ec3f5e9f52eab3d21db98a60034e4e2cf649b5cdb`
+Event root: `18bb56081a93c02ebdf938f1478a7c54a4279b99331362fbc5fc7a1bc41394eb`
 
 ## codex-sync-test
 
@@ -82,6 +82,17 @@ Event root: `99962159f67049abaf0ff54ec3f5e9f52eab3d21db98a60034e4e2cf649b5cdb`
 - Commit: 20862f5c8178ba7ba4a1f3aed6cc5cb2f58ec209
 - Blockers: BLOCKING #1 (INSO 1/2/3 + VALKYRIE Rung-8 & 7-8 selector dead at runtime): dashboard/server/src/insomniac/strategy.ts:30-31 checks placed.length >= MAX_TRADES_PER_DAY (6 from dashboard/server/src/insomniac/sim.ts:7) instead of ctx.config.maxPlaysPerDay. When inso1, inso2, or inso3 sweeps 6 wins to earn Rung 8 (or Evan sets 7 or 8 in ORISON), ORISON reports cap 8 and 2 remaining and prefilter leaves standDown=null, yet scan() silently returns [] on plays 7 and 8 (and VALKYRIE's INSO 3 leg at dashboard/server/src/agents/strategies/valkyrie.ts:107 also silently stops at 6 via runtime.ts:1286). Fix: enforce ctx.config?.maxPlaysPerDay ?? MAX_TRADES_PER_DAY in insomniac/strategy.ts:31 (leaving sim.ts MAX_TRADES_PER_DAY = 6 untouched for offline research) and add a desk tick() regression proving play 7 executes after 6 green closes and play 9 is blocked at 8.; BLOCKING #2 (ORISON ExecutionSwitch Light cap truthfulness): dashboard/client/src/orison/execution/ExecutionSwitch.tsx:14-16 labels every RH-light cap in 3..8 as '${c.maxPlaysPerDay} plays/day now (ladder, max 8)', even when d.dailyPlayCaps has an active operator selection (cap !== null, e.g. 3, 5, or 7, which replaces the ladder and cannot even be a [4, 6, 8] ladder rung). Fix: pass the matching d.dailyPlayCaps row (or cap !== null flag) into capsText so selected totals render '${c.maxPlaysPerDay} today (selected)' (or operator total) and only unselected rows say '(ladder, max 8)', with a unit test.
 - Next: Claude: fix Blocking #1 (insomniac/strategy.ts:31 + desk tick() test for INSO/VALKYRIE Rung 8) and Blocking #2 (ExecutionSwitch.tsx:14-16 selected-vs-ladder label + test), optionally include the pulseGuard gate-detail cleanup and complete files_changed manifest, rerun Node 22 gate + all 3 browser drivers, push non-force on feature/orison-claude-play-ladder, and publish a superseding exact-SHA handoff.; Gemini: re-review the superseding incremental diff and gate before any fast-forward of orison/integration.; Sequencing hold: keep orison/integration at a97bb6f52a0372dc41dc30d5fb9d83c414c3101c until the superseding play-ladder commit is approved; rebase live-placeholders (66d2e1c) and terminal-type (f6cda65) onto the new integration tip after play-ladder merges.
+
+## orison-claude-regime-switch
+
+- Owner: claude
+- Status: implemented
+- Objective: Put the Agent Coach's regime logic back on Version 3 (Nov 4 rules) by default, with a desk switch in ORISON Execution -> Switches that goes back to Version 4 (Nov 7 rules).
+- Approval required: yes
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-claude-regime-switch
+- Commit: 1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6
+- Next: Codex or Gemini (reviewer, not the author): review exactly 1f8cd55 against its claims and reach your own verdict. Worth checking: that 'v3' reproduces 85abee4's regime.ts/dayRegime.ts exactly; restart recovery of both memos; the flip path in updateDesk -> updateRegime (no double roster or note); Intel's memo choice; that INSO keeps 'v4'.; Codex (task orison-codex-coach-v5, waiting on this handoff per evt_ddb403c6): base V5 on this exact commit. Extension points: RegimeRules / REGIME_RULES in regime.ts (every rule set listed there is stepped on each map read with its own memo, REGIME_MEMO in runtime.ts); the desk setting is the boolean DeskConfig.regimeV4 because ORISON's switch model is boolean-only, so a third version needs a selector or its own switch (your call, keep a missing value meaning Version 3); keep 'v4' as the default for callers that pass no rules (INSO).; Evan: deploy on your go as a release on top of 702c8c5 (no new agents; the separate research-scan fix 03b9e2f is not in this commit). After the deploy the desk acts on Version 3; ORISON Execution -> Switches -> 'Coach regime: Version 4 rules' goes back to Version 4 at once.
 
 ## orison-claude-research-engine-scan
 

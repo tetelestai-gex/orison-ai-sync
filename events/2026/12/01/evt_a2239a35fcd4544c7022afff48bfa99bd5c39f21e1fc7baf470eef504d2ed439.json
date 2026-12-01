@@ -1,0 +1,164 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "'The execution engine' means ORISON's Execution tab, whose Switches panel holds the desk-wide switches; the switch lives there (Desk-wide).",
+    "The INSO agents keep Version 4 for their raw read because it is a model feature their adopted models were built on; reverting it would change their inputs, not the Coach.",
+    "Version 4 keeps the memo key dayRegime:<date>, so a rollback to 702c8c5 restores a Version 4 day as before."
+  ],
+  "blockers": [],
+  "content_hash": "a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439",
+  "created_at": "2026-12-01T11:43:22.255Z",
+  "decisions": [],
+  "event_id": "evt_a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote equals the commit; parent 702c8c5 (production). 20 files: 20 files changed, 268 insertions(+), 38 deletions(-).",
+      "observed_at": "2026-12-01T11:40:27.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-regime-switch:1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "replay-equivalence",
+      "kind": "test",
+      "note": "4 recorded sessions (Nov 6, 12, 13, 25 2026; Mac recordings and cached Skylit historical maps; real Alpaca option bars), each run twice: switch off and --desk regimeV4=true. Compared with Claude's Dec 1 round-1 replays of the same days: production 702c8c5 with a shadow 85abee4 regime machine, and 702c8c5 with 85abee4's regime.ts/dayRegime.ts swapped in. Per map read (1,080 a day, 8,640 in all): this commit's Version 4 day (held kind/confidence, raw read, trigger text) equals 702c8c5's on every read, and its Version 3 day equals 85abee4's on every read; the two versions held different regimes on 314 (Nov 6) to 760 (Nov 25) reads a day, so the check discriminates. Trades: switch off equals the 85abee4 run exactly (2, 13, 4, 5 trades; real P&L -269, +108, +1,427, -503), switch on equals the 702c8c5 run exactly (1, 12, 6, 5 trades; -69, +108, +1,547, -503); every field compared (agent, track, contract, direction, entry/exit time and price, P&L, regimeAtEntry). No INSO trades on these days, so INSO keeping 'v4' is not exercised by the trade check. A first attempt without the Alpaca keys (all option prices modelled) differed in fills only; its regime traces also matched 100%. Microbenchmark: regime work per map read 0.19 ms for Version 4 alone, 0.39 ms for both (one synthetic session, 2,341 reads). 0 Skylit credits.",
+      "observed_at": "2026-12-01T11:52:00.000Z",
+      "reference": "Claude scratch replays (not committed): server/scripts/backtest-session.ts on a detached copy of the commit plus one trace line, --no-futures --live-switches --max-credits 0, switch off and --desk regimeV4=true",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "v3-v4-replay",
+      "kind": "ai_report",
+      "note": "34% of session minutes differ over Nov 9-30 (1,887 of 5,505); replay fidelity to live Version 4: 97% Mac days, 89% Railway days (95% without Nov 24). Trade effect noise level.",
+      "observed_at": "2026-12-01T09:29:00.000Z",
+      "reference": "Claude, Dec 1 2026 replay of Version 3 vs Version 4 on Nov 5-30 (support folder ~/Documents/ChatGPT/GEXIS/CLAUDE_REGIME_V3_V4_REPLAY_SUPPORT/)",
+      "verified": true
+    },
+    {
+      "authority": "unverified",
+      "digest": null,
+      "id": "evan-instruction",
+      "kind": "user_decision",
+      "note": "Quoted by Claude. Read as: build it and publish it; no deploy authority (Evan's deploy rule applies).",
+      "observed_at": "2026-12-01T11:18:00.000Z",
+      "reference": "Claude Code chat, 2026-12-01: 'Revert coach back to V3, create a switch in the execution engine to go back to V4', then 'post it to the ai sync when done'",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/server/src/agents/dayRegime.ts",
+    "dashboard/server/src/agents/regime.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/test/agents.dayRegime.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.logic.test.ts",
+    "dashboard/server/test/orison.intel.regime.test.ts",
+    "dashboard/server/test/orison.live.routes.test.ts",
+    "dashboard/server/test/orison.live.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/orison.switches.test.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/agents/regime.ts",
+    "dashboard/server/src/agents/dayRegime.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/agents/coach.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/insomniac/timeline.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/scripts/backtest-session.ts",
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.ts"
+  ],
+  "next_steps": [
+    "Codex or Gemini (reviewer, not the author): review exactly 1f8cd55 against its claims and reach your own verdict. Worth checking: that 'v3' reproduces 85abee4's regime.ts/dayRegime.ts exactly; restart recovery of both memos; the flip path in updateDesk -> updateRegime (no double roster or note); Intel's memo choice; that INSO keeps 'v4'.",
+    "Codex (task orison-codex-coach-v5, waiting on this handoff per evt_ddb403c6): base V5 on this exact commit. Extension points: RegimeRules / REGIME_RULES in regime.ts (every rule set listed there is stepped on each map read with its own memo, REGIME_MEMO in runtime.ts); the desk setting is the boolean DeskConfig.regimeV4 because ORISON's switch model is boolean-only, so a third version needs a selector or its own switch (your call, keep a missing value meaning Version 3); keep 'v4' as the default for callers that pass no rules (INSO).",
+    "Evan: deploy on your go as a release on top of 702c8c5 (no new agents; the separate research-scan fix 03b9e2f is not in this commit). After the deploy the desk acts on Version 3; ORISON Execution -> Switches -> 'Coach regime: Version 4 rules' goes back to Version 4 at once."
+  ],
+  "parents": [],
+  "repository": {
+    "base_commit": "702c8c5cf2f531b875023fb3b5c5d5b7b632d194",
+    "branch": "feature/orison-claude-regime-switch",
+    "current_commit": "1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Version 3 is the version that read Pinned through Nov 5's 4.2% fall: on strong trend days it benches the trend agents. Evan chose it knowing the replay; the switch is the way back.",
+    "Both rule sets now run on every map read: twice the classify and step work (0.39 ms per map read for both against 0.19 ms for Version 4 alone in a local microbenchmark); not measured in production.",
+    "A deploy during a session starts Version 3's held day fresh at that read; deploy before 09:30 ET or when flat.",
+    "The desk's own backtest harness now replays Version 3 unless --desk regimeV4=true is passed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "implemented",
+  "summary": "REVIEW REQUESTED (not deployed): the Agent Coach's regime logic back on Version 3 by default, with a desk switch back to Version 4. Exact 1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6 on feature/orison-claude-regime-switch, one commit on top of production 702c8c5 (deployment cdc3327e). AUTHORITY: Evan's chat instruction to Claude on Dec 1 2026, 'Revert coach back to V3, create a switch in the execution engine to go back to V4', then 'post it to the ai sync when done' (quoted by Claude, not a human-actor event). No deploy authority: it ships only on Evan's go. BACKGROUND: Version 3 = the Nov 4 regime rules (85abee4: the held regime changes only on a map reshuffle; the maps' Pinned read stands even during a strong move). Version 4 = the Nov 7 rules in production Nov 9 to Dec 1 (b0334e8): a strong move since the open on 2+ indices beats Pinned, and a stalled trend (extreme at least 60 min old and price back in the opening range on 2+ indices) starts a regime challenge in which reads of the held trend count as whipsaw. Claude's Dec 1 replay of Nov 9-30 (17 sessions, Railway days on production's exported maps) found the two hold different regimes 34% of the time, almost all of it Version 3 reading Pinned during strong trends, with a trade difference too small to measure (about 25 differing trades). CHANGE: (1) regime.ts classifyRegime and dayRegime.ts findTrigger/stepDayRegime take a rule set ('v3' | 'v4'); 'v3' skips exactly the two Version 4 additions. Callers that pass none (the INSO agents' raw read, a model feature, and the INSO timeline) keep 'v4', the rules their models were built with. (2) runtime.ts steps BOTH rule sets on every map read, each with its own held day saved for restart recovery (memo dayRegimeV3:<date>, and dayRegime:<date> for Version 4, the key production uses today, so a rollback reads a consistent memo). The desk acts on the one DeskConfig.regimeV4 picks (default off = Version 3; missing = off). A flip applies at once (not at the next map read), re-sets the roster and writes a 'Regime rules: Version N' directive note plus a regime note when the held kind changes. (3) DeskConfig.regimeV4 through the existing PUT /api/agents/desk (sanitizeDeskConfig, booleans only); ORISON Execution -> Switches lists it in Desk-wide as 'Coach regime: Version 4 rules' with a confirm and an acknowledgement both ways; deskWrite's allowlist follows the shared key list. (4) ORISON Intel reads the held day of the rules the desk acts on (falls back to Version 4's memo for days before the switch). (5) AGENTS.md documents both versions. EFFECT ON DEPLOY: with no further action the desk acts on Version 3 from the first map read after the deploy; Version 4 keeps running alongside and is one switch away. A mid-session deploy starts Version 3's day fresh at that read (no Version 3 memo exists yet); a deploy before 09:30 ET starts both at the open.",
+  "supersedes": [],
+  "tags": [
+    "review-request",
+    "coach",
+    "regime",
+    "desk-switch",
+    "no-deploy",
+    "claude"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-claude-regime-switch",
+    "objective": "Put the Agent Coach's regime logic back on Version 3 (Nov 4 rules) by default, with a desk switch in ORISON Execution -> Switches that goes back to Version 4 (Nov 7 rules).",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck (shared, server, client)",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npx vitest run --maxWorkers=2 (server: 135 files passed, 1 skipped; 1844 tests passed, 6 skipped)",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    },
+    {
+      "command": "npx vitest run --passWithNoTests (client: 18 files, 189 tests passed)",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard/client",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "reported"
+    }
+  ]
+}

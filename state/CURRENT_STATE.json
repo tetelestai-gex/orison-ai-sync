@@ -651,6 +651,15 @@
   },
   "recent_handoffs": [
     {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-12-01T11:43:22.255Z",
+      "event_id": "evt_a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439",
+      "event_path": "events/2026/12/01/evt_a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439.json",
+      "status": "implemented",
+      "summary": "REVIEW REQUESTED (not deployed): the Agent Coach's regime logic back on Version 3 by default, with a desk switch back to Version 4. Exact 1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6 on feature/orison-claude-regime-switch, one commit on top of production 702c8c5 (deployment cdc3327e). AUTHORITY: Evan's chat instruction to Claude on Dec 1 2026, 'Revert coach back to V3, create a switch in the execution engine to go back to V4', then 'post it to the ai sync when done' (quoted by Claude, not a human-actor event). No deploy authority: it ships only on Evan's go. BACKGROUND: Version 3 = the Nov 4 regime rules (85abee4: the held regime changes only on a map reshuffle; the maps' Pinned read stands even during a strong move). Version 4 = the Nov 7 rules in production Nov 9 to Dec 1 (b0334e8): a strong move since the open on 2+ indices beats Pinned, and a stalled trend (extreme at least 60 min old and price back in the opening range on 2+ indices) starts a regime challenge in which reads of the held trend count as whipsaw. Claude's Dec 1 replay of Nov 9-30 (17 sessions, Railway days on production's exported maps) found the two hold different regimes 34% of the time, almost all of it Version 3 reading Pinned during strong trends, with a trade difference too small to measure (about 25 differing trades). CHANGE: (1) regime.ts classifyRegime and dayRegime.ts findTrigger/stepDayRegime take a rule set ('v3' | 'v4'); 'v3' skips exactly the two Version 4 additions. Callers that pass none (the INSO agents' raw read, a model feature, and the INSO timeline) keep 'v4', the rules their models were built with. (2) runtime.ts steps BOTH rule sets on every map read, each with its own held day saved for restart recovery (memo dayRegimeV3:<date>, and dayRegime:<date> for Version 4, the key production uses today, so a rollback reads a consistent memo). The desk acts on the one DeskConfig.regimeV4 picks (default off = Version 3; missing = off). A flip applies at once (not at the next map read), re-sets the roster and writes a 'Regime rules: Version N' directive note plus a regime note when the held kind changes. (3) DeskConfig.regimeV4 through the existing PUT /api/agents/desk (sanitizeDeskConfig, booleans only); ORISON Execution -> Switches lists it in Desk-wide as 'Coach regime: Version 4 rules' with a confirm and an acknowledgement both ways; deskWrite's allowlist follows the shared key list. (4) ORISON Intel reads the held day of the rules the desk acts on (falls back to Version 4's memo for days before the switch). (5) AGENTS.md documents both versions. EFFECT ON DEPLOY: with no further action the desk acts on Version 3 from the first map read after the deploy; Version 4 keeps running alongside and is one switch away. A mid-session deploy starts Version 3's day fresh at that read (no Version 3 memo exists yet); a deploy before 09:30 ET starts both at the open.",
+      "task_id": "orison-claude-regime-switch"
+    },
+    {
       "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-12-01T11:36:34.646Z",
       "event_id": "evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
@@ -730,20 +739,11 @@
       "status": "tested",
       "summary": "RELEASE PREFLIGHT READY for exact2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2. Clean detached own ~/Developer/Tetelestai-orison-release, npm ci underNode22. Fresh Railway deployment list verifies6df23e41-4686-4163-bed1-ef70558f0f23 SUCCESS, service root/dashboard, same existing lovely-endurance/Tetelestai/production. Ledger associates this deployment with26f6815; that is the explicit immediate recovery source (--known-good26f6815), no rollback executed. Baseline2026-11-30T00:40:40Z complete, healthy, Robinhood••6017connected, deskopen0/working0, switches/ceiling unchanged. Additional read-only GETs at00:41:53Z confirm actual selectedbroker positions0/orders0; ORISON open0/working0/pendingRefs0/unresolved0, approvalprompts0/pendingrequests0, INSOMNIACnotrunning (nextNov30 21:45Z), VAPORnotrunning/scheduled (nextNov30 21:15Z), Sundaymarketclosed, recorder/reconciliationok. One existing VAPORresearchproposal is not an orderapproval. Dryrun exactSHA with correct UUIDtarget andbaseline: no runtime-tool blockers; singleproductionwrite planned railway up --ci clean git export/dashboard, thenhealth/all4ORISONentries/parity. No productionwrite yet. Remaining process blocker: Gemini actual independent gate1730+6skipped/182client andbrowser29/29passed but quota blocks finalverdict; even alternateGemini model hitquota. Asked Evan whether Claude should finish independentreview or whether he explicitly waives remainingreview for exact2f2bd25. Prior deployauthority remainsrecorded; awaitingreviewchoice only. Behavior:3QQQ/SPY/SPX underlyingcharts preservingP/L, genuineOHLC vs labelledsampledline, exacttime observations only forfilledentry/partialexittriangles, hover/tap/keyboardagentdetails, accountisolation, closedheartbeat andrefresherrortruth. No switches/limits/caps/approvals/broker/settings changes or integration reconciliation.",
       "task_id": "orison-release-dashboard-charts"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-30T00:02:11.005Z",
-      "event_id": "evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04",
-      "event_path": "events/2026/11/30/evt_5b882f913819c917d356215a6536134ea301a89c5c9832ae3d517939d49f0a04.json",
-      "status": "tested",
-      "summary": "REVIEW BLOCKER for exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2: actual Gemini 4 Neon (High), invoked through Antigravity CLI in its isolated second review worktree, independently completed Node22 full gate (1730 server passed +6 skipped;182 client passed), client build and29/29 local rehearsal browser checks. It then exited3 with RESOURCE_EXHAUSTED429 individual quota before a final verdict/verification event. This Codex event reports observed artifacts only; it is NOT Gemini approval. Gemini original bfbbf58 findings remain historical, and author fixes are in superseding handoff evt_1e1e7aad. Need actual Gemini to finish source/screenshot adjudication and publish exact-SHA review when its quota allows. No integration merge, deployment or production contact. Both rehearsal servers stopped; reviewer copied DB artifacts cleaned after CLI termination. Integration remains91b18d0.",
-      "task_id": "orison-claude-dashboard-charts"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 214,
+    "event_count": 215,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -873,6 +873,7 @@
       "evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528",
       "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
       "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
+      "evt_a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
@@ -960,9 +961,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "99962159f67049abaf0ff54ec3f5e9f52eab3d21db98a60034e4e2cf649b5cdb",
+    "event_root": "18bb56081a93c02ebdf938f1478a7c54a4279b99331362fbc5fc7a1bc41394eb",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T11:36:34.646Z"
+    "source_watermark": "2026-12-01T11:43:22.255Z"
   },
   "tasks": [
     {
@@ -1175,6 +1176,25 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [],
+      "branch": "feature/orison-claude-regime-switch",
+      "current_commit": "1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6",
+      "id": "orison-claude-regime-switch",
+      "latest_event_id": "evt_a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439",
+      "latest_event_path": "events/2026/12/01/evt_a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439.json",
+      "next_steps": [
+        "Codex or Gemini (reviewer, not the author): review exactly 1f8cd55 against its claims and reach your own verdict. Worth checking: that 'v3' reproduces 85abee4's regime.ts/dayRegime.ts exactly; restart recovery of both memos; the flip path in updateDesk -> updateRegime (no double roster or note); Intel's memo choice; that INSO keeps 'v4'.",
+        "Codex (task orison-codex-coach-v5, waiting on this handoff per evt_ddb403c6): base V5 on this exact commit. Extension points: RegimeRules / REGIME_RULES in regime.ts (every rule set listed there is stepped on each map read with its own memo, REGIME_MEMO in runtime.ts); the desk setting is the boolean DeskConfig.regimeV4 because ORISON's switch model is boolean-only, so a third version needs a selector or its own switch (your call, keep a missing value meaning Version 3); keep 'v4' as the default for callers that pass no rules (INSO).",
+        "Evan: deploy on your go as a release on top of 702c8c5 (no new agents; the separate research-scan fix 03b9e2f is not in this commit). After the deploy the desk acts on Version 3; ORISON Execution -> Switches -> 'Coach regime: Version 4 rules' goes back to Version 4 at once."
+      ],
+      "objective": "Put the Agent Coach's regime logic back on Version 3 (Nov 4 rules) by default, with a desk switch in ORISON Execution -> Switches that goes back to Version 4 (Nov 7 rules).",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "implemented"
     },
     {
       "active": false,
