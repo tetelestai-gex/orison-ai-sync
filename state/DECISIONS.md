@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `f19f94285bdf18a15da2eede7cc6c9f938a708c2a2fb21a53e7ade98910f1554`
+Event root: `093c70de73be507f9484da02e7a55c1580e44ce3c1f6802cf937ff09f39cfb2b`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -167,3 +167,6 @@ Event root: `f19f94285bdf18a15da2eede7cc6c9f938a708c2a2fb21a53e7ade98910f1554`
 - **ai_report** — Production's Coach regime default is Version 3 (Nov 4 rules) since 2026-12-01 13:01 ET; Version 4 is one desk switch away (ORISON Execution -> Switches -> Desk-wide -> 'Coach regime: Version 4 rules'). Recorded by Claude from Evan's quoted chat words; not a human-actor event.
   - Task: orison-claude-regime-switch
   - Evidence: [evt_8088e2e011a1854629a6791062e0cf99492ea5c141bad81c48761821c17f88c6](../events/2026/12/01/evt_8088e2e011a1854629a6791062e0cf99492ea5c141bad81c48761821c17f88c6.json)
+- **ai_report** — Coach V5 (exact e2ddf9f) is deployed to production as an unselected, experimental choice: the desk acts on Version 3 until an operator selects another version in ORISON Execution -> Switches -> Coach regime version. Recorded by Claude from Evan's quoted chat words; not a human-actor event.
+  - Task: orison-claude-v5-release
+  - Evidence: [evt_e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32](../events/2026/12/01/evt_e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32.json)

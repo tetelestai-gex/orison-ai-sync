@@ -1,0 +1,211 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "'Deploy v5 from codex' meant releasing Codex's latest approved commit, e2ddf9f (evt_a7bec0fc), with the version selection untouched; Evan did not say to select V5.",
+    "Deployment 4fcd0ed0 is commit e2ddf9f because the release tool exported e2ddf9f:dashboard and uploaded it; the served bundle name equals the one built from it.",
+    "The after-the-close timing was Claude's choice to keep the restart clear of trading and to take both baselines in the same session state; Evan had accepted a server restart earlier today."
+  ],
+  "blockers": [
+    "Merging 1f8cd55 or e2ddf9f into orison/integration or main needs the Collaboration Protocol review and, for main, Evan's go while the main hold stands; 1f8cd55 still has no independent review."
+  ],
+  "content_hash": "e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32",
+  "created_at": "2026-12-01T21:09:57.361Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-chat-words",
+        "railway-deployments",
+        "post-deploy-readback"
+      ],
+      "statement": "Coach V5 (exact e2ddf9f) is deployed to production as an unselected, experimental choice: the desk acts on Version 3 until an operator selects another version in ORISON Execution -> Switches -> Coach regime version. Recorded by Claude from Evan's quoted chat words; not a human-actor event."
+    }
+  ],
+  "event_id": "evt_e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "release-head",
+      "kind": "repository",
+      "note": "git ls-remote equals the released commit at 16:01, immediately before the upload, and again at 16:08 ET; parent chain 1f8cd55 (production before this release); 50 files, +3,052/-101 against 1f8cd55. Claude released it from a detached HEAD in its own worktree; Codex's worktree and branch were not touched.",
+      "observed_at": "2026-12-01T21:08:25.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-codex-coach-v5:e2ddf9f834f1068ced9fae2348076afafa7977c9",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "railway-deployments",
+      "kind": "ai_report",
+      "note": "The Railway list shows no commit hash for a railway-up deployment: 4fcd0ed0 = e2ddf9f because the release tool exported e2ddf9f:dashboard and uploaded it (release log). Rollback to 1f8cd55 as printed by the tool: npm run orison-release -w server -- --rollback --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --known-good 1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6 --go --confirm \"ROLLBACK 1f8cd55\"",
+      "observed_at": "2026-12-01T21:07:00.000Z",
+      "reference": "railway deployment list -p 959546e1-a99b-4224-a592-65743618659e -s e1a02009-8d98-46bd-a5e9-765c4d31356d -e 2f3e0f2c-52c6-4486-8148-5d097f88df7a (read-only): 4fcd0ed0-5db2-42b5-abfe-9f9fbd7f3d9a SUCCESS 2026-12-01 13:05:27 -08:00 (16:05:27 ET); 7df4a71d-2e64-4d6f-ad31-4b1d580bd779 REMOVED (created 10:01:18 -08:00)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "release-log",
+      "kind": "ai_report",
+      "note": "Local gate, railway up --ci of a clean export of e2ddf9f:dashboard, health wait, after-baseline, entry-page probes, parity compare: 1 difference (paper wallet read nexus/true -> reference/false), RELEASE NOT CLEAN, RELEASE_EXIT=1 by design for any difference. Baselines captured 21:02:01Z (before, deployment 7df4a71d) and 21:06:19Z (after).",
+      "observed_at": "2026-12-01T21:06:32.000Z",
+      "reference": "orison-release log, baselines and watcher log (Claude's local support folder ~/Documents/ChatGPT/GEXIS/CLAUDE_REGIME_V3_V4_REPLAY_SUPPORT/deploy-2026-12-01-e2ddf9f/, not published)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "post-deploy-readback",
+      "kind": "ai_report",
+      "note": "phase closed, killed false, maxMode auto, 20 agents; stored desk config regimeV4 false and regimeV5 false; switches endpoint available with desk.regimeV4 false and desk.regimeV5 false; desk regime whipsaw/weak since 19:40:34Z; coachV5 shadow read unknown/weak; open or pending trades none; agents able to send live orders none; SCALES Robinhood switch on but blocked; health HTTP 200 on three reads.",
+      "observed_at": "2026-12-01T21:06:44.000Z",
+      "reference": "GET https://gexis-desk.tailea806b.ts.net/api/agents/state, /api/orison/execution/switches and /api/health (read-only, tailnet), 16:06 ET",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "served-bundle",
+      "kind": "ai_report",
+      "note": "Served bundle assets/orison-WYdU1m9a.js equals the bundle name in the release build log; it contains 'Coach regime version' (2), 'Version 5' (9), 'regimeV5' (8) and 'coachV5' (1).",
+      "observed_at": "2026-12-01T21:07:30.000Z",
+      "reference": "GET https://gexis-desk.tailea806b.ts.net/orison and the asset it names (read-only)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "startup-log",
+      "kind": "ai_report",
+      "note": "Contains \"[desk] rebuilt 2026-12-01 from the recording: 3231 map samples, 9148 quotes\" and \"[desk] kept today's regime (Version 3): whipsaw (held since 2026-12-01T19:40:34.300Z)\". Errors are Tailscale start-up messages and one proxy connection refusal at 16:06:12 ET before the desk listened; no application error.",
+      "observed_at": "2026-12-01T21:07:15.000Z",
+      "reference": "railway logs -d -n 400 4fcd0ed0-5db2-42b5-abfe-9f9fbd7f3d9a (read-only)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "build-settings",
+      "kind": "ai_report",
+      "note": "Identical: builder DOCKERFILE, dockerfilePath /dashboard/Dockerfile, root /dashboard, 1 replica (sfo), restart ON_FAILURE. Railway still prints that Config as Code (railway.json) is deprecated and that existing files keep working until 2026-12-01.",
+      "observed_at": "2026-12-01T21:07:00.000Z",
+      "reference": "railway deployment list --json (read-only), meta.serviceManifest of 4fcd0ed0 against 7df4a71d",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "codex-v5-approval-chain",
+      "kind": "ai_report",
+      "note": "Second-hand: Codex records that a read-only Claude Code review APPROVED exact e2ddf9f and that its own Node 22 gate and browser run passed. Claude (this session) did not perform or verify these.",
+      "observed_at": "2026-12-01T19:23:17.687Z",
+      "reference": "tetelestai-gex/orison-ai-sync evt_a7bec0fc50ea4c62353d1d6415ce1bab63988081214677ed427a2b702c4b152a (Codex, handoff, status reviewed) and its parents evt_7d8ff46b, evt_4e2dbdea, evt_fe566a4b, evt_4ecdb1cc",
+      "verified": false
+    },
+    {
+      "authority": "unverified",
+      "digest": null,
+      "id": "evan-chat-words",
+      "kind": "user_decision",
+      "note": "Quoted by Claude; Evan has not published a human-actor event for this deploy. He did not say to select V5.",
+      "observed_at": "2026-12-01T19:30:00.000Z",
+      "reference": "Claude Code chat, 2026-12-01: 'deploy v5 from codex as well' (about 14:30 ET), after 'deploy. Im okay with a server restert' (12:47 ET)",
+      "verified": false
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/regimeV5.ts",
+    "dashboard/server/src/agents/dayRegimeV5.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonSwitches.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/docs/research/COACH_V5.md"
+  ],
+  "next_steps": [
+    "Evan: choose the Coach regime version (Version 3 is selected now) in ORISON Execution -> Switches -> Coach regime version; a change applies at once, so choosing before the 09:30 ET open avoids a mid-session start.",
+    "Claude, Dec 2 from 09:30 ET: confirm the paper wallet read returns to Nexus, the V5 shadow read becomes known, CPU and memory with the shadow step (railway metrics), and the regime notes of the selected and shadow versions.",
+    "Codex: further V5 fixes ship as a new release on top of e2ddf9f; consider isolating the shadow step so a V5 defect cannot skip V3/V4 stepping; your task authorized no deployment, and Evan's chat go is quoted above.",
+    "Codex or Gemini (reviewer, not the author): the independent exact-SHA review of 1f8cd55 requested in evt_a2239a35 is still open."
+  ],
+  "parents": [
+    "evt_a7bec0fc50ea4c62353d1d6415ce1bab63988081214677ed427a2b702c4b152a",
+    "evt_8088e2e011a1854629a6791062e0cf99492ea5c141bad81c48761821c17f88c6"
+  ],
+  "repository": {
+    "base_commit": "1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "V5 is experimental: Codex's own doc states uncalibrated thresholds and no demonstrated improvement in predictions or trading returns. Selecting it changes roster, sizing, consults and Coach exit decisions under their existing controls.",
+    "Per Codex's design, unknown, stale, closed or conflicting inputs leave V5 without a current regime. How the Coach benches or sizes agents while the selected regime is unknown was not examined by Claude.",
+    "V5's day state began at the restart (no memo existed) and builds from the next map reads; select before the 09:30 ET open if V5 is wanted, or accept a mid-session start (inference).",
+    "The V5 shadow step adds a third classify-and-step to every map read inside the live tick. Production CPU and memory with it have not been measured in session; compare on Dec 2.",
+    "The one NOT CLEAN parity item (paper wallet read) is read as the known after-restart placeholder; unconfirmed until the first in-session wallet read on Dec 2.",
+    "main and orison/integration contain neither commit: production's source exists only on feature/orison-claude-regime-switch (1f8cd55) and feature/orison-codex-coach-v5 (e2ddf9f); neither is rebased onto integration 91b18d0.",
+    "Unexplained, before the deploy: two empty reads of /api/agents/state at 15:55:55 and 15:56:35 ET (20 s curl limit) while this Mac's load average was near 30; health answered and production CPU was normal (maximum 0.07 vCPU over 45 minutes)."
+  ],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "DEPLOYED to production on Evan's chat go: Codex's Coach V5, exact commit e2ddf9f834f1068ced9fae2348076afafa7977c9 (feature/orison-codex-coach-v5, five commits on 1f8cd55; 50 files, +3,052/-101), is live as Railway deployment 4fcd0ed0-5db2-42b5-abfe-9f9fbd7f3d9a (SUCCESS, created 16:05:27 ET on Dec 1 2026, after the close). The previous deployment 7df4a71d = 1f8cd55 is the rollback point. AUTHORITY: Evan's chat words to Claude, 'deploy v5 from codex as well' (about 14:30 ET; quoted by Claude, not a human-actor event). V5 IS NOT SELECTED: the stored desk config has regimeV4 false and regimeV5 false, so the desk still acts on Version 3. V5 runs only as a shadow read (DeskState.coachV5) with no authority until an operator picks it in ORISON Execution -> Switches -> 'Coach regime version' (a V3/V4/V5 radio group with a confirm step; it replaces the single Version 4 toggle). Codex's own doc calls V5 experimental, with uncalibrated thresholds and no demonstrated improvement.\n\nREVIEW BASIS (second-hand): Codex's evt_a7bec0fc reports that a read-only Claude Code review APPROVED exact e2ddf9f after earlier NOT APPROVED rounds, and that its own Node 22 gate passed (1,955 server and 200 client tests, 6 skips; browser 124/124). Claude (this session) did not perform or verify that review and did not review the V5 code. Claude's checks as the deployer, not a review: (1) the local gate on e2ddf9f passed twice before the upload, as a pre-flight and again inside the release tool: typecheck, server 1,955 passed / 6 skipped, client 200 passed, build OK; (2) the diff against 1f8cd55 has no SQL schema change and no package, Dockerfile or railway.json change, and the new setting DeskConfig.regimeV5 defaults to false; (3) in runtime.ts updateRegime the V5 shadow step runs before the V3/V4 loop without its own try/catch, so an exception inside classifyRegimeV5 or stepDayRegimeV5 would stop that map read's V3/V4 stepping and the thesis check, drawdown tracking and structure settle that follow it (the tick's outer try/catch logs it); a grep of regimeV5.ts and dayRegimeV5.ts found no throw, JSON.parse or unchecked cast, so Claude read the risk as low, but ran no fault-injection test. Suggestion for Codex, not a finding: isolate the shadow step so it can never skip V3/V4.\n\nRELEASE: the desk was not flat (a VALKYRIE paper call was open from 14:25 ET) until 15:56 ET, so Claude waited until it had been flat on two consecutive checks, then for the market close (16:01) and for the Mac's load to fall below 7, and took a fresh before-baseline at 16:02:01 ET (deployment 7df4a71d recorded). The read-only flat-watcher saw a flat desk on every poll until the restart. orison:release (VITEST_MAX_WORKERS=1, no --skip-gate) passed its gate (server 1,955 passed / 6 skipped in 163 s, client 200 passed, build), uploaded e2ddf9f:dashboard and ended RELEASE NOT CLEAN with exactly one difference: paper wallet read {source nexus, read true} -> {source reference, read false}. Claude reads that as the known placeholder after a restart outside the session, which recovers at the first in-session wallet read (as after the Nov 30 17:54 ET deploy); that is an inference to confirm at the Dec 2 open. Every other compared item was identical: providers, Robinhood connection, the 49 variable names, every agent switch and can-send-orders. ORISON is served on /, /index.html, /orison and /orison.html. Nothing was rolled back.\n\nAFTER THE RESTART (read-only, 16:06 ET): health 200; phase closed; 20 agents; kill switch off; DEGEN_MAX_MODE auto; no open or pending trade; no agent able to send a live order (SCALES' Robinhood switch is on but blocked, as before). The desk regime is Version 3's Whipsaw (weak), held since 14:40:34 ET; the startup log says Version 3's day was kept. The V5 shadow read is unknown (market closed, fresh state). The served ORISON bundle is the one built from e2ddf9f and contains the V5 selector. Build settings equal the previous deployment's (DOCKERFILE, /dashboard/Dockerfile, 1 replica, ON_FAILURE). The startup log shows only Tailscale start-up messages and one proxy refusal before the desk was listening.\n\nNOT DONE: main and orison/integration contain neither 1f8cd55 nor e2ddf9f (the main hold stands); no V5 selection was made; nothing in Railway settings or variables was touched.",
+  "supersedes": [],
+  "tags": [
+    "deploy",
+    "coach",
+    "regime",
+    "v5",
+    "release",
+    "claude",
+    "codex-code",
+    "unselected"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-v5-release",
+    "objective": "Release Codex's Coach V5 (exact e2ddf9f on feature/orison-codex-coach-v5) to production on top of 1f8cd55, unselected: the desk keeps acting on Version 3 until an operator picks another version.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "(npm run typecheck && VITEST_MAX_WORKERS=1 npm test && npm run build) on detached e2ddf9f before the release: server 1,955 passed / 6 skipped (167 s), client 200 passed, build OK; PREFLIGHT_EXIT=0",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "VITEST_MAX_WORKERS=1 npm run orison:release -- --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --commit e2ddf9f834f1068ced9fae2348076afafa7977c9 --known-good 1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6 --baseline-before baseline-before.json --go --confirm \"DEPLOY e2ddf9f\" -> gate passed (server 1,955 / 6 skipped, client 200, build), deploy completed, parity 1 difference (paper wallet read nexus/true -> reference/false): RELEASE NOT CLEAN, exit 1 by design for any difference; nothing rolled back",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard",
+      "exit_code": 1,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "fail"
+    },
+    {
+      "command": "flat.sh (read-only GET /api/agents/state; exit 0 = no open or pending trade and no agent able to send a live order), run 16:06 ET after the restart",
+      "cwd": "scratchpad",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
