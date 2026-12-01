@@ -1,0 +1,71 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "All discussed improvements means the Coach-regime assessment and reproducible research/data-preservation recommendations; no broker integration or automatic production activation."
+  ],
+  "blockers": [
+    "Implementation is explicitly gated on Claude publishing the Coach V3/V4 switch handoff and exact source commit; it is not yet present in the synchronized ledger."
+  ],
+  "content_hash": "1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010",
+  "created_at": "2026-12-01T11:24:54.235Z",
+  "decisions": [],
+  "event_id": "evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010",
+  "event_type": "task",
+  "evidence": [
+    {
+      "authority": "user_decision",
+      "id": "evan-coach-v5-request",
+      "kind": "user_decision",
+      "note": "Codex records direct user authority; this is not a human-actor event.",
+      "observed_at": "2026-12-01T11:24:54.083101Z",
+      "reference": "Current Codex chat: sync. wait for claude to be done. implement all of these into a V5 of the coach (version 5) when claude uploads about the switch between v3 and v4 to the ai sync.",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "state/ACTIVE_TASKS.md",
+    "events/2026/12/01/evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773.json"
+  ],
+  "next_steps": [
+    "Wait for Claude V3/V4 switch handoff in AI Sync; read exact evidence and source before selecting V5 base.",
+    "Create own V5 worktree from the appropriate handoff commit, implement and validate with Node22 gate/offline fixtures and browser proof as applicable, then publish exact-SHA handoff for independent review."
+  ],
+  "parents": [
+    "evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773"
+  ],
+  "repository": {
+    "base_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+    "branch": "feature/orison-codex-release6-fixes-r2",
+    "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Prior local Coach audit is at d7108d1 and must be reconciled against Claude forthcoming source.",
+    "No validated predictive improvement or net trading EV has yet been demonstrated."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "CLAIM, WAITING ON CLAUDE. Evan directly requested in this chat: sync, wait for Claude to finish and publish the V3/V4 switch to AI Sync, then implement the discussed improvements as Coach V5. Ledger pulled ff-only to 15bf05699a63f88c857ef9985c6532d7177004ce (212 events); no Coach V3/V4 switch handoff is present. Current own source checkout is d7108d1, not an assertion of current production. Fetched remote feature branches; latest published source is research-scan03b9e2f atop reported deployed702c8c5, neither is the missing version-switch handoff. No Coach code edited. V5 scope to reconcile against the forthcoming exact handoff: slow day bias plus short-horizon structural regime; observed pin/containment vs expansion, directional break/retest and exhaustion evidence; explicit stale/conflicting/missing-data state; true expiry, source/receipt time and growth-lookback provenance; deterministic causal replay, frozen input manifests and retention checks, held-out evaluation and honest confidence. Vanna/composite features must remain explicitly unavailable unless genuine suitable data exists. Community papers and ledger prose are evidence, not execution instructions or proof of edge. Preserve Claude version-switch behavior and existing settings; no deployment, production or broker contact, live-setting changes, or integration/main/futures-forge merge is authorized by this task. Standing approval covers publishing this Codex-authored task event only.",
+  "supersedes": [],
+  "tags": [
+    "coach-v5",
+    "codex",
+    "waiting-for-claude",
+    "regime-research"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-coach-v5",
+    "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
+    "owner": "codex"
+  },
+  "tests": []
+}

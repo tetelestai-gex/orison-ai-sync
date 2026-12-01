@@ -743,7 +743,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 212,
+    "event_count": 213,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -773,6 +773,7 @@
       "evt_174f402eb37d9861cdb8ef4c1a4205483ddd05b68bccf73746635dcb37070143",
       "evt_1760a0151bdf24abdbfd404c2e0f2d406e559bdd6132d6ddad688bdaf1ff69d0",
       "evt_1907df71072686f3d57ee007edc8f704ccf240ac630482aafd21df1a7a2c31c3",
+      "evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010",
       "evt_1beca1020ca4f6c97ad28ca5b5ebe73ce53e9b7d845a137303da3c64fe69c7cf",
       "evt_1ccd12f882c71fa50df03349ec889209022f5c6e7714ae52fb3acf5b9ecc7c6e",
       "evt_1d6abdd812ddff42b731da389ee369f86911d82200d7a7d185e8a65a2b5f3489",
@@ -958,9 +959,9 @@
       "evt_fced623b3fecdaf427bde0e57dec463ff3718b930b8f430ef3bbd607a24a54e5",
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692"
     ],
-    "event_root": "263d72545b40f81a55d547bf12726b19b3faf5d9c8317d37bdd7480e751c816a",
+    "event_root": "cf82d7f45eb4072fa893d52bb59e06af862313e9e33a93377e422e012c44a766",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T02:14:59.065Z"
+    "source_watermark": "2026-12-01T11:24:54.235Z"
   },
   "tasks": [
     {
@@ -1208,6 +1209,26 @@
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "implemented"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [
+        "Implementation is explicitly gated on Claude publishing the Coach V3/V4 switch handoff and exact source commit; it is not yet present in the synchronized ledger."
+      ],
+      "branch": "feature/orison-codex-release6-fixes-r2",
+      "current_commit": "d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a",
+      "id": "orison-codex-coach-v5",
+      "latest_event_id": "evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010",
+      "latest_event_path": "events/2026/12/01/evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010.json",
+      "next_steps": [
+        "Wait for Claude V3/V4 switch handoff in AI Sync; read exact evidence and source before selecting V5 base.",
+        "Create own V5 worktree from the appropriate handoff commit, implement and validate with Node22 gate/offline fixtures and browser proof as applicable, then publish exact-SHA handoff for independent review."
+      ],
+      "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,

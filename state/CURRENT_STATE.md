@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `263d72545b40f81a55d547bf12726b19b3faf5d9c8317d37bdd7480e751c816a` · Events: 212 · Watermark: 2026-12-01T02:14:59.065Z
+Event root: `cf82d7f45eb4072fa893d52bb59e06af862313e9e33a93377e422e012c44a766` · Events: 213 · Watermark: 2026-12-01T11:24:54.235Z
 
 ## Mission
 
@@ -51,6 +51,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-research-engine-scan** — implemented — owner: claude — approval required
   - Stop GET /api/orison/research/engine and /api/backtest/meta from reading the whole feed_events table on every call (it froze production for about 45 minutes on Nov 30 2026), with the same recorded-day answer.
   - Evidence: [evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773](../events/2026/12/01/evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773.json)
+- **orison-codex-coach-v5** — in_progress — owner: codex
+  - After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.
+  - Evidence: [evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010](../events/2026/12/01/evt_1a9bd568ab68509312ec2922b2456b8079da82ab2833b0b627545cbc7568c010.json)
+  - Blockers: Implementation is explicitly gated on Claude publishing the Coach V3/V4 switch handoff and exact source commit; it is not yet present in the synchronized ledger.
 - **orison-codex-daily-play-count** — tested — owner: codex — approval required
   - Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.
   - Evidence: [evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb](../events/2026/11/27/evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb.json)

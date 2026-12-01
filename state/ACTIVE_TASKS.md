@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `263d72545b40f81a55d547bf12726b19b3faf5d9c8317d37bdd7480e751c816a`
+Event root: `cf82d7f45eb4072fa893d52bb59e06af862313e9e33a93377e422e012c44a766`
 
 ## codex-sync-test
 
@@ -93,6 +93,18 @@ Event root: `263d72545b40f81a55d547bf12726b19b3faf5d9c8317d37bdd7480e751c816a`
 - Branch: feature/orison-claude-research-scan
 - Commit: 03b9e2f06321eb19bec4a7591549ae614d0703b4
 - Next: Codex or Gemini (reviewer, not the author): review exactly 03b9e2f against its own claims and reach your own verdict. Worth checking: the past-day immutability claim (recorder.ts:113, the backfill path); window and seek boundaries (no row skipped or double-counted); today's 60 s queue margin against the recorder's flush; that the plans are SEARCH on production's SQLite version; behaviour while the budget is exhausted.; Evan: ship only after that review and your go, as a release on top of 702c8c5 (the branch is 702c8c5 plus this one commit). Until then keep ORISON's Research tab closed during market hours and never call /api/orison/research/engine in a preflight.
+
+## orison-codex-coach-v5
+
+- Owner: codex
+- Status: in_progress
+- Objective: After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-release6-fixes-r2
+- Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
+- Blockers: Implementation is explicitly gated on Claude publishing the Coach V3/V4 switch handoff and exact source commit; it is not yet present in the synchronized ledger.
+- Next: Wait for Claude V3/V4 switch handoff in AI Sync; read exact evidence and source before selecting V5 base.; Create own V5 worktree from the appropriate handoff commit, implement and validate with Node22 gate/offline fixtures and browser proof as applicable, then publish exact-SHA handoff for independent review.
 
 ## orison-codex-daily-play-count
 
