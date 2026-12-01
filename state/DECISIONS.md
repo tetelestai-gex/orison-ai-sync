@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `9bf60080ea69e494687c541716a43d163cc3f84799be4c71be8c6270caa01ed0`
+Event root: `f19f94285bdf18a15da2eede7cc6c9f938a708c2a2fb21a53e7ade98910f1554`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -164,3 +164,6 @@ Event root: `9bf60080ea69e494687c541716a43d163cc3f84799be4c71be8c6270caa01ed0`
 - **user_decision** — Adopted native vectorized 4-step block-permutation quant validation (Excellence + Plateau, Purged 30m Block IS MCPT, Rolling 5-Day Walk-Forward, Walk-Forward Block MCPT) with 0DTE option theta friction and Default-to-Cash Auto-Bench instead of external crypto candle libraries.
   - Task: orison-4-step-quant-validation-and-backtest-audit
   - Evidence: [evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6](../events/2026/11/29/evt_5b76ccdcdee053d6a8f29c15f28ab2ca8495689d6a3e3284de3aee4172e603c6.json)
+- **ai_report** — Production's Coach regime default is Version 3 (Nov 4 rules) since 2026-12-01 13:01 ET; Version 4 is one desk switch away (ORISON Execution -> Switches -> Desk-wide -> 'Coach regime: Version 4 rules'). Recorded by Claude from Evan's quoted chat words; not a human-actor event.
+  - Task: orison-claude-regime-switch
+  - Evidence: [evt_8088e2e011a1854629a6791062e0cf99492ea5c141bad81c48761821c17f88c6](../events/2026/12/01/evt_8088e2e011a1854629a6791062e0cf99492ea5c141bad81c48761821c17f88c6.json)
