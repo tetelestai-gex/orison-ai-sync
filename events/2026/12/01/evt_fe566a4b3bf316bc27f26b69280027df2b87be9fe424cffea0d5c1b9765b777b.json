@@ -1,0 +1,111 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "No V5 activation, production contact or deployment is authorized by this implementation task.",
+    "Existing standard guard and Coach consumers remain authoritative when the operator explicitly selects a version."
+  ],
+  "blockers": [
+    "b403245 not approved: remaining unsupported-regime expiry stall requires superseding fix and exact review."
+  ],
+  "content_hash": "fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b",
+  "created_at": "2026-12-01T18:57:18.449Z",
+  "decisions": [],
+  "event_id": "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "ai_report",
+      "digest": "6a65f60af8ffbc4b7a437514bd3d0bef8b76e848c7b217149c14dbbfb2817a27",
+      "id": "claude-third-source-review",
+      "kind": "ai_report",
+      "note": "Actual Claude CLI exit0; explicitNOTAPPROVED b403245. Read-only code reasoning, no independent execution.",
+      "observed_at": "2026-12-01T18:57:18.186515Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-coach-v5-proof/final-pass/claude-final-review.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/RegimeSelector.test.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/CoachV5Read.test.tsx",
+    "dashboard/client/src/orison/pages/CoachV5Read.tsx",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/docs/research/COACH_V5.md",
+    "dashboard/scripts/orison-browser/drive-coach-v5.cjs",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/server/scripts/coach-regime-research.ts",
+    "dashboard/server/src/agents/coachResearch.ts",
+    "dashboard/server/src/agents/dayRegimeV5.ts",
+    "dashboard/server/src/agents/feed.ts",
+    "dashboard/server/src/agents/recording/recorder.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/agents/regimeV5.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/degen/mapRead.ts",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/test/agents.coachResearch.test.ts",
+    "dashboard/server/test/agents.dayRegimeV5.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.feedV5.test.ts",
+    "dashboard/server/test/agents.regimeV5.test.ts",
+    "dashboard/server/test/orison.intel.regime.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/orison.switches.test.ts",
+    "dashboard/shared/src/coachV5.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orisonCoach.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "next_steps": [
+    "Finish verification, commit and push child non-force, obtain Claude exact-SHA re-review, publish final handoff. No merge or deploy."
+  ],
+  "parents": [
+    "evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a"
+  ],
+  "repository": {
+    "base_commit": "acfa1faec252908fdabaad4f89f50fdc865e173b",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "b403245cf9acc68b9fc9d2887e29cdb5436bb0b0",
+    "dirty": true,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Uncalibrated experimental thresholds; no validated predictive improvement, calibrated probability or net trading EV.",
+    "Vanna, composite-expiry comparisons and timestamp-qualified VIX unavailable; unknown provenance cannot vote.",
+    "Regime projection is not a full execution replay; sampled paths cannot prove intrabar ordering or exact option outcomes.",
+    "Holdout use is declared rather than globally enforced; repeated final_once runs become selection data. Existing45-day retention is unchanged: freeze authoritative data before expiration.",
+    "Claude exact-SHA review pending. This branch is based on unreleased Claude switch1f8cd55, not integration91b18d0; no branch reconciliation performed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Third Claude read-only review: b403245cf9acc68b9fc9d2887e29cdb5436bb0b0 NOT APPROVED for one remaining P2 unsupported-regime timer stall under alternating, staggered index disagreements. The two prior findings (early overlapping confirmation credit and completed-session version misattribution) are confirmed fixed, with no new Intel defects. Candidate confirmation remains correctly bounded by source and wall time. Unsupported expiry must aggregate disagreement across different non-held kinds rather than only the current challenger. Codex is reproducing the exact sequence and stress-testing changing membership before a minimal fix, fullgate and exact re-review. b403245 full Node22 gate passed1940server/6existing skips and200client;124browser checks passed. No merge, deploy, production/provider/broker contact or risk/cap/guard/order changes.",
+  "supersedes": [],
+  "tags": [
+    "coach-v5",
+    "codex",
+    "claude-review",
+    "findings",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-coach-v5",
+    "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
+    "owner": "codex"
+  },
+  "tests": []
+}

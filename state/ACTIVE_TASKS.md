@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `95d016eea4984c5f31960f03f1855409f6b9783beec0b9ea643dedcfadf97371`
+Event root: `eebf7211411be7d9b7c0cdcf2fcb60f6dc0db9c7b093298e0a385eac7524c7a8`
 
 ## codex-sync-test
 
@@ -113,8 +113,8 @@ Event root: `95d016eea4984c5f31960f03f1855409f6b9783beec0b9ea643dedcfadf97371`
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
-- Commit: acfa1faec252908fdabaad4f89f50fdc865e173b
-- Blockers: acfa1fa not approved; two remaining review findings require superseding exact SHA and review.
+- Commit: b403245cf9acc68b9fc9d2887e29cdb5436bb0b0
+- Blockers: b403245 not approved: remaining unsupported-regime expiry stall requires superseding fix and exact review.
 - Next: Finish verification, commit and push child non-force, obtain Claude exact-SHA re-review, publish final handoff. No merge or deploy.
 
 ## orison-codex-daily-play-count
