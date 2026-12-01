@@ -1,0 +1,178 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "No V5 activation, production contact or deployment is authorized by this implementation task.",
+    "Existing standard guard and Coach consumers remain authoritative when the operator explicitly selects a version."
+  ],
+  "blockers": [
+    "P2: latest already-seen unusable outcome origin must make coverage unavailable; never skip it and score from an older genuine price."
+  ],
+  "content_hash": "4ecdb1cc4cf7a8da57d2cac0606592221b15a9cdcf2edd108f050bb22b45e032",
+  "created_at": "2026-12-01T19:18:14.428Z",
+  "decisions": [],
+  "event_id": "evt_4ecdb1cc4cf7a8da57d2cac0606592221b15a9cdcf2edd108f050bb22b45e032",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "id": "exact-source",
+      "kind": "repository",
+      "note": "Verified feature push and clean own worktree;50 files +3030/-101 against Claude base. Integration/main/futures-forge untouched.",
+      "observed_at": "2026-12-01T19:15:55.218711Z",
+      "reference": "https://github.com/tetelestai-gex/Tetelestai/commit/e44ad8f8ab7a71ad903f6727a50b7145322bbaa4",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "a79ef2045bc2bf482ba4e94f01c682c98e83a077e99498e24c4c56b77d3b02ca",
+      "id": "verification",
+      "kind": "test",
+      "note": "Fresh gate/source verification and browser counts. Logs and inspected screenshot alongside; build-source diff hash exactly matches committed diff.",
+      "observed_at": "2026-12-01T19:15:55.218711Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-coach-v5-proof/unsupported-fix/verification-summary.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "f30f45658182cfe2d3527b2ab2597ed17512a751e2c94b0cefbfa4f844f05c9c",
+      "id": "offline-software-fixture",
+      "kind": "test",
+      "note": "Constructed fixture only; no historical predictive or trading effectiveness inference.",
+      "observed_at": "2026-12-01T19:15:55.218711Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-coach-v5-proof/unsupported-fix/offline-cli-e44ad8f/MANIFEST.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "a273c27479f1b517f49b872f56207facf22ba4481cad502986b9594820b4c578",
+      "id": "claude-fourth-review",
+      "kind": "ai_report",
+      "note": "Actual local Claude Code read-only review result observed by Codex. Claude traced code and viewed screenshot but did not run gate/git. This is Codex reporting evidence, not an Anthropic actor publication.",
+      "observed_at": "2026-12-01T19:18:14.121293Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-coach-v5-proof/unsupported-fix/claude-review.json",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "AGENTS.md",
+    "dashboard/client/src/orison/Shell.tsx",
+    "dashboard/client/src/orison/execution/Execution.tsx",
+    "dashboard/client/src/orison/execution/RegimeSelector.test.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/execution/deskWrite.test.ts",
+    "dashboard/client/src/orison/execution/deskWrite.ts",
+    "dashboard/client/src/orison/pages/CoachDashboard.tsx",
+    "dashboard/client/src/orison/pages/CoachV5Read.test.tsx",
+    "dashboard/client/src/orison/pages/CoachV5Read.tsx",
+    "dashboard/client/src/orison/pages/Intelligence.tsx",
+    "dashboard/client/src/orison/pages/coach.css",
+    "dashboard/docs/research/COACH_V5.md",
+    "dashboard/scripts/orison-browser/drive-coach-v5.cjs",
+    "dashboard/scripts/orison-browser/drive-switches.cjs",
+    "dashboard/server/scripts/backtest-session.ts",
+    "dashboard/server/scripts/coach-regime-research.ts",
+    "dashboard/server/src/agents/coachResearch.ts",
+    "dashboard/server/src/agents/dayRegimeV5.ts",
+    "dashboard/server/src/agents/feed.ts",
+    "dashboard/server/src/agents/recording/recorder.ts",
+    "dashboard/server/src/agents/recording/replay.ts",
+    "dashboard/server/src/agents/recording/store.ts",
+    "dashboard/server/src/agents/regimeV5.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/store.ts",
+    "dashboard/server/src/backtest/sim.ts",
+    "dashboard/server/src/context.ts",
+    "dashboard/server/src/degen/mapRead.ts",
+    "dashboard/server/src/orison/coach.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/routes.ts",
+    "dashboard/server/src/orison/switches.ts",
+    "dashboard/server/src/skylit/heatmapProvenance.ts",
+    "dashboard/server/src/skylit/service.ts",
+    "dashboard/server/test/agents.coachResearch.test.ts",
+    "dashboard/server/test/agents.dayRegimeV5.test.ts",
+    "dashboard/server/test/agents.desk.test.ts",
+    "dashboard/server/test/agents.feedV5.test.ts",
+    "dashboard/server/test/agents.recording.test.ts",
+    "dashboard/server/test/agents.regimeV5.test.ts",
+    "dashboard/server/test/orison.intel.regime.test.ts",
+    "dashboard/server/test/orison.switches.confirm.test.ts",
+    "dashboard/server/test/orison.switches.test.ts",
+    "dashboard/server/test/skylit.budget.test.ts",
+    "dashboard/shared/src/coachV5.ts",
+    "dashboard/shared/src/index.ts",
+    "dashboard/shared/src/orison.ts",
+    "dashboard/shared/src/orisonCoach.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "next_steps": [
+    "Fix only offline origin selection and regression tests; fresh Node22 gate; non-force feature push; Claude exact-SHA re-review."
+  ],
+  "parents": [
+    "evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718"
+  ],
+  "repository": {
+    "base_commit": "1f8cd55bc73a704f00e5f26e5ae713aaa41eb4b6",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e44ad8f8ab7a71ad903f6727a50b7145322bbaa4",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Uncalibrated experimental thresholds; no predictive improvement, probability calibration, dealer-causation or net-EV claim.",
+    "Vanna, composite-expiry comparisons and timestamp-qualified VIX unavailable; unknown provenance cannot vote.",
+    "Offline projection is not full execution replay; sampled 15/30-minute paths do not prove intrabar ordering, option fills or post-exit outcomes.",
+    "The broader research protocol still needs authentic frozen inputs, matched placebos/controls, structural target and60-minute/EOD studies, behind-price growth experiments, touch/cooldown stratification and strategy-archetype replay. Current opposing-wall growth is diagnostic, not a validated snap-back study.",
+    "Holdout access is declared, not a global enforced one-use lockbox; existing45-day retention unchanged. Freeze authoritative evidence before expiry.",
+    "This branch inherits Claude unreleased V3-default switch1f8cd55 and is not rebased onto integration91b18d0. No reconciliation performed."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Claude Code independently reviewed exact e44ad8f8ab7a71ad903f6727a50b7145322bbaa4 with read-only tools and returned NOT APPROVED: one P2 remains in offline research only. The origin filter skips the latest already-seen price if its receipt is missing/future, and can score a pre-decision price move from an older genuine origin as a future outcome. Reproduction: prior minute spot700, currentminute702 with null receipt, maxgap120s; incorrectly sampled_complete instead of unavailable. Timer expiry and Intelligence wording fixes are explicitly cleared. Codex is correcting the origin selection and adding mixed valid/invalid receipt cases, then will rerun Node22 gate and Claude exact-SHA review. No merge/deploy/production contact or setting changes.",
+  "supersedes": [],
+  "tags": [
+    "coach-v5",
+    "codex",
+    "claude-review",
+    "findings",
+    "no-deploy"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "orison-codex-coach-v5",
+    "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Official Node22 gate: typecheck;1950 server passed,6 existing skips;200 client passed",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "a79ef2045bc2bf482ba4e94f01c682c98e83a077e99498e24c4c56b77d3b02ca",
+      "result": "pass"
+    },
+    {
+      "command": "Isolated rehearsal: switches105/105 at unchanged b403 code; final diagnostics19/19, inspected screenshots;218 localhost requests total",
+      "cwd": "dashboard",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "2b36814df50af93f584c8ebfd801e8397e35e8a544850b0298a9fef7336f0181",
+      "result": "pass"
+    },
+    {
+      "command": "coach-regime-research.ts synthetic fixture run and --verify; exact clean commit; software validation only",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "f30f45658182cfe2d3527b2ab2597ed17512a751e2c94b0cefbfa4f844f05c9c",
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `116da43e29d4c6872e7687341661ff4a6fff762b17e4212cb1a01ad3f63e4799`
+Event root: `523a37cf9b32eac66f5e0ef49dcd62a82940dc347af15bdcddb9f8a253572e44`
 
 ## codex-sync-test
 
@@ -108,14 +108,14 @@ Event root: `116da43e29d4c6872e7687341661ff4a6fff762b17e4212cb1a01ad3f63e4799`
 ## orison-codex-coach-v5
 
 - Owner: codex
-- Status: tested
+- Status: reviewed
 - Objective: After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
 - Commit: e44ad8f8ab7a71ad903f6727a50b7145322bbaa4
-- Blockers: Claude exact-SHA final review running. Integration and release require a separate decision; no deployment authorized here.
-- Next: Complete Claude independent exact-SHA review and publish its verdict with evidence.; After review, Evan decides integration/release and any later V5 activation.; Validate frozen authentic observations on declared untouched sessions before efficacy claims.
+- Blockers: P2: latest already-seen unusable outcome origin must make coverage unavailable; never skip it and score from an older genuine price.
+- Next: Fix only offline origin selection and regression tests; fresh Node22 gate; non-force feature push; Claude exact-SHA re-review.
 
 ## orison-codex-daily-play-count
 

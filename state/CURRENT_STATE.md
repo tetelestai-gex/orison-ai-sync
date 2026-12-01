@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `116da43e29d4c6872e7687341661ff4a6fff762b17e4212cb1a01ad3f63e4799` · Events: 221 · Watermark: 2026-12-01T19:15:55.609Z
+Event root: `523a37cf9b32eac66f5e0ef49dcd62a82940dc347af15bdcddb9f8a253572e44` · Events: 222 · Watermark: 2026-12-01T19:18:14.428Z
 
 ## Mission
 
@@ -54,10 +54,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-claude-research-engine-scan** — implemented — owner: claude — approval required
   - Stop GET /api/orison/research/engine and /api/backtest/meta from reading the whole feed_events table on every call (it froze production for about 45 minutes on Nov 30 2026), with the same recorded-day answer.
   - Evidence: [evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773](../events/2026/12/01/evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773.json)
-- **orison-codex-coach-v5** — tested — owner: codex — approval required
+- **orison-codex-coach-v5** — reviewed — owner: codex — approval required
   - After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.
-  - Evidence: [evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718](../events/2026/12/01/evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718.json)
-  - Blockers: Claude exact-SHA final review running. Integration and release require a separate decision; no deployment authorized here.
+  - Evidence: [evt_4ecdb1cc4cf7a8da57d2cac0606592221b15a9cdcf2edd108f050bb22b45e032](../events/2026/12/01/evt_4ecdb1cc4cf7a8da57d2cac0606592221b15a9cdcf2edd108f050bb22b45e032.json)
+  - Blockers: P2: latest already-seen unusable outcome origin must make coverage unavailable; never skip it and score from an older genuine price.
 - **orison-codex-daily-play-count** — tested — owner: codex — approval required
   - Give all options agents an operator-selected exact total of 3 through 10 plays for the current ET trading day, without weakening any hard guard or persistent cap.
   - Evidence: [evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb](../events/2026/11/27/evt_fc3d6d6f07b0f0daea3e59fe721c5f3b5939a72e2b10253e38bd358714ef73fb.json)
