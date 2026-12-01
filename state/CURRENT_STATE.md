@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `093c70de73be507f9484da02e7a55c1580e44ce3c1f6802cf937ff09f39cfb2b` · Events: 225 · Watermark: 2026-12-01T21:09:57.361Z
+Event root: `c34f0a1c53633af65b30a93921960f05fe18afd5845d502fb5971e5a5c420148` · Events: 226 · Watermark: 2026-12-01T23:28:10.736Z
 
 ## Mission
 
@@ -89,6 +89,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-codex-system** — merged — owner: codex
   - Merge independently approved WP3 System into orison/integration in the recorded order.
   - Evidence: [evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112](../events/2026/11/23/evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112.json)
+- **orison-codex-system-diagnosis** — in_progress — owner: codex
+  - Diagnose ORISON workflow completeness, Coach version switches, explanatory accuracy and agent integration; prepare Claude evidence request and recurring read-only diagnoses/research.
+  - Evidence: [evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99](../events/2026/12/01/evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99.json)
 - **orison-codex-wp1-fixes** — merged — owner: codex
   - Merge the independently approved WP1 stack into orison/integration without changing main, futures-forge, deployment or production state.
   - Evidence: [evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528](../events/2026/11/23/evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528.json)

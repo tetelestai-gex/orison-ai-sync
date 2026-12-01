@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `093c70de73be507f9484da02e7a55c1580e44ce3c1f6802cf937ff09f39cfb2b`
+Event root: `c34f0a1c53633af65b30a93921960f05fe18afd5845d502fb5971e5a5c420148`
 
 ## codex-sync-test
 
@@ -162,6 +162,17 @@ Event root: `093c70de73be507f9484da02e7a55c1580e44ce3c1f6802cf937ff09f39cfb2b`
 - Commit: d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a
 - Blockers: Deployment intentionally awaits Evan approval of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a.
 - Next: Evan: approve or decline deployment of exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a. No release action is currently authorized.
+
+## orison-codex-system-diagnosis
+
+- Owner: codex
+- Status: in_progress
+- Objective: Diagnose ORISON workflow completeness, Coach version switches, explanatory accuracy and agent integration; prepare Claude evidence request and recurring read-only diagnoses/research.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-coach-v5
+- Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
+- Next: Three independent read-only passes, targeted safe Node22 fixture tests, source-verified findings and Claude evidence prompt.
 
 ## orison-codex-wp1-stack-review
 

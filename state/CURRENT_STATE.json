@@ -769,7 +769,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 225,
+    "event_count": 226,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -890,6 +890,7 @@
       "evt_8d79eba3caccaeba396724d3f1836ebce995077e8deab6e6d71b884e21b7947b",
       "evt_900bda6150d1887ee8177611f037f81f4e891d0e64ef850144f27c4cb4b283c2",
       "evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8",
+      "evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99",
       "evt_968954c193a3791083f29d0f445c597327ca63f742989fab91c04938c272563d",
       "evt_9750b61c1fb82573e013913b760b3bdc53f8bb08256927d0633ff91ad630580c",
       "evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718",
@@ -997,9 +998,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "093c70de73be507f9484da02e7a55c1580e44ce3c1f6802cf937ff09f39cfb2b",
+    "event_root": "c34f0a1c53633af65b30a93921960f05fe18afd5845d502fb5971e5a5c420148",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T21:09:57.361Z"
+    "source_watermark": "2026-12-01T23:28:10.736Z"
   },
   "tasks": [
     {
@@ -1458,6 +1459,23 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "merged"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-codex-coach-v5",
+      "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+      "id": "orison-codex-system-diagnosis",
+      "latest_event_id": "evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99",
+      "latest_event_path": "events/2026/12/01/evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99.json",
+      "next_steps": [
+        "Three independent read-only passes, targeted safe Node22 fixture tests, source-verified findings and Claude evidence prompt."
+      ],
+      "objective": "Diagnose ORISON workflow completeness, Coach version switches, explanatory accuracy and agent integration; prepare Claude evidence request and recurring read-only diagnoses/research.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,
