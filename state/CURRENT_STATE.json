@@ -652,6 +652,15 @@
   "recent_handoffs": [
     {
       "actor": "openai/Codex/Codex desktop",
+      "created_at": "2026-12-01T19:23:17.687Z",
+      "event_id": "evt_a7bec0fc50ea4c62353d1d6415ce1bab63988081214677ed427a2b702c4b152a",
+      "event_path": "events/2026/12/01/evt_a7bec0fc50ea4c62353d1d6415ce1bab63988081214677ed427a2b702c4b152a.json",
+      "status": "reviewed",
+      "summary": "Coach V5 implemented and non-force pushed at exact e2ddf9f834f1068ced9fae2348076afafa7977c9, based on Claude V3/V4 switch1f8cd55. V5 separates slow day bias from recent observed containment/rejection, directional break/retest/cascade and exhaustion; comparable opposing exposure growth remains diagnostic. It requires genuine same-day expiry, source/receipt clocks, adequate coverage and fresh cross-index evidence. Unknown/stale/closed/conflicting inputs lose current authority; independent source clocks confirm replacements and expire unsupported held regimes without overlapping credit. Historical last-confirmed context survives gaps/restarts, clearly labelled, while timed session selections preserve mixed or missing version history. The three-version selector uses existing confirmed allowlisted writes; V5 is never selected automatically. V3 default and V4 semantics from Claude base, including implicit INSO V4 inputs, are preserved. Additive per-symbol provenance spans actual live responses, recordings/replay and historical reconstruction; new trades record selected Coach version. Offline V3/V4/V5 evaluation reuses actual classifiers/state machines, freezes exact input/spec/code/output hashes, declares temporal splits and rejects unusable outcomes without falling back to an older origin. UI shows selected/shadow evidence and suppresses cached current claims on errors. Final fixes have regression tests for alternating dissent, elapsed-time credit, restart/session dates, actual receipts and mixed valid/invalid outcome origins. Full official Node22.23.5 gate passed1955 server and200 client,6 existing skips. Browser124/124 and218 localhost requests with screenshots inspected; exact clean synthetic bundle verifies. Claude Code independently APPROVED exact e2ddf9f834f1068ced9fae2348076afafa7977c9 through the read-only incremental review chain; all previously reported findings resolved. Claude inspected source/artifacts and did not independently execute gates or Git; Codex ran and verified those. No merge/deploy, production/provider/broker contact, live setting changes or strategy/guard/cap/approval/order-path edits. Broader empirical protocol remains future research; no effectiveness or EV claim. Corrects premature dirty:true metadata in evt_fe566a: b403 was clean at that publication; current dirty:false is git-derived.",
+      "task_id": "orison-codex-coach-v5"
+    },
+    {
+      "actor": "openai/Codex/Codex desktop",
       "created_at": "2026-12-01T19:15:55.609Z",
       "event_id": "evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718",
       "event_path": "events/2026/12/01/evt_9943e246fb6011cff055438fbdf42265c717974797b659bf18834b8dcdde8718.json",
@@ -730,20 +739,11 @@
       "status": "deployed",
       "summary": "DEPLOYED exact 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 to existing Railway lovely-endurance / Tetelestai / production, deployment f08b22e5-6b9a-40a2-9024-c061b34e0f62 SUCCESS. Authority: Evan directly said \"Waive final review; deploy 2f2bd25\" (recorded evt_63e15af2); final Gemini verdict was explicitly waived, not fabricated. Guarded tool ran from clean detached own release checkout on Node22.23.5 after npm ci; mandatory gate passed 1730 server tests +6 skipped, 182 client tests, typecheck and build. Only production write was railway up --ci of the exact clean git export dashboard/. Tool exited0 RELEASE CLEAN; all four browser entries200 ORISON and full connection/agent/variable-name baseline parity IDENTICAL. Immediate pre-release source26f6815 and deployment6df23e41 recorded, no rollback performed. Fresh read-only checks proved actual trading account••1416 flat (two historical filled orders only) and selected••6017 flat, no working orders/trade approvals, research jobs idle, marketclosed; same facts after deployment. Desk lastTickAt advanced10seconds, problemnull, recorder/reconciliationok, VAPORtimeractive and INSOMNIACnext-run unchanged. Served HTML/JS hashes match exact local build. New chart GET200 in233ms, QQQ/SPY/SPX present, feed/tradesok, closed server session. Production Nov27 historical data has sampled observations1531/1669/1815, no genuine candles, and2stored fills each with0exact underlying coordinates: fills remain honestly unplotted. Response explicitly reports truncated historical coverage because decoded payload byte budget is reached; this is an existing documented bounded-projection limitation, not fabricated candles or missing-order deletion. Charts preserve realized-P/L and add exact-only directional entry/exit triangles when matching data exists. No trading code or switches, caps, limits, approvals, broker settings, variables, secrets, volumes or connections changed. Integration remains91b18d0; no integration/main/futures-forge push or merge. Commits relative to prior production: bfbbf585f17be909bd038922095a76c1eca03d00 Add truthful underlying charts and exact-time fill markers to ORISON; 2f2bd25ecbcf770cb8e01bbd92901e9d142af5d2 fix(orison): preserve chart observation timestamp provenance",
       "task_id": "orison-release-dashboard-charts"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-30T00:49:45.471Z",
-      "event_id": "evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0",
-      "event_path": "events/2026/11/30/evt_4401222104ec9d70911a781849c4a2ddbedf07a4f43630c4842185d4d69450d0.json",
-      "status": "tested",
-      "summary": "ACCOUNT SAFETY CLARIFICATION beforedeploy2f2bd25: independent local artifactaudit noticed UIselectedRobinhood••6017 differs fromdesk executionaccount••1416 namedin SCALESreadiness. Existing read-onlyGET/api/agents/accounts was verified in source to use agenticAccountFrom(get_accounts) and freshgetPortfolio/getPositions/getOrders for executingaccount withoutchangingselection. At2026-11-30T00:48:45Z it confirms ••1416connected, portfolio/positions/ordersread, messagenull, positions0, twohistoricalordersbothfilled/nonterminal0, approvalssettingOFF unchanged. UIselected••6017 also positions0/orders0. Deskopen/working/approvals/pendingrefs/unresolved0; INSOMNIAC/VAPORidle; Sundayclosed. Bothaccountsflatnessnowproven. Noaccount,setting,approval,switch,caporlimit changed. Freshbaseline/dryrun remainvalid. Evan exactreviewwaiver/deployauthority evt_63e15af2 applies. Proceedguardedrelease2f2bd25; noautorollback.",
-      "task_id": "orison-release-dashboard-charts"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 222,
+    "event_count": 223,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -884,6 +884,7 @@
       "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
       "evt_a561a6ea0865a766b48c4531d122ee253b30b16e83e839ab0b4b7b43ea8ad4f7",
       "evt_a68aec229f10e9799493d9dcdc0aadffed9fa3db9305e45bb683b7f197e91ce4",
+      "evt_a7bec0fc50ea4c62353d1d6415ce1bab63988081214677ed427a2b702c4b152a",
       "evt_a9e0cdb7b8d729ae83469819e91c941821e61ad470861298daadf97784abec37",
       "evt_b0bcd83f5e7ac0be5f63d525ea123184a83c3c29bb2742ef8d6429d3772ed746",
       "evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74",
@@ -968,9 +969,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "523a37cf9b32eac66f5e0ef49dcd62a82940dc347af15bdcddb9f8a253572e44",
+    "event_root": "9bf60080ea69e494687c541716a43d163cc3f84799be4c71be8c6270caa01ed0",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T19:18:14.428Z"
+    "source_watermark": "2026-12-01T19:23:17.687Z"
   },
   "tasks": [
     {
@@ -1241,16 +1242,16 @@
     {
       "active": true,
       "approval_required": true,
-      "blockers": [
-        "P2: latest already-seen unusable outcome origin must make coverage unavailable; never skip it and score from an older genuine price."
-      ],
+      "blockers": [],
       "branch": "feature/orison-codex-coach-v5",
-      "current_commit": "e44ad8f8ab7a71ad903f6727a50b7145322bbaa4",
+      "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
       "id": "orison-codex-coach-v5",
-      "latest_event_id": "evt_4ecdb1cc4cf7a8da57d2cac0606592221b15a9cdcf2edd108f050bb22b45e032",
-      "latest_event_path": "events/2026/12/01/evt_4ecdb1cc4cf7a8da57d2cac0606592221b15a9cdcf2edd108f050bb22b45e032.json",
+      "latest_event_id": "evt_a7bec0fc50ea4c62353d1d6415ce1bab63988081214677ed427a2b702c4b152a",
+      "latest_event_path": "events/2026/12/01/evt_a7bec0fc50ea4c62353d1d6415ce1bab63988081214677ed427a2b702c4b152a.json",
       "next_steps": [
-        "Fix only offline origin selection and regression tests; fresh Node22 gate; non-force feature push; Claude exact-SHA re-review."
+        "Evan can review exact e2ddf9f834f1068ced9fae2348076afafa7977c9 and decide subsequent integration/release; this implementation task authorizes neither merge nor deployment.",
+        "V5 activation remains an explicit operator selection, with existing confirmed write semantics.",
+        "Before an efficacy claim, freeze authentic observations and predeclare controls/untouched sessions; broader protocol studies remain research work."
       ],
       "objective": "After Claude publishes the Coach V3/V4 switch handoff, implement Coach V5 with the discussed regime-identification, data-quality and reproducible offline research improvements in an own worktree.",
       "owner": "codex",

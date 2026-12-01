@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `523a37cf9b32eac66f5e0ef49dcd62a82940dc347af15bdcddb9f8a253572e44`
+Event root: `9bf60080ea69e494687c541716a43d163cc3f84799be4c71be8c6270caa01ed0`
 
 ## codex-sync-test
 
@@ -113,9 +113,8 @@ Event root: `523a37cf9b32eac66f5e0ef49dcd62a82940dc347af15bdcddb9f8a253572e44`
 - Approval required: yes
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
-- Commit: e44ad8f8ab7a71ad903f6727a50b7145322bbaa4
-- Blockers: P2: latest already-seen unusable outcome origin must make coverage unavailable; never skip it and score from an older genuine price.
-- Next: Fix only offline origin selection and regression tests; fresh Node22 gate; non-force feature push; Claude exact-SHA re-review.
+- Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
+- Next: Evan can review exact e2ddf9f834f1068ced9fae2348076afafa7977c9 and decide subsequent integration/release; this implementation task authorizes neither merge nor deployment.; V5 activation remains an explicit operator selection, with existing confirmed write semantics.; Before an efficacy claim, freeze authentic observations and predeclare controls/untouched sessions; broader protocol studies remain research work.
 
 ## orison-codex-daily-play-count
 
