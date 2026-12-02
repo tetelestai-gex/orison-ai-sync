@@ -783,7 +783,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 229,
+    "event_count": 230,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -975,6 +975,7 @@
       "evt_d4fcede4329dcd186a35f5ddd1f3e091aab67de032c8a93f526c90716f458b0f",
       "evt_d64159673b2138410b9dae2a5ea2f30fc037534715eb34c250c9635728a9ef8f",
       "evt_d6d1567e6b58d46a9a699a2e30abfd432824ffb0425789a77d96b0ecc7a3ef67",
+      "evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841",
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
@@ -1015,9 +1016,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "a00d62c43165305db2a35b999b5014261ac16badd5c5bed0637edb1522eb0bf4",
+    "event_root": "c8ec97f52a008f9849ef61b1625ba5bcc37f2f4e24a39a4c60c23f51ee77f467",
     "filtered_task": null,
-    "source_watermark": "2026-12-02T16:39:25.193Z"
+    "source_watermark": "2026-12-02T16:51:18.577Z"
   },
   "tasks": [
     {
@@ -1096,19 +1097,22 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Certified lifetime/net/live/current-version profitability and causal replay need the missing receipts, full history, model/config lineage and executable option paths."
+      ],
       "branch": "feature/orison-codex-coach-v5",
       "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
       "id": "orison-agent-profitability-audit",
-      "latest_event_id": "evt_d4c1e690da6cd9697c1f591d705452e1d2d02a39b2f4280258dca413a735ae1a",
-      "latest_event_path": "events/2026/12/02/evt_d4c1e690da6cd9697c1f591d705452e1d2d02a39b2f4280258dca413a735ae1a.json",
+      "latest_event_id": "evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841",
+      "latest_event_path": "events/2026/12/02/evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841.json",
       "next_steps": [
-        "Reconcile source snapshots, independently compute metrics, assess uncertainty by session and publish report/evidence."
+        "Review the complete report and resolve data provenance gaps before any strategy change.",
+        "Test the three ranked projects under frozen paired session protocols, with independent review and separate authorization for implementation or production activity."
       ],
       "objective": "Read-only all-current-agent profitability audit: reconcile saved records, freeze grading rubric, distinguish historical/version-specific performance, diagnose weak agents and propose bounded EV experiments.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": false,

@@ -1,0 +1,628 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Grades are descriptive conditional saved-history paper grades, not certified lifetime/live or after-all-cost profitability.",
+    "Unknown strategy/model/Coach lineage remains unknown.",
+    "Cost/forward thresholds are research conventions, not production limit changes."
+  ],
+  "blockers": [
+    "Certified lifetime/net/live/current-version profitability and causal replay need the missing receipts, full history, model/config lineage and executable option paths."
+  ],
+  "content_hash": "d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841",
+  "created_at": "2026-12-02T16:51:18.577Z",
+  "decisions": [],
+  "event_id": "evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "ai_report",
+      "digest": "2dc9aa5e4cef09d20ef9056a4e43660a2773aa47c2135f03008b14e325425a5e",
+      "id": "artifact-01",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/protocol.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "28e031ad4840cd5ebb33b4e39fe6216d33bd68788b833c1f11fb65ca19f65202",
+      "id": "artifact-02",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/input-manifest.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "ab7d025710c7d78b95cade6a85bc7caccccbd8f80e47ac2dd0d55c6e8d55eb5f",
+      "id": "artifact-03",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/metrics.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "a1e6bea4e869adc61dd1c9a46d3c537f3acab58c0ec468bb59a888e50686b57e",
+      "id": "artifact-04",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/uncertainty.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "b20af14592471923ee9a4b1671b3200d8880443bea8313ea9dadd15d0d843bde",
+      "id": "artifact-05",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/canonical-trades.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "16b7a25ff591fdeffb71f6204044d03652500e547d6f24ffbc9128e808926261",
+      "id": "artifact-06",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/experiment-proposals.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "artifact-07",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "bb543e21c3a63776fac910141dcd26e741b7d6c0e2a82018458bf12cb6e5099c",
+      "id": "artifact-08",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/EXECUTIVE_SUMMARY.txt",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "61197f6ae6c0b016d12520fbf28eadeba25f932a11b7cde5a200924e305dad44",
+      "id": "artifact-09",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/analyze.py",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "3deb0ee48c5d38aa8af2f574f3632b285b357521ce3fb1b2ea80f8d2b50cc74e",
+      "id": "artifact-10",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/uncertainty.py",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "16891b4317e05239f418cd637557541094ba69f7ced6f1fdd8ceff2242bff633",
+      "id": "artifact-11",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/build_report.py",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "8ad2d054c72b6dc378f310164f81322c41b5af666836235b7deea5a4f1238c75",
+      "id": "artifact-12",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/worker-data/history_bridge.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "3a246661afb6a175e3bcf34411bd4445f76e1019baf013e82e516603ccaaa680",
+      "id": "artifact-13",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/worker-data/metric_spotcheck.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "2127d473c218a0dd17ac2cedc0734eb4395fe6f46777d154aae89caa3ed6b7e5",
+      "id": "artifact-14",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/worker-data/FINAL_DATA_FINDINGS.txt",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "3d65d5efe6b166110b76d30f40e5234a1eeb76d9848139396a561bf2999e9abd",
+      "id": "artifact-15",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/worker-mechanisms/MECHANISM_AUDIT.md",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "13bfa235f56e4e660334a23f43d7db8537edd4acc2b5dd78edabe3d44c1d7be4",
+      "id": "artifact-16",
+      "kind": "document",
+      "note": "Frozen local report/calculation/source-review artifact; verification means inspected artifact and digest, not independently authenticated production or broker state.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/worker-history/provenance-findings.md",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-001",
+      "kind": "document",
+      "note": "ORISON AGENT PROFITABILITY AUDIT — 2026-12-02\nRead-only research. Recommendations are hypotheses, not permission to change trading code or settings.\n\nEXECUTIVE SUMMARY (one-page brief)\nBest next move: preserve INSO 3 as a research incumbent; investigate INSO 1 model-to-option translation and DEGEN/BARNEY entry quality on frozen, matched data. Do not broadly tighten caps or disable regimes based on this retrospective sample.\nReconstruction found 308 eligible completed Nexus-labelled paper trades across 20 active entry dates, Oct 30–Dec 2 (Dec 2 partial): +$1,894 gross realized P/L, PF 1.042, expectancy +$6.15/trade, realized-cashflow drawdown $13,887. Latest five complete desk sessions (Nov 24,25,27,30,Dec 1): 86 trades, -$5,398, PF 0.571. DEGEN and BARNEY account for -$3,897 (72.2%) of that recent net decline. Historical profitability is fragile: excluding INSO 3 leaves -$2,080 overall and -$6,876 in the recent-five window.\nINSO 3 is strongest observed: 37 trades, +$3,974, PF 2.271, realized drawdown $812. Its B is provisional: only nine complete sessions plus partial Dec 2; through Dec 1 it is 35/+ $3,644 and below the ten-session grading floor. INSO 1 is the clearest historical weak agent: F, 31 trades/-$1,304, PF 0.177, session-bootstrap expectancy interval entirely below zero. DEGEN earns a mechanical historical B but has -$1,494 since Nov 12 and -$2,226 recently; its interval spans zero and removing the best day leaves only +$211. None of these grades justifies live scaling.\nCritical cleanup: 22 backtest rows, 16 simulated rows, legacy Sandbox records, five forced tests and one duplicated provider fill must be separated. A Robinhood-labelled SCALES record (-$36) carries Nexus execution identifiers; live profitability is unverified. Historical provider-executed Sand",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-0-1800",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-002",
+      "kind": "document",
+      "note": "box remains in account economics, even though excluded from agent grades.\nThis is exhaustive for the saved evidence examined, NOT certified lifetime coverage or net business profitability. No original provider journal receipts, full fees/billing, complete inception history, or historical model/config lineage were available. All live-account grades are UNPROVEN. No production/provider/broker calls, app changes, trades or deployment occurred.\n\n1. EVIDENCE AND RECONCILIATION\nLedger synced to d34537e90bd75af2b6f6faa23ab90554887c50e9 before claim; latest release evidence reports fbcaf65f8c2593182ca39cc9a31c2c4610da06ba (VAPOR archive). Source examined with git show at that SHA. Own checkout remains clean e2ddf9f834f1068ced9fae2348076afafa7977c9; no branch reconciliation. Reported deployment is not a fresh production observation.\nFrozen latest source: CLAUDE_AGENT_GRADES_2026-12-02/trades.json, documented GET range Nov 3–Dec 2, capture about 11:10 ET (08:10 Pacific); last row update 16:10:56.577Z. Added only 19 pre-Nov 3 rows from an older Oct 26–Nov 27 export. Newer snapshot governs its whole requested range; absent rows were not resurrected. First ordinary stored fill is Oct 30, not proven inception. Files and SHA256 hashes are in input-manifest.json.\n906 source rows partition exactly: 108 Sandbox/shadow/shadowTest; 423 not-open-or-closed; 38 backtest/simulated; one duplicate; five explicit forced tests; one quarantined Robinhood-labelled row; 328 eligible completed (308 Nexus +20 local); two open Nexus. Predicates are applied in that order; counts are mutually exclusive. No eligible quantity, remaining or exit-leg P/L arithmetic mismatch remains. Every eligible Nexus close has execution metadata; this is internal consistency, not independent broker authentication.\nAccount-",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-1800-3600",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-003",
+      "kind": "document",
+      "note": "economics bridge (do not erase historical test cashflows): eligible Nexus 308/+1,894 +61 provider-recorded legacy Sandbox/-253 +5 forced tests/-8 =374 completed recorded Nexus executions/+1,633. Fresh-export-only bridge: eligible298/+2,304 +58 legacy Sandbox/-3,303 =356/-999. No specific account identifier is stored in these trade rows; the capture is described as the agent account, but mode/venue labels alone cannot certify cross-account isolation.\nDuplicate paper:1039 repeats paper:1038 provider trade/entry-execution identity and +$640; count once. Nov 11 backtests are 22 rows/+ $11,847 stored and lack genuine provider trade ids (their arithmetic differs by $1); excluded, not repaired. Nov 17 simulated local backfills are16/+ $4,590 and explicitly not real orders. Oct 29 forced tests1001–1005 total -$8. Legacy Sandbox1016–1018 have shadow=false but shadowTest populated; excluded from grades and retained in economic bridge.\nSeparate local paper:20 closes/+ $897 in one session, same-day simulation mechanics, not pooled with Nexus. Two genuine Nexus positions remain open at snapshot (1945 ARMADA and1946 INSO 1); no realized partial exits, remaining entry premium $1,594. Closed-trade premium turnover $487,330; including those open entries $488,924. No unrealized marks are counted in results.\nRobinhood: row1859 labelled auto/robinhood has execution.adapter=skylit-nexus, intent paper:1858 and the same paper entry execution as its mirror. Quarantine attribution. Saved journal_rh.json itself says broker-realized P/L unavailable. Do not call -$36 verified live loss or zero verified live profit.\nThe old ORISON Nexus journal is a second projection of the desk ledger (broker:null, explicitly no fees), not independent provider evidence. recon.py has manually typed provider daily t",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-3600-5400",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-004",
+      "kind": "document",
+      "note": "otals. Their matches are useful reported cross-checks, not raw receipts. Remaining requirements: original provider trade/exit receipts and account labels, beginning balances/cash movements/fees, full date coverage and immutable deployment/model/config evidence.\n\n2. FROZEN GRADING RUBRIC AND METRICS\nUNPROVEN: Fewer than 30 completed trades or 10 distinct entry sessions, or insufficient provenance/reconciliation for a defensible grade. This is an evidence judgement, not a failing grade.\nA: Positive recorded net expectancy; PF >= 1.30; 95% session-block expectancy interval lower bound > 0; positive after best session removal and in latest five fully observed sessions; costs sufficiently measured.\nB: Positive recorded expectancy, PF >= 1.15, and positive after best session removal; A conditions unmet. Missing unrecorded costs prevents A.\nC: Nonnegative recorded expectancy but B conditions unmet (fragile/mixed demonstrated profit).\nD: Negative recorded expectancy, unless F conditions met.\nF: Negative expectancy, PF < 0.70, and 95% session-block interval upper bound < 0 (persistent observed losses in available sample).\nnote: Grades describe available mixed-era history, not predictions. Separate strategy description, execution evidence, confidence, recent/recorded-version cuts and downside/capital metrics. No cross-account blended grade. Thresholds are declared audit conventions, not scientific constants.\nEvery A–F below is conditional on the eligible saved Nexus-paper records; certified all-time and live-money profitability remain UNPROVEN. UNPROVEN is not an F. Sample counts include partial Dec 2; INSO 3 B* explicitly depends on that partial tenth date. No agent receives A because full costs and stable-version evidence are incomplete. Historical grades are kept separate from",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-5400-7200",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-005",
+      "kind": "document",
+      "note": " recent deterioration.\nCost sensitivity: the clean book purchased 1,434 contracts across completed trades. A hypothetical additional uniform $0.6604 per contract per side would consume the entire $1,894 gross profit, before data/LLM/hosting costs. This is a break-even calculation, not an estimate of actual fees or live execution performance.\nDollar results are gross recorded realized fill P/L BEFORE unrecorded commissions, regulatory/exchange fees, data, LLM and hosting costs. Actual ask/bid execution spread is already embodied in recorded fills; do not subtract the same spread twice. Added friction is a sensitivity assumption, not an observed fee. Drawdown is chronological eligible realized exit cashflow, not mark-to-market wallet drawdown, capital requirement or account equity ROI. Premium turnover return = gross P/L / cumulative entry premium, not annualized/account return.\n\nAgent | saved-history grade | closed / entry dates | gross P/L | expectancy | PF | win% | recent 5 P/L | Nov 12+ P/L\nDEGEN | B | 78 / 16 | +4,490.00 | +57.56 | 1.27 | 57.7% | -2,226.00 | -1,494.00\nARMADA | UNPROVEN | 3 / 3 | -751.00 | -250.33 | 0.00 | 0.0% | +0.00 | -646.00\nPIKA | UNPROVEN | 10 / 7 | -693.00 | -69.30 | 0.36 | 30.0% | -84.00 | -184.00\nBARNEY | D | 33 / 14 | -618.00 | -18.73 | 0.91 | 39.4% | -1,671.00 | +462.00\nPULSE | UNPROVEN | 21 / 12 | -428.00 | -20.38 | 0.60 | 38.1% | -524.00 | -354.00\nJUDAS | UNPROVEN | 5 / 5 | -655.00 | -131.00 | 0.62 | 40.0% | -920.00 | -520.00\nVICE | UNPROVEN | 18 / 10 | -1,603.00 | -89.06 | 0.51 | 38.9% | -650.00 | -898.00\nBULLSEYE | UNPROVEN | 0 / 0 | +0.00 | — | — | — | +0.00 | +0.00\nSCALES | UNPROVEN | 13 / 8 | -729.00 | -56.08 | 0.19 | 23.1% | -175.00 | -499.00\nDEGEN 2 | UNPROVEN | 12 / 3 | -615.00 | -51.25 | 0.81 | 58.3% | +0.00 | -615.00\nDEGEN 3 | U",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-7200-9000",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-006",
+      "kind": "document",
+      "note": "NPROVEN | 4 / 2 | -448.00 | -112.00 | 0.60 | 50.0% | +0.00 | -448.00\nINSO 1 | F | 31 / 13 | -1,304.00 | -42.06 | 0.18 | 22.6% | -380.00 | -1,112.00\nINSO 2 | C | 34 / 11 | +717.00 | +21.09 | 1.25 | 41.2% | -253.00 | +857.00\nINSO 3 | B* | 37 / 10 | +3,974.00 | +107.41 | 2.27 | 51.4% | +1,478.00 | +3,974.00\nVALKYRIE | UNPROVEN | 8 / 6 | +37.00 | +4.62 | 1.08 | 25.0% | +7.00 | +37.00\nWOMBAT (options) | UNPROVEN | 0 / 0 | +0.00 | — | — | — | +0.00 | +0.00\nZENO | UNPROVEN | 0 / 0 | +0.00 | — | — | — | +0.00 | +0.00\nOMEN | UNPROVEN | 1 / 1 | +520.00 | +520.00 | inf | 100.0% | +0.00 | +520.00\nCIPHER | UNPROVEN | 0 / 0 | +0.00 | — | — | — | +0.00 | +0.00\nTACHANKA | UNPROVEN | 0 / 0 | +0.00 | — | — | — | +0.00 | +0.00\nZero-row P/L is absence in this dataset, not a measured zero-return strategy. PF=inf for OMEN is one winner/no losers, not evidence of exceptional edge.\n\nAgent | avg win / avg loss | worst trade / session | realized drawdown | premium turnover | turnover return | 95% session-block expectancy interval\nDEGEN | +465.73 / -499.03 | -1,200.00 / -1,528.00 | 7465.00 | 162779.00 | 2.8% | [-112.969, 192.355]\nARMADA | — / -250.33 | -480.00 / -480.00 | 751.00 | 3155.00 | -23.8% | [-480.0, -105.0]\nPIKA | +132.67 / -155.86 | -456.00 / -456.00 | 1091.00 | 8588.00 | -8.1% | [-199.714, 1.429]\nBARNEY | +487.54 / -347.80 | -1,040.00 / -810.00 | 3722.00 | 57747.00 | -1.1% | [-228.202, 238.976]\nPULSE | +79.25 / -81.69 | -460.00 / -460.00 | 688.00 | 12472.00 | -3.4% | [-88.558, 29.958]\nJUDAS | +537.50 / -576.67 | -920.00 / -920.00 | 1010.00 | 11250.00 | -5.8% | [-628.0, 405.0]\nVICE | +234.00 / -324.10 | -738.00 / -969.00 | 1949.00 | 24586.00 | -6.5% | [-274.518, 59.003]\nBULLSEYE | — / — | — / — | 0.00 | 0.00 | — | unavailable\nSCALES | +58.67 / -90.50 | -230.00 / -230.00 | 785.00 | 5210.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-9000-10800",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-007",
+      "kind": "document",
+      "note": "00 | -14.0% | [-101.447, -26.438]\nDEGEN 2 | +380.71 / -656.00 | -1,150.00 / -899.00 | 2049.00 | 20606.00 | -3.0% | [-343.0, 242.5]\nDEGEN 3 | +339.00 / -563.00 | -750.00 / -376.00 | 750.00 | 4901.00 | -9.1% | [-376.0, -24.0]\nINSO 1 | +40.00 / -66.00 | -260.00 / -192.00 | 1304.00 | 24442.00 | -5.3% | [-61.259, -24.177]\nINSO 2 | +252.64 / -148.42 | -410.00 / -336.00 | 1095.00 | 65829.00 | 1.1% | [-73.707, 149.788]\nINSO 3 | +373.74 / -183.94 | -420.00 / -69.00 | 812.00 | 79225.00 | 5.0% | [33.512, 179.875]\nVALKYRIE | +240.00 / -73.83 | -130.00 / -110.00 | 343.00 | 5040.00 | 0.7% | [-67.667, 76.0]\nWOMBAT (options) | — / — | — / — | 0.00 | 0.00 | — | unavailable\nZENO | — / — | — / — | 0.00 | 0.00 | — | unavailable\nOMEN | +520.00 / — | +520.00 / +520.00 | 0.00 | 1500.00 | 34.7% | unavailable\nCIPHER | — / — | — / — | 0.00 | 0.00 | — | unavailable\nTACHANKA | — / — | — / — | 0.00 | 0.00 | — | unavailable\nIntervals use 5,000 whole active-entry-session bootstrap resamples, seed 20261202; trades within each session stay together. They do not correct serial dependence, regime/policy drift, missing inactive opportunity days, partial-day selection or multiple comparisons. F is a descriptive evidence grade, not a statistical guarantee about current code. Identical all/Nov 12 INSO 3 cohorts have slightly different Monte Carlo intervals from separate draws; no substantive difference is implied.\n\nExecution reliability, kept separate from strategy quality:\nDEGEN: Internally consistent saved fills; independent provider/live reliability unproven. 78 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 55/14; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nARMADA: Internally consistent",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-10800-12600",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-008",
+      "kind": "document",
+      "note": " saved fills; independent provider/live reliability unproven. 3 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nPIKA: Internally consistent saved fills; independent provider/live reliability unproven. 10 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 3/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nBARNEY: Internally consistent saved fills; independent provider/live reliability unproven. 33 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 9/7; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nPULSE: Internally consistent saved fills; independent provider/live reliability unproven. 21 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nJUDAS: Internally consistent saved fills; independent provider/live reliability unproven. 5 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 6/2; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nVICE: Internally consistent saved fills; independent provider/live reliability unproven. 18 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 4/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are no",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-12600-14400",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-009",
+      "kind": "document",
+      "note": "t incident-rate proof.\nBULLSEYE: UNPROVEN: no eligible fills. 0 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nSCALES: Internally consistent saved fills; independent provider/live reliability unproven. 13 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 11/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nDEGEN 2: Internally consistent saved fills; independent provider/live reliability unproven. 12 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 91/8; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nDEGEN 3: Internally consistent saved fills; independent provider/live reliability unproven. 4 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 147/4; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nINSO 1: Internally consistent saved fills; independent provider/live reliability unproven. 31 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 18/1; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nINSO 2: Internally consistent saved fills; independent provider/live reliability unproven. 34 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 13/2; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may re",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-14400-16200",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-010",
+      "kind": "document",
+      "note": "set and are not incident-rate proof.\nINSO 3: Internally consistent saved fills; independent provider/live reliability unproven. 37 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 19/3; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nVALKYRIE: Internally consistent saved fills; independent provider/live reliability unproven. 8 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 5/1; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nWOMBAT (options): UNPROVEN: no eligible fills. 0 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nZENO: UNPROVEN: no eligible fills. 0 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nOMEN: Internally consistent saved fills; independent provider/live reliability unproven. 1 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nCIPHER: UNPROVEN: no eligible fills. 0 eligible Nexus closes; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\nTACHANKA: UNPROVEN: no eligible fills. 0 eligible Nexus close",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-16200-18000",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-011",
+      "kind": "document",
+      "note": "s; source non-Sandbox rejected/cancelled rows 0/0; stored nonzero exitFailures rows 0. Rejections may be intended guards, not execution faults; counters may reset and are not incident-rate proof.\n\nSeparate local-paper per-agent closes (all one simulation session; not included in Nexus grades):\nAgent | closes | recorded P/L\ndegen | 2 | +1,260.00\nbarney | 6 | +434.00\npulse | 2 | -108.00\njudas | 1 | -310.00\nvice | 1 | +270.00\nscales | 6 | -502.00\ninso2 | 2 | -147.00\n\nNexus per-agent peak concurrent entry premium (position-cost exposure, not loss-at-stop or capital requirement):\ndegen: $6,389.00\narma: $1,840.00\npika: $1,866.00\nbarney: $4,590.00\npulse: $1,230.00\njudas: $3,020.00\nvice: $2,244.00\nscales: $770.00\ndegen2: $2,950.00\ndegen3: $1,780.00\ninso1: $1,640.00\ninso2: $3,970.00\ninso3: $4,293.00\nvalkyrie: $1,220.00\nomen: $1,500.00\nIndividual partial/final exits are preserved: 6 completed Nexus trades have multiple exits; 314 exit legs total. No open position has a realized partial in this snapshot.\n\n3. AGENT DIAGNOSES AND ONE BOUNDED EXPERIMENT EACH\nEvidence labels: A=confirmed saved-data/source fact; B=observed association; C=unproven causal mechanism. Whole-trade P/L grouped by final exit reason includes any earlier partial exits; it does not measure that exit rule’s incremental effect. maxMultiple/minMultiple are recorded extrema with uncertain sampling and stop at the real exit: they cannot support invented alternative-exit profits. Where fewer than three independent explanations are supportable, the report says so instead of manufacturing certainty.\n\nDEGEN — B\nConfidence: low for durable profitability because recent deterioration and a zero-spanning interval contradict scaling\nA. Examples: #1485 2026-11-16 -1,200.00, deflection, final flatten; #1676 2026-11-19 -1,170.00",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-18000-19800",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-012",
+      "kind": "document",
+      "note": ", deflection, final invalidation; #1065 2026-11-05 -1,080.00, gatekeeper_clear, final invalidation.\nB. Setup association: deflection: 42 closes/+2,088.00; gatekeeper_clear: 36 closes/+2,402.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 27/-14,837.00; trades ending flatten: 1/-1,200.00; trades ending coach: 5/-407.00.\nB. Consistency/sample explanation: 6 positive of 16 active dates; without best date +211.00; recent five complete desk dates -2,226.00. Small samples and mixed versions prevent three established causal explanations.\nTrend_down bucket36/-3,226 includes profitable #1288/#1278 (+1,420 each). Historical later entries47/+1,736 contradict a universal late-entry ban. Nov 12-on50/-1,494 and recent15/-2,226 establish deterioration, not its cause. Historical B has only211 left after removing best date.\nCounterexample: #1288 2026-11-13 +1,420.00 (deflection, trend_down).\nC. Proposed hypothesis: Add an option-premium viability gate only to Algo fallback entries, leaving original lotto setup logic unchanged. Why it could matter: Low underlying reward after fallback may not pay spread/theta; current code caps Algo targets at 1R and can admit low-R candidates.\nPotential sacrifice/countercase: Fast gamma winners that a conservative premium model undervalues; loss-making trend_down also includes #1288 +$1,420, so do not ban that regime.\nRequired data/feasibility: Exact fallback/source flag, selected option quotes/Greeks, decision-time config and post-decision bid path. 2–3 engineering days after data capture.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/degen.ts:31–58; algo.ts:18–52; runtime.ts:1876–1883 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-19800-21600",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-013",
+      "kind": "document",
+      "note": "/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nARMADA — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1650 2026-11-18 -480.00, failed_break, final invalidation; #1750 2026-11-23 -166.00, golden_zone, final invalidation; #1007 2026-10-30 -105.00, golden_zone, final invalidation.\nB. Setup association: failed_break: 1 closes/-480.00; golden_zone: 2 closes/-271.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 3/-751.00.\nB. Consistency/sample explanation: 0 positive of 3 active dates; without best date -646.00; recent five complete desk dates +0.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: No positive eligible close observed; three or fewer losses still cannot identify a profitable alternative.\nC. Proposed hypothesis: Require one completed one-minute reclaim of the golden-zone boundary before that subtype enters; leave failed-break subtype separate. Why it could matter: Three clean closes all invalidated; delayed confirmation could distinguish a pullback from continuation through the zone. This is a weak-sample hypothesis.\nPotential sacrifice/countercase: Early reversal winners and worse entry price; no clean positive trade exists in the three-record sample to estimate the opportunity cost.\nRequired data/feasibility: Genuine one-minute OHLC/decision-time zone boundaries and all eligible opportunities. 1–2 days plus prospective capture.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/arma.ts:94–143,191–222 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping i",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-21600-23400",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-014",
+      "kind": "document",
+      "note": "s in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nPIKA — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1006 2026-10-30 -456.00, range_fade, final coach; #1864 2026-11-30 -400.00, range_fade, final invalidation; #1879 2026-11-30 -82.00, range_fade, final invalidation.\nB. Setup association: range_fade: 10 closes/-693.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 4/-582.00; trades ending coach: 3/-509.00.\nB. Consistency/sample explanation: 1 positive of 7 active dates; without best date -768.00; recent five complete desk dates -84.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: #1886 2026-11-30 +255.00 (range_fade, range).\nC. Proposed hypothesis: Test a first-tap-only range-fade variant with the same exits and sizing. Why it could matter: A previously tested floor/ceiling may be eroding; the current strategy allows repeated node interactions. Tap provenance must be checked before selecting cases.\nPotential sacrifice/countercase: Later successful bounces: #1886 +$255; entries 3+ total +$323. A blanket two-entry cap could remove these.\nRequired data/feasibility: Causal tap counts, gamma/map snapshots and executable option path. 1–2 days; no claim current losses came from second taps.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/pika.ts:30–70,88–90 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-23400-25200",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-015",
+      "kind": "document",
+      "note": " a winner retrospectively. No implementation performed.\n\nBARNEY — D\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1677 2026-11-19 -1,040.00, deflection, final invalidation; #1927 2026-12-01 -810.00, gatekeeper_clear, final invalidation; #1175 2026-11-12 -700.00, deflection, final invalidation.\nB. Setup association: deflection: 17 closes/-1,227.00; laggard: 1 closes/+294.00; gatekeeper_clear: 15 closes/+315.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 16/-6,486.00; trades ending structure: 2/-256.00; trades ending coach: 2/-214.00.\nB. Consistency/sample explanation: 3 positive of 14 active dates; without best date -4,008.00; recent five complete desk dates -1,671.00. Small samples and mixed versions prevent three established causal explanations.\nEarly entries1–2 are24/-2,582 but later entries3+ are9/+1,964. Trend_up14/-2,341 versus trend_down19/+1,723. Neither a blanket play cap nor removing the one profitable laggard is supported by these cuts.\nCounterexample: #1290 2026-11-13 +1,280.00 (deflection, trend_down).\nC. Proposed hypothesis: Require a fresh completed one-minute close in the held-trend direction before the deflection subtype enters. Keep Gatekeeper and laggard branches unchanged. Why it could matter: Deflection bucket is negative while held trend may lag a reversal; test fresh movement rather than trusting the day label alone.\nPotential sacrifice/countercase: Early strong deflections such as #1290 +$1,280 and #1306 +$850. Do not remove laggard: its only clean record made +$294.\nRequired data/feasibility: Completed bars, exact held/raw regime histories, original opportunity stream and fills. 2–3 days.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/barney.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-25200-27000",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-016",
+      "kind": "document",
+      "note": "ts:25–54,95–150,155–201 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nPULSE — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1892 2026-11-30 -460.00, ROLLED_FLOOR_CEILING_REACTION, final invalidation; #1942 2026-12-02 -140.00, FLOOR_CEILING_DEFLECTION, final invalidation; #1653 2026-11-18 -116.00, FLOOR_CEILING_DEFLECTION, final invalidation.\nB. Setup association: ROLLED_FLOOR_CEILING_REACTION: 4 closes/-457.00; RUG_REVERSE_RUG_DEFLECTION: 3 closes/-91.00; FLOOR_CEILING_DEFLECTION: 11 closes/-22.00; BEACH_BALL_OVERSHOOT_STALL: 3 closes/+142.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 5/-843.00; trades ending structure: 2/-74.00; trades ending coach: 2/-73.00.\nB. Consistency/sample explanation: 5 positive of 12 active dates; without best date -752.00; recent five complete desk dates -524.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: #1182 2026-11-12 +297.00 (FLOOR_CEILING_DEFLECTION, trend_up).\nC. Proposed hypothesis: Require one additional recorded bonus confirmation for B+ candidates only. Why it could matter: Weak reactions could pass before corroboration; PULSE already has an option-premium viability gate, so adding a second duplicate cost gate is not the first test.\nPotential sacrifice/countercase: Early reversals before confirmations arrive; #1182 +$297 is a counterexample to indiscriminate floor/ceiling suppression.\nRequired data/feasibility: Recorded setup grade/bonuses, latency and ful",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-27000-28800",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-017",
+      "kind": "document",
+      "note": "l quote path; if grades absent, prospective logging first. 1–2 days.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/pulse.ts:276–345; pulse.ts:94–119; runtime.ts:1888–1905 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nJUDAS — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1790 2026-11-24 -920.00, rolled_retest, final invalidation; #1031 2026-11-04 -490.00, rolled_retest, final coach; #1176 2026-11-12 -320.00, rolled_retest, final structure.\nB. Setup association: rolled_retest: 5 closes/-655.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 1/-920.00; trades ending structure: 1/-320.00; trades ending coach: 2/-135.00.\nB. Consistency/sample explanation: 2 positive of 5 active dates; without best date -1,375.00; recent five complete desk dates -920.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: #1678 2026-11-19 +720.00 (rolled_retest, trend_down).\nC. Proposed hypothesis: Remove only the five-minute whipsaw grace entry allowance in an offline/shadow candidate. Why it could matter: A rolled retest may be entered after a real trend failure; no supplied per-trade grace flag proves this caused the observed losses.\nPotential sacrifice/countercase: Transient classifier flicker followed by profitable retest; #1678 +$720 shows trend_down retests can work.\nRequired data/feasibility: Timestamped held-regime transitions, grace decision flag and prices through candidate exits. 1–2 days.\nSource anc",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-28800-30600",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-018",
+      "kind": "document",
+      "note": "hors at fbcaf65: dashboard/server/src/agents/strategies/judas.ts:27–31,71–128 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nVICE — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1025 2026-11-04 -738.00, trend_lock_pullback, final coach; #1795 2026-11-24 -594.00, balanced_deflection, final invalidation; #1379 2026-11-13 -590.00, trend_lock_pullback, final invalidation.\nB. Setup association: trend_lock_pullback: 9 closes/-1,665.00; balanced_deflection: 9 closes/+62.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 7/-2,376.00; trades ending coach: 2/-802.00; trades ending structure: 2/-63.00.\nB. Consistency/sample explanation: 4 positive of 10 active dates; without best date -2,068.00; recent five complete desk dates -650.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: #1916 2026-12-01 +412.00 (balanced_deflection, pinned).\nC. Proposed hypothesis: Add fresh directional confirmation to trend-lock pullback entries, leaving balanced deflections unchanged. Why it could matter: Trend lock can remain stale after the original move; the lock-pullback bucket lost $1,665 versus +$62 for balanced trades.\nPotential sacrifice/countercase: Fast OTE reversals, including #1893 +$200. Reject the source-only alternative of disabling balanced trades: this sample does not support it.\nRequired data/feasibility: Lock age/anchor, completed bars, per-opportunity quotes and effective Algo state. 2 days.\nSource anchors at fbcaf6",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-30600-32400",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-019",
+      "kind": "document",
+      "note": "5: dashboard/server/src/agents/strategies/vice.ts:247–329,377–402 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nBULLSEYE — UNPROVEN\nConfidence: high confidence that the supplied sample is insufficient; no profitability inference\nNo eligible closed trades or meaningful outcome sample. Cannot explain “poor performance” from absence. Preserve disabled/default state; first resolve eligibility, data and recording coverage. No three causal explanations are supported.\nC. Proposed hypothesis: No strategy change justified. First verify nonempty eligibility/skip traces for its existing sweep-and-reclaim rules. Why it could matter: Zero trade rows cannot distinguish disabled/data-blocked/no-opportunity from sound selectivity.\nPotential sacrifice/countercase: Relaxing gates to force trades could add poor setups; preserve the incumbent.\nRequired data/feasibility: Prior-day levels, sweep observations, actual enablement and skip reasons. One offline wiring/coverage day, then observation.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/bullseye.ts:29–38,107–148 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nSCALES — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1728 2026-11-20 -230.00, deflection, final invalidation; #1055 2026-11-05 -164.00, gatekeeper_clear, fina",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-32400-34200",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-020",
+      "kind": "document",
+      "note": "l invalidation; #1095 2026-11-06 -120.00, deflection, final invalidation.\nB. Setup association: deflection: 6 closes/-490.00; gatekeeper_clear: 6 closes/-169.00; rolled_retest: 1 closes/-70.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 7/-752.00; trades ending structure: 5/-33.00.\nB. Consistency/sample explanation: 1 positive of 8 active dates; without best date -754.00; recent five complete desk dates -175.00. Small samples and mixed versions prevent three established causal explanations.\nHistorical rows include quantities above today’s one-contract cap; current Light/reference-strike behavior cannot be graded from old results as if unchanged. One-contract trimming sells the whole lot at the first trim, so prose promising a retained runner would be misleading; no measured P/L harm from that code fact is established.\nCounterexample: #1774 2026-11-24 +84.00 (gatekeeper_clear, trend_up).\nC. Proposed hypothesis: Test refusing the far-OTM affordability step-down when the DEGEN reference strike cannot fit; retain caps and account policy. Why it could matter: A cheap substitute can express a different trade, with poor realized payoff. Thirteen closes are insufficient to establish causality.\nPotential sacrifice/countercase: Affordable convex winners and much lower participation; #1774 +$84 is a positive reference.\nRequired data/feasibility: Historical wallet balance, reference strike provenance, option chain/spreads and executed contract path. 2–3 days.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/scales.ts:43–51; contracts.ts:153–207; runtime.ts:1811–1832; exits.ts:129–134 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: u",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-34200-36000",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-021",
+      "kind": "document",
+      "note": "se common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nDEGEN 2 — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1366 2026-11-13 -1,150.00, gatekeeper_clear, final invalidation; #1504 2026-11-16 -670.00, deflection, final invalidation; #1521 2026-11-16 -560.00, gatekeeper_clear, final invalidation.\nB. Setup association: gatekeeper_clear: 7 closes/-506.00; deflection: 5 closes/-109.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 5/-3,280.00.\nB. Consistency/sample explanation: 1 positive of 3 active dates; without best date -1,585.00; recent five complete desk dates +0.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: #1226 2026-11-12 +500.00 (gatekeeper_clear, trend_up).\nC. Proposed hypothesis: Test first-tap-only against a frozen, explicitly captured DEGEN 2 rule configuration. Why it could matter: Repeat attempts at exhausted levels are a possible source of loss; 3+ entries total -$1,320 in only three sessions.\nPotential sacrifice/countercase: Profitable repeat/reclaim entries; only three sessions and unknown rule toggles make retrospective selection unreliable.\nRequired data/feasibility: All variant rule flags, tap observations, candidate stream and executable paths. 1–2 days; do not enable dormant agent.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/degen.ts:13–58; runtime.ts:1605–1607 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospecti",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-36000-37800",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-022",
+      "kind": "document",
+      "note": "vely. No implementation performed.\n\nDEGEN 3 — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1510 2026-11-16 -750.00, gatekeeper_clear, final invalidation; #1181 2026-11-12 -376.00, deflection, final invalidation; #1439 2026-11-16 +102.00, gatekeeper_clear, final target.\nB. Setup association: deflection: 1 closes/-376.00; gatekeeper_clear: 3 closes/-72.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 2/-1,126.00.\nB. Consistency/sample explanation: 0 positive of 2 active dates; without best date -376.00; recent five complete desk dates +0.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: #1483 2026-11-16 +576.00 (gatekeeper_clear, trend_down).\nC. Proposed hypothesis: Test removal of lotto-to-Algo retry only; leave original eligible entries intact. Why it could matter: The fallback changes the strategy expressed by the option; four clean trades provide no reliable estimate.\nPotential sacrifice/countercase: Profitable near-money fallback scalps, including possible trades like #1483 +$576; provenance must establish whether that was a fallback.\nRequired data/feasibility: Fallback flag, failed original selection, chain and full prices. 1–2 days; no reactivation.\nSource anchors at fbcaf65: dashboard/server/src/agents/runtime.ts:1876–1883; algo.ts:51 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nINSO 1 — F\nConfidence: moderate for historical weakness; low for current-version/causal conclusions\nA. Examples: #11",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-37800-39600",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-023",
+      "kind": "document",
+      "note": "72 2026-11-12 -260.00, insomniac, final invalidation; #1740 2026-11-23 -135.00, insomniac, final invalidation; #1274 2026-11-13 -130.00, insomniac, final invalidation.\nB. Setup association: insomniac: 31 closes/-1,304.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 19/-1,523.00; trades ending breakeven: 3/-47.00; trades ending coach: 3/-12.00.\nB. Consistency/sample explanation: 1 positive of 13 active dates; without best date -1,342.00; recent five complete desk dates -380.00. Small samples and mixed versions prevent three established causal explanations.\nThe strongest weak-agent evidence is broad: pinned, range, trend_down and trend_up buckets are all negative. Winners average40 versus losses66; first-two entries lose789 and later entries515. A two-entry cap alone does not establish an edge. All31 closed versions are unknown; do not label this a V5 failure.\nCounterexample: #1152 2026-11-12 +69.00 (insomniac, trend_up).\nC. Proposed hypothesis: Freeze one adopted model and test an option-premium viability gate on its unchanged signals. Why it could matter: Underlying-R targets may not translate into option reward: winners average $40 versus $66 losses, with only 7 wins in 31 trades. Verify model/runtime parity before interpreting this as a model defect.\nPotential sacrifice/countercase: Fast convex wins and small but valid trades such as #1152 +$69. A gate might just reduce exposure without improving predictive quality.\nRequired data/feasibility: Adopted model ID/content, decision-time features, runtime gates, bid/ask/Greeks and post-exit marks. 2–4 days; exact replay currently unsupported.\nSource anchors at fbcaf65: dashboard/server/src/agents/insomniac/models.ts:67–82; insomniac/strategy.ts:26–76; runtime.ts:1634,1721 (insomn",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-39600-41400",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-024",
+      "kind": "document",
+      "note": "iac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nINSO 2 — C\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1616 2026-11-18 -410.00, insomniac, final invalidation; #1875 2026-11-30 -290.00, insomniac, final invalidation; #1744 2026-11-23 -255.00, insomniac, final invalidation.\nB. Setup association: insomniac: 34 closes/+717.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 14/-2,577.00; trades ending breakeven: 6/-177.00.\nB. Consistency/sample explanation: 2 positive of 11 active dates; without best date -1,353.00; recent five complete desk dates -253.00. Small samples and mixed versions prevent three established causal explanations.\nBest-day removal turns +717 into -1,353. Equal-weight mean of each trade’s P/L per contract is -13.32 despite positive dollar P/L: sizing and concentrated winners matter. This normalization is diagnostic, not a feasible alternative execution strategy.\nCounterexample: #1300 2026-11-13 +1,090.00 (insomniac, trend_down).\nC. Proposed hypothesis: Test a preregistered small increase in the fixed adopted prediction threshold; no retraining during evaluation. Why it could matter: Marginal predictions may not pay friction; historical profit depends strongly on one day and sizing. Threshold scale must be calibrated first.\nPotential sacrifice/countercase: Underestimated winners such as #1300 +$1,090; arbitrary +0.1R tuning without calibration is not justified.\nRequired data/feasibility: Exact model predictions, calibration curve from earlier data, immut",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-41400-43200",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-025",
+      "kind": "document",
+      "note": "able model/version and quotes. 2–3 days.\nSource anchors at fbcaf65: dashboard/server/src/agents/insomniac/models.ts:47–56,78–82; insomniac/strategy.ts:48–76 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nINSO 3 — B (partial-session qualification)\nConfidence: provisional for historical strength; low for future/live transfer and current-version attribution\nA. Examples: #1929 2026-12-01 -420.00, insomniac, final invalidation; #1685 2026-11-19 -370.00, insomniac, final invalidation; #1549 2026-11-16 -340.00, insomniac, final invalidation.\nB. Setup association: insomniac: 37 closes/+3,974.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 11/-2,875.00; trades ending breakeven: 7/-118.00; trades ending coach: 1/-66.00.\nB. Consistency/sample explanation: 7 positive of 10 active dates; without best date +2,704.00; recent five complete desk dates +1,478.00. Small samples and mixed versions prevent three established causal explanations.\nStrongest current evidence: +2,704 remains without best day; recent five +1,478. Through Dec 1 only9 complete active dates/35 trades/+3,644; Dec 2 adds2 trades/+330. All earlier35 version labels are unknown; the2 V5 trades are not proof of V5 superiority. Keep model-selection lineage separate from agent identity.\nCounterexample: #1909 2026-12-01 +756.00 (insomniac, trend_up).\nC. Proposed hypothesis: Preserve current strategy as the research incumbent; evaluate a frozen adopted model across an untouched window before proposing a logic change. Why it could matter: Strongest observe",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-43200-45000",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-026",
+      "kind": "document",
+      "note": "d sample, but model identity is missing and one qualifying session is partial. Freezing the research copy permits attribution.\nPotential sacrifice/countercase: Adaptation to a new regime could be lost; this is a research comparison, not an instruction to stop production model adoption.\nRequired data/feasibility: Adopted model lineage and matched opportunity/quote log. About one day to prepare; no production switch change.\nSource anchors at fbcaf65: dashboard/server/src/agents/insomniac/models.ts:80–82; insomniac/research.ts:121–174 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nVALKYRIE — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1930 2026-12-01 -130.00, insomniac, final invalidation; #1657 2026-11-18 -100.00, insomniac, final invalidation; #1847 2026-11-25 -95.00, insomniac, final invalidation.\nB. Setup association: insomniac: 8 closes/+37.00. These are not randomized comparisons.\nB. Loss concentration: trades ending invalidation: 5/-379.00; trades ending breakeven: 1/-64.00.\nB. Consistency/sample explanation: 2 positive of 6 active dates; without best date -183.00; recent five complete desk dates +7.00. Small samples and mixed versions prevent three established causal explanations.\nAll8 closes are INSO-source; DEGEN-source leg is unobserved. +37 before costs is thin, not a demonstrated profitable hybrid.\nCounterexample: #1931 2026-12-01 +350.00 (insomniac, trend_up).\nC. Proposed hypothesis: Test maximum Flux/flow evidence age of five minutes versus the current twenty-minute allowance. Why",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-45000-46800",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-027",
+      "kind": "document",
+      "note": " it could matter: Stale confirmation may survive after conditions change; all eight clean trades are INSO-source, so DEGEN-source performance is unobserved.\nPotential sacrifice/countercase: Valid slow-moving confluence and setups during data gaps; #1931 +$350 shows a late entry can pay.\nRequired data/feasibility: Actual evidence timestamps and source-leg identity, no interpolated readings. 1–2 days.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/valkyrie.ts:23,43–68,99–107 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nWOMBAT (options) — UNPROVEN\nConfidence: high confidence that the supplied sample is insufficient; no profitability inference\nNo eligible closed trades or meaningful outcome sample. Cannot explain “poor performance” from absence. Preserve disabled/default state; first resolve eligibility, data and recording coverage. No three causal explanations are supported.\nC. Proposed hypothesis: First test exact-target exit versus the current one-zone target tolerance on synthetic narrow-band cases, then shadow data if separately approved. Why it could matter: A target within one zone may trigger too early; zero live-paper sample means no profitability diagnosis is possible.\nPotential sacrifice/countercase: Profitable early exits before a reversal. Existing fade research failures are counterevidence to simply activating it.\nRequired data/feasibility: Causal Flux bands, complete quote path and nonempty fixtures. One engineering day; agent stays off.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/fluxfade.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-46800-48600",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-028",
+      "kind": "document",
+      "note": "ts:301–397; exits.ts:94 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nZENO — UNPROVEN\nConfidence: high confidence that the supplied sample is insufficient; no profitability inference\nNo eligible closed trades or meaningful outcome sample. Cannot explain “poor performance” from absence. Preserve disabled/default state; first resolve eligibility, data and recording coverage. No three causal explanations are supported.\nC. Proposed hypothesis: Evaluate the existing research-only with-trend fade filter against the same frozen fade opportunities. Why it could matter: Countertrend fades during persistent trends may be dangerous, but no current trade sample establishes a loss.\nPotential sacrifice/countercase: Profitable exhaustion reversals; fewer observations and regime-label lag.\nRequired data/feasibility: Causal bands/trend labels and bid/ask path. 1–2 days; no activation.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/fluxfade.ts:172–187,384–397 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nOMEN — UNPROVEN\nConfidence: low: small/mixed-era sample or unstable return concentration\nA. Examples: #1938 2026-12-02 +520.00, flow_break, final target.\nB. Setup association: flow_break: 1 closes/+520.00. These are not randomized comparisons.\nB. Loss concentration: No losing completed trade in this sample.\nB. Con",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-48600-50400",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-029",
+      "kind": "document",
+      "note": "sistency/sample explanation: 1 positive of 1 active dates; without best date +0.00; recent five complete desk dates +0.00. Small samples and mixed versions prevent three established causal explanations.\nCounterexample: #1938 2026-12-02 +520.00 (flow_break, pinned).\nC. Proposed hypothesis: Test a spread-to-estimated-reward viability gate without changing its first inner-band break rule. Why it could matter: A short distance to outer band may leave little option reward after costs. One +$520 trade is not validation.\nPotential sacrifice/countercase: Rapid gamma expansions such as the only observed #1938; use it as a counterexample, not training proof.\nRequired data/feasibility: Causal minute bars/Flux and actual chain/quote data; standard flow replay inputs must be repaired in a separate authorized task. 2–3 days.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/flowbreak.ts:29–44,71–87,270–314 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nCIPHER — UNPROVEN\nConfidence: high confidence that the supplied sample is insufficient; no profitability inference\nNo eligible closed trades or meaningful outcome sample. Cannot explain “poor performance” from absence. Preserve disabled/default state; first resolve eligibility, data and recording coverage. No three causal explanations are supported.\nC. Proposed hypothesis: Test a thirty-second decision-age ceiling versus ninety seconds in a shadow comparison. Why it could matter: Flow-confirmed breaks can be stale by entry time; zero rows means this is only a mechanism hypothesis.\nPotential sa",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-50400-52200",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-030",
+      "kind": "document",
+      "note": "crifice/countercase: Profitable slower continuations and data-latency attrition.\nRequired data/feasibility: Minute flow observations, receipt timestamps, break event and quotes; complete causal replay support first. 2–3 days.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/flowbreak.ts:42,82–87,171–179 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\nTACHANKA — UNPROVEN\nConfidence: high confidence that the supplied sample is insufficient; no profitability inference\nNo eligible closed trades or meaningful outcome sample. Cannot explain “poor performance” from absence. Preserve disabled/default state; first resolve eligibility, data and recording coverage. No three causal explanations are supported.\nC. Proposed hypothesis: Test a minimum estimated net option reward after spread for its one-R scalp. Why it could matter: Small underlying targets can be consumed by option friction; there are no clean trades to grade.\nPotential sacrifice/countercase: Fast profitable flow bursts and model estimation errors.\nRequired data/feasibility: Prior-session flow baseline, causal same-minute flow z score, bars and quotes. 2–3 days after replay inputs exist.\nSource anchors at fbcaf65: dashboard/server/src/agents/strategies/flowbreak.ts:98–141,280–294 (insomniac paths are relative to dashboard/server/src). Full unambiguous mapping is in worker-mechanisms/MECHANISM_AUDIT.md.\nValidation: use common frozen protocol below; test this single change, not all twenty and select a winner retrospectively. No implementation performed.\n\n4. COMMON FALSIFIABLE E",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-52200-54000",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-031",
+      "kind": "document",
+      "note": "XPERIMENT PROTOCOL\nStage 0: reconcile exact account/source/model/config and independently validate the signal-to-order/exit path with nonempty fake fixtures. Costs and quotes must be present; otherwise return DATA BLOCKED. Do not run incomplete historical recordings and call it class-A replay.\nStage 1: write the candidate and threshold once using an older development subset; record all tried hypotheses. Freeze baseline source SHA, adopted model, Coach version, caps/approvals and capital allocation in a research copy. Use paired identical opportunities with actual availability timestamps; retain denied/skipped opportunities. Missing signals or option marks are missing, not synthetic favorable fills.\nStage 2: evaluate once on the next20 untouched complete sessions, minimum30 eligible paired opportunities; stop at20 and report INCONCLUSIVE if sample/data is insufficient. Historical data already inspected here is development evidence, never a fresh holdout. If exact replay is unavailable, prospectively collect shadow decisions/quotes under separate approval, with no live policy changes.\nPrimary metric: cost-adjusted realized P/L per identical fixed session research-budget dollar, counting skipped opportunities as zero, plus paired session-level improvement. Proposed practical hurdle before running: at least+0.10% of the identical session research budget on average; 95% paired session-block improvement interval above0; candidate worst-session loss and realized drawdown no more than10% worse than baseline; no guard/cap/approval divergence. These are research screening conventions, not new trading limits. Report sensitivity to costs and threshold choice, and do not claim20 sessions prove durable edge.\nUse recorded fills only for the actual path. Alternative entries/exits requi",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-54000-55800",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-032",
+      "kind": "document",
+      "note": "re contemporaneous executable bid/ask paths, fees, latency and conservative fill rules. Do not assume every limit fills. Preserve failures, losers and sacrificed winners. Any promising result requires independent exact-version review and a separate untouched confirmation; no auto-adoption.\n\n5. DESK CONTRIBUTION AND DIVERSIFICATION\nSame-underlying/same-direction overlap:51 eligible entries opened while another was still open; their total P/L +$69. That does not support a blanket overlap ban. It is attribution, not the result of rerunning the desk without those entries. Cross-index SPX/SPY/QQQ common exposure also exists and is not captured by exact-symbol overlap alone.\nOn jointly active dates, BARNEY/INSO 2 daily-dollar correlation0.950 (8dates), DEGEN/INSO 2 0.829 (9), DEGEN/BARNEY0.531 (14); DEGEN/INSO 3 0.277 (10). Tiny, selected, mixed-size samples: do not treat these as stable covariance or portfolio optimization inputs. INSO 2 may add concentration rather than independent alpha; INSO 3 has the best observed positive incremental contribution.\nRemoving INSO 3 arithmetic from the recorded stream increases realized drawdown from13,887 to16,871. Removing DEGEN gives7,145; removing BARNEY10,475. These are descriptive leave-one-agent-out cashflow calculations: actual capital, sequencing, Coach decisions and replacement trades would differ. A losing negatively correlated agent is not automatically useful diversification; assess cost-adjusted contribution and tail loss.\n\n6. PRIOR REPLAY, VERSIONS AND CURRENT LOGIC\nIndependent recheck reproduces the earlier Nov 18–25 baseline exactly:163 trades/-9,845. It deliberately included41 provider-executed shadowTest trades/-947. Current grade predicate separates them:122/-8,898. This is a cohort bridge, not evidence the old arithmet",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-55800-57600",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-033",
+      "kind": "document",
+      "note": "ic was wrong. Do not transfer its two-entry-cap delta directly to the new population.\nThe earlier report’s containment ideas improved those six sessions but reversed over earlier data: its reported two-entry restriction cost $13,944 on the earlier eleven sessions. The corrected R1 report changes No Limit-off to 125 trades/-$6,742, a +$3,103 first-order difference, not the original +$4,112. This audit reproduced the baseline/cohort bridge, not every prior scenario. The later R1 correction must supersede the original No Limit calculation. Historical deletion scenarios do not regenerate candidates, order paths, market effects or alternative option exits. Current caps/Algo and exit exceptions differ from that historical source. Keep the no-change incumbent and causal-data capture in the research queue.\nExplicit closed version evidence in the clean sample: V3 five trades/-21; V5 three/+190; unknown300/+1,725. All8 explicit labels are on partial Dec 2 and involve different agents/opportunities. These sums cannot compare Coach versions causally. The static coach@2026-10-30.1 approval label is not a selected-regime-version tag. Adopted INSO model IDs are not available per trade here. Commit dates are not deployment times; no current-version profitability grade is defensible yet.\nSource-verified mechanism checks, performance effects unmeasured: INSO and some DEGEN-variant Trinity exemptions can be reintroduced at Coach consult; SCALES/VALKYRIE do not inherit DEGEN’s ten-minute non-displacement audit exemption; WOMBAT/ZENO use one-zone target tolerance; only PULSE/BULLSEYE explicitly apply the inspected option-reward-after-cost model. These deserve fake-fixture parity tests, not immediate bypass of a guard.\nHistorical inventory: ARMADA stable id arma (renamed from ARMA); options ",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-57600-59400",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-034",
+      "kind": "document",
+      "note": "WOMBAT=wombat2, distinct from archived futures WOMBAT. ARCHER was added then removed and has no rows in these exports; historical results UNPROVEN. Archived futures (twins, WOMBAT, MIRA, GAPO, VIBES, deployed/FINSO) and community NODE-B/ESB-Q belong to different account/simulation systems and are not pooled. Their archived/mixed-account data is outside the current-options grade table; no lifetime performance claim is made for them. DEGEN 2/3 were off in a Nov 27 snapshot; current switches were not queried.\n\n7. TOP THREE RESEARCH PROJECTS\nPrerequisite for all three (about1–2 engineering days): save original provider/account receipts and immutable model/config/decision/quote lineage; repair standard flow replay support in a separately authorized task. This audit’s cleanup scripts are research artifacts only.\n1. INSO 1 model/runtime/option-translation check. Highest evidence of persistent weakness (F, low PF, negative session interval). First prove model/runtime feature and gate parity; then single option-viability candidate with model fixed. 2–4 engineering days plus20 complete forward sessions. Tradeoff: may discard small valid wins; no evidence that wider stops or a different Coach alone solves it.\n2. DEGEN/BARNEY entry quality and concentration. They supply72.2% of recent net decline. Test DEGEN Algo-fallback viability first; BARNEY fresh deflection confirmation second only after the first result is frozen. About2–3 days per candidate plus separate20-session windows. Tradeoff: may miss rare trend winners; a universal two-entry cap conflicts with historical profitable later trades.\n3. Confirm INSO 3 as an incumbent and compare incremental desk value. Reconcile adopted-model lineage and complete sessions; freeze the research copy and retain exact existing behavior for fo",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-59400-61200",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-035",
+      "kind": "document",
+      "note": "rward evaluation. About1 day setup plus20 sessions. Tradeoff: freezing sacrifices possible adaptation, but avoids selecting a better-looking model after seeing outcomes. Do not raise capital or enable live mirroring from this B* grade.\n\n8. REPRODUCIBILITY AND LIMITATIONS\nCommands (from audit directory): python3 -I analyze.py; python3 -I uncertainty.py; python3 -I build_report.py. Inputs are frozen local copies with hashes; no command contacts a service. Independent reviewer used a separate implementation and Decimal/datetime spot checks; matched308/+1,894, PF1.04248, turnover487,330, peak concurrent entry premium11,434, DD13,887 and selected per-agent figures. Detailed outputs: metrics.json, uncertainty.json, canonical-trades.json, worker-data/history_bridge.json, metric_spotcheck.json and FINAL_DATA_FINDINGS.txt.\nCorrectness: independent quantity/remaining/exit arithmetic reconciles for every eligible close. Fees and raw provider identity remain unverified. Full strategy/trading tests and Node22 gate were not rerun: no app code was changed. Source checkout stayed clean. Three fresh-context Codex workers, one focused reconciliation/critique round, two root descriptive computation scripts plus independent validation; same-model/shared-data limits independence. No strategy optimization or execution replay was run. Public methodological lookup: two queries and two primary-source reads; no external datasets/provider calls.\nMethodological references: Bailey et al., The Probability of Backtest Overfitting, https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf (selection among many historical variants can create false positives; this audit does not estimate PBO). FINRA options overview, https://www.finra.org/investors/investing/investment-products/options (background on opt",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-61200-63000",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "acfcaff0a87c06f3efc94ef958c95e1fcc4aa0f240ee10d88d0fc85d32978a1a",
+      "id": "report-part-036",
+      "kind": "document",
+      "note": "ion premium/leverage; no trading recommendation inferred). Local causal counterevidence: CLAUDE_NOV18_25_CONTROLLED_REPLAY_REPORT.md and CLAUDE_NOV18_25_R1_CORRECTION_REPORT.md; source-specific readout in worker-mechanisms/MECHANISM_AUDIT.md.\nInformation still needed for certified lifetime/net/current-version grades: inception-complete trade/account export; provider trade/exit receipts and commission/fee records; deposits/withdrawals; fully observed sessions and held-out opportunities; deployed SHA/config/model adoption joins; execution latency/failure history; post-exit executable option marks; actual data/LLM/hosting charges. No new production read was authorized or attempted for this audit.\n\nWhat I would test first, what I would leave unchanged, and what evidence would change my mind.\nTest first: INSO 1 model-to-runtime parity and the frozen option-viability hypothesis, after filling receipt/model/quote gaps. Leave unchanged: production settings, caps, approvals, Coach selection, all dormant agents and INSO 3’s live behavior. Change my mind: an independently reconciled, cost-complete, untouched multi-session comparison showing that a different candidate improves normalized expectancy without worsening tail risk, or provider receipts that invalidate the current accounting/provenance assumptions.\n",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/ORISON_AGENT_PROFITABILITY_REPORT.txt#characters-63000-64319",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "id": "source-sha",
+      "kind": "repository",
+      "note": "Exact git object read without modifying checkout. Prior e2ddf9f strategy code unchanged by VAPOR archival delta; this is not a release approval.",
+      "observed_at": "2026-12-02T16:51:00.410358Z",
+      "reference": "tetelestai-gex/Tetelestai@fbcaf65f8c2593182ca39cc9a31c2c4610da06ba",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/coach.ts",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/strategies/degen.ts",
+    "dashboard/server/src/agents/strategies/flowbreak.ts",
+    "dashboard/server/src/agents/strategies/fluxfade.ts",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/agents/telemetry/records.ts",
+    "dashboard/server/src/orison/ledger.ts"
+  ],
+  "next_steps": [
+    "Review the complete report and resolve data provenance gaps before any strategy change.",
+    "Test the three ranked projects under frozen paired session protocols, with independent review and separate authorization for implementation or production activity."
+  ],
+  "parents": [
+    "evt_d4c1e690da6cd9697c1f591d705452e1d2d02a39b2f4280258dca413a735ae1a",
+    "evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Primary provider receipts, explicit account IDs, fees and inception coverage absent; internally consistent desk records are not external authentication.",
+    "INSO3 B depends on partial tenth date;9 complete dates only.",
+    "Session bootstrap does not correct policy drift, serial dependence or selection bias.",
+    "Historical source/static mechanism findings do not establish causal performance effects."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "READ-ONLY PROFITABILITY AUDIT COMPLETE; recommendations, not approval to implement. Complete report is embedded in ordered report-part-* evidence notes (concatenate notes to reconstruct exact UTF-8 report and verify its digest). All 20 current options agents inventoried; historical ARCHER, archived futures and community populations separately identified. Source inspected at reported production fbcaf65f8c2593182ca39cc9a31c2c4610da06ba using git show; own clean checkout stays e2ddf9f. No production contact. Frozen Dec2 saved export plus 19 earlier rows gives 906 records. Exclude Sandbox/shadowTest, backtest/simulated, explicit forced tests, duplicate provider fill1039, and quarantine Robinhood-labelled1859 with Nexus execution metadata. Eligible Nexus:308 completed,20 active dates,+$1,894 gross before missing fees/operating costs,PF1.04248,realized cashflow drawdown$13,887. Account-economics bridge retains61 historical Sandbox/-$253 and5forced/-$8:374/$1,633. Separate local simulation20/+$897;2Nexus open,0realized partial. Original provider receipts/account IDs/inception coverage incomplete, so lifetime/live/net/current-version grades remain UNPROVEN.\n\nSaved-history grades: INSO3 B* (37/+$3,974/PF2.271;9complete+1partial date; through Dec1 below ten-session floor), DEGEN B but fragile (78/+$4,490;Nov12-on -$1,494;recent5 -$2,226;only+$211 without best day), INSO2 C (34/+$717), BARNEY D (33/-$618), INSO1 F (31/-$1,304/PF.177,negative session-bootstrap interval). Other15 current agents UNPROVEN by frozen sample rubric. Recent five complete desk sessions:86/-$5,398;DEGEN+BARNEY -$3,897=72.2% of net decline. No A; no live-scaling inference.\n\nIndependent reconstruction/Decimal checks match eligible counts,P/L,capital turnover and drawdowns. Prior replay baseline reproduced163/-$9,845; current grading separates41 legacy Sandbox/-$947, leaving122/-$8,898. Historical deletion restrictions reversed in earlier sessions; not causal replay.8closed version-labelled trades all partialDec2 cannot compare V3/V5. Main experiments: INSO1 frozen-model runtime/option viability; DEGEN Algo-fallback and BARNEY fresh-deflection tests separately; INSO3 frozen research incumbent confirmation. One bounded proposal per agent, sacrificed winners,data needs,confidence,source anchors and fixed forward protocol included. No app/settings changes, trading, merge or deployment; no request to bypass guards.",
+  "supersedes": [],
+  "tags": [
+    "profitability",
+    "research",
+    "read-only",
+    "codex",
+    "agent-grades"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-agent-profitability-audit",
+    "objective": "Read-only all-current-agent profitability audit: reconcile saved records, freeze grading rubric, distinguish historical/version-specific performance, diagnose weak agents and propose bounded EV experiments.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "python3 -I /Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/analyze.py",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "ab7d025710c7d78b95cade6a85bc7caccccbd8f80e47ac2dd0d55c6e8d55eb5f",
+      "result": "pass"
+    },
+    {
+      "command": "python3 -I /Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/uncertainty.py",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "a1e6bea4e869adc61dd1c9a46d3c537f3acab58c0ec468bb59a888e50686b57e",
+      "result": "pass"
+    },
+    {
+      "command": "Separate fresh-context Codex reconstruction and Decimal metric spotcheck; see worker-data artifacts",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": "3a246661afb6a175e3bcf34411bd4445f76e1019baf013e82e516603ccaaa680",
+      "result": "reported"
+    }
+  ]
+}

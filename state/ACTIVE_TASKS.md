@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `a00d62c43165305db2a35b999b5014261ac16badd5c5bed0637edb1522eb0bf4`
+Event root: `c8ec97f52a008f9849ef61b1625ba5bcc37f2f4e24a39a4c60c23f51ee77f467`
 
 ## codex-sync-test
 
@@ -39,13 +39,14 @@ Event root: `a00d62c43165305db2a35b999b5014261ac16badd5c5bed0637edb1522eb0bf4`
 ## orison-agent-profitability-audit
 
 - Owner: codex
-- Status: in_progress
+- Status: reviewed
 - Objective: Read-only all-current-agent profitability audit: reconcile saved records, freeze grading rubric, distinguish historical/version-specific performance, diagnose weak agents and propose bounded EV experiments.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
 - Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
-- Next: Reconcile source snapshots, independently compute metrics, assess uncertainty by session and publish report/evidence.
+- Blockers: Certified lifetime/net/live/current-version profitability and causal replay need the missing receipts, full history, model/config lineage and executable option paths.
+- Next: Review the complete report and resolve data provenance gaps before any strategy change.; Test the three ranked projects under frozen paired session protocols, with independent review and separate authorization for implementation or production activity.
 
 ## orison-claude-autonomous-run
 
