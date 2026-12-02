@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "d4c1e690da6cd9697c1f591d705452e1d2d02a39b2f4280258dca413a735ae1a",
+  "created_at": "2026-12-02T16:39:25.193Z",
+  "decisions": [],
+  "event_id": "evt_d4c1e690da6cd9697c1f591d705452e1d2d02a39b2f4280258dca413a735ae1a",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md"
+  ],
+  "next_steps": [
+    "Reconcile source snapshots, independently compute metrics, assess uncertainty by session and publish report/evidence."
+  ],
+  "parents": [
+    "evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Latest saved export starts Nov3 and Dec2 is partial; all-time completeness must be established from older exports.",
+    "Typed provider totals are secondary evidence unless original records can be located.",
+    "Most historical trades may lack explicit strategy or Coach version; causal attribution cannot be inferred from dates alone."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Claim user-requested profitability audit. Ledger main d34537e reports production fbcaf65 (VAPOR archive); source inspection will use that exact SHA without changing own checkout e2ddf9f. Freeze rubric and saved Dec2 trade exports before ranking. Three independent read-only passes cover reconciliation, strategy mechanisms and historical provenance. No production/provider/broker contact, application/settings changes, experiments on live systems, trading, merge or deployment. Final report publication is explicitly requested; recommendations are not human decisions or implementation authority.",
+  "supersedes": [],
+  "tags": [
+    "profitability",
+    "research",
+    "codex",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-agent-profitability-audit",
+    "objective": "Read-only all-current-agent profitability audit: reconcile saved records, freeze grading rubric, distinguish historical/version-specific performance, diagnose weak agents and propose bounded EV experiments.",
+    "owner": "codex"
+  },
+  "tests": []
+}

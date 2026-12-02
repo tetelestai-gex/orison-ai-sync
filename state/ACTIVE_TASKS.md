@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `e345295b410601b0a1ec1255106d5ddf806f28ba9ce5cbb6811e229cf58408ad`
+Event root: `a00d62c43165305db2a35b999b5014261ac16badd5c5bed0637edb1522eb0bf4`
 
 ## codex-sync-test
 
@@ -35,6 +35,17 @@ Event root: `e345295b410601b0a1ec1255106d5ddf806f28ba9ce5cbb6811e229cf58408ad`
 - Branch: feature/orison-gemini-audit-remediation
 - Commit: a24f39cd62b0bf379457709a1dc22469d840c89c
 - Next: Accumulate 5-10 additional recorded sessions so DEGEN Algo Scalp and INSO 3 v6 have sufficient unseen walk-forward trades to clear Gate 4 (p <= 5%).; Keep INSO 2 benched in cash until a candidate clears all 4 quant gates + parameter plateau under the 5-day walk-forward cadence.
+
+## orison-agent-profitability-audit
+
+- Owner: codex
+- Status: in_progress
+- Objective: Read-only all-current-agent profitability audit: reconcile saved records, freeze grading rubric, distinguish historical/version-specific performance, diagnose weak agents and propose bounded EV experiments.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-coach-v5
+- Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
+- Next: Reconcile source snapshots, independently compute metrics, assess uncertainty by session and publish report/evidence.
 
 ## orison-claude-autonomous-run
 
