@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347",
+  "created_at": "2026-12-02T17:53:23.704Z",
+  "decisions": [],
+  "event_id": "evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md"
+  ],
+  "next_steps": [
+    "Freeze and run offline parity/delay fixtures; independently reconstruct saved loss-window latency and coverage; publish full evidence."
+  ],
+  "parents": [
+    "evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Same-code container parity cannot isolate actual Railway CPU/network/storage behavior.",
+    "Historical source/config/input completeness and contract quote source times may be insufficient for causal replay."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Synced main ba4fb0d (232 events). User explicitly authorizes isolated hosting comparison and publication; production must remain unchanged. Use own scratch and exact-source export, Node22, no credentials or production database mounts, no hosted service deployment, no provider or broker requests. Plan Mac vs Linux container matching Railway Docker settings, with runtime egress and order denial; inspect saved telemetry around losing trades. Docker/Colima daemon initially stopped: bounded isolated VM setup may be needed. Host performance equivalence will not be claimed for a local virtual container. Historical exact replay may be blocked by missing post-migration inputs; preserve limitations and failed attempts.",
+  "supersedes": [],
+  "tags": [
+    "profitability",
+    "research",
+    "codex",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-local-railway-parity",
+    "objective": "Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.",
+    "owner": "codex"
+  },
+  "tests": []
+}

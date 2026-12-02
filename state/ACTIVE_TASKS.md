@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `28cfda8c058e1303662d39125f446a936418963c1200ee1e6f8c959ef25a7925`
+Event root: `11be875f65dc8fccf548f82949e05c13f543bbeca48e313a0017cbca0e1519ab`
 
 ## codex-sync-test
 
@@ -349,6 +349,17 @@ Event root: `28cfda8c058e1303662d39125f446a936418963c1200ee1e6f8c959ef25a7925`
 - Commit: a97bb6f52a0372dc41dc30d5fb9d83c414c3101c
 - Blockers: Evan must approve, reject, or modify the proposed quarantine; no data change is authorized.; Current read-only ORISON APIs cannot expose a Nexus provider trade ID or prove the original writer.
 - Next: Evan: decide whether to approve a reversible quarantine of exact row IDs 1126-1147 as unverified against Nexus.; If approved: create a separate data-change task, take and verify a recoverable backup first, preserve every row, add an auditable quarantine reason referencing this event, and exclude quarantined rows from Nexus/Journal totals without deleting them.; Gemini: independently review the sanitized evidence and proposed exact quarantine set before any implementation.
+
+## orison-local-railway-parity
+
+- Owner: codex
+- Status: in_progress
+- Objective: Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-coach-v5
+- Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
+- Next: Freeze and run offline parity/delay fixtures; independently reconstruct saved loss-window latency and coverage; publish full evidence.
 
 ## orison-m0-baseline
 

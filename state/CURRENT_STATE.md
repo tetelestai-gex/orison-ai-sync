@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `28cfda8c058e1303662d39125f446a936418963c1200ee1e6f8c959ef25a7925` · Events: 232 · Watermark: 2026-12-02T17:09:48.035Z
+Event root: `11be875f65dc8fccf548f82949e05c13f543bbeca48e313a0017cbca0e1519ab` · Events: 233 · Watermark: 2026-12-02T17:53:23.704Z
 
 ## Mission
 
@@ -170,6 +170,9 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.
   - Evidence: [evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8](../events/2026/11/27/evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8.json)
   - Blockers: Evan must approve, reject, or modify the proposed quarantine; no data change is authorized.; Current read-only ORISON APIs cannot expose a Nexus provider trade ID or prove the original writer.
+- **orison-local-railway-parity** — in_progress — owner: codex
+  - Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.
+  - Evidence: [evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347](../events/2026/12/02/evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347.json)
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)

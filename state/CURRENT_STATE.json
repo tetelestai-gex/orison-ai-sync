@@ -783,7 +783,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 232,
+    "event_count": 233,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -936,6 +936,7 @@
       "evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74",
       "evt_b55265814916a439a4f503613a147ccda2edb3062626f379ad32c3d6a59840f5",
       "evt_b5f0e0c72bf4f442b52b094d35c405d9f8f3679c38bd32f3c85d0b432a4477f8",
+      "evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347",
       "evt_b7cb253a0aed056771e2a7ddc1e1340983e42948faf3aa23d62bd0b23755ddf4",
       "evt_b7f95239eb13a4c923b0baf2cbfc92f8bd6fcec8c628df54abce1c9275ec84bb",
       "evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2",
@@ -1018,9 +1019,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "28cfda8c058e1303662d39125f446a936418963c1200ee1e6f8c959ef25a7925",
+    "event_root": "11be875f65dc8fccf548f82949e05c13f543bbeca48e313a0017cbca0e1519ab",
     "filtered_task": null,
-    "source_watermark": "2026-12-02T17:09:48.035Z"
+    "source_watermark": "2026-12-02T17:53:23.704Z"
   },
   "tasks": [
     {
@@ -1933,6 +1934,23 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-codex-coach-v5",
+      "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+      "id": "orison-local-railway-parity",
+      "latest_event_id": "evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347",
+      "latest_event_path": "events/2026/12/02/evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347.json",
+      "next_steps": [
+        "Freeze and run offline parity/delay fixtures; independently reconstruct saved loss-window latency and coverage; publish full evidence."
+      ],
+      "objective": "Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": true,
