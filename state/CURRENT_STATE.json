@@ -783,7 +783,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 233,
+    "event_count": 234,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -982,6 +982,7 @@
       "evt_d7a106e0df4b24fd510a3d1f6c80de08bb486891fe7c69b8d6ba3f230ceb8f09",
       "evt_d851ed691aadc8719b361cfdd571a70189e2a4627e908caf70e16950eb8f163d",
       "evt_d92cc286fade21e26a39708d95a150be65effd130230cc0461c9eb52e746f0bf",
+      "evt_da69bec3849fa31b53acbd63bfd97f415845705a3b0f7addf64ba27fb71a2b62",
       "evt_dade8d08ac200b21101475eeac4514949dedac636826ed9cf1ac4ecc23363214",
       "evt_ddb403c6c11a0e2daaa805888670bf437fe58270ce1a014b1e82b358af42230e",
       "evt_e1e7125d330cd37a8cdb0d14c71623dcba2d7afd7b09f741755967d34c510188",
@@ -1019,9 +1020,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "11be875f65dc8fccf548f82949e05c13f543bbeca48e313a0017cbca0e1519ab",
+    "event_root": "700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7",
     "filtered_task": null,
-    "source_watermark": "2026-12-02T17:53:23.704Z"
+    "source_watermark": "2026-12-02T18:05:53.548Z"
   },
   "tasks": [
     {
@@ -1938,19 +1939,23 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Causal hosting attribution and actual scan-delay assessment need full postmigration decisions/tick-management timings, source/receipt quote timestamps, stop/config/model lineage, rejected/unfilled attempts and resource/restart metrics; saved map-only exports do not contain them."
+      ],
       "branch": "feature/orison-codex-coach-v5",
       "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
       "id": "orison-local-railway-parity",
-      "latest_event_id": "evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347",
-      "latest_event_path": "events/2026/12/02/evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347.json",
+      "latest_event_id": "evt_da69bec3849fa31b53acbd63bfd97f415845705a3b0f7addf64ba27fb71a2b62",
+      "latest_event_path": "events/2026/12/02/evt_da69bec3849fa31b53acbd63bfd97f415845705a3b0f7addf64ba27fb71a2b62.json",
       "next_steps": [
-        "Freeze and run offline parity/delay fixtures; independently reconstruct saved loss-window latency and coverage; publish full evidence."
+        "Review source-time aggregation policy with cold/warm, missing/cached/stale/future regression cases before proposing a minimal fix; no implementation approved by this event.",
+        "Obtain separately authorized bounded read-only telemetry for Nov25 DEGEN1803/BARNEY1804 and Nov19 BARNEY1677, including scheduler, source/receipt and recorder-health lineage.",
+        "Then compare identical complete session inputs in isolated environments with frozen timer/resource-pressure scenarios; do not change hosting or trading settings on this evidence alone."
       ],
       "objective": "Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": true,

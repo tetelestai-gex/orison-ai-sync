@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `11be875f65dc8fccf548f82949e05c13f543bbeca48e313a0017cbca0e1519ab` · Events: 233 · Watermark: 2026-12-02T17:53:23.704Z
+Event root: `700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7` · Events: 234 · Watermark: 2026-12-02T18:05:53.548Z
 
 ## Mission
 
@@ -170,9 +170,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Reconcile the desk's Nexus-scope ledger using authorized read-only ORISON API evidence and propose, but do not perform, any quarantine.
   - Evidence: [evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8](../events/2026/11/27/evt_907bf38cd41e2be4efc02e0a01958dde9719310958f16894771ae502689b1bd8.json)
   - Blockers: Evan must approve, reject, or modify the proposed quarantine; no data change is authorized.; Current read-only ORISON APIs cannot expose a Nexus provider trade ID or prove the original writer.
-- **orison-local-railway-parity** — in_progress — owner: codex
+- **orison-local-railway-parity** — reviewed — owner: codex
   - Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.
-  - Evidence: [evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347](../events/2026/12/02/evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347.json)
+  - Evidence: [evt_da69bec3849fa31b53acbd63bfd97f415845705a3b0f7addf64ba27fb71a2b62](../events/2026/12/02/evt_da69bec3849fa31b53acbd63bfd97f415845705a3b0f7addf64ba27fb71a2b62.json)
+  - Blockers: Causal hosting attribution and actual scan-delay assessment need full postmigration decisions/tick-management timings, source/receipt quote timestamps, stop/config/model lineage, rejected/unfilled attempts and resource/restart metrics; saved map-only exports do not contain them.
 - **orison-m0-baseline** — implemented — owner: claude
   - M0: a read-only connection baseline and parity report, so the cutover can prove no connection or agent switch changed.
   - Evidence: [evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2](../events/2026/11/23/evt_b86d6c1f85a66aacd93be29f226dd8b0cf09d97152017c5b2ea3c0f2ac75b4f2.json)

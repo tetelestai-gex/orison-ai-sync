@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `11be875f65dc8fccf548f82949e05c13f543bbeca48e313a0017cbca0e1519ab`
+Event root: `700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7`
 
 ## codex-sync-test
 
@@ -353,13 +353,14 @@ Event root: `11be875f65dc8fccf548f82949e05c13f543bbeca48e313a0017cbca0e1519ab`
 ## orison-local-railway-parity
 
 - Owner: codex
-- Status: in_progress
+- Status: reviewed
 - Objective: Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
 - Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
-- Next: Freeze and run offline parity/delay fixtures; independently reconstruct saved loss-window latency and coverage; publish full evidence.
+- Blockers: Causal hosting attribution and actual scan-delay assessment need full postmigration decisions/tick-management timings, source/receipt quote timestamps, stop/config/model lineage, rejected/unfilled attempts and resource/restart metrics; saved map-only exports do not contain them.
+- Next: Review source-time aggregation policy with cold/warm, missing/cached/stale/future regression cases before proposing a minimal fix; no implementation approved by this event.; Obtain separately authorized bounded read-only telemetry for Nov25 DEGEN1803/BARNEY1804 and Nov19 BARNEY1677, including scheduler, source/receipt and recorder-health lineage.; Then compare identical complete session inputs in isolated environments with frozen timer/resource-pressure scenarios; do not change hosting or trading settings on this evidence alone.
 
 ## orison-m0-baseline
 

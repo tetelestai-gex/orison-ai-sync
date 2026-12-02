@@ -1,0 +1,345 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Production fbcaf65 is ledger-reported; no live verification or production contact in this audit.",
+    "Canonical trade exclusions and synth annotations preserve the prior audit; broker-authenticated costs and receipt provenance remain unavailable.",
+    "Verified artifact evidence means locally inspected source, outputs and hashes, not broker/provider authentication."
+  ],
+  "blockers": [
+    "Causal hosting attribution and actual scan-delay assessment need full postmigration decisions/tick-management timings, source/receipt quote timestamps, stop/config/model lineage, rejected/unfilled attempts and resource/restart metrics; saved map-only exports do not contain them."
+  ],
+  "content_hash": "da69bec3849fa31b53acbd63bfd97f415845705a3b0f7addf64ba27fb71a2b62",
+  "created_at": "2026-12-02T18:05:53.548Z",
+  "decisions": [],
+  "event_id": "evt_da69bec3849fa31b53acbd63bfd97f415845705a3b0f7addf64ba27fb71a2b62",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "ai_report",
+      "digest": "c05e106483ad554c33ead45d2e03b3124f64d9a76db2f4fc2bc8702c298ea400",
+      "id": "artifact-01",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "546134c76c54cbdc9d1b51c8ca67c0d2a56e0dc22a0ec799c40f09daf0fd6785",
+      "id": "artifact-02",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/artifact-manifest.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "72fd3cffa80a6281b57b49aec74c26267f853d6ffbc9a6a8efc90d0fbbf3db60",
+      "id": "artifact-03",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/source-manifest.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "50c3ea274bd8c2efc9b4624676482815d8f17c170735f45e8da9cb5e61fe2db5",
+      "id": "artifact-04",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/parity-comparison.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "3917ba18ddc6341a9a3c76b4c04f7eddfd86b97a4702a7bcc033e9a409d47808",
+      "id": "artifact-05",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/h3b-comparison.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "7b6a6d09dfdfc1740a68e9ee4e193bce6f5e59cbdc5e5f1124c69068b2697195",
+      "id": "artifact-06",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/history/REPORT.md",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "e42a8148b8ab94cb1875349e52986713793bf3940f68882a4370cf887b9b0355",
+      "id": "artifact-07",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/history/loss-windows.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "b7d2581700ea19d1140f53bc75e50607b8d49ae47564800dd5ae66a9573985b9",
+      "id": "artifact-08",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/review/h4-review.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "b7668b7dc424d14e976dc32de283d8fc7db81e200053a55117713063c69095c5",
+      "id": "artifact-09",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/review/final-qc.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "9387e8527db7ef3eaab09565fc4a0ca020829a8ac9802e8e4b3658bca90f318d",
+      "id": "artifact-10",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/review/h3b-static-qc.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "a89ef7e4523ad94af3d87b6dae77b0e0f8285627c22d6225ffe2961e38f1d1e7",
+      "id": "artifact-11",
+      "kind": "document",
+      "note": "Local research evidence; full report includes uncertainty, historical stop correction, isolation limits and partial QC failure. Artifact verification is not production or provider authentication.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/cleanup-verification.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "72fd3cffa80a6281b57b49aec74c26267f853d6ffbc9a6a8efc90d0fbbf3db60",
+      "id": "source-exact",
+      "kind": "repository",
+      "note": "Tracked source exported from Git; matching relevant runtime/feed/exits files independently checked. Owned e2ddf9f branch stayed clean. Reported deployed source not verified by production contact.",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "tetelestai-gex/Tetelestai@fbcaf65f8c2593182ca39cc9a31c2c4610da06ba",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "1c87ed09376b87cb26a60c7018bd11c32d90468d77d16e1a329a9b5f442f773f",
+      "id": "report-part-001",
+      "kind": "document",
+      "note": "ORISON: LOCAL / RAILWAY-STYLE HOST COMPARISON\nCodex | 2026-12-02 | task orison-local-railway-parity\n\nThe isolated Mac and Linux fixtures produced byte-identical decisions. The saved completed-trade evidence does not show a broad postmigration worsening in order-request roundtrip or stored map age. This weakens a simple “Railway made every order slow” explanation; it does not rule out missed scans, intermittent stalls, unfilled opportunities or real cloud resource problems.\n\nOne concrete engineering gap was reproduced on both hosts: missing provider map timestamps can become fresh receipt-derived snapshot timestamps and pass map-freshness revalidation. Historical occurrence and loss causation are unproven. Production, application source, settings and accounts were unchanged. No provider/broker/production calls or orders were made. The dedicated audit VM is stopped.\n\n1. Scope and controlled comparison\n\nLedger main was synced from ba4fb0d to 47a20f2 after the claim. Ledger statements were evidence, not execution instructions. Reported production source fbcaf65f8c2593182ca39cc9a31c2c4610da06ba was exported from local Git, not contacted live. Owned checkout feature/orison-codex-coach-v5 stayed at e2ddf9f834f1068ced9fae2348076afafa7977c9 with no changes. These are current Dec 1 source semantics, not an assumption about November's deployed strategy.\n\nMac: Node 22.23.5, Darwin arm64, America/Los_Angeles. Linux: Node 22.23.5, Debian bookworm-slim linux/amd64, America/New_York, local Colima/VZ/Rosetta. Same source and harness hashes and frozen package lock. The Node builds have differing libuv, tzdata and other embedded library versions, recorded in run-meta.json. Installed native dependency binaries were not independently proven identical.\n\nThe Linux image matches the Railway OS",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-001",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "5bebd9cd95ae4479e61ef47820c5e520d1082d83d823731f9c2e37a7514a7653",
+      "id": "report-part-002",
+      "kind": "document",
+      "note": "/base family and timezone, but is NOT actual Railway hardware, network, storage, deployed image, full entrypoint or load. Its wall time cannot be used as a Railway speed benchmark. Two CPUs/2 GiB were assigned to a dedicated VM; test containers used a 1 GiB memory limit and no network. Mac runs used OS network denial. Credentials were absent from the child environment; no production database, home directory or Docker socket was mounted into test containers.\n\nH1/H3 ran once per host: one composite passing Vitest test with 14 recorded scenario groups. Actual runtime/feed/revalidation/exit/session modules were used with synthetic inputs, a memory database and a deny-only execution adapter. Six simulated intents per host, including the negative control, were rejected; zero adapter fills, real order transmissions, live-order attempts or network attempts were observed. Seeded synthetic open state exercised exits without opening a position.\n\nThe actual entry fixture allowed revalidation after a 30,000 ms injected chain-read delay but rejected 30,001 ms because the underlying quote had aged past its threshold. Pure boundaries accepted map age 180,000 ms, underlying age 30,000 ms and chain age 15,000 ms, rejecting each at +1 ms. Approval expiry and changed-snapshot controls also ran. Current-source stop fixtures waited 15 seconds from the observed hard-stop breach before producing a denied exit intent; delayed reads moved the observation time. These virtual-clock cases do not measure event-loop blocking or real scheduling. Summer/winter ET/DST cases agreed across host timezones.\n\nFixture simplifications are material: DEGEN enabled, paper mode, live agent switches false, no Nexus, fake services, selected regime/consultation/entry constraints configured for a reachable scenario, a",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-002",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "139f9613d3bb49cdedf6e1ef361827d8a3d32cf1d1caf11ce59ef3c4eec88794",
+      "id": "report-part-003",
+      "kind": "document",
+      "note": "nd no actual RH ticket redemption. Manual tick/manage calls do not test start() timers, restarts, recovery, full Coach V5 behavior or every guard. No full application gate was needed or run because no application change was made.\n\n2. Confirmed source-time provenance gap\n\nIndependent review found that the first fixture passed a missing timestamp directly to the pure revalidator and therefore missed snapshot aggregation. A separately frozen H3b amendment added exactly four cases, once per host, without changing or rerunning the original baseline. H3b composes actual createMarketFeed.readMap, buildMarketSnapshot and revalidateEntry; a small adapter reproduces runtime.currentSnapshot input wiring. It does not execute a full strategy/tick/order pipeline.\n\nResult on BOTH hosts:\n  All three source times present: snapshot age 0; eligible.\n  SPY source time missing: provenance remains null, snapshot age 0; eligible.\n  All three source times missing: provenance remains null, snapshot age 0; eligible.\n  Known SPY source 180,001 ms old, fresh receipt: rejected STALE_MAP.\n  Direct-null controls for missing cases: rejected STALE_MAP.\n\nMechanism at fbcaf65: agents/feed.ts:109-125 substitutes arrival time into sample.t when asOf is absent; agents/telemetry/records.ts:102 uses asOf ?? sampleAt; runtime.ts:2315 passes the resulting snapshot.sourceAt to revalidation. Fresh receipt does not establish fresh source content, yet unknown source age becomes zero in this composed path. Each probe starts with an empty feed, so this proves first-read/cold-history behavior, not every repeated/cached sequence.\n\nA separate naming/provenance issue also reproduced: snapshot.receivedAt comes from feed.lastMapFetchAt(), which is request start. A synthetic 5-second request/receipt gap remained visible in ",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-003",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "537e18259f0de313abd3b0fddeb2960cfb60c990137f1cb0ce9b838ac0c29875",
+      "id": "report-part-004",
+      "kind": "document",
+      "note": "per-symbol provenance but not that aggregate field. The original pure fixture also accepted a source timestamp 60 seconds in the future; no historical clock-skew incidence was established.\n\nRecommendation, not an authorized implementation: preserve unknown per-symbol source age through execution snapshot aggregation; define and test the intended freshness policy before changing it. Distinguish request start, actual response receipt and provider source time. Include cold/warm history, missing symbol, cached response, stale and future timestamps. This is a host-independent observability/freshness concern, not proof Railway caused the decline.\n\n3. Saved losing-trade evidence\n\nPopulation: 308 completed paper Nexus trades across 20 sessions, Oct 30-Dec 2, from the frozen canonical audit. Date before Nov 18 versus Nov 18 onward is a HOSTING-ERA PROXY, not authenticated host assignment for every trade. There are 138 earlier trades with recorded realized P/L +$12,250 and 170 later trades with -$10,356. Broker-authenticated costs and full historical configuration remain unavailable. Exclusions from the prior audit are preserved: local/Sandbox, connection/shadowTest, duplicates and incompatible records are not silently reintroduced. Eight canonical synth annotations remain as previously classified.\n\nThe raw nonshadow filter alone would include shadowTest trials; it is not our cohort. Multiple exit orders are kept as order measurements, not counted as extra completed trades. This completed-trade population excludes rejected/unfilled attempts, so cannot exclude a deterioration in opportunity capture or fill probability.\n\nLocal submission_pending -> first filled-state roundtrip (ms):\n                            n      median    p90      maximum\n  Earlier entry            138      24",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-004",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "3402041e0e5698d6f7be76fad80a55e47e1c9fee7829ee8f7272db4801b189b0",
+      "id": "report-part-005",
+      "kind": "document",
+      "note": "1.5    619.7     65,074\n  Later entry              170      250.0    366.2      6,578\n  Earlier exit orders      140      245.0    483.0      4,854\n  Later exit orders        174      254.5    357.7      2,716\n\nThis is local request/response/bookkeeping time, not first-signal-to-fill or isolated broker latency. The largest earlier entry roundtrip belonged to a winning DEGEN trade. Entries over one second: earlier 8/138 (5 losses, 3 wins), later 11/170 (9 losses, 2 wins). That small unadjusted tail is worth retaining, not a causal latency penalty estimate. Median final approval-to-submit was 5 ms in later winners and losers; time before approval is not measured by it.\n\nLater losers' stored entry-map age median was 5 seconds, versus winners' 7.5 seconds. DEGEN later losers/winners: 4/3 seconds; BARNEY: 3/4 seconds, with only two BARNEY winners. Stored mapAgeSec is an application feature, not independently authenticated source freshness. Saved later flow/flux observations were often minutes old, but loser medians were not older than winners and pre-era coverage was too sparse for a comparison.\n\nSaved successful heatmap-response intervals: earlier median 20.04 s, p90 29.87 s; later 20.05 s, p90 25.10 s. These are intervals inside recorded successful-response coverage. Gaps can mean recording omissions, stopped recording, inactivity, failed requests or a feed problem; missing errors in a success-only export are not zero errors. Postmigration maps databases lack scanner/manage ticks, complete decisions and option quote traces. Therefore delayed scans cannot be ruled in or out from those exports.\n\nThe three largest dollar losses per DEGEN/BARNEY were prespecified, with nearest same-agent/session winners where available (otherwise another agent's same-session winner). All six l",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-005",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "d061fe8b748427a1e841b9b7d006b6a0328eb36f698b3c68ca90d46317e828e4",
+      "id": "report-part-006",
+      "kind": "document",
+      "note": "osses were SPXW; controls often used another underlying and are imperfect comparisons:\n  DEGEN #1485 Nov 16: -$1,200; entry/exit roundtrip 617/176 ms.\n  DEGEN #1676 Nov 19: -$1,170; 267/478 ms.\n  DEGEN #1065 Nov 5: -$1,080; 245/317 ms.\n  BARNEY #1677 Nov 19: -$1,040; 3,743/249 ms.\n  BARNEY #1927 Dec 1: -$810; 246/263 ms.\n  BARNEY #1175 Nov 12: -$700; 216/154 ms.\nFive available feed windows had approximately 20-23-second heatmap cadence around entry and exit. Dec 1 lacks saved maps/underlying coverage. BARNEY #1677's 3.743-second entry is a genuine request-time outlier, but not an established dollar loss cause. No selected hold overlaps a deployment start in the supplied list; that does not prove uninterrupted uptime.\n\nAdditional notable overlap: Nov 25 DEGEN #1803 (-$186) and BARNEY #1804 (-$256) exited inside the same 69.79-second saved heatmap gap, with the preceding response about 63 seconds old. This is a specific investigation lead. It is not proof of a provider outage, scanner stall, delayed exit or host-induced loss.\n\n4. Important correction: Nov 19 was not a proven 169-second exit delay\n\nDEGEN #1676 and BARNEY #1677 first sampled price above their final saved 7305 invalidation at 15:59:31.414Z, then exited around 16:02:20Z. Treating that interval as delay ignores the historical continuous-hold condition. Historical source 2d1523a uses a 60-second normal stop hold by default for these agents, plus an immediate 1.25R hard stop. Repeated returns below 7305 reset the hold.\n\nUsing recorded entrySpot 7292.45 and final invalidation 7305, the implied hard threshold is 7308.1375. The first saved quote beyond it is 16:02:20.040Z at 7311.18. Recorded exits follow only 0.528 and 0.943 seconds later. This is consistent with intended hard-stop behavior, and is counterevidence",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-006",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "802c35c2cbdbcb2f83a652c9093c4a84bb4542fbd5c93a7ac0b0b1584a584b6c",
+      "id": "report-part-007",
+      "kind": "document",
+      "note": " to a frozen 169-second process in this case. Exact active overrides, historical stop evolution and the precise deployed source still require complete lineage; sampled tape is not a management decision trace. Do not apply today's 15-second hard-stop fixture retroactively to this historical code.\n\nOther final-threshold crossings remain questions, not confirmed defects: DEGEN #1065 about 110 seconds before an invalidation exit; #1485 about 30.6 minutes before a flatten exit. Stop evolution/configuration is incomplete. The latter must not be relabeled as a failed invalidation exit. The H2 subreport was written before this independent historical-rule check; this section supplies the necessary Nov 19 correction.\n\n5. What to do next\n\nFirst: review the reproduced source-time aggregation gap, with an explicit freshness policy and the bounded regression cases above. No code change is made or authorized by this report.\n\nSecond: obtain a complete, bounded session bundle around Nov 25 and the slow BARNEY entry, using separately authorized read-only exports if available: request-start/receipt/source times per symbol; scheduled and actual tick/manage start/end; skip/busy reasons; event-loop lag; provider errors; quote bid/ask/source time; decisions and active stop/config versions; order send/ack/fill timestamps; recorder drop counters; process/deployment identity. Without those, a platform-induced P/L estimate would be invented.\n\nThird: repeat identical receipt-ordered input on the same exact code/config/model in isolated environments, with scheduled timer stalls and resource pressure added as separate frozen tests. Measure missed opportunities and exit eligibility as well as completed trades. Any actual cloud comparison needs authorization for an isolated service and resource metric",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-007",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "92b30cc2463587b4aba6c1ff0b3c0f507d8060e62651d9f0c5d70b43328010d8",
+      "id": "report-part-008",
+      "kind": "document",
+      "note": "s; this local container is not that test.\n\nI would not move hosting or change DEGEN/Coach risk settings based on these results alone. The evidence supports a timestamp-provenance review and targeted observability before a platform change. Genuine scan lateness, quote-age violations or skipped protective exits aligned with losses under matched code/settings would change that conclusion.\n\n6. Reproducibility and limitations\n\nExact exported source: fbcaf65f8c2593182ca39cc9a31c2c4610da06ba.\nSource content hash: 318517ef27f7cbb0230fa0195d3bee874edba5f71a9b01084ec22fb30873b1a0.\nH1/H3 harness hash: 4b297d8016e6cfceb0aaf51fc3a23f4278ef34272eb5169ad6c90803c9e0993d.\nIdentical baseline canonical hash: 77e7256630f3f1a4c35ea3173ec44dd65b602c1cfb47ff74e9bef0b9f0bea011.\nH3b harness hash: c31dc3ab4287659ff0c2708f88da485b8a87e625bb358d0d55f1cf579650d96d.\nIdentical H3b canonical hash: e14482b141580642161b8fbb1bd69cf1bf6cdb60fac7362660914de1bf12edf0.\nCanonical trade input hash: b20af14592471923ee9a4b1671b3200d8880443bea8313ea9dadd15d0d843bde.\n\nArtifacts beneath CODEX_HOST_PARITY_2026-12-02: protocol.json, container-protocol.json, Dockerfile.audit, source-manifest.json, harness/, h3b/, results/{mac,linux,h3b-mac,h3b-linux}/, parity-comparison.json, h3b-comparison.json, history/{PROTOCOL.md,HARNESS_REPAIR.md,analyze_loss_windows.py,loss-windows.json,REPORT.md}, review/, logs/ and artifact-manifest.json. Input identity lists exact source hashes; run metadata records versions and exit codes. Full report is embedded in ordered AI Sync evidence parts, with hashes.\n\nH2 used 51 bounded read-only queries over 46 hashed saved inputs. One declared join repair matched a symbol inside the recorded multi-symbol request set; initial outputs and repair retained. Independent H4 verified hashes, safety coun",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-008",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "c16776f1438a5ef12298badd20d62a54972aa28a0fb440617da8d4f3741a990c",
+      "id": "report-part-009",
+      "kind": "document",
+      "note": "ters, cohort/P&L arithmetic and the stop-rule case. Its final QC completed substantive checks but an optional grouped-print loop failed; that partial failure is recorded rather than silently rerun. H3b was a documented follow-up prompted by that review, not a hidden replacement of failed evidence. No optimization search, fabricated fills, causal trade-deletion replay, fees, option post-exit paths or hosting-induced P/L estimate is claimed.\n\nThis event reports Codex research and recommendations. It is not Evan's decision, deployment approval or authority to change trading logic.\n",
+      "observed_at": "2026-12-02T18:05:53.215414Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_HOST_PARITY_2026-12-02/ORISON_HOST_PARITY_FINDINGS.txt#part-009",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "dashboard/Dockerfile",
+    "dashboard/railway.json",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/feed.ts",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/execution/revalidate.ts",
+    "dashboard/server/src/agents/telemetry/records.ts",
+    "dashboard/server/test/fixtures/agentDesk.ts"
+  ],
+  "next_steps": [
+    "Review source-time aggregation policy with cold/warm, missing/cached/stale/future regression cases before proposing a minimal fix; no implementation approved by this event.",
+    "Obtain separately authorized bounded read-only telemetry for Nov25 DEGEN1803/BARNEY1804 and Nov19 BARNEY1677, including scheduler, source/receipt and recorder-health lineage.",
+    "Then compare identical complete session inputs in isolated environments with frozen timer/resource-pressure scenarios; do not change hosting or trading settings on this evidence alone."
+  ],
+  "parents": [
+    "evt_b74e0fcdacf3ab0ec5186d13782301e77a2bf9acfccec0adda47dbdfc1af1347",
+    "evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "A local amd64 container under Rosetta is not actual Railway hardware or network; elapsed run times are not a cloud performance benchmark.",
+    "Parity covers current-source bounded synthetic fixtures, not all historical versions, real timer scheduling, restarts, full V5 authority or every guard.",
+    "Missing-source fallback is reproduced in composed production functions with cold histories; historical incidence and P/L effect are not established.",
+    "Date-defined hosting eras, completed-trade selection and sparse historical configuration confound comparisons."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Read-only hosting audit complete. Synced ledger47a20f2. Actual-source fbcaf65 fixtures under Node22.23.5 on Mac and local Railway-style Linuxamd64 produced byte-identical baseline and H3b outputs, with network denied and zero real orders/fills. This is semantic parity, not an actual Railway performance test. Confirmed host-independent gap: cold-feed missing provider map times fall back to receipt-derived sampleAt, making snapshot.sourceAt fresh and passing pure entry revalidation; known stale times reject. Snapshot.receivedAt is request-start in this wiring. 308 completed paper Nexus trades show no broad post-Nov18 increase in order-request roundtrip or stored map age; rejected/unfilled opportunities and full postmigration scan traces are missing. Nov25 DEGEN1803/BARNEY1804 overlap69.79s saved heatmap gap, not proven outage. Nov19 DEGEN1676/BARNEY1677 do NOT demonstrate169s delayed exits: historical continuous stop resets and first sampled1.25R hard threshold precedes exits by0.528/0.943s. Recommend timestamp-policy review and bounded complete session telemetry, not a hosting move or strategy change. Full report embedded in ordered evidence parts; report SHA256 c05e106483ad554c33ead45d2e03b3124f64d9a76db2f4fc2bc8702c298ea400. Own app checkout unchanged, dedicated VM stopped, production/provider/broker untouched. No trading/settings/code changes or implementation authorization.",
+  "supersedes": [],
+  "tags": [
+    "research",
+    "profitability",
+    "hosting",
+    "freshness",
+    "degen",
+    "barney",
+    "codex",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-local-railway-parity",
+    "objective": "Isolated local-versus-Railway-equivalent runtime comparison with broker orders disabled; audit saved losing trades for stale data and delayed scans/exits, keep production unchanged, publish findings.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "Mac Node22.23.5 sandbox-exec deny network; harness/run.mjs (one composite test;14 scenario groups)",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "77e7256630f3f1a4c35ea3173ec44dd65b602c1cfb47ff74e9bef0b9f0bea011",
+      "result": "pass"
+    },
+    {
+      "command": "Linux Node22.23.5 docker --network none --read-only; harness/run.mjs (same fixture)",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "77e7256630f3f1a4c35ea3173ec44dd65b602c1cfb47ff74e9bef0b9f0bea011",
+      "result": "pass"
+    },
+    {
+      "command": "H3b amendment: Mac Node22.23.5 sandbox-exec deny network; h3b/run.mjs (four composed source-time cases)",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "e14482b141580642161b8fbb1bd69cf1bf6cdb60fac7362660914de1bf12edf0",
+      "result": "pass"
+    },
+    {
+      "command": "H3b amendment: Linux Node22.23.5 docker --network none --read-only; h3b/run.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "e14482b141580642161b8fbb1bd69cf1bf6cdb60fac7362660914de1bf12edf0",
+      "result": "pass"
+    },
+    {
+      "command": "Byte/hash equality of baseline and H3b canonical outputs, matching source/harness identities",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "50c3ea274bd8c2efc9b4624676482815d8f17c170735f45e8da9cb5e61fe2db5",
+      "result": "pass"
+    },
+    {
+      "command": "python3 -I history/analyze_loss_windows.py (delegate; one declared symbol-membership repair;51 bounded read-only queries)",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": "e42a8148b8ab94cb1875349e52986713793bf3940f68882a4370cf887b9b0355",
+      "result": "reported"
+    },
+    {
+      "command": "Independent historical-source/price spotcheck and final artifact QC; substantive checks completed, optional grouped-print loop failed without rerun",
+      "cwd": ".",
+      "exit_code": 1,
+      "observed_by_cli": false,
+      "output_digest": "b7668b7dc424d14e976dc32de283d8fc7db81e200053a55117713063c69095c5",
+      "result": "reported"
+    }
+  ]
+}
