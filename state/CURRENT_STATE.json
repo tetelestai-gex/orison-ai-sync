@@ -783,7 +783,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 231,
+    "event_count": 232,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -833,6 +833,7 @@
       "evt_35d3f0d2e69610c614567245e3b3c8790ed60d7c99b28d72d1e1c1034a2f4532",
       "evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112",
       "evt_38bc184b6ac59f8154b91028e8021603d9390ec5a2d666e2ef5f0a95e7f83415",
+      "evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a",
       "evt_3cc5baa8ae274ad2dda2e90e1d7f03f69bd29efc8953f0eaea439acfefeacff4",
       "evt_3da726d665a68043f516d8dfa4e37ad0fed1a9e48d7d421ae3abe9595eeef1d1",
       "evt_4025e1aa9ad48a48e3d7f7ae2ab83cb6de04a3be74864373480319bad1c4338c",
@@ -1017,9 +1018,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "5598fddb2b3d11c0df3f21984b6ef105e3a396677beeb8c34be23febfaf0522c",
+    "event_root": "28cfda8c058e1303662d39125f446a936418963c1200ee1e6f8c959ef25a7925",
     "filtered_task": null,
-    "source_watermark": "2026-12-02T16:57:28.025Z"
+    "source_watermark": "2026-12-02T17:09:48.035Z"
   },
   "tasks": [
     {
@@ -1118,19 +1119,24 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Exact adopted-model and option-dollar counterfactual replay unavailable: missing adopted model/config/decision lineage, receipt-ordered full feed, contract quote timestamps/Greeks, fees and post-exit option tape.",
+        "BARNEY null-grade paired runtime probe incomplete after harness assertion error; corrected isolated test needed before any fix proposal."
+      ],
       "branch": "feature/orison-codex-coach-v5",
       "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
       "id": "orison-agent-profitability-tests",
-      "latest_event_id": "evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f",
-      "latest_event_path": "events/2026/12/02/evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f.json",
+      "latest_event_id": "evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a",
+      "latest_event_path": "events/2026/12/02/evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a.json",
       "next_steps": [
-        "Run actual-module INSO1 fixture tests and saved-trade option economics, then investigate DEGEN/BARNEY and publish reproducible findings."
+        "Research priority: obtain one complete adopted-model/session bundle and establish exact INSO full-runtime baseline including Coach and concurrency.",
+        "Correct and complete the isolated BARNEY RR/null-grade positive/negative fixture before proposing any code change.",
+        "Proposed shadow experiments: DEGEN one additional distinct reaction observation; BARNEY require a genuine node lifecycle reset before same-node same-direction revisit; preserve profitable counterexamples and measure real option economics. No implementation authorized by this event."
       ],
       "objective": "Read-only INSO1 model/runtime and option-economics tests first, followed by DEGEN/BARNEY entry-quality investigation using saved data and local fixtures.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": false,

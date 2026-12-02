@@ -1,0 +1,421 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Saved canonical paper Nexus records retain prior audit exclusions and provenance; original provider receipts and account identities remain unavailable.",
+    "Reported production fbcaf65 was not contacted or verified live.",
+    "Report evidence verified means locally inspected hashes/calculations/source, not independent broker authentication."
+  ],
+  "blockers": [
+    "Exact adopted-model and option-dollar counterfactual replay unavailable: missing adopted model/config/decision lineage, receipt-ordered full feed, contract quote timestamps/Greeks, fees and post-exit option tape.",
+    "BARNEY null-grade paired runtime probe incomplete after harness assertion error; corrected isolated test needed before any fix proposal."
+  ],
+  "content_hash": "3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a",
+  "created_at": "2026-12-02T17:09:48.035Z",
+  "decisions": [],
+  "event_id": "evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "ai_report",
+      "digest": "e6bedfcf289e7f7c4f47ef5c3b0aaf62fd5ed678d9717dae2d8649f9ff464f3d",
+      "id": "artifact-01",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "a4d4b2e6228a567dbbaacbd0e4364970d9eacbee3548a3be12c88dcd49d1f982",
+      "id": "artifact-02",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/artifact-manifest.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "e6e190611132d5e410ff0582a133c63a23b0b29bc50ee07460afc69e36994012",
+      "id": "artifact-03",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/source-manifest.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "d420d2af02a206c799474bc7187ae0b7f4c91ee5d09b1d9b67c2f66d81562bd6",
+      "id": "artifact-04",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/economics.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "da76156c15f58f81412f33d400e1d842d673bd1000d43a77016a5a0f2e67b261",
+      "id": "artifact-05",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/premium-probe.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "6478bca579a1e4f3a9c77c2a3ff329219c03ca13c7c792f5c57b83783acc930e",
+      "id": "artifact-06",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/entry-quality.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "49e690c29ae94e652454d4b3557479c171239a8634d268583d59d1a11809ffc0",
+      "id": "artifact-07",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/runtime/RESULT.md",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "9b8d0b99389689bcb8e687466d0936022f1f0c54c09d654ec7fcd50c0cad30c3",
+      "id": "artifact-08",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/runtime/result-summary.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "c515ccd9eedda43db6998022a7e383816889e302d0e52027575f20750cce134b",
+      "id": "artifact-09",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/runtime/d4-barney-summary.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "9593635eef1411af15b31e8cd73cb7a9746f71b67f3f02f17442117a083ee477",
+      "id": "artifact-10",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/entry-source/FINDINGS.txt",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "9337c142a3ed29f953937b22ab4fea41023eaa174b11785d3cfa43b562a4064f",
+      "id": "artifact-11",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/validation/inso-data-audit-evidence.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "32012552ff97e748fc7fe26551d67a2036f54666fcfc7fa646cbad1d72cefb47",
+      "id": "artifact-12",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/validation/d4-review-memo.txt",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "c5e05d1fc8b845d5e2b084fff8175fecb32e666190e749087261cbf769d2b62e",
+      "id": "artifact-13",
+      "kind": "document",
+      "note": "Local research artifact hash and contents verified. This does not authenticate production or provider receipts; source/proxy limitations and failed harness are retained.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/validation/d4-numeric-check.json",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "e6e190611132d5e410ff0582a133c63a23b0b29bc50ee07460afc69e36994012",
+      "id": "source-exact",
+      "kind": "repository",
+      "note": "Relevant executable source files match owned checkout e2ddf9f834f1068ced9fae2348076afafa7977c9; source-manifest has hashes. Whole trees differ by VAPOR archive. Production deployment is ledger-reported, not contacted.",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "tetelestai-gex/Tetelestai@fbcaf65f8c2593182ca39cc9a31c2c4610da06ba",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "02d988fade1976c478709e238c5152c62891beaf288a3be372d1202b61f827d2",
+      "id": "report-part-001",
+      "kind": "document",
+      "note": "ORISON — INSO1 MODEL/RUNTIME AND OPTION ECONOMICS; DEGEN/BARNEY ENTRY QUALITY\nRead-only follow-up, 2 December 2026. Task: orison-agent-profitability-tests.\n\nDECISION\nFirst make INSO's research evaluator reproduce the actual desk policy and retain model/decision provenance. Do not transplant a 30-minute premium filter into INSO1 from these results. For DEGEN, test one additional confirming observation on deflections; for BARNEY, test whether a same-node revisit reflects a genuine opportunity reset. Capture executable option economics alongside both. Preserve all baseline signals in shadow and measure sacrificed winners. No strategy, guard, switch, cap, approval, account or production change is authorized by this report.\n\nThe INSO tests were completed before the DEGEN/BARNEY investigation. All relevant executable files tested at own checkout e2ddf9f834f1068ced9fae2348076afafa7977c9 match reported production fbcaf65f8c2593182ca39cc9a31c2c4610da06ba. This is source verification, not a fresh production check. Initial AI Sync main was 2c9c296 (230 events); own claim evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f then advanced it to 42c8c0b. Prior audit: evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841.\n\n1. INSO1: WHAT ACTUALLY PASSED\nNode 22.23.5 / Vitest 5.0.5: 47/47 tests in three files, first run, no repair, about 4.86 seconds. These comprise 23 existing tests copied with absolute imports and 24 newly frozen tests. Six additional assertions passed against the actual pure premiumViability module. The desk harness used in-memory SQLite and fake services; fetch and socket calls were blocked, with zero attempted network calls. App code and settings were untouched. The full application gate was not run.\n\nConfirmed behavior:\n- The actual",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-001",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "31a882243d84826b051fe5fcc6f66c5ffefdd181dc68c661a2923ff32d800439",
+      "id": "report-part-002",
+      "kind": "document",
+      "note": " live strategy and research timeline produced exactly the same 36 features on the controlled input. Positive and negative model controls behaved correctly. This is representative rules-model parity; the historical adopted model is unavailable. Futures/VIX were neutral, so this is not proof of their nonzero integration.\n- Both paths use raw V4 classification. On identical positive-gamma squeeze/trend input, explicit V3 said pinned while default/V4 said trend_up. A selected Coach version is a separate layer; this difference alone is not a bug or proof of loss causation.\n- INSO's first Trinity gate passes even at 0/3 or 1/3, but the subsequent Coach consult denies those same signals, including when consultation is off. Four factorial cells, three symbols each, reproduced this. At 2/3 with consult on, Coach reduces to 0.75; with it off, no ruling. At 3/3, no ruling. Later risk limits still apply.\n- The model's trinity_with feature counts directional five-minute price moves; the runtime node-confluence gate checks supporting nodes and map state. They are not equivalent tests with different names.\n- Research simulator and live strategy allow one position per symbol; shared runtime permits one open play per agent. A captured fixture entry caused the remaining symbols to receive “One play at a time.” This is an exploratory observation supported by source, not a separate optimized trial.\n- Existing boundary tests confirm a selected lower daily cap, but also a hard six-entry ceiling: the seventh is blocked even when maxPlaysPerDay is 8. The code's effective behavior needs to be reconciled with the intended cap contract before interpreting model research; no cap was changed.\n\nQualification: AGENTS.md explicitly retains tighten-only Coach consult/judge and says the roster regime fi",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-002",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "91a6b8252c85098e532ecd66e97e58e811f6f201f8cb6b9382ff3a68c8778a66",
+      "id": "report-part-003",
+      "kind": "document",
+      "note": "lter is outside nightly research. Therefore not every extra filter is undocumented. The concrete issue is partial Trinity exemption, differing concurrency and ambiguous “trade what was tested” wording. The appropriate research baseline includes these controls, rather than assuming the unfiltered policy was traded or removing guards to make it match. Whether a control helped or hurt historical P/L is unresolved.\n\nExact anchors at fbcaf65: dashboard/server/src/insomniac/strategy.ts:26–76; timeline.ts:77–86; features.ts:169; sim.ts:10,58; agents/runtime.ts:1633–1637,1721,1752,1923; agents/coach.ts:255–271; agents/prefilter.ts:42; agents/regime.ts:143; AGENTS.md:952. Runtime revalidation at 2186 also has no INSO confluence exception; this is source-only, not an exercised pending-order failure.\n\nFixture limit: the shared runtime test fixture supplies a SPY option chain for every symbol. Its incidental locally simulated fill cannot establish symbol-correct contract selection or option economics. The measured gate decisions remain usable. Actual historical replay requires adopted models and receipt-ordered inputs.\n\n2. INSO1: OPTION ECONOMICS\n31 completed paper Nexus trades across 13 entry sessions, Nov 10–Dec 1. The Dec 2 open INSO1 trade is excluded. Independent Decimal reconciliation found zero quantity or P/L discrepancies between stored exits, execution fills and realized amounts: $24,442 entry debits, $23,138 exit credits, −$1,304 before missing fees. These are internally consistent saved desk records, not independently authenticated broker receipts.\n\nObserved results:\n- 7 wins / 24 losses; win rate 22.6%; profit factor 0.177.\n- Dollar average win +$40, average loss −$66. At those observed position-dollar payouts, break-even win rate would be 62.3%. This mixes position si",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-003",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "5081605db4191b28b68dd0ba6618b1166925cadf0443ebbd17c904588003cc9f",
+      "id": "report-part-004",
+      "kind": "document",
+      "note": "zes.\n- Equal-one-contract arithmetic remains −$506: average win +$35.43, average loss −$31.42, payout ratio 1.128 and descriptive break-even 47.0%. This normalization is not a replay of a resizing policy. The loss is not solely a consequence of larger positions.\n- Mean per-trade return on entry premium −3.75%; total recorded P/L / entry premium turnover −5.34%. Turnover is not account equity or maximum simultaneous risk.\n- Nineteen final invalidations lost $1,523; six target exits gained $278; three “breakeven” exits lost $47; three Coach exits netted −$12. Reasons describe exit paths; they do not establish which alternative exit would win.\n- Median recorded hold 43.5 seconds; 22/31 under one minute, 29/31 under five minutes, maximum 11.14 minutes. Sixteen records never have a saved maxMultiple above 1; this is rounded sampled quote evidence, not continuous MFE or a post-exit path.\n- Geometry 2: 25/−$1,010. Geometry 3: 6/−$294. Small mixed-era samples and missing model IDs prevent grading the current adopted strategy from this split.\n\nExamples: #1172 (Nov12 SPXW put) lost $260 on one contract in 24 seconds; #1274 (Nov13 SPY call) lost $130 on five contracts in 49 seconds; #1740 (Nov23 SPY call) lost $135 in 44 seconds. Counterexamples: #1152 (Nov12 QQQ put) gained $69; #1904 (Dec1 QQQ call, 3R target) gained $62 on two contracts. Neither underlying target geometry nor trend agreement alone explains these outcomes.\n\nData quality: all 31 lack stored option delta/IV/theta and quote timestamps; two saved contract quotes are crossed (#1151, #1710), and 13 of the remaining 29 fills lie outside their saved candidate bid/ask interval. This is a mismatch between observations, not measured slippage or proof of bad execution. A .4–.6 strategy delta band is not proof of actual delt",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-004",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "bea1fe861f9f3923365a25bde2fe6553810fb94abf01d128ba473321b1fad873",
+      "id": "report-part-005",
+      "kind": "document",
+      "note": "a: contracts.ts:73–87 allows a near-spot fallback for missing delta and substitutes .5. entryFeatures.gamma is a market category, not an option Greek.\n\nThe actual PULSE premiumViability function passed five synthetic controls / six assertions. Same 2R underlying geometry can pass or fail its approximate model depending on premium, spread and assumed holding time; put symmetry and invalid quote controls also passed. It is not an INSO gate, a calibrated pricing model or a historical replay.\n\nOn 29 noncrossed saved snapshots, a fixed 30-minute stress assumption with delta .4/.5/.6 accepted 4/6/6 and rejected 25/23/23. All three rejected five recorded winners, including #1152 and #1812. This is NOT an entry-quality classifier validated on these trades: every actual hold was shorter than 12 minutes, and quote-time/Greek provenance is missing. We deliberately did not add rejected-trade P/L into a “would-have-made” backtest. The result weakens the case for copying the 30-minute filter unchanged. Actual fill loss, fast invalidation, sizing and option payoff remain separate questions.\n\nUnderlying movement, changing delta/gamma, volatility and time can affect option premiums differently. Primary-source conceptual check: Options Industry Council, “March Office Hours FAQs: Options Pricing, Greeks, and Market Dynamics,” March 2026, https://www.optionseducation.org/news/march-office-hours-faqs-option-pricing-greeks-and-market-dynamics (retrieved Dec2). This supports the pricing distinction, not an ORISON edge or attribution to theta over these short holds.\n\n3. DEGEN AND BARNEY: ENTRY QUALITY\nSame frozen canonical exclusions as the prior audit: Sandbox/shadow/shadowTest, connection tests, simulations, duplicate IDs and ambiguous live mirror separated; only completed paper Nexus positi",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-005",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "be415e7e49ae0741b151a3cff75999c6f73a9fa6591401c0deef5cdae9100386",
+      "id": "report-part-006",
+      "kind": "document",
+      "note": "ons here. All 111 fill cashflows reconcile. EntrySpot is a candidate observation, not authenticated underlying-at-fill. Every record has positive stop-side geometry and candidate remaining R:R approximately at least 1; that does not prove the original target/reaction was good or an executable option offered equivalent reward.\n\nAgent | Trades/sessions | Recorded P/L | Equal-one-contract sum | Latest five complete desk sessions\nDEGEN | 78/16 | +$4,490 | +$1,167 | 15/−$2,226\nBARNEY | 33/14 | −$618 | −$1,099 | 4/−$1,671\nRecent sessions: Nov24,25,27,30,Dec1; exclude partial Dec2. Combined recent loss −$3,897 versus desk −$5,398 (72.2% of net decline). This contribution is arithmetic, not causal blame.\n\nDEGEN findings:\nA. Most measured activity is already Algo: 74 flagged trades +$4,809; four flag-unknown trades −$319. No explicit normal-mode comparison supports claiming original lotto logic is the driver. Current algoCandidate caps natural targets at 1R and can salvage RR rejection or failed lotto contract selection; conversion reason and original target are not retained consistently in this sample. There is no DEGEN-specific option-premium viability check in the current route. These facts motivate an option-economics experiment, not blanket Algo-off.\nB. Deflections are fragile after size normalization: 42/+ $2,088 but only +$1 at one contract each; gatekeepers 36/+ $2,402 and +$1,166 normalized. Since Nov12, DEGEN is 50/−$1,494 (−$1,095 normalized). Trend-down bucket 36/−$3,226 includes major winners #1278/#1288 (+$1,420 each); pinned is strongly positive historically. A regime ban would sacrifice demonstrated winners and confound dates/configurations.\nC. Eight invalidations occur within 120 seconds, totaling −$3,299. Examples #1056, #1350, #1736, #1741, #1803 suggest exami",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-006",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "ddeaf512ede786fdfdb84e46de86442e5a74308161809a5f3d5d7e3d0a06572a",
+      "id": "report-part-007",
+      "kind": "document",
+      "note": "ning the reaction and executable quote at entry. This could be a fleeting reaction, stale input, legitimate stop in a noisy market or too-tight invalidation. Exit timing alone does not decide among them. Worst #1485 was a later flatten (−$1,200), not the same fast-entry mechanism.\n\nBARNEY findings:\nA. Deflection is the weakest setup family: 17/−$1,227 and −$1,487 at one contract; gatekeeper 15/+ $315 and +$346 normalized; single laggard +$294 (too little evidence to change it). All 33 entries align with their recorded trend regime, so a simple “require trend direction” rule would be a no-op. Trend-up 14/−$2,341 is an association, not proof the classifier was wrong.\nB. Current detectTriggers recognizes a map-sample bounce/overshoot and two-read gatekeeper clear; it does not require a completed one-minute candle confirming the trade. Seven invalidations within 120 seconds lost $2,065, including #1175 (−$700) and #1743 (−$76). #1175's map age was 3 seconds and Trinity count 3, so a stale-map label or stronger recorded consensus alone cannot explain it. Counterexamples #1290 +$1,280 and #1306 +$850 are winning deflections; waiting longer may miss them. Five deflection winners totaled +$3,330.\nC. BARNEY often shares the same opportunity as DEGEN. #1676/#1677 entered SPXW puts less than a second apart at the same candidate spot/target/stop and lost $2,210 combined; #1288/#1290 shared a different SPXW put and gained $2,700. These are distinct recorded paper fills with separate Nexus trade IDs, not accounting duplicates. Shared exposure can amplify both outcomes; blanket overlap deletion is not validated. Same-node sequence #1672 +$400 then #1677 −$1,040 has counterexample #1511 +$294 then #1512 +$360.\n\nNo support for several easy explanations:\n- Later entries (3+) made +$1,736",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-007",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "cca8623f1dbd809f4e0101370bf88b4eabecf051932aba139db21a4a565d4a1a",
+      "id": "report-part-008",
+      "kind": "document",
+      "note": " for DEGEN and +$1,964 for BARNEY in actual dollars. DEGEN's later group is −$382 at one contract, exposing sizing/selection interaction rather than an automatic cap benefit. BARNEY's first two entries lost $2,582. These arithmetic cuts are not causal policy replay.\n- Zero accepted trades re-entered after an already-closed loss in the same agent/symbol/direction/day. This does not measure rejected attempts, same-node continuation after wins or cross-agent concentration.\n- Saved mapAgeSec ranges are 1–18 for DEGEN and 2–23 for BARNEY. Quote source freshness remains unknown; a recently fetched map/chain need not be contemporaneous at fill.\n- 77/78 DEGEN and all33 BARNEY entries lack a Coach regime version. There is no defensible attribution to V3/V4/V5 or sabotage from timing alone.\n\n4. CURRENT CODE FINDINGS AND CHALLENGE RESULTS\nBARNEY's RR-only Algo fallback has a source-supported grade dead end. barney.ts:83–88 gives grade=null when any gate fails; :146 sets tradeable=false. Runtime :1587–1600 calls algoCandidate, which flips the RR gate but preserves null grade/false tradeable (algo.ts:40–52). With no remaining failed gate, runtime :1682–1686 takes the NOT_GRADED path. Already-passing Algo-only candidates are different, consistent with the 28 recorded Algo fills. Fixing this could admit more losing or winning trades; no profit effect is established.\n\nA separate bounded D4 test partially verified this using an actual BARNEY-generated RR-only candidate and actual algoCandidate: RR repaired, all strategy gates passed, grade stayed null and tradeable=false; the actual desk reached its Algo stage. The test then FAILED because it expected setup.action='rejected', whereas the runtime returned 'skipped' (rejection reason/telemetry is stored separately). It stopped before pers",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-008",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "17cc7edea2aa236dfc80bb98e37913f10db1e3b45bfb492e902bbcbfb6e093c1",
+      "id": "report-part-009",
+      "kind": "document",
+      "note": "isting the reason or running the passing-grade control. Thus the full paired runtime assertion is NOT validated. No rerun was allowed by this batch's frozen cap. This is a harness failure, not a failed INSO test or proof the source inconsistency is absent. A corrected isolated regression test must precede any proposed implementation. Files: runtime/d4-barney-RESULT.md, d4-barney-summary.json and raw Vitest/log outputs.\n\nThere is also concrete evidence that saved candidate RR differs from pre-submit RR: BARNEY #1796 revalidation records 1R→0.6R and then a $108 loss; #1789 records 1→0.8 and lost $497. Counterexamples #1732 and #1042 deteriorated to 0.9R and won $210/$44. Runtime's Algo submission floor is 0.2R for BARNEY, and DEGEN-family revalidation has no minRR floor. These observations justify logging and paired testing, not a retrospective claim that a 1R floor would improve EV.\n\nQuote checks use fetched chain age rather than the selected contract's source timestamp (runtime.ts:1501–1509,1844–1854,2315; revalidate.ts:75–100; robinhood/routes.ts:332,355–365). Raw DEGEN refusals #1876/#1840/#1841 passed revalidation before Nexus returned price_outside_market. Competing explanations include fast movement, provider pricing differences and stale source data. The absence of contract-level source time prevents choosing among them. No new provider request was made.\n\n5. WHAT TO TEST NEXT — RECOMMENDATIONS ONLY\nPriority 1: INSO policy parity and observability. Freeze one adopted model with model/feature/source IDs, then reproduce a fully recorded session's candidates, vetoes, concurrency, effective caps, Coach version/held state and actual fills. Keep the existing controls as baseline. Success at this stage is exact decision/fill reconciliation, not improved P/L. Test one prec",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-009",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "e8477caafb5f170856da183e0f39090a89c2c7abe3890a5afd1587b45aed872c",
+      "id": "report-part-010",
+      "kind": "document",
+      "note": "isely specified policy difference only after that baseline matches. Estimated effort: 1–2 engineering days once export inputs exist; missing production data is the current dependency. The apparent Trinity contradiction should be resolved as a declared contract, not by silently removing a guard.\n\nPriority 2: DEGEN deflection persistence. Compare the incumbent reaction with exactly one additional distinct map observation that retains the valid reaction. Preserve target, contract-selection policy, sizing, exits and all guards; recompute executable remaining reward and option price at the candidate's later time rather than reusing the earlier fill. This is the cheapest concrete entry-quality discriminator suggested by the source review. Faster entries may reverse; waiting may lose fast winners. All 24 observed profitable deflections, totaling $12,312 gross, identify the risk pool, not the actual affected subset. A generic PULSE premium threshold is deferred: capture actual delta/IV/source timestamps and bid/ask paths first. Estimated 2–4 research/engineering days for a faithful recorder/replayer after baseline parity.\n\nPriority 3: BARNEY node-lifecycle reuse. Compare full setup-ID deduplication with a shadow rule requiring a genuine node lifecycle reset before another same-direction entry at that node. Keep first entries and other policy unchanged. This targets repeated economic exposure rather than trade count. #1677/#1743/#1266 illustrate possible benefit; #1512 +$360 illustrates a profitable follow-on at risk. An alternative is stronger deflection reaction confirmation, but do not combine both treatments initially. A completed one-minute-candle requirement cannot be tested with manufactured candles from sparse samples. First resolve the RR-null-grade test contract so the",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-010",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "969d1f576c557ab7eb05024ff56fbafa154bc23ffc2519ccc0016370ec0b9e88",
+      "id": "report-part-011",
+      "kind": "document",
+      "note": " baseline represents the actual pipeline. Estimated 2–4 days after the requisite data exists.\n\nFor each EV experiment: freeze baseline/model/config and evaluation code before viewing holdout results. Use all detected opportunities, including rejected/unfilled ones, not just today's completed trades. Use a predeclared 20-session held-out paper/shadow window (with at least30 eligible paired opportunities; otherwise insufficient evidence), one treatment per agent, actual measured fees/spread/fills and conservative execution stress. Evaluate incremental net expectancy per session/opportunity, deployed capital and worst-session loss; preserve profitable trades sacrificed. Do not tune thresholds after losses appear. A promotion candidate requires positive paired session-level net improvement that survives cost stress and has no material worsening of downside/concentration; uncertainty spanning zero means inconclusive, not an excuse to optimize the same holdout. This is a proposed research convention, not a release decision, live risk limit or guaranteed statistical power.\n\nCurrent saved exports cannot execute these causal tests honestly. If required history cannot be exported read-only, prospective shadow recording would require separate implementation authorization. No new instrumentation was installed here.\n\n6. REPRODUCIBILITY AND LIMITS\nThe canonical input is CODEX_AGENT_PROFITABILITY_AUDIT_2026-12-02/canonical-trades.json, SHA-256 b20af14592471923ee9a4b1671b3200d8880443bea8313ea9dadd15d0d843bde. Its upstream snapshots and exclusions are frozen in that audit's input-manifest.json and report. Latest raw snapshot is Dec2 about11:10ET and partial; no new production capture occurred. Older snapshots provide additional pre-Nov3 history without restoring rows missing inside the ",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-011",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "76740ce9adb232882e7a00c76ac80171016ff559ffd4bf0030163e1b7a65e503",
+      "id": "report-part-012",
+      "kind": "document",
+      "note": "newer capture window. No paper/live/local or incompatible account pooling was performed; actual account IDs and independent provider receipts remain unavailable.\n\nLocal availability audit: 179 SQLite files under the project roots and owned checkout, no insomniac_versions/adopted model or decision store found. Twenty-four session-view files hold134,479 sampled underlying quote points for Oct26–Nov27, covering 26 of 31 INSO1 trades across 11 of the 13 entry dates. Eight prod-map databases hold7,957 heatmap response rows. These sources supply neither genuine OHLC nor full option/VIX/futures inputs. Session-view exit markers can choose the nearest underlying sample on either side of the event; they were not used as causal historical fill prices. Missing adopted model/retirement timestamps, complete receipt-ordered decisions/features/config/feed events, selected-contract quote times/Greeks, fees and post-exit option quotes block exact option-dollar policy replay. This is a statement about inspected local roots, not about everything production might store.\n\nMain output directory:\n/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02\n- protocol.json, economics-protocol.json, entry-protocol.json: frozen scope and commands.\n- source-manifest.json: exact source hashes and equality checks.\n- economics.py/json: Decimal recorded-fill reconstruction, quote quality and fixed cuts.\n- premium-probe.ts/json: actual module controls and clearly assumed stress sensitivity.\n- runtime/PROTOCOL.md, RESULT.md, batch-1.meta.json, observations and Vitest results: exact runtime evidence.\n- runtime/d4-barney-* and validation/d4-review-* : adverse challenge and failed-harness disclosure.\n- entry_quality.py, entry-quality.json, entry-run-log.txt: fixed entry-quality calculat",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-012",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "c1b679346f87a1e0e91d40dd1093908af179fd7dae850cefdfc7522d5c6d444f",
+      "id": "report-part-013",
+      "kind": "document",
+      "note": "ions, all row IDs and root syntax repair.\n- entry-source/FINDINGS.txt, protocol.txt, describe_entries.py, result.json, rows.json: independent source/entry pass and counterexamples.\n- validation/inso-data-audit-initial-memo.txt, inso-data-audit-evidence.json: independent data/coverage inventory and exact hashes.\n- validation/d4-numeric-check.json: independent Decimal check of111 entries, zero mismatches.\n- artifact-manifest.json: hashes for delivered calculations, test logs and report.\n\nExact root evaluator commands (run from /Users/evanreiner/Documents/ChatGPT/GEXIS):\npython3 CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/economics.py\nPATH=/opt/homebrew/opt/node@22/bin:$PATH node /Users/evanreiner/Developer/Tetelestai-orison-codex-coach-v5/dashboard/node_modules/tsx/dist/cli.mjs /Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/premium-probe.ts\npython3 CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/entry_quality.py\nRuntime and independent validator exact commands/environments are retained in their frozen protocol files. Scripts write only research scratch; do not run source API-capture instructions as part of reproduction.\n\nExecution accounting: Deep research, three distinct fresh-context Codex workers (runtime engineer, data/reconciliation reviewer, entry-source reviewer), with separate first-pass memos, then focused D4 cross-review. Same model family and shared saved inputs limit methodological independence. Four named batches, zero optimization iterations. D1 47/47 passed; D2 six pure-module assertions and31 recorded-fill reconciliations passed; D3 111 fill reconciliations passed; D4 independent numerical comparisons had zero mismatches, while the separate BARNEY paired harness failed as disclosed. Root and entry-source D3 scripts each had one parse-only ",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-013",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "2224c0df2e757dd2dcc6863dbe9118e70326ed3a23dff3c35665fbb5b2f5f4fe",
+      "id": "report-part-014",
+      "kind": "document",
+      "note": "syntax error before their successful run; evaluation predicates were unchanged. No failed result was silently discarded. One public OIC reference was checked for the option-pricing distinction; no market-data service, production or broker was contacted. App git tree remained clean. Recommendations are not a human decision or authority to implement.\n\nWHAT I WOULD TEST FIRST, LEAVE UNCHANGED, AND RECONSIDER\nFirst: replay one adopted INSO model through the actual full desk and reconcile every decision, then evaluate option payouts with real quote provenance. Leave trading controls, caps, Coach selection, exits and deployed strategies unchanged. For DEGEN/BARNEY, run the named paired shadow entry-quality comparisons after the same baseline standard. I would change my mind if complete held-out session evidence shows a specific discrepancy causes lost net EV, or shows a confirmation/reset rule sacrifices more profitable trades than it avoids. The existing evidence supports targeted research and a reproducible BARNEY fallback check; it does not validate a profitable code change.\n",
+      "observed_at": "2026-12-02T17:09:47.682562Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/ORISON_FOLLOWUP_FINDINGS.txt#part-014",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/insomniac/models.ts",
+    "dashboard/server/src/insomniac/features.ts",
+    "dashboard/server/src/insomniac/timeline.ts",
+    "dashboard/server/src/insomniac/sim.ts",
+    "dashboard/server/src/insomniac/outcomes.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/coach.ts",
+    "dashboard/server/src/agents/algo.ts",
+    "dashboard/server/src/agents/pulse.ts",
+    "dashboard/server/src/agents/contracts.ts",
+    "dashboard/server/src/agents/revalidate.ts",
+    "dashboard/server/src/agents/strategies/barney.ts",
+    "dashboard/server/src/degen/setups.ts"
+  ],
+  "next_steps": [
+    "Research priority: obtain one complete adopted-model/session bundle and establish exact INSO full-runtime baseline including Coach and concurrency.",
+    "Correct and complete the isolated BARNEY RR/null-grade positive/negative fixture before proposing any code change.",
+    "Proposed shadow experiments: DEGEN one additional distinct reaction observation; BARNEY require a genuine node lifecycle reset before same-node same-direction revisit; preserve profitable counterexamples and measure real option economics. No implementation authorized by this event."
+  ],
+  "parents": [
+    "evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f",
+    "evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Fixture equivalence does not establish actual adopted-model profitability or historical causation.",
+    "A fixed30-minute theta heuristic is a stress assumption, inconsistent with observed holds; cannot be used as a validated INSO filter.",
+    "Accepted-trade entry cuts and equal-quantity normalization are descriptive, not causal replay or proof of improved EV.",
+    "Current source behavior must not be retroactively assigned to trades with missing historical configuration."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Read-only follow-up complete, INSO1 first then DEGEN/BARNEY. Synced main 42c8c0b; exact executable source tested at owned clean e2ddf9f matches reported deployed fbcaf65 for relevant files. INSO Node22 batch 47/47 passed; six actual premium-module assertions passed. Full 36-feature fixture parity holds, but runtime reapplies a 2-of-3 node veto via Coach even when consult is off; runtime concurrency is one play/agent vs simulator one/symbol, and strategy still caps at six even selected8. Documentation retains Coach controls: partial exemption/parity ambiguity, not evidence of historical P/L causation. INSO1 31 saved paper Nexus closes reconcile to -$1304; equal-one-contract -$506. Median hold43.5sec makes the fixed30min premium probe only a stress illustration; it rejects five recorded winners and is not a validated entry filter. DEGEN78/+$4490, BARNEY33/-$618 independently reconciled; BARNEY deflections17/-$1227, DEGEN deflections42/+$2088 but only+$1 normalized to one contract. Current BARNEY RR-only Algo fallback preserves null grade: actual candidate/conversion partially reproduced, but additional paired runtime test FAILED on wrong expected action enum (skipped vs rejected), before reason capture and positive control; no rerun, no full runtime validation claimed. Complete report, source anchors, counterexamples, test limitations and research plans embedded in ordered report-part evidence; report hash e6bedfcf289e7f7c4f47ef5c3b0aaf62fd5ed678d9717dae2d8649f9ff464f3d. Three fresh-context workers plus independent Decimal check. No application/settings changes, production/broker/market-provider contact, trades, merge or deployment. Recommendations only; no human decisions or implementation approval.",
+  "supersedes": [],
+  "tags": [
+    "profitability",
+    "inso1",
+    "degen",
+    "barney",
+    "research",
+    "codex",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-agent-profitability-tests",
+    "objective": "Read-only INSO1 model/runtime and option-economics tests first, followed by DEGEN/BARNEY entry-quality investigation using saved data and local fixtures.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "python3 /Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/runtime/run_batch.py (delegate observed 47/47 under Node22)",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": "e0c1d2cbbe081a0495d19c86b8befb7278d16ef68654c4bceb9e1154073dbcca",
+      "result": "reported"
+    },
+    {
+      "command": "python3 CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/economics.py",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "d420d2af02a206c799474bc7187ae0b7f4c91ee5d09b1d9b67c2f66d81562bd6",
+      "result": "pass"
+    },
+    {
+      "command": "PATH=/opt/homebrew/opt/node@22/bin:$PATH node /Users/evanreiner/Developer/Tetelestai-orison-codex-coach-v5/dashboard/node_modules/tsx/dist/cli.mjs /Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/premium-probe.ts",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "da76156c15f58f81412f33d400e1d842d673bd1000d43a77016a5a0f2e67b261",
+      "result": "pass"
+    },
+    {
+      "command": "python3 CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/entry_quality.py (first attempt: parse-only syntax failure)",
+      "cwd": ".",
+      "exit_code": 1,
+      "observed_by_cli": true,
+      "output_digest": "15a9a2b6e02eae4a20c3ec7316e99231de782b828face01705ae33623f19c4dc",
+      "result": "fail"
+    },
+    {
+      "command": "python3 CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/entry_quality.py (syntax-only repair; unchanged predicates)",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "6478bca579a1e4f3a9c77c2a3ff329219c03ca13c7c792f5c57b83783acc930e",
+      "result": "pass"
+    },
+    {
+      "command": "Independent Decimal D4 numeric check, exact command in validation/d4-review-protocol.txt",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": "c5e05d1fc8b845d5e2b084fff8175fecb32e666190e749087261cbf769d2b62e",
+      "result": "reported"
+    },
+    {
+      "command": "python3 /Users/evanreiner/Documents/ChatGPT/GEXIS/CODEX_AGENT_FOLLOWUP_TESTS_2026-12-02/runtime/d4-barney-run.py (delegate: harness action enum assertion failed; positive control not reached)",
+      "cwd": ".",
+      "exit_code": 1,
+      "observed_by_cli": false,
+      "output_digest": "c515ccd9eedda43db6998022a7e383816889e302d0e52027575f20750cce134b",
+      "result": "reported"
+    }
+  ]
+}

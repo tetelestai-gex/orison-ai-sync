@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `5598fddb2b3d11c0df3f21984b6ef105e3a396677beeb8c34be23febfaf0522c`
+Event root: `28cfda8c058e1303662d39125f446a936418963c1200ee1e6f8c959ef25a7925`
 
 ## codex-sync-test
 
@@ -51,13 +51,14 @@ Event root: `5598fddb2b3d11c0df3f21984b6ef105e3a396677beeb8c34be23febfaf0522c`
 ## orison-agent-profitability-tests
 
 - Owner: codex
-- Status: in_progress
+- Status: reviewed
 - Objective: Read-only INSO1 model/runtime and option-economics tests first, followed by DEGEN/BARNEY entry-quality investigation using saved data and local fixtures.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
 - Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
-- Next: Run actual-module INSO1 fixture tests and saved-trade option economics, then investigate DEGEN/BARNEY and publish reproducible findings.
+- Blockers: Exact adopted-model and option-dollar counterfactual replay unavailable: missing adopted model/config/decision lineage, receipt-ordered full feed, contract quote timestamps/Greeks, fees and post-exit option tape.; BARNEY null-grade paired runtime probe incomplete after harness assertion error; corrected isolated test needed before any fix proposal.
+- Next: Research priority: obtain one complete adopted-model/session bundle and establish exact INSO full-runtime baseline including Coach and concurrency.; Correct and complete the isolated BARNEY RR/null-grade positive/negative fixture before proposing any code change.; Proposed shadow experiments: DEGEN one additional distinct reaction observation; BARNEY require a genuine node lifecycle reset before same-node same-direction revisit; preserve profitable counterexamples and measure real option economics. No implementation authorized by this event.
 
 ## orison-claude-autonomous-run
 

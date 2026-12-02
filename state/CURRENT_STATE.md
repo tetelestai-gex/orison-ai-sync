@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `5598fddb2b3d11c0df3f21984b6ef105e3a396677beeb8c34be23febfaf0522c` · Events: 231 · Watermark: 2026-12-02T16:57:28.025Z
+Event root: `28cfda8c058e1303662d39125f446a936418963c1200ee1e6f8c959ef25a7925` · Events: 232 · Watermark: 2026-12-02T17:09:48.035Z
 
 ## Mission
 
@@ -25,9 +25,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
   - Read-only all-current-agent profitability audit: reconcile saved records, freeze grading rubric, distinguish historical/version-specific performance, diagnose weak agents and propose bounded EV experiments.
   - Evidence: [evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841](../events/2026/12/02/evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841.json)
   - Blockers: Certified lifetime/net/live/current-version profitability and causal replay need the missing receipts, full history, model/config lineage and executable option paths.
-- **orison-agent-profitability-tests** — in_progress — owner: codex
+- **orison-agent-profitability-tests** — reviewed — owner: codex
   - Read-only INSO1 model/runtime and option-economics tests first, followed by DEGEN/BARNEY entry-quality investigation using saved data and local fixtures.
-  - Evidence: [evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f](../events/2026/12/02/evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f.json)
+  - Evidence: [evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a](../events/2026/12/02/evt_3b472e0e3bebbbbd3a9ca5b43b7ef754d523bf2131ab8f5261cb0f9b39cb916a.json)
+  - Blockers: Exact adopted-model and option-dollar counterfactual replay unavailable: missing adopted model/config/decision lineage, receipt-ordered full feed, contract quote timestamps/Greeks, fees and post-exit option tape.; BARNEY null-grade paired runtime probe incomplete after harness assertion error; corrected isolated test needed before any fix proposal.
 - **orison-ai-sync-mvp** — merged — owner: codex
   - Build the isolated Git-backed ORISON AI Sync protocol, CLI, and safe publication transport.
   - Evidence: [evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150](../events/2026/11/23/evt_beb5c07c2cc4d9ef481419b0ff3676050dd587fb409671389e83506b086e8150.json)
