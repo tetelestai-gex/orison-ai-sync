@@ -769,7 +769,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 226,
+    "event_count": 227,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -907,6 +907,7 @@
       "evt_a08328f2bdfdf0cfe1e9e98a647bf14a013676461c8e246f13d1b64f1b332316",
       "evt_a1b8f56c1419f9288d0e1463f49937e7a2ee04e01a03944a7ab8633883058609",
       "evt_a2239a35fcd4544c7022afff48bfa99bd5c39f21e1fc7baf470eef504d2ed439",
+      "evt_a22f23ac29fad777ebe76921390da51b361a6069e9a06eabbc4710682e9a3bec",
       "evt_a306f4aeac02c9b132fa0bb9c4e532e6bf2cfdca0cdc5f914e71f433a83671a8",
       "evt_a37eb00aa78085af68dc7c252c5257b492b428d9ccff808ae7c4d633a7731b08",
       "evt_a46303e14210f28da44c877a2df967f1e06a33a2e93d0ceeaa244d60d1eabb74",
@@ -998,9 +999,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "c34f0a1c53633af65b30a93921960f05fe18afd5845d502fb5971e5a5c420148",
+    "event_root": "a1aa598f7803064eb961843ffe5824f831255e0d4806e01d8cd74210b1ef18bc",
     "filtered_task": null,
-    "source_watermark": "2026-12-01T23:28:10.736Z"
+    "source_watermark": "2026-12-02T04:53:16.178Z"
   },
   "tasks": [
     {
@@ -1463,19 +1464,24 @@
     {
       "active": true,
       "approval_required": false,
-      "blockers": [],
+      "blockers": [
+        "Full new-agent replay parity and actual production exposure/state remain unverified; Claude evidence requested.",
+        "Lifecycle and wording findings remain open; this diagnosis did not change application code."
+      ],
       "branch": "feature/orison-codex-coach-v5",
       "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
       "id": "orison-codex-system-diagnosis",
-      "latest_event_id": "evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99",
-      "latest_event_path": "events/2026/12/01/evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99.json",
+      "latest_event_id": "evt_a22f23ac29fad777ebe76921390da51b361a6069e9a06eabbc4710682e9a3bec",
+      "latest_event_path": "events/2026/12/02/evt_a22f23ac29fad777ebe76921390da51b361a6069e9a06eabbc4710682e9a3bec.json",
       "next_steps": [
-        "Three independent read-only passes, targeted safe Node22 fixture tests, source-verified findings and Claude evidence prompt."
+        "Evan can forward CLAUDE_DIAGNOSIS_HANDOFF_PROMPT.txt; Claude should independently challenge findings and publish exact-SHA evidence under orison-claude-diagnosis-evidence.",
+        "Prioritize asynchronous research/publication isolation and failure states, flow replay parity, switch deadline recovery, then accurate descriptions.",
+        "Use separate reviewed changes and explicit production authorization for remediation/release."
       ],
       "objective": "Diagnose ORISON workflow completeness, Coach version switches, explanatory accuracy and agent integration; prepare Claude evidence request and recurring read-only diagnoses/research.",
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
-      "status": "in_progress"
+      "status": "reviewed"
     },
     {
       "active": false,

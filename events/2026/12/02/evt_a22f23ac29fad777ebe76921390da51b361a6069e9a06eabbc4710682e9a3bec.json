@@ -1,0 +1,149 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "Open-ended means incomplete feature/lifecycle and unbounded async paths, not an instruction to rewrite all functions."
+  ],
+  "blockers": [
+    "Full new-agent replay parity and actual production exposure/state remain unverified; Claude evidence requested.",
+    "Lifecycle and wording findings remain open; this diagnosis did not change application code."
+  ],
+  "content_hash": "a22f23ac29fad777ebe76921390da51b361a6069e9a06eabbc4710682e9a3bec",
+  "created_at": "2026-12-02T04:53:16.178Z",
+  "decisions": [],
+  "event_id": "evt_a22f23ac29fad777ebe76921390da51b361a6069e9a06eabbc4710682e9a3bec",
+  "event_type": "verification",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": "fc9847ae6283499c0b9b02a11b7414bf7bf0a484c4923dba5e435c7cb879c54c",
+      "id": "diagnosis-report",
+      "kind": "document",
+      "note": "Source-backed findings distinguish measured/local, inferred and unverified runtime claims; complete coverage matrix and limitations.",
+      "observed_at": "2026-12-02T04:50:06.362685Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-system-diagnosis/2026-12-01/ORISON_SYSTEM_DIAGNOSIS.txt",
+      "verified": true
+    },
+    {
+      "authority": "verified_repository",
+      "digest": "7fc4e8ea6e412dbbe5aec62dee3b39e1b37fd3126367a3fc14069b5a58e5eaf1",
+      "id": "isolated-repros",
+      "kind": "test",
+      "note": "No actual provider/broker/production contact. Publication function pointed only at an exclusive temporary dummy script, removed afterward.",
+      "observed_at": "2026-12-02T04:50:06.362685Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-system-diagnosis/2026-12-01/isolated-repros.json",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": "3763299fe9b3a0d83012c3a2437b1df7d81c0cbf7440694c1d4d234ff6ec308f",
+      "id": "claude-request",
+      "kind": "document",
+      "note": "Prepared for Evan to forward; no message sent to Claude.",
+      "observed_at": "2026-12-02T04:50:06.362685Z",
+      "reference": "/Users/evanreiner/Documents/ChatGPT/GEXIS/orison-system-diagnosis/2026-12-01/CLAUDE_DIAGNOSIS_HANDOFF_PROMPT.txt",
+      "verified": true
+    },
+    {
+      "authority": "authoritative_record",
+      "id": "schedules",
+      "kind": "document",
+      "note": "Created using the app tool and verified ACTIVE. Weekdays 13:15 and Saturdays 09:00 America/Los_Angeles; existing daily Skylit automation unchanged.",
+      "observed_at": "2026-12-02T04:50:06.362685Z",
+      "reference": "Codex app automations: orison-market-close-system-diagnosis; weekend-ai-tools-research-for-orison",
+      "verified": true
+    }
+  ],
+  "files_changed": [],
+  "files_examined": [
+    "dashboard/client/src/orison/execution/DailyPlayCaps.tsx",
+    "dashboard/client/src/orison/execution/Switches.tsx",
+    "dashboard/client/src/orison/lib/api.ts",
+    "dashboard/client/src/orison/pages/Research.tsx",
+    "dashboard/client/src/orison/research/ResearchEngine.tsx",
+    "dashboard/server/scripts/backtest-session.ts",
+    "dashboard/server/src/agents/dayRegime.ts",
+    "dashboard/server/src/agents/exits.ts",
+    "dashboard/server/src/agents/recording/replay.ts",
+    "dashboard/server/src/agents/runtime.ts",
+    "dashboard/server/src/agents/strategies/flowbreak.ts",
+    "dashboard/server/src/agents/strategies/valkyrie.ts",
+    "dashboard/server/src/backtest/report.ts",
+    "dashboard/server/src/backtest/routes.ts",
+    "dashboard/server/src/index.ts",
+    "dashboard/server/src/insomniac/strategy.ts",
+    "dashboard/server/src/orison/intel.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/shared/src/orisonSwitches.ts"
+  ],
+  "next_steps": [
+    "Evan can forward CLAUDE_DIAGNOSIS_HANDOFF_PROMPT.txt; Claude should independently challenge findings and publish exact-SHA evidence under orison-claude-diagnosis-evidence.",
+    "Prioritize asynchronous research/publication isolation and failure states, flow replay parity, switch deadline recovery, then accurate descriptions.",
+    "Use separate reviewed changes and explicit production authorization for remediation/release."
+  ],
+  "parents": [
+    "evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99",
+    "evt_e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Source and fake-only observations do not establish occurrence in production.",
+    "Standard replay differs from the CLI cached-flow backtest; do not generalize the gap to all research paths.",
+    "V5 shadow exception isolation is an assurance question; no valid-input throw or infinite loop reproduced.",
+    "The later six-cap consent is Claude-reported evidence, not a human-actor event; no cap change authorized by diagnosis."
+  ],
+  "schema_version": "1.0.0",
+  "status": "reviewed",
+  "summary": "Read-only diagnosis of exact e2ddf9f834f1068ced9fae2348076afafa7977c9 completed; source unchanged. Claude reports this SHA deployed with V3 selected; Codex did not contact production. Three independent fresh-context Codex passes and coordinator verification identified 12 findings: synchronous server-side publication, research child error/deadline/cancel/restart gaps, false DONE and hidden publication failures; stalled switch requests; missing standard replay inputs for OMEN/CIPHER/TACHANKA; stale agent descriptions/catalog; missing-V3 fallback and imprecise V3/cap wording. All 20 options agents have core runtime, roster and control wiring; full end-to-end integration is not certified. Node 22 targeted checks passed: 216 server and 55 client tests. Actual-module isolated reproductions confirmed V3 fallback, incorrect registry prose, shared pending GET and event-loop blocking by a dummy publisher. No production incident or trading performance inferred. Later release evidence reports approval of the six-play INSO restriction, so it is a policy clarification, not an established unauthorized regression. Claude evidence-request prompt prepared, not sent. Active read-only schedules: weekdays 13:15 Pacific diagnosis and Saturdays 09:00 Pacific tools research. No app code, settings, data, trading, deployment or merge changes.",
+  "supersedes": [],
+  "tags": [
+    "diagnosis",
+    "codex",
+    "read-only",
+    "coach",
+    "agent-integration"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-codex-system-diagnosis",
+    "objective": "Diagnose ORISON workflow completeness, Coach version switches, explanatory accuracy and agent integration; prepare Claude evidence request and recurring read-only diagnoses/research.",
+    "owner": "codex"
+  },
+  "tests": [
+    {
+      "command": "env PATH=\"/opt/homebrew/opt/node@22/bin:$PATH\" ORISON_AI_SYNC_PUBLISH=0 npx vitest run test/agents.desk.test.ts test/orison.switches.confirm.test.ts test/orison.switches.test.ts test/orison.intel.regime.test.ts test/agents.flowbreak.test.ts test/agents.recording.test.ts test/agents.dayRegime.test.ts test/backtest.page.test.ts --maxWorkers=1 --no-file-parallelism",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "31fbd1a907c854ae4bdbec1b489c76224c991f55f50aa8534842770358d17004",
+      "result": "pass"
+    },
+    {
+      "command": "env PATH=\"/opt/homebrew/opt/node@22/bin:$PATH\" ORISON_AI_SYNC_PUBLISH=0 npx vitest run src/orison/execution/RegimeSelector.test.tsx src/orison/execution/deskWrite.test.ts src/orison/execution/DailyPlayCaps.test.tsx --maxWorkers=1 --no-file-parallelism",
+      "cwd": "dashboard/client",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "5a49727b220eac2af8caa8f18634cd022a5608fa95011bfb919ed69d76d45bd4",
+      "result": "pass"
+    },
+    {
+      "command": "Node22 tsx isolated-repros.mts: actual modules with in-memory DB, fake fetch and temporary dummy CLI; no real publication or network",
+      "cwd": "dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "7fc4e8ea6e412dbbe5aec62dee3b39e1b37fd3126367a3fc14069b5a58e5eaf1",
+      "result": "pass"
+    }
+  ]
+}

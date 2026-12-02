@@ -1,6 +1,6 @@
 # ORISON Current State
 
-Event root: `c34f0a1c53633af65b30a93921960f05fe18afd5845d502fb5971e5a5c420148` · Events: 226 · Watermark: 2026-12-01T23:28:10.736Z
+Event root: `a1aa598f7803064eb961843ffe5824f831255e0d4806e01d8cd74210b1ef18bc` · Events: 227 · Watermark: 2026-12-02T04:53:16.178Z
 
 ## Mission
 
@@ -89,9 +89,10 @@ ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading sy
 - **orison-codex-system** — merged — owner: codex
   - Merge independently approved WP3 System into orison/integration in the recorded order.
   - Evidence: [evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112](../events/2026/11/23/evt_37f766e3c96e1f5b6af383703356035c75568d434e53d336dddf1917fc443112.json)
-- **orison-codex-system-diagnosis** — in_progress — owner: codex
+- **orison-codex-system-diagnosis** — reviewed — owner: codex
   - Diagnose ORISON workflow completeness, Coach version switches, explanatory accuracy and agent integration; prepare Claude evidence request and recurring read-only diagnoses/research.
-  - Evidence: [evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99](../events/2026/12/01/evt_944aa546c70cb84c801829d43b20582a6d6ad3437f7d124d3dcc1f4e261d8f99.json)
+  - Evidence: [evt_a22f23ac29fad777ebe76921390da51b361a6069e9a06eabbc4710682e9a3bec](../events/2026/12/02/evt_a22f23ac29fad777ebe76921390da51b361a6069e9a06eabbc4710682e9a3bec.json)
+  - Blockers: Full new-agent replay parity and actual production exposure/state remain unverified; Claude evidence requested.; Lifecycle and wording findings remain open; this diagnosis did not change application code.
 - **orison-codex-wp1-fixes** — merged — owner: codex
   - Merge the independently approved WP1 stack into orison/integration without changing main, futures-forge, deployment or production state.
   - Evidence: [evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528](../events/2026/11/23/evt_a07a11890d6965bd2fb3bfbfa8290353fcdc9aff5e8d8c1871dba9388c0d5528.json)

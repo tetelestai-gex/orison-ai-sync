@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c34f0a1c53633af65b30a93921960f05fe18afd5845d502fb5971e5a5c420148`
+Event root: `a1aa598f7803064eb961843ffe5824f831255e0d4806e01d8cd74210b1ef18bc`
 
 ## codex-sync-test
 
@@ -166,13 +166,14 @@ Event root: `c34f0a1c53633af65b30a93921960f05fe18afd5845d502fb5971e5a5c420148`
 ## orison-codex-system-diagnosis
 
 - Owner: codex
-- Status: in_progress
+- Status: reviewed
 - Objective: Diagnose ORISON workflow completeness, Coach version switches, explanatory accuracy and agent integration; prepare Claude evidence request and recurring read-only diagnoses/research.
 - Approval required: no
 - Repository: tetelestai-gex/Tetelestai
 - Branch: feature/orison-codex-coach-v5
 - Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
-- Next: Three independent read-only passes, targeted safe Node22 fixture tests, source-verified findings and Claude evidence prompt.
+- Blockers: Full new-agent replay parity and actual production exposure/state remain unverified; Claude evidence requested.; Lifecycle and wording findings remain open; this diagnosis did not change application code.
+- Next: Evan can forward CLAUDE_DIAGNOSIS_HANDOFF_PROMPT.txt; Claude should independently challenge findings and publish exact-SHA evidence under orison-claude-diagnosis-evidence.; Prioritize asynchronous research/publication isolation and failure states, flow replay parity, switch deadline recovery, then accurate descriptions.; Use separate reviewed changes and explicit production authorization for remediation/release.
 
 ## orison-codex-wp1-stack-review
 
