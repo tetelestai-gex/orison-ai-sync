@@ -783,7 +783,7 @@
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 230,
+    "event_count": 231,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -877,6 +877,7 @@
       "evt_665f2160a2f552f69f3abc9f4eef0cb708eb8c6d987a92bf22241e1141a8696f",
       "evt_681f8eb868e70784c9e20eefa7b6cf719ea791600e8d3ec101372da03ac54d9f",
       "evt_684c608746c946c3cc5bf2f91721388c9338baf765c9e277245b647ceabf88af",
+      "evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f",
       "evt_6d62232cac898f0e08b6455441e3efbf6f0e592ee669d8901adc33da1da31fea",
       "evt_6da64815bf6a8dfa984542b3e65c7d14213cf26a716061dd87976a6d77a3eb4c",
       "evt_6dc62e8ff3a232cf6db82e0dc5da881c3280a32f3c029e370f4ee1e28009bacd",
@@ -1016,9 +1017,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "c8ec97f52a008f9849ef61b1625ba5bcc37f2f4e24a39a4c60c23f51ee77f467",
+    "event_root": "5598fddb2b3d11c0df3f21984b6ef105e3a396677beeb8c34be23febfaf0522c",
     "filtered_task": null,
-    "source_watermark": "2026-12-02T16:51:18.577Z"
+    "source_watermark": "2026-12-02T16:57:28.025Z"
   },
   "tasks": [
     {
@@ -1113,6 +1114,23 @@
       "owner": "codex",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "reviewed"
+    },
+    {
+      "active": true,
+      "approval_required": false,
+      "blockers": [],
+      "branch": "feature/orison-codex-coach-v5",
+      "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+      "id": "orison-agent-profitability-tests",
+      "latest_event_id": "evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f",
+      "latest_event_path": "events/2026/12/02/evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f.json",
+      "next_steps": [
+        "Run actual-module INSO1 fixture tests and saved-trade option economics, then investigate DEGEN/BARNEY and publish reproducible findings."
+      ],
+      "objective": "Read-only INSO1 model/runtime and option-economics tests first, followed by DEGEN/BARNEY entry-quality investigation using saved data and local fixtures.",
+      "owner": "codex",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "in_progress"
     },
     {
       "active": false,

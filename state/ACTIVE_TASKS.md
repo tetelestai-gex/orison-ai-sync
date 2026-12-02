@@ -1,6 +1,6 @@
 # Active Tasks
 
-Event root: `c8ec97f52a008f9849ef61b1625ba5bcc37f2f4e24a39a4c60c23f51ee77f467`
+Event root: `5598fddb2b3d11c0df3f21984b6ef105e3a396677beeb8c34be23febfaf0522c`
 
 ## codex-sync-test
 
@@ -47,6 +47,17 @@ Event root: `c8ec97f52a008f9849ef61b1625ba5bcc37f2f4e24a39a4c60c23f51ee77f467`
 - Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
 - Blockers: Certified lifetime/net/live/current-version profitability and causal replay need the missing receipts, full history, model/config lineage and executable option paths.
 - Next: Review the complete report and resolve data provenance gaps before any strategy change.; Test the three ranked projects under frozen paired session protocols, with independent review and separate authorization for implementation or production activity.
+
+## orison-agent-profitability-tests
+
+- Owner: codex
+- Status: in_progress
+- Objective: Read-only INSO1 model/runtime and option-economics tests first, followed by DEGEN/BARNEY entry-quality investigation using saved data and local fixtures.
+- Approval required: no
+- Repository: tetelestai-gex/Tetelestai
+- Branch: feature/orison-codex-coach-v5
+- Commit: e2ddf9f834f1068ced9fae2348076afafa7977c9
+- Next: Run actual-module INSO1 fixture tests and saved-trade option economics, then investigate DEGEN/BARNEY and publish reproducible findings.
 
 ## orison-claude-autonomous-run
 

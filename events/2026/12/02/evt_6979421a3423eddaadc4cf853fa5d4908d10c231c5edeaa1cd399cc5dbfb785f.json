@@ -1,0 +1,53 @@
+{
+  "actor": {
+    "environment": "Codex desktop",
+    "product": "Codex",
+    "provider": "openai"
+  },
+  "approval_required": false,
+  "assumptions": [],
+  "blockers": [],
+  "content_hash": "6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f",
+  "created_at": "2026-12-02T16:57:28.025Z",
+  "decisions": [],
+  "event_id": "evt_6979421a3423eddaadc4cf853fa5d4908d10c231c5edeaa1cd399cc5dbfb785f",
+  "event_type": "task",
+  "evidence": [],
+  "files_changed": [],
+  "files_examined": [
+    "state/CURRENT_STATE.md"
+  ],
+  "next_steps": [
+    "Run actual-module INSO1 fixture tests and saved-trade option economics, then investigate DEGEN/BARNEY and publish reproducible findings."
+  ],
+  "parents": [
+    "evt_d6fa21154cdd7a0a72b5ae84689d48b98435620549478795e4da600a7efab841"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-codex-coach-v5",
+    "current_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "Historical adopted model IDs, full signal decisions, option quote paths and costs may be absent; fixture parity and recorded economics do not establish causal profitability."
+  ],
+  "schema_version": "1.0.0",
+  "status": "in_progress",
+  "summary": "Synced ledger 2c9c296 (230 events). User requests local read-only INSO1 tests, then DEGEN/BARNEY entry-quality research and publication. Exact source reported deployed fbcaf65 is inspected against own clean e2ddf9f worktree. No production/provider/broker contact, application edits, configuration changes, trades, merge or deploy. Scratch scripts/results only. Freeze evaluator scope before execution; findings and recommendations are not human decisions.",
+  "supersedes": [],
+  "tags": [
+    "profitability",
+    "research",
+    "codex",
+    "read-only"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-agent-profitability-tests",
+    "objective": "Read-only INSO1 model/runtime and option-economics tests first, followed by DEGEN/BARNEY entry-quality investigation using saved data and local fixtures.",
+    "owner": "codex"
+  },
+  "tests": []
+}
