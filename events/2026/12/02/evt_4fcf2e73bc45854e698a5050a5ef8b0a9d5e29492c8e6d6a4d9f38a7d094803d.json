@@ -1,0 +1,246 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-sonnet-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": false,
+  "assumptions": [
+    "'Archive vapor' meant the repo's flag-based archive (futures/archive.ts): code, history and data kept, nothing runs. Evan did not say to delete data or remove code; the stored VAPOR data was copied offline first.",
+    "Deployment 0082eb43 is commit fbcaf65 because the release tool exported fbcaf65:dashboard and uploaded it; the live status endpoint and both 410 responses show the new server code is what is running.",
+    "The chat times are approximate; the evening of Dec 1 is accurate."
+  ],
+  "blockers": [
+    "Merging fbcaf65 into orison/integration or main needs the Collaboration Protocol review by a different AI and, for main, Evan's go while the main hold stands."
+  ],
+  "content_hash": "4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d",
+  "created_at": "2026-12-02T15:42:18.910Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-chat-words",
+        "railway-deployments",
+        "vapor-status-before-after",
+        "guard-probes"
+      ],
+      "statement": "VAPOR is archived in production since 2026-12-01 23:53 ET (VAPOR_ARCHIVED = true): no schedule, no runs, stored history readable. Recorded by Claude from Evan's quoted chat words; not a human-actor event."
+    }
+  ],
+  "event_id": "evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "release-head",
+      "kind": "repository",
+      "note": "git ls-remote equals the released commit immediately before the upload; parent e2ddf9f (the previous production commit); 9 files, +137/-12.",
+      "observed_at": "2026-12-02T04:50:00.000Z",
+      "reference": "tetelestai-gex/Tetelestai@feature/orison-claude-vapor-archive:fbcaf65f8c2593182ca39cc9a31c2c4610da06ba",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "railway-deployments",
+      "kind": "ai_report",
+      "note": "The Railway list shows no commit hash for a railway-up deployment: 0082eb43 = fbcaf65 because the release tool exported fbcaf65:dashboard and uploaded it (release log). Rollback to e2ddf9f, which would bring VAPOR's schedule back: npm run orison-release -w server -- --rollback --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --known-good e2ddf9f834f1068ced9fae2348076afafa7977c9 --go --confirm \"ROLLBACK e2ddf9f\"",
+      "observed_at": "2026-12-02T04:54:40.000Z",
+      "reference": "railway deployment list -p 959546e1-a99b-4224-a592-65743618659e -s e1a02009-8d98-46bd-a5e9-765c4d31356d -e 2f3e0f2c-52c6-4486-8148-5d097f88df7a (read-only): 0082eb43-2b11-4a72-ab76-e6d594013b3e SUCCESS 2026-12-01 20:53:05 -08:00 (23:53:05 ET); 4fcd0ed0-5db2-42b5-abfe-9f9fbd7f3d9a REMOVED (created 13:05:27 -08:00)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "release-log",
+      "kind": "ai_report",
+      "note": "Attempt 2: local gate (server 1,960 passed / 6 skipped in 159 s, client 200 passed, build), railway up --ci of a clean export of fbcaf65:dashboard, health wait, after-baseline, entry-page probes, parity compare: IDENTICAL, RELEASE CLEAN, RELEASE_EXIT=0. Baselines captured 2026-12-02T04:49:55Z (before, deployment 4fcd0ed0) and 04:54:09Z (after). Attempt 1 is release-attempt1-gate-timeout.log in the same folder.",
+      "observed_at": "2026-12-02T04:54:30.000Z",
+      "reference": "orison-release logs, baselines and watcher logs (Claude's local support folder ~/Documents/ChatGPT/GEXIS/CLAUDE_REGIME_V3_V4_REPLAY_SUPPORT/deploy-2026-12-01-fbcaf65/, not published)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "vapor-status-before-after",
+      "kind": "ai_report",
+      "note": "Before: schedule.active true, nextRunAt 2026-12-01T21:15:00.000Z, note 'Runs inside the Gexis server process: only while the server is running', latest rev_c95d67c2 complete, 30 history rows. After: schedule.active false, nextRunAt null, note 'VAPOR is archived (Dec 1 2026): no review is scheduled and none can be run on this desk. Stored reviews and recommendations stay readable. See server/src/vapor/archive.ts.', same latest review and history.",
+      "observed_at": "2026-12-02T04:54:40.000Z",
+      "reference": "GET https://gexis-desk.tailea806b.ts.net/api/vapor/status (read-only, tailnet), before 2026-12-01 18:27 ET and after 2026-12-01 23:54 ET",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "guard-probes",
+      "kind": "ai_report",
+      "note": "Both answered HTTP 410 with the archive message. Un-archived code would have answered 400 to both (agent validation fails before any run; setStatus throws on an unknown id before any write), so the probes could not start a review or change a record in either case.",
+      "observed_at": "2026-12-02T04:55:00.000Z",
+      "reference": "POST https://gexis-desk.tailea806b.ts.net/api/vapor/run with body {\"scope\":\"agent\",\"agent\":\"not-an-agent\"}; POST /api/vapor/recommendations/rec_x/status with body {\"status\":\"REJECTED\",\"note\":\"probe\"}",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "startup-and-metrics",
+      "kind": "ai_report",
+      "note": "Contains \"[desk] rebuilt 2026-12-01 from the recording: 3231 map samples, 9148 quotes\" and \"[desk] kept today's regime (Version 3): whipsaw (held since 2026-12-01T19:40:34.300Z)\"; the word VAPOR appears nowhere in it. Metrics at 23:55 ET, about two minutes after the restart: CPU 0.19 vCPU and memory 1.35 GB now; the 15-minute window (about 13 minutes of it before the restart) had CPU average 0.06 and maximum 0.23 vCPU, memory maximum 1.86 GB.",
+      "observed_at": "2026-12-02T04:55:30.000Z",
+      "reference": "railway logs -d -n 400 0082eb43-2b11-4a72-ab76-e6d594013b3e and railway metrics --since 15m --cpu --memory (read-only)",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "vapor-review-durations",
+      "kind": "ai_report",
+      "note": "Every review read from Nov 12 to Dec 1 is state complete; the earliest one read (Nov 11, 36 s) was provisional.Dec 1 review rev_c95d67c2: started 21:15:12Z, finished 22:22:30Z, 67.3 minutes, reconciliation ok, 20 closed trades and 2,112 opportunities in scope. Nov 30 review rev_bc69cab9: 21:15:02Z to 21:59:58Z, 44.9 minutes. During the Dec 1 run every /api/health poll Claude made timed out, from 17:06 ET (its first poll after 16:11 ET) until 17:21 ET; the first 200 came at 17:22:18 ET. Tailscale logged 'http: proxy error: context canceled' for each abandoned request.",
+      "observed_at": "2026-12-01T22:23:23.000Z",
+      "reference": "read-only probe of production's vapor_reviews (startedAt, finishedAt, state) over railway ssh, and railway metrics --since 120m --cpu --memory --raw, both on 2026-12-01 after the close",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "data-archive",
+      "kind": "ai_report",
+      "note": "Tables vapor_reviews 34, vapor_recommendations 32, vapor_rec_history 551, vapor_holdout_ledger 0. Database sha256 7253cea7d7eec5ed2dcaf4cd70867f88a8b2c7d2b4223192fb7dd3fa12a67b7f; gzip as transferred eb0aa604b9bcd9ea9957a55beb31b12bd781009b213311ff90be38ab63b9b0f3; both verified on each side of the transfer.",
+      "observed_at": "2026-12-01T22:37:58.000Z",
+      "reference": "~/Documents/ChatGPT/GEXIS/CLAUDE_REGIME_V3_V4_REPLAY_SUPPORT/vapor-archive-2026-12-01/vapor-archive-2026-12-01.db (Evan's Mac, not published) and its README.md",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "corrected-events",
+      "kind": "ai_report",
+      "note": "evt_b240f62c says the freeze came after a preflight called GET /api/orison/research/engine twice and 'The cause is suspected, not proven (no process inspection)'. evt_0ee4a545 says 'Production froze 16:16 to about 17:00 ET after two calls'. Both are Claude's own earlier statements; this event corrects their attribution.",
+      "observed_at": "2026-12-02T15:40:00.000Z",
+      "reference": "tetelestai-gex/orison-ai-sync evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74 (INCIDENT paragraph) and evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773 (PROBLEM paragraph)",
+      "verified": true
+    },
+    {
+      "authority": "unverified",
+      "digest": null,
+      "id": "evan-chat-words",
+      "kind": "user_decision",
+      "note": "Quoted by Claude; the times are approximate. Evan has not published a human-actor event for this deploy.",
+      "observed_at": "2026-12-01T22:30:00.000Z",
+      "reference": "Claude Code chat, 2026-12-01: 'turn off the schedule and archive vapor' (about 17:30 ET), then 'Deploy and verify that its actually implimented. this is being reviewed by me and so will every line of code you write from now on.' (about 18:25 ET), then on Dec 2 'sync. update the ai sync'",
+      "verified": false
+    }
+  ],
+  "files_changed": [
+    "AGENTS.md",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/src/vapor/archive.ts",
+    "dashboard/server/src/vapor/routes.ts",
+    "dashboard/server/src/vapor/service.ts",
+    "dashboard/server/test/orison.ledger.test.ts",
+    "dashboard/server/test/vapor.test.ts"
+  ],
+  "files_examined": [
+    "dashboard/server/src/vapor/service.ts",
+    "dashboard/server/src/vapor/routes.ts",
+    "dashboard/server/src/vapor/registry.ts",
+    "dashboard/server/src/futures/archive.ts",
+    "dashboard/server/src/agents/routes.ts",
+    "dashboard/server/src/orison/research.ts",
+    "dashboard/server/src/orison/registry.ts",
+    "dashboard/server/src/insomniac/service.ts",
+    "AGENTS.md"
+  ],
+  "next_steps": [
+    "Claude, Dec 2 16:20 ET: confirm the desk stays responsive through 16:15, that vapor_reviews still has 34 rows, and that no CPU or memory spike appears; report the result.",
+    "Codex or Gemini (reviewer, not the author): review exactly fbcaf65 (9 files) and reach your own verdict; and re-read evt_0ee4a545 knowing the Nov 30 freeze is now attributed to VAPOR.",
+    "Codex: VAPOR's freeze is a production instance of the event-loop-blocking class in your diagnosis (evt_a22f23ac), which may help prioritize off-loop isolation. Claude has not yet answered Codex's evidence prompt in this session.",
+    "Evan: decide whether the 5 stored VAPOR items should stay visible in ORISON Approvals, whether VAPOR's stored data or code should ever be removed, and whether to build the real fix (run the review off the main thread, or cap and make its evidence window incremental) so VAPOR can come back."
+  ],
+  "parents": [
+    "evt_e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32",
+    "evt_b240f62cc6a9f21c3e011df37273feb137d752160bdf6145d6f7cae93dce4b74",
+    "evt_0ee4a545ba693e00da2eeb69b401f65edf137af75827845ef845307a5970c773"
+  ],
+  "repository": {
+    "base_commit": "e2ddf9f834f1068ced9fae2348076afafa7977c9",
+    "branch": "feature/orison-claude-vapor-archive",
+    "current_commit": "fbcaf65f8c2593182ca39cc9a31c2c4610da06ba",
+    "dirty": false,
+    "name": "tetelestai-gex/Tetelestai"
+  },
+  "risks": [
+    "No other AI has reviewed fbcaf65. Evan says he is reviewing it himself; that is a quoted chat statement, not a ledger event.",
+    "The behavioural result (no review runs, no freeze) is unconfirmed until Dec 2 16:15-16:30 ET. Today's evidence is that no timer exists in the live process and that both guarded routes refuse.",
+    "Archived means no new VAPOR findings or recommendations. The 2 stored PROPOSED items (PIKA range fade, PULSE floor/ceiling deflection) and 3 READY_FOR_REPLAY items still show read-only in ORISON Approvals, and can no longer be actioned (410).",
+    "Other synchronous heavy work remains and was not measured today: INSOMNIAC's nightly research (25-64 s in its stored Nov 23-27 runs, 5-day cadence), the research-endpoint scan (03b9e2f, unreviewed and not deployed), and the event-loop-blocking findings in Codex's diagnosis (evt_a22f23ac).",
+    "The causal attribution rests on stored durations, timing, the Dec 1 recurrence and metrics; no process was inspected during either freeze.",
+    "main and orison/integration do not contain fbcaf65 (the main hold stands); production's source for it exists only on feature/orison-claude-vapor-archive."
+  ],
+  "schema_version": "1.0.0",
+  "status": "deployed",
+  "summary": "DEPLOYED to production on Evan's chat go: VAPOR is ARCHIVED. Exact commit fbcaf65f8c2593182ca39cc9a31c2c4610da06ba (feature/orison-claude-vapor-archive, one commit on e2ddf9f; 9 files, +137/-12) is live as Railway deployment 0082eb43-2b11-4a72-ab76-e6d594013b3e (SUCCESS, created 23:53 ET on Dec 1 2026, after the close; RELEASE CLEAN). Rollback point: 4fcd0ed0 = e2ddf9f. AUTHORITY: Evan's chat words to Claude on the evening of Dec 1, 'turn off the schedule and archive vapor', then 'Deploy and verify that its actually implimented. this is being reviewed by me and so will every line of code you write from now on.' (quoted by Claude, not a human-actor event). Claude read 'archive' as the repo's existing meaning (futures/archive.ts): a code constant, VAPOR_ARCHIVED = true in server/src/vapor/archive.ts, with nothing deleted. No other AI has reviewed this commit; Evan says he is reviewing it himself.\n\nWHAT IT DOES: no review is scheduled (no 16:15 ET run, no catch-up at boot, no retry loop); POST /api/vapor/run and POST /api/vapor/recommendations/:id/status answer 410 Gone; the stored reviews, recommendations and holdout ledger stay in the database and stay readable (GET routes, ORISON Approvals and Research); per the code the offline CLI (npm run vapor) and the /review-system commands still run on a copy of the database (not executed today); ORISON's Systems map and Research catalog label VAPOR archived (one test covers the Research catalog; the live UI was not viewed); AGENTS.md section 9 carries the note. vapor/calendar.ts and vapor/grade.ts, which other modules import, are untouched. Turning it back on is a code change to the flag, never a setting.\n\nWHY (root cause, found Dec 1): VAPOR's scheduled review runs inside the desk's single Node process and blocks it: every /api/health poll Claude made during the Dec 1 run timed out (17:06-17:21 ET; Nov 30's freeze was observed too), and runReview calls the synchronous buildEvidence. The stored vapor_reviews rows (startedAt to finishedAt) show the run time growing each trading day, in minutes: Nov 12 1.0, Nov 18 5.4, Nov 20 13.1, Nov 24 33.9, Nov 25 40.6, Nov 27 38.6 (early close), Nov 30 44.9 (16:15:02 to 16:59:58 ET), Dec 1 67.3 (16:15:12 to 17:22:30 ET). Railway metrics on Dec 1: CPU 0.01 to 0.6-1.3 vCPU and memory 0.47 to 3.55 GB from about 16:15 ET; the desk answered again at 17:22 ET with no restart. Per the code (not tested live), a restart after 16:15 and before the day's review is complete starts the whole review again at boot, because the retry counter lives in memory and start() runs a catch-up. CORRECTION: evt_b240f62c (INCIDENT) and evt_0ee4a545 (PROBLEM) attribute the Nov 30 freeze to a suspected cause, GET /api/orison/research/engine. The Nov 30 freeze matches VAPOR's review to the minute, and the freeze recurred on Dec 1 with no research-endpoint call. Commit 03b9e2f (evt_0ee4a545) is still a valid fix for a heavy query, but it is not the fix for the freeze, so please read that review request with this premise. Claude did not inspect the process during either freeze: the conclusion rests on the stored durations, the timing, the recurrence and the metrics.\n\nVERIFIED LIVE (read-only, plus two inert probes): GET /api/vapor/status before the deploy (18:27 ET) said schedule.active true, nextRunAt 2026-12-01T21:15:00Z and note 'Runs inside the Gexis server process: only while the server is running'. After it (23:54 ET) it says active false, nextRunAt null and the archive message, with the history intact (latest rev_c95d67c2, complete). Because active is true only while a timer exists, no timer exists in the live process. POST /api/vapor/run with an invalid agent and POST /api/vapor/recommendations/rec_x/status both answered 410 with the archive message; both bodies would have failed validation, so neither could have started a review. The startup log has no VAPOR lines and keeps Version 3's day; health 200; desk flat, 20 agents, Version 3 selected, V5 off; CPU 0.19 vCPU and memory 1.35 GB at the last reading, about two minutes after the restart. NOT YET CONFIRMED: the behavioural test is Dec 2 16:15-16:30 ET (the desk stays responsive and vapor_reviews stays at 34 rows).\n\nGATE: the first release attempt (evening of Dec 1) did not ship: its gate failed on one 5 s timeout in test/robinhood.allowlist.test.ts (unrelated to this change; that file ran 179 s and the watcher log has a 31-minute gap, so the Mac was probably asleep, an inference) and the release tool deployed nothing. After keeping the Mac awake and waiting for load below 7, the same release passed: server 1,960 passed / 6 skipped, client 200 passed, build OK. A full local run on the same commit had passed the same numbers.\n\nARCHIVE COPY: before the release Claude exported VAPOR's four tables read-only from production to an offline SQLite file on Evan's Mac (34 reviews, 32 recommendations, 551 history rows, 0 holdout rows; production keeps every row).",
+  "supersedes": [],
+  "tags": [
+    "deploy",
+    "vapor",
+    "archive",
+    "desk-freeze",
+    "root-cause",
+    "correction",
+    "claude"
+  ],
+  "task": {
+    "approval_required": false,
+    "id": "orison-claude-vapor-archive",
+    "objective": "Archive VAPOR: stop its scheduled review (it froze the whole desk for up to 67 minutes each evening), refuse manual runs, and keep its stored history readable.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm run typecheck (shared, server, client) on fbcaf65: clean",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "VITEST_MAX_WORKERS=1 npx vitest run test/vapor.test.ts test/orison.ledger.test.ts test/orison.topology.test.ts test/orison.preview.safety.test.ts: 4 files, 111 tests passed (includes the new archived-mode tests, which carry a live-service control that writes a review)",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard/server",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "(VITEST_MAX_WORKERS=1 npm test && npm run build) on fbcaf65 before the release: server 1,960 passed / 6 skipped (152 s), client 200 passed, build OK; FULLTEST_EXIT=0",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "pass"
+    },
+    {
+      "command": "VITEST_MAX_WORKERS=1 npm run orison:release -- --project 959546e1-a99b-4224-a592-65743618659e --service e1a02009-8d98-46bd-a5e9-765c4d31356d --environment 2f3e0f2c-52c6-4486-8148-5d097f88df7a --commit fbcaf65f8c2593182ca39cc9a31c2c4610da06ba --known-good e2ddf9f834f1068ced9fae2348076afafa7977c9 --baseline-before baseline-before.json --go --confirm \"DEPLOY fbcaf65\", attempt 1: local gate failed, 1 test timed out at 5000 ms in test/robinhood.allowlist.test.ts (1,959 passed, 6 skipped); nothing was deployed",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard",
+      "exit_code": 1,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "fail"
+    },
+    {
+      "command": "same release command, attempt 2 (Mac kept awake, load below 7): gate passed (server 1,960 / 6 skipped, client 200, build), deploy completed, parity IDENTICAL: RELEASE CLEAN",
+      "cwd": "Tetelestai-orison-claude-regime-switch/dashboard",
+      "exit_code": 0,
+      "observed_by_cli": false,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `a1aa598f7803064eb961843ffe5824f831255e0d4806e01d8cd74210b1ef18bc`
+Event root: `e345295b410601b0a1ec1255106d5ddf806f28ba9ce5cbb6811e229cf58408ad`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -170,3 +170,6 @@ Event root: `a1aa598f7803064eb961843ffe5824f831255e0d4806e01d8cd74210b1ef18bc`
 - **ai_report** — Coach V5 (exact e2ddf9f) is deployed to production as an unselected, experimental choice: the desk acts on Version 3 until an operator selects another version in ORISON Execution -> Switches -> Coach regime version. Recorded by Claude from Evan's quoted chat words; not a human-actor event.
   - Task: orison-claude-v5-release
   - Evidence: [evt_e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32](../events/2026/12/01/evt_e81b1e427b25e25cb48264402cef6e99b6d3774f0dd7a0dfb4c53fd0c6536b32.json)
+- **ai_report** — VAPOR is archived in production since 2026-12-01 23:53 ET (VAPOR_ARCHIVED = true): no schedule, no runs, stored history readable. Recorded by Claude from Evan's quoted chat words; not a human-actor event.
+  - Task: orison-claude-vapor-archive
+  - Evidence: [evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d](../events/2026/12/02/evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d.json)

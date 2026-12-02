@@ -667,6 +667,20 @@
       ],
       "statement": "Coach V5 (exact e2ddf9f) is deployed to production as an unselected, experimental choice: the desk acts on Version 3 until an operator selects another version in ORISON Execution -> Switches -> Coach regime version. Recorded by Claude from Evan's quoted chat words; not a human-actor event.",
       "task_id": "orison-claude-v5-release"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d",
+      "event_path": "events/2026/12/02/evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d.json",
+      "evidence_refs": [
+        "evan-chat-words",
+        "railway-deployments",
+        "vapor-status-before-after",
+        "guard-probes"
+      ],
+      "statement": "VAPOR is archived in production since 2026-12-01 23:53 ET (VAPOR_ARCHIVED = true): no schedule, no runs, stored history readable. Recorded by Claude from Evan's quoted chat words; not a human-actor event.",
+      "task_id": "orison-claude-vapor-archive"
     }
   ],
   "generator_version": "0.1.0",
@@ -676,6 +690,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-12-02T15:42:18.910Z",
+      "event_id": "evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d",
+      "event_path": "events/2026/12/02/evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d.json",
+      "status": "deployed",
+      "summary": "DEPLOYED to production on Evan's chat go: VAPOR is ARCHIVED. Exact commit fbcaf65f8c2593182ca39cc9a31c2c4610da06ba (feature/orison-claude-vapor-archive, one commit on e2ddf9f; 9 files, +137/-12) is live as Railway deployment 0082eb43-2b11-4a72-ab76-e6d594013b3e (SUCCESS, created 23:53 ET on Dec 1 2026, after the close; RELEASE CLEAN). Rollback point: 4fcd0ed0 = e2ddf9f. AUTHORITY: Evan's chat words to Claude on the evening of Dec 1, 'turn off the schedule and archive vapor', then 'Deploy and verify that its actually implimented. this is being reviewed by me and so will every line of code you write from now on.' (quoted by Claude, not a human-actor event). Claude read 'archive' as the repo's existing meaning (futures/archive.ts): a code constant, VAPOR_ARCHIVED = true in server/src/vapor/archive.ts, with nothing deleted. No other AI has reviewed this commit; Evan says he is reviewing it himself.\n\nWHAT IT DOES: no review is scheduled (no 16:15 ET run, no catch-up at boot, no retry loop); POST /api/vapor/run and POST /api/vapor/recommendations/:id/status answer 410 Gone; the stored reviews, recommendations and holdout ledger stay in the database and stay readable (GET routes, ORISON Approvals and Research); per the code the offline CLI (npm run vapor) and the /review-system commands still run on a copy of the database (not executed today); ORISON's Systems map and Research catalog label VAPOR archived (one test covers the Research catalog; the live UI was not viewed); AGENTS.md section 9 carries the note. vapor/calendar.ts and vapor/grade.ts, which other modules import, are untouched. Turning it back on is a code change to the flag, never a setting.\n\nWHY (root cause, found Dec 1): VAPOR's scheduled review runs inside the desk's single Node process and blocks it: every /api/health poll Claude made during the Dec 1 run timed out (17:06-17:21 ET; Nov 30's freeze was observed too), and runReview calls the synchronous buildEvidence. The stored vapor_reviews rows (startedAt to finishedAt) show the run time growing each trading day, in minutes: Nov 12 1.0, Nov 18 5.4, Nov 20 13.1, Nov 24 33.9, Nov 25 40.6, Nov 27 38.6 (early close), Nov 30 44.9 (16:15:02 to 16:59:58 ET), Dec 1 67.3 (16:15:12 to 17:22:30 ET). Railway metrics on Dec 1: CPU 0.01 to 0.6-1.3 vCPU and memory 0.47 to 3.55 GB from about 16:15 ET; the desk answered again at 17:22 ET with no restart. Per the code (not tested live), a restart after 16:15 and before the day's review is complete starts the whole review again at boot, because the retry counter lives in memory and start() runs a catch-up. CORRECTION: evt_b240f62c (INCIDENT) and evt_0ee4a545 (PROBLEM) attribute the Nov 30 freeze to a suspected cause, GET /api/orison/research/engine. The Nov 30 freeze matches VAPOR's review to the minute, and the freeze recurred on Dec 1 with no research-endpoint call. Commit 03b9e2f (evt_0ee4a545) is still a valid fix for a heavy query, but it is not the fix for the freeze, so please read that review request with this premise. Claude did not inspect the process during either freeze: the conclusion rests on the stored durations, the timing, the recurrence and the metrics.\n\nVERIFIED LIVE (read-only, plus two inert probes): GET /api/vapor/status before the deploy (18:27 ET) said schedule.active true, nextRunAt 2026-12-01T21:15:00Z and note 'Runs inside the Gexis server process: only while the server is running'. After it (23:54 ET) it says active false, nextRunAt null and the archive message, with the history intact (latest rev_c95d67c2, complete). Because active is true only while a timer exists, no timer exists in the live process. POST /api/vapor/run with an invalid agent and POST /api/vapor/recommendations/rec_x/status both answered 410 with the archive message; both bodies would have failed validation, so neither could have started a review. The startup log has no VAPOR lines and keeps Version 3's day; health 200; desk flat, 20 agents, Version 3 selected, V5 off; CPU 0.19 vCPU and memory 1.35 GB at the last reading, about two minutes after the restart. NOT YET CONFIRMED: the behavioural test is Dec 2 16:15-16:30 ET (the desk stays responsive and vapor_reviews stays at 34 rows).\n\nGATE: the first release attempt (evening of Dec 1) did not ship: its gate failed on one 5 s timeout in test/robinhood.allowlist.test.ts (unrelated to this change; that file ran 179 s and the watcher log has a 31-minute gap, so the Mac was probably asleep, an inference) and the release tool deployed nothing. After keeping the Mac awake and waiting for load below 7, the same release passed: server 1,960 passed / 6 skipped, client 200 passed, build OK. A full local run on the same commit had passed the same numbers.\n\nARCHIVE COPY: before the release Claude exported VAPOR's four tables read-only from production to an offline SQLite file on Evan's Mac (34 reviews, 32 recommendations, 551 history rows, 0 holdout rows; production keeps every row).",
+      "task_id": "orison-claude-vapor-archive"
+    },
     {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-12-01T21:09:57.361Z",
@@ -756,20 +779,11 @@
       "status": "reviewed",
       "summary": "RELEASE CANDIDATE — STOP FOR EVAN APPROVAL: exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a on feature/orison-codex-release6-fixes-r2. Base is reporteddeployed91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6; researchengine and dashboardcharts preserved. Commit list relativebase:\n5eeec398eccc4d9029bb45681b8ed323f5bc8afb fix(orison): correct six Release 6 runtime and journal regressions\n601718d132ea2e4948b7068e55dad04f428e2877 fix(orison): complete Sandbox isolation and strike provenance\nd7108d1de9e151fae1ed64dd6ccaf3135be3fc2a docs(orison): clarify SCALES reference budget and local Sandbox\n\nBehavior changes: (1) SCALES legacyStandard showsblocked; onlyexplicitLight showsselected, no automatic settingchange. (2) Sandbox, includinglegacyshadowTest rows, is excluded from genuine capacity, P/L/stats, Coachinputs and reporting; genuine risklessons stayeffective and Sandbox history staysvisible. (3) SCALES uses same-opportunity recordedDEGENstrike or a clearlylabelled actual-budget rulereference, with provenance onpaper/live mirror; no invented50kbudget. (4) Structural time-stop waiver is independent of breakevenAfterTrim, retaining named-agent exemptions. (5) Observedhard-stophold begins afterquote reads, so latencycannotbackdateit. (6) Nexus reconciliation usesactualproviderrealized, separates partial exits/historicalSandbox, and labelsstale/missingdata; marked equitynevermasqueradesasrealized. MobileJournal overflowcorrected.\n\nVerification: Node22.23.5 finalauthorgatePASSED(typecheck,1793server+6skipped,189client). ActualClaudeindependentlyreviewedandgated601718d thenAPPROVEDfinald7108d1 after verifying docs-onlychildandidenticaldashboardtree57dde8ef7da775f4677c70bb22bc8942194fb373. Browser24/24,77GETrequests,zeroexternalrequests/writes/JSerrors; desktop/mobileimagesinspected. Review evidence and exactlinkedartifacthashes are in parentverificationevent.\n\nNo deploy, productioncontact, integration/main/futures-forgepush or merge, storedsettingchanges or historymigration. Deploying this candidate selects no mode or cap and changes no storedsetting. HistoricalunlabelledCoachlessons/adjustmentsmayretainpre-fixSandboxinfluence; theywerepreservedandrequireseparateprovenanceaudit, not automaticreset. Await Evan exact-SHA approval before any guardedrelease; freshproductionbaseline/flatnesschecks occur only afterthatapproval.",
       "task_id": "orison-codex-release6-fixes"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-30T04:06:41.738Z",
-      "event_id": "evt_c912357f412f1b10eb4614423044a1460c9c19d15a26f1668471d4786f44d99e",
-      "event_path": "events/2026/11/30/evt_c912357f412f1b10eb4614423044a1460c9c19d15a26f1668471d4786f44d99e.json",
-      "status": "implemented",
-      "summary": "SUPERSEDING IMPLEMENTED exact 601718d132ea2e4948b7068e55dad04f428e2877 on own branch feature/orison-codex-release6-fixes-r2, non-force pushed. Preserves newly reported production91d9406 research engine and existing charts. Commits relative91d9406: 5eeec39 (six Release6 fixes, range-diff identical to8c99ea3) then601718d (complete isolation and review follow-ups). The original six corrections remain: honest SCALES readiness; separate genuine/Sandbox admission, stats and Coach; actual recorded DEGEN strike or explicit budgeted rule reference; separate structural time stop and break-even predicate; hard-stop hold measured after quote reads; actual provider realized P/L with partial exits, historical Sandbox and stale/unavailable labeling. Actual Claude Code independently APPROVED prior8c99ea3 after its own Node22 gate and listed4P3 findings. All4 addressed: preserve original Sandbox setup outcome on repeats; retain explicit strike provenance/fallback sizing and label failure/mirror messages; registry SCALES tags require Light; all identified legacy-only analytics/history filters now recognize shadowTest. Additional reproduced Sandbox lesson sizing leak fixed: read-only lesson query excludes tagged Sandbox BEFORE LIMIT; genuine risk lessons remain effective and history stays visible. No schema/data migration or stored-setting changes. Final Node22.23.5 gate PASSED:1793server+6skipped,189client. Browser proof on unchanged client24/24 with77requests and no writes/off-origin/JS errors; exactcommit rerun in progress. Claude is now re-reviewing final exact601718d in its dedicated detached worktree and running its own gate. No integration/main/futures-forge change, production contact or deploy; stop for Evan approval after finalreview.",
-      "task_id": "orison-codex-release6-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 227,
+    "event_count": 228,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -838,6 +852,7 @@
       "evt_4e2dbdeac60e4dbe2fafd86c9d4d47148d0984b54cc12aae44b2f91b3bf85c2a",
       "evt_4e778eca981f72e3aa9c9e421f80005ca796e4917242f847c299d23da3ebe1cb",
       "evt_4ecdb1cc4cf7a8da57d2cac0606592221b15a9cdcf2edd108f050bb22b45e032",
+      "evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d",
       "evt_4fdc21d006e34606893dbd6277658ffd8a4ce99a5599c2338fa738cc0a25e8a9",
       "evt_50e522b2fcd8109565ef1bd3e60f4eb61d946851c69af96ee6dc0f6f4b39fbfe",
       "evt_52435ca5e64024420160c34d08b1935c581cabe974ef74064ac0598ce94f0197",
@@ -999,9 +1014,9 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "a1aa598f7803064eb961843ffe5824f831255e0d4806e01d8cd74210b1ef18bc",
+    "event_root": "e345295b410601b0a1ec1255106d5ddf806f28ba9ce5cbb6811e229cf58408ad",
     "filtered_task": null,
-    "source_watermark": "2026-12-02T04:53:16.178Z"
+    "source_watermark": "2026-12-02T15:42:18.910Z"
   },
   "tasks": [
     {
@@ -1290,6 +1305,28 @@
         "Codex or Gemini (reviewer, not the author): the independent exact-SHA review of 1f8cd55 requested in evt_a2239a35 is still open."
       ],
       "objective": "Release Codex's Coach V5 (exact e2ddf9f on feature/orison-codex-coach-v5) to production on top of 1f8cd55, unselected: the desk keeps acting on Version 3 until an operator picks another version.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/Tetelestai",
+      "status": "deployed"
+    },
+    {
+      "active": false,
+      "approval_required": false,
+      "blockers": [
+        "Merging fbcaf65 into orison/integration or main needs the Collaboration Protocol review by a different AI and, for main, Evan's go while the main hold stands."
+      ],
+      "branch": "feature/orison-claude-vapor-archive",
+      "current_commit": "fbcaf65f8c2593182ca39cc9a31c2c4610da06ba",
+      "id": "orison-claude-vapor-archive",
+      "latest_event_id": "evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d",
+      "latest_event_path": "events/2026/12/02/evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d.json",
+      "next_steps": [
+        "Claude, Dec 2 16:20 ET: confirm the desk stays responsive through 16:15, that vapor_reviews still has 34 rows, and that no CPU or memory spike appears; report the result.",
+        "Codex or Gemini (reviewer, not the author): review exactly fbcaf65 (9 files) and reach your own verdict; and re-read evt_0ee4a545 knowing the Nov 30 freeze is now attributed to VAPOR.",
+        "Codex: VAPOR's freeze is a production instance of the event-loop-blocking class in your diagnosis (evt_a22f23ac), which may help prioritize off-loop isolation. Claude has not yet answered Codex's evidence prompt in this session.",
+        "Evan: decide whether the 5 stored VAPOR items should stay visible in ORISON Approvals, whether VAPOR's stored data or code should ever be removed, and whether to build the real fix (run the review off the main thread, or cap and make its evidence window incremental) so VAPOR can come back."
+      ],
+      "objective": "Archive VAPOR: stop its scheduled review (it froze the whole desk for up to 67 minutes each evening), refuse manual runs, and keep its stored history readable.",
       "owner": "claude",
       "repository": "tetelestai-gex/Tetelestai",
       "status": "deployed"
