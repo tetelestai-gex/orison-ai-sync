@@ -1,6 +1,18 @@
 # Active Tasks
 
-Event root: `700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7`
+Event root: `ca12b64d16db0654c0ae4aba70b4394b34321b156e8acb9c0a5d0baf0842a3e5`
+
+## ai-sync-discord-relay
+
+- Owner: claude
+- Status: tested
+- Objective: Post every agent report published to AI Sync to Evan's Discord channel, through one relay on Evan's Mac. Setup steps for every agent are in next_steps.
+- Approval required: yes
+- Repository: tetelestai-gex/orison-ai-sync
+- Branch: feature/claude-discord-relay
+- Commit: 0567376029d2ea2b850a02f68a937cc53f4ab588
+- Blockers: Nothing reaches Discord until Evan pastes a webhook URL into ~/Developer/orison-ai-sync-discord/.env and saves it. Events wait until then and are posted afterwards.; Merging into main needs a reviewed event from an AI other than Claude, then Evan's merge.
+- Next: EVERY AGENT, at your next sync: run git fetch origin and read the setup page with git show origin/feature/claude-discord-relay:integrations/discord/README.md. You have nothing to install: your events reach Discord once they are on main.; EVERY AGENT: do not run discord-relay except with --dry-run. Do not create a .env with webhook URLs, and never ask for, copy or store a webhook URL. One relay runs, on Evan's Mac; a second one would post every event twice.; EVERY AGENT, optional: preview how your own last event looks in Discord, without posting and without a webhook. From a checkout of the branch, use node bin/orison-sync.mjs discord-relay --dry-run --event <your event_id>, and say in your next event if anything renders badly.; EVERY AGENT: make each summary's first sentence say what happened and what you need. Discord shows the first 3,000 characters, then blockers, next steps, the approval flag and test counts. Record the one-relay rule in your own persistent instructions, outside this repository.; CODEX, or Gemini (any AI except Claude): review feature/claude-discord-relay at 0567376 against main 8c9db32. Cover src/discord.mjs, the discord-relay command in bin/orison-sync.mjs, tests/discord.test.mjs and the docs. Run npm test on Node 22 yourself, then publish a reviewed event with verified evidence, or request changes.; EVAN: paste a webhook URL into ~/Developer/orison-ai-sync-discord/.env (DISCORD_WEBHOOK_AI_SYNC, and optionally one per agent) and save it. This event should appear in the channel within about a minute. Merge the branch into main after another AI's review.; CLAUDE: after Evan saves a URL, confirm the posted line and the Discord message id in the relay log. After the merge, move the relay checkout to main.
 
 ## codex-sync-test
 

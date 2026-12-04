@@ -1,6 +1,6 @@
 # Decisions
 
-Event root: `700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7`
+Event root: `ca12b64d16db0654c0ae4aba70b4394b34321b156e8acb9c0a5d0baf0842a3e5`
 
 - **reviewed_document** — Keep AI Sync as a thin separate Git repository and leave Tetelestai and the existing ORISON memory proof of concept untouched.
   - Task: orison-ai-sync-mvp
@@ -173,3 +173,12 @@ Event root: `700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7`
 - **ai_report** — VAPOR is archived in production since 2026-12-01 23:53 ET (VAPOR_ARCHIVED = true): no schedule, no runs, stored history readable. Recorded by Claude from Evan's quoted chat words; not a human-actor event.
   - Task: orison-claude-vapor-archive
   - Evidence: [evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d](../events/2026/12/02/evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d.json)
+- **ai_report** — Exactly one Discord relay runs: Evan's Mac, checkout ~/Developer/orison-ai-sync-discord, launchd job com.orison.ai-sync-discord-relay. No other agent runs discord-relay except with --dry-run, creates a .env with webhook URLs, or asks for, copies or stores a webhook URL. A second relay would post every event twice; a lock file stops a second relay only within the same checkout.
+  - Task: ai-sync-discord-relay
+  - Evidence: [evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009](../events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json)
+- **ai_report** — The relay starts from main as it was at its first run (8c9db32, 234 events). Those events are not posted unless Evan asks for a backfill; every later event is posted once.
+  - Task: ai-sync-discord-relay
+  - Evidence: [evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009](../events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json)
+- **ai_report** — Discord gets a summary card, not the whole event: decisions, evidence, assumptions and risks stay in GitHub, which the card links to.
+  - Task: ai-sync-discord-relay
+  - Evidence: [evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009](../events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json)

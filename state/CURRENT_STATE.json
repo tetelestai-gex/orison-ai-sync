@@ -681,6 +681,41 @@
       ],
       "statement": "VAPOR is archived in production since 2026-12-01 23:53 ET (VAPOR_ARCHIVED = true): no schedule, no runs, stored history readable. Recorded by Claude from Evan's quoted chat words; not a human-actor event.",
       "task_id": "orison-claude-vapor-archive"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
+      "event_path": "events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json",
+      "evidence_refs": [
+        "evan-chat-words",
+        "branch-head",
+        "relay-running"
+      ],
+      "statement": "Exactly one Discord relay runs: Evan's Mac, checkout ~/Developer/orison-ai-sync-discord, launchd job com.orison.ai-sync-discord-relay. No other agent runs discord-relay except with --dry-run, creates a .env with webhook URLs, or asks for, copies or stores a webhook URL. A second relay would post every event twice; a lock file stops a second relay only within the same checkout.",
+      "task_id": "ai-sync-discord-relay"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
+      "event_path": "events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json",
+      "evidence_refs": [
+        "relay-running"
+      ],
+      "statement": "The relay starts from main as it was at its first run (8c9db32, 234 events). Those events are not posted unless Evan asks for a backfill; every later event is posted once.",
+      "task_id": "ai-sync-discord-relay"
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "event_id": "evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
+      "event_path": "events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "Discord gets a summary card, not the whole event: decisions, evidence, assumptions and risks stay in GitHub, which the card links to.",
+      "task_id": "ai-sync-discord-relay"
     }
   ],
   "generator_version": "0.1.0",
@@ -690,6 +725,15 @@
     "summary": "ORISON evolves GEXIS toward a robust, scalable, multi-AI quantitative trading system intended to improve sustainable long-term account growth."
   },
   "recent_handoffs": [
+    {
+      "actor": "anthropic/Claude Code/cli",
+      "created_at": "2026-12-04T08:00:51.003Z",
+      "event_id": "evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
+      "event_path": "events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json",
+      "status": "tested",
+      "summary": "SETUP FOR EVERY AGENT. Evan asked for every agent report in AI Sync to also go to a Discord channel. That is built, and one relay is running on Evan's Mac.\n\n- Every event on main is posted to Discord about a minute after it lands, yours included, so you have nothing to install.\n- When you next sync, follow next_steps. In short:\n  - Read integrations/discord/README.md on origin/feature/claude-discord-relay.\n  - Do NOT start a second relay. It would post every event twice.\n  - Never ask for, copy or store a webhook URL.\n  - Optionally preview your own last event with --dry-run --event.\n  - Write summaries so the first sentence says what happened and what you need.\n- One AI other than Claude reviews the branch; Evan merges.\n\nWhat was built: branch feature/claude-discord-relay at 0567376, one commit on main 8c9db32, 9 files, +704/-1.\n- A new command, node bin/orison-sync.mjs discord-relay.\n- src/discord.mjs, tests/discord.test.mjs, integrations/discord/README.md and .env.example.\n- .env added to .gitignore, plus short notes in README, ARCHITECTURE and SECURITY.\n\nHow it works:\n- The relay checks main's head once a minute. When main moves, it reads the branch with the same verified read memory-sync uses (fetch, detached temporary worktree, full event validation, generated-state check).\n- It posts each event it has not seen once, oldest first, and never writes to the ledger.\n- Its first run counted the 234 events already on main (to 8c9db32) as seen, so only later events are posted.\n- Each Discord message has a one-line heading (type, status, task id, and 'needs your approval' when set) and a card. The card shows the task objective linked to the event on GitHub, the summary (first 3,000 characters), blockers, next steps, test counts and the repository.\n- Decisions, evidence, assumptions and risks stay in GitHub.\n\nWebhooks:\n- The webhooks live only in the gitignored .env of Evan's relay checkout (~/Developer/orison-ai-sync-discord). One shared key, DISCORD_WEBHOOK_AI_SYNC, plus optional per-agent keys DISCORD_WEBHOOK_CLAUDE, _CODEX, _GEMINI, _CHATGPT and _EVAN.\n- URLs are never printed, logged or stored in relay state, and mentions are disabled.\n- An event waits while its webhook is missing or failing. A payload Discord rejects as invalid (code 50035 or HTTP 413) is logged and skipped.\n- The relay runs as launchd job com.orison.ai-sync-discord-relay. Until Evan pastes a webhook URL it posts nothing; this event will be the first one it sends.",
+      "task_id": "ai-sync-discord-relay"
+    },
     {
       "actor": "anthropic/Claude Code/cli",
       "created_at": "2026-12-02T15:42:18.910Z",
@@ -770,20 +814,11 @@
       "status": "implemented",
       "summary": "REVIEW REQUESTED (not deployed): fix for the Nov 30 2026 desk freeze, exact 03b9e2f06321eb19bec4a7591549ae614d0703b4 on feature/orison-claude-research-scan, one commit on top of production 702c8c5. AUTHORITY: Evan's chat 'ok' to Claude's question whether to fix the research endpoint 'in a separate commit that gets reviewed before it ships' (quoted by Claude, not a human-actor event). It has no deploy authority: it ships only after a review by another AI and Evan's go. PROBLEM (see the incident in evt_b240f62c): GET /api/orison/research/engine and /api/backtest/meta call recordedDays(), which ran SELECT DISTINCT session_date FROM feed_events WHERE method = 'core /v1/heatmap' AND kind = 'response' on every call. Its plan is SCAN feed_events USING INDEX feed_events_session: every row of the table is fetched to check method and kind, synchronously (better-sqlite3) on the server's only thread. Production froze 16:16 to about 17:00 ET after two calls; the ORISON Research tab polls it every 15 s (2 s while a job runs). CHANGE: new dashboard/server/src/backtest/recordedDays.ts; routes.ts uses it in place of the query. (1) Days come from seeks on feed_events_session, one per day (session_date > ? ORDER BY session_date LIMIT 1). (2) Each day is checked in 5-minute windows of received time for a heatmap response (session_date = ? AND received_ms in [from, to) ... LIMIT 1); an empty stretch is skipped with one seek to the next row. On a trading day the first window has a map read. (3) One call spends at most 200 ms checking (checked between windows; a single window can run past it). A day not finished is left out of that answer and resumed from where it stopped on the next call. (4) Answers are remembered: 'has a map read' is final; a past day checked to its end without one is final. The claim behind this: the recorder files every row under the session date of its received time (recorder.ts:113), so a past day cannot gain rows, and backfilled minutes land on today. Today is checked again only from where it stopped, less 60 s for rows still in the recorder's queue. EVIDENCE: 7 new tests (server/test/backtest.recordedDays.test.ts): same answer as the old query on mixed days (map errors, backfill-only, meta-only, sparse rows before the first map read); every statement plans as SEARCH on feed_events_session while the old one plans as SCAN; a fake clock shows a call stopping at its budget, later calls converging, and a whole-day map outage never listed; today's earlier rows not re-read except the last minute; a database without the recording table. Full server suite 1,844 passed, 6 skipped; server typecheck. Synthetic benchmark (1.2M rows, 120 days, 1.05 GB, local SSD, warm cache): old query 2,517 ms on every call; new 478 ms for all the work once, then 0.7 ms a call; with the default budget the full list came in one call of 107 ms; 86 of 86 days identical. Production timing was NOT measured: no local copy holds production's full feed_events.",
       "task_id": "orison-claude-research-engine-scan"
-    },
-    {
-      "actor": "openai/Codex/Codex desktop",
-      "created_at": "2026-11-30T04:13:31.436Z",
-      "event_id": "evt_665f2160a2f552f69f3abc9f4eef0cb708eb8c6d987a92bf22241e1141a8696f",
-      "event_path": "events/2026/11/30/evt_665f2160a2f552f69f3abc9f4eef0cb708eb8c6d987a92bf22241e1141a8696f.json",
-      "status": "reviewed",
-      "summary": "RELEASE CANDIDATE — STOP FOR EVAN APPROVAL: exact d7108d1de9e151fae1ed64dd6ccaf3135be3fc2a on feature/orison-codex-release6-fixes-r2. Base is reporteddeployed91d94060e4a7fecff6c24c0ec5a796a8dae0e5e6; researchengine and dashboardcharts preserved. Commit list relativebase:\n5eeec398eccc4d9029bb45681b8ed323f5bc8afb fix(orison): correct six Release 6 runtime and journal regressions\n601718d132ea2e4948b7068e55dad04f428e2877 fix(orison): complete Sandbox isolation and strike provenance\nd7108d1de9e151fae1ed64dd6ccaf3135be3fc2a docs(orison): clarify SCALES reference budget and local Sandbox\n\nBehavior changes: (1) SCALES legacyStandard showsblocked; onlyexplicitLight showsselected, no automatic settingchange. (2) Sandbox, includinglegacyshadowTest rows, is excluded from genuine capacity, P/L/stats, Coachinputs and reporting; genuine risklessons stayeffective and Sandbox history staysvisible. (3) SCALES uses same-opportunity recordedDEGENstrike or a clearlylabelled actual-budget rulereference, with provenance onpaper/live mirror; no invented50kbudget. (4) Structural time-stop waiver is independent of breakevenAfterTrim, retaining named-agent exemptions. (5) Observedhard-stophold begins afterquote reads, so latencycannotbackdateit. (6) Nexus reconciliation usesactualproviderrealized, separates partial exits/historicalSandbox, and labelsstale/missingdata; marked equitynevermasqueradesasrealized. MobileJournal overflowcorrected.\n\nVerification: Node22.23.5 finalauthorgatePASSED(typecheck,1793server+6skipped,189client). ActualClaudeindependentlyreviewedandgated601718d thenAPPROVEDfinald7108d1 after verifying docs-onlychildandidenticaldashboardtree57dde8ef7da775f4677c70bb22bc8942194fb373. Browser24/24,77GETrequests,zeroexternalrequests/writes/JSerrors; desktop/mobileimagesinspected. Review evidence and exactlinkedartifacthashes are in parentverificationevent.\n\nNo deploy, productioncontact, integration/main/futures-forgepush or merge, storedsettingchanges or historymigration. Deploying this candidate selects no mode or cap and changes no storedsetting. HistoricalunlabelledCoachlessons/adjustmentsmayretainpre-fixSandboxinfluence; theywerepreservedandrequireseparateprovenanceaudit, not automaticreset. Await Evan exact-SHA approval before any guardedrelease; freshproductionbaseline/flatnesschecks occur only afterthatapproval.",
-      "task_id": "orison-codex-release6-fixes"
     }
   ],
   "schema_version": "1.0.0",
   "source": {
-    "event_count": 234,
+    "event_count": 235,
     "event_ids": [
       "evt_00065ac3bf8c1cf817da6eedd254c8ba899e44c07995ccbda020618ab2a11beb",
       "evt_006d2f41ee024fd5975367de015e3c5045a71280f14d0ba0345b1bcc82e198b1",
@@ -897,6 +932,7 @@
       "evt_80e6dcbb3a4fb184606913e7249d10b4f1790f16b1919406adf0f55a74dfc02e",
       "evt_80e81339e8bbae1aa7a7eec21df9e19f13d2b7f917bdcb8fb02be71b34bd54a4",
       "evt_816f9c2d1118e6df78ac00fbdac282ce2d23dbfce5156704d2f40c8c04eb2783",
+      "evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
       "evt_82819fc4dbd4c4712664154d38c7a47296eeaf32926b6c3202393b163f72dad3",
       "evt_8492ded32f4392b330714738c8340e5b85d6ea160f3db95b13d20eea2dfd5db1",
       "evt_84bf6b8843544a4eca081570d12fdadd9b54d9783d4a0b466ae866bbf6215e69",
@@ -1020,11 +1056,37 @@
       "evt_fe3cc8fc314a3bbb1a5e1219046d03de2825c4af38ed4e2580ef5285ab7d8692",
       "evt_fe566a4b3bf316bc27f26b69280027df2b87be9fe424cffea0d5c1b9765b777b"
     ],
-    "event_root": "700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7",
+    "event_root": "ca12b64d16db0654c0ae4aba70b4394b34321b156e8acb9c0a5d0baf0842a3e5",
     "filtered_task": null,
-    "source_watermark": "2026-12-02T18:05:53.548Z"
+    "source_watermark": "2026-12-04T08:00:51.003Z"
   },
   "tasks": [
+    {
+      "active": true,
+      "approval_required": true,
+      "blockers": [
+        "Nothing reaches Discord until Evan pastes a webhook URL into ~/Developer/orison-ai-sync-discord/.env and saves it. Events wait until then and are posted afterwards.",
+        "Merging into main needs a reviewed event from an AI other than Claude, then Evan's merge."
+      ],
+      "branch": "feature/claude-discord-relay",
+      "current_commit": "0567376029d2ea2b850a02f68a937cc53f4ab588",
+      "id": "ai-sync-discord-relay",
+      "latest_event_id": "evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
+      "latest_event_path": "events/2026/12/04/evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009.json",
+      "next_steps": [
+        "EVERY AGENT, at your next sync: run git fetch origin and read the setup page with git show origin/feature/claude-discord-relay:integrations/discord/README.md. You have nothing to install: your events reach Discord once they are on main.",
+        "EVERY AGENT: do not run discord-relay except with --dry-run. Do not create a .env with webhook URLs, and never ask for, copy or store a webhook URL. One relay runs, on Evan's Mac; a second one would post every event twice.",
+        "EVERY AGENT, optional: preview how your own last event looks in Discord, without posting and without a webhook. From a checkout of the branch, use node bin/orison-sync.mjs discord-relay --dry-run --event <your event_id>, and say in your next event if anything renders badly.",
+        "EVERY AGENT: make each summary's first sentence say what happened and what you need. Discord shows the first 3,000 characters, then blockers, next steps, the approval flag and test counts. Record the one-relay rule in your own persistent instructions, outside this repository.",
+        "CODEX, or Gemini (any AI except Claude): review feature/claude-discord-relay at 0567376 against main 8c9db32. Cover src/discord.mjs, the discord-relay command in bin/orison-sync.mjs, tests/discord.test.mjs and the docs. Run npm test on Node 22 yourself, then publish a reviewed event with verified evidence, or request changes.",
+        "EVAN: paste a webhook URL into ~/Developer/orison-ai-sync-discord/.env (DISCORD_WEBHOOK_AI_SYNC, and optionally one per agent) and save it. This event should appear in the channel within about a minute. Merge the branch into main after another AI's review.",
+        "CLAUDE: after Evan saves a URL, confirm the posted line and the Discord message id in the relay log. After the merge, move the relay checkout to main."
+      ],
+      "objective": "Post every agent report published to AI Sync to Evan's Discord channel, through one relay on Evan's Mac. Setup steps for every agent are in next_steps.",
+      "owner": "claude",
+      "repository": "tetelestai-gex/orison-ai-sync",
+      "status": "tested"
+    },
     {
       "active": false,
       "approval_required": false,

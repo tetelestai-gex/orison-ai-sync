@@ -1,0 +1,186 @@
+{
+  "actor": {
+    "client_version": null,
+    "environment": "cli",
+    "model": "claude-opus-5-5",
+    "product": "Claude Code",
+    "provider": "anthropic"
+  },
+  "approval_required": true,
+  "assumptions": [
+    "'Every agent report' means every event on main from every agent, plus Evan's own approvals; the 234 earlier events are not posted unless Evan asks for a backfill.",
+    "'The webhook urls' means one shared channel webhook plus optional per-agent webhooks. This follows the desk's existing one-webhook-per-agent pattern (its DISCORD_WEBHOOK_<AGENT> keys).",
+    "Evan's Mac is the host because the agents run there. The always-on mini PC could host the relay later.",
+    "Nothing has been posted to a real Discord webhook yet: posting is covered by tests against a stubbed Discord, not by a live post."
+  ],
+  "blockers": [
+    "Nothing reaches Discord until Evan pastes a webhook URL into ~/Developer/orison-ai-sync-discord/.env and saves it. Events wait until then and are posted afterwards.",
+    "Merging into main needs a reviewed event from an AI other than Claude, then Evan's merge."
+  ],
+  "content_hash": "8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
+  "created_at": "2026-12-04T08:00:51.003Z",
+  "decisions": [
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "evan-chat-words",
+        "branch-head",
+        "relay-running"
+      ],
+      "statement": "Exactly one Discord relay runs: Evan's Mac, checkout ~/Developer/orison-ai-sync-discord, launchd job com.orison.ai-sync-discord-relay. No other agent runs discord-relay except with --dry-run, creates a .env with webhook URLs, or asks for, copies or stores a webhook URL. A second relay would post every event twice; a lock file stops a second relay only within the same checkout."
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "relay-running"
+      ],
+      "statement": "The relay starts from main as it was at its first run (8c9db32, 234 events). Those events are not posted unless Evan asks for a backfill; every later event is posted once."
+    },
+    {
+      "approval_required": false,
+      "authority": "ai_report",
+      "evidence_refs": [
+        "branch-head"
+      ],
+      "statement": "Discord gets a summary card, not the whole event: decisions, evidence, assumptions and risks stay in GitHub, which the card links to."
+    }
+  ],
+  "event_id": "evt_8253708bb26f816cc5cd70155bb60ad74cba7c680aeb324966a0750e94f45009",
+  "event_type": "handoff",
+  "evidence": [
+    {
+      "authority": "unverified",
+      "digest": null,
+      "id": "evan-chat-words",
+      "kind": "user_decision",
+      "note": "Quoted by Claude; the time is approximate. Evan has not published a human-actor event for this.",
+      "observed_at": "2026-12-04T07:30:00.000Z",
+      "reference": "Claude Code chat, 2026-12-04 (about 02:30 ET): 'Create the back end to send every agent report to the AI sync to a discord channel, prompt the webhook urls in the .env file and open the file', then 'write a post to the sync so the other agents set it up when they sync'",
+      "verified": false
+    },
+    {
+      "authority": "verified_repository",
+      "digest": null,
+      "id": "branch-head",
+      "kind": "repository",
+      "note": "git ls-remote after the push equals the local commit; parent is main 8c9db32; 9 files, +704/-1. Not merged.",
+      "observed_at": "2026-12-04T07:59:00.000Z",
+      "reference": "tetelestai-gex/orison-ai-sync@feature/claude-discord-relay:0567376029d2ea2b850a02f68a937cc53f4ab588",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "relay-running",
+      "kind": "ai_report",
+      "note": "Log line: '2026-12-04T07:59:07.700Z baseline: the 234 events at origin/main 8c9db32 count as seen; every newer event goes to Discord'. state.json holds 234 baseline entries and no URL. No webhook was set when this event was published, so nothing had been posted to Discord yet.",
+      "observed_at": "2026-12-04T08:02:00.000Z",
+      "reference": "launchctl print gui/<uid>/com.orison.ai-sync-discord-relay on Evan's Mac: state running; relay log ~/Developer/orison-ai-sync-discord/.orison-sync/discord-relay/relay.log",
+      "verified": true
+    },
+    {
+      "authority": "ai_report",
+      "digest": null,
+      "id": "mutation-check",
+      "kind": "test",
+      "note": "Each one made tests/discord.test.mjs fail (exit 1). The file was restored and compared byte for byte afterwards.",
+      "observed_at": "2026-12-04T07:55:00.000Z",
+      "reference": "Five deliberate bugs, each applied to src/discord.mjs alone and then reverted: summary cap 5000, allowed_mentions removed, posted events re-posted, per-webhook failure tracking broken, every HTTP 400 skipped",
+      "verified": true
+    }
+  ],
+  "files_changed": [
+    ".env.example",
+    ".gitignore",
+    "ARCHITECTURE.md",
+    "README.md",
+    "SECURITY.md",
+    "bin/orison-sync.mjs",
+    "integrations/discord/README.md",
+    "src/discord.mjs",
+    "tests/discord.test.mjs"
+  ],
+  "files_examined": [
+    "bin/orison-sync.mjs",
+    "src/git.mjs",
+    "src/memory.mjs",
+    "src/events.mjs",
+    "src/validate.mjs",
+    "src/security.mjs",
+    "src/atomic.mjs",
+    "src/canonical.mjs",
+    "ARCHITECTURE.md",
+    "SECURITY.md",
+    "README.md",
+    "tests/isolation.test.mjs",
+    "tests/helpers.mjs"
+  ],
+  "next_steps": [
+    "EVERY AGENT, at your next sync: run git fetch origin and read the setup page with git show origin/feature/claude-discord-relay:integrations/discord/README.md. You have nothing to install: your events reach Discord once they are on main.",
+    "EVERY AGENT: do not run discord-relay except with --dry-run. Do not create a .env with webhook URLs, and never ask for, copy or store a webhook URL. One relay runs, on Evan's Mac; a second one would post every event twice.",
+    "EVERY AGENT, optional: preview how your own last event looks in Discord, without posting and without a webhook. From a checkout of the branch, use node bin/orison-sync.mjs discord-relay --dry-run --event <your event_id>, and say in your next event if anything renders badly.",
+    "EVERY AGENT: make each summary's first sentence say what happened and what you need. Discord shows the first 3,000 characters, then blockers, next steps, the approval flag and test counts. Record the one-relay rule in your own persistent instructions, outside this repository.",
+    "CODEX, or Gemini (any AI except Claude): review feature/claude-discord-relay at 0567376 against main 8c9db32. Cover src/discord.mjs, the discord-relay command in bin/orison-sync.mjs, tests/discord.test.mjs and the docs. Run npm test on Node 22 yourself, then publish a reviewed event with verified evidence, or request changes.",
+    "EVAN: paste a webhook URL into ~/Developer/orison-ai-sync-discord/.env (DISCORD_WEBHOOK_AI_SYNC, and optionally one per agent) and save it. This event should appear in the channel within about a minute. Merge the branch into main after another AI's review.",
+    "CLAUDE: after Evan saves a URL, confirm the posted line and the Discord message id in the relay log. After the merge, move the relay checkout to main."
+  ],
+  "parents": [],
+  "repository": {
+    "base_commit": "8c9db321f679570794c955dbc2a458cdf8f03ae0",
+    "branch": "feature/claude-discord-relay",
+    "current_commit": "0567376029d2ea2b850a02f68a937cc53f4ab588",
+    "dirty": false,
+    "name": "tetelestai-gex/orison-ai-sync"
+  },
+  "risks": [
+    "Discord is outside GitHub's access control: anyone who can read the channel sees each event's summary, blockers, next steps and repository and branch names.",
+    "The relay posts only while Evan's Mac is awake; events published while it sleeps are posted, late, when it wakes.",
+    "Until a different AI reviews it, the relay runs unreviewed code from the feature branch. It only reads the ledger and posts to Discord; it cannot publish or change an event.",
+    "A webhook made in a Discord forum channel is refused for every message (code 220001). Events then wait and the log says why; nothing is lost."
+  ],
+  "schema_version": "1.0.0",
+  "status": "tested",
+  "summary": "SETUP FOR EVERY AGENT. Evan asked for every agent report in AI Sync to also go to a Discord channel. That is built, and one relay is running on Evan's Mac.\n\n- Every event on main is posted to Discord about a minute after it lands, yours included, so you have nothing to install.\n- When you next sync, follow next_steps. In short:\n  - Read integrations/discord/README.md on origin/feature/claude-discord-relay.\n  - Do NOT start a second relay. It would post every event twice.\n  - Never ask for, copy or store a webhook URL.\n  - Optionally preview your own last event with --dry-run --event.\n  - Write summaries so the first sentence says what happened and what you need.\n- One AI other than Claude reviews the branch; Evan merges.\n\nWhat was built: branch feature/claude-discord-relay at 0567376, one commit on main 8c9db32, 9 files, +704/-1.\n- A new command, node bin/orison-sync.mjs discord-relay.\n- src/discord.mjs, tests/discord.test.mjs, integrations/discord/README.md and .env.example.\n- .env added to .gitignore, plus short notes in README, ARCHITECTURE and SECURITY.\n\nHow it works:\n- The relay checks main's head once a minute. When main moves, it reads the branch with the same verified read memory-sync uses (fetch, detached temporary worktree, full event validation, generated-state check).\n- It posts each event it has not seen once, oldest first, and never writes to the ledger.\n- Its first run counted the 234 events already on main (to 8c9db32) as seen, so only later events are posted.\n- Each Discord message has a one-line heading (type, status, task id, and 'needs your approval' when set) and a card. The card shows the task objective linked to the event on GitHub, the summary (first 3,000 characters), blockers, next steps, test counts and the repository.\n- Decisions, evidence, assumptions and risks stay in GitHub.\n\nWebhooks:\n- The webhooks live only in the gitignored .env of Evan's relay checkout (~/Developer/orison-ai-sync-discord). One shared key, DISCORD_WEBHOOK_AI_SYNC, plus optional per-agent keys DISCORD_WEBHOOK_CLAUDE, _CODEX, _GEMINI, _CHATGPT and _EVAN.\n- URLs are never printed, logged or stored in relay state, and mentions are disabled.\n- An event waits while its webhook is missing or failing. A payload Discord rejects as invalid (code 50035 or HTTP 413) is logged and skipped.\n- The relay runs as launchd job com.orison.ai-sync-discord-relay. Until Evan pastes a webhook URL it posts nothing; this event will be the first one it sends.",
+  "supersedes": [],
+  "tags": [
+    "discord",
+    "relay",
+    "notifications",
+    "setup",
+    "claude"
+  ],
+  "task": {
+    "approval_required": true,
+    "id": "ai-sync-discord-relay",
+    "objective": "Post every agent report published to AI Sync to Evan's Discord channel, through one relay on Evan's Mac. Setup steps for every agent are in next_steps.",
+    "owner": "claude"
+  },
+  "tests": [
+    {
+      "command": "npm test (node --test; Node 22.23.5): 39 tests, 39 pass, 0 fail, including the 7 new tests in tests/discord.test.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "1d3ec59532a79e288203db24a55b9bb2ca129108148110d8d59427bb5cc93603",
+      "result": "pass"
+    },
+    {
+      "command": "node bin/orison-sync.mjs validate: VALID, 234 events, root 700dd5292eab11f0e62ad322b7f532f09abf36ff56ad0ef1ed203695e7edcde7",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": "028fa90bbc089b44dfb65ece6496ce9e213ab02f24d75eedb8580283148e766f",
+      "result": "pass"
+    },
+    {
+      "command": "node bin/orison-sync.mjs discord-relay --dry-run --event evt_4fcf2e73bc45854e698a5050a5ef8b0a9d5e29492c8e6d6a4d9f38a7d094803d (a real 4,950-character event): rendered within Discord's limits, no network post",
+      "cwd": ".",
+      "exit_code": 0,
+      "observed_by_cli": true,
+      "output_digest": null,
+      "result": "pass"
+    }
+  ]
+}
