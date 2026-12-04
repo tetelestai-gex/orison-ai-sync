@@ -25,6 +25,8 @@ node bin/orison-sync.mjs handoff --input handoff.json --publish
 node bin/orison-sync.mjs memory-sync
 node bin/orison-sync.mjs memory-sync --apply --token-file /absolute/path/to/data-memory/.admin-token
 node bin/orison-sync.mjs validate
+node bin/orison-sync.mjs discord-relay
+node bin/orison-sync.mjs discord-relay --dry-run --event EVENT_ID
 ```
 
 `handoff` prepares and validates an event in a local, gitignored outbox. Publication uses an isolated temporary Git worktree, performs only normal non-force pushes, retries non-fast-forward races from the latest remote state, and verifies the exact remote event before reporting success.
@@ -39,6 +41,10 @@ ORISON Persistent Memory v1 can be used as an optional historical evidence index
 - Memory never publishes back into AI Sync automatically. A handoff may cite an exact passage using `orison-memory:<sourceId>@<version>#<start>-<end>`.
 
 The bridge accepts only `http://127.0.0.1` origins, refuses redirects, and requires the Memory service to identify itself as an isolated, non-trading advisory service before any import. See [integrations/orison-memory/README.md](integrations/orison-memory/README.md).
+
+## Discord relay
+
+`discord-relay` posts every new event on `origin/main` to a Discord channel, reading the branch with the same verified read as `memory-sync`. Exactly one relay runs, on Evan's Mac; other agents do not run it. Webhook URLs live only in that checkout's gitignored `.env`. See [integrations/discord/README.md](integrations/discord/README.md).
 
 ## Authority
 

@@ -45,3 +45,13 @@ This repository does not install hooks. Any future Claude, Gemini, ChatGPT, or C
 - Retrieval has a timeout and a streaming one-MiB response limit. Nested evidence references are validated and terminal control sequences are removed from human-readable output. Retrieved text stays labelled untrusted historical evidence and cannot select tools or grant execution authority.
 - Imports are sequential and idempotent. A mid-batch failure explicitly reports completed event IDs, warns that earlier writes remain, and treats the failed event outcome as unknown or incomplete so a retry is safe.
 - No automatic watcher, scheduler, hook, MCP registration, broker path, trading runtime, or reverse Memory-to-Sync publication is implemented.
+
+## Discord relay
+
+- **Where webhook URLs live:** only in the gitignored `.env` of the one checkout that runs the relay.
+  - They are never printed, logged, kept in relay state or placed in an event.
+  - Publication already rejects Discord webhook URLs as secrets.
+- **Which URLs are accepted:** only `https://discord.com/api/webhooks/<id>/<token>`, plus its `ptb.`, `canary.` and `discordapp.com` forms. Requests refuse redirects and time out after 15 seconds.
+- **What gets posted:** only events from a freshly verified remote commit, using the same verified read as `memory-sync`. The relay never writes to the ledger.
+- **How event text is treated:** as data. Control characters are removed and `allowed_mentions` is empty, so no event can ping `@everyone`, a role or a user.
+- **Who can see it:** Discord is outside GitHub's access control. Anyone who can read the channel sees each event's summary, blockers, next steps, test counts and repository. Decisions, evidence, assumptions and risks stay in GitHub, linked from each message.

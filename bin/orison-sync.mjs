@@ -5,6 +5,7 @@ import { stdin, stdout, stderr, exit } from "node:process";
 import { parseArgs } from "node:util";
 import { basename, join } from "node:path";
 import { canonicalize, stableJson } from "../src/canonical.mjs";
+import { runDiscordRelay } from "../src/discord.mjs";
 import { pathExists, readJson } from "../src/atomic.mjs";
 import { prepareEvent, readOutboxEvent, validateEventSet, listOutbox } from "../src/events.mjs";
 import { buildState, renderCurrentState, writeState } from "../src/reduce.mjs";
@@ -22,6 +23,8 @@ Usage:
   orison-sync handoff --stdin [--publish]
   orison-sync publish --event EVENT_ID [--remote origin] [--branch main]
   orison-sync memory-sync [--remote origin] [--branch main] [--event EVENT_ID] [--apply --token-file FILE]
+  orison-sync discord-relay [--once] [--interval SECONDS] [--env FILE] [--remote origin] [--branch main]
+  orison-sync discord-relay --dry-run [--event EVENT_ID]
   orison-sync validate [--json]
   orison-sync doctor [--json]
 
@@ -181,6 +184,34 @@ async function memorySyncCommand(args) {
   print({ status: "applied", apply: true, source: source.provenance, event_count: results.length, results }, true);
 }
 
+async function discordRelayCommand(args) {
+  const options = commonOptions(args, {
+    once: { type: "boolean", default: false },
+    "dry-run": { type: "boolean", default: false },
+    event: { type: "string" },
+    interval: { type: "string", default: "60" },
+    env: { type: "string" },
+  });
+  if (options.event && !options["dry-run"]) throw new Error("--event only previews a message; add --dry-run");
+  const interval = Number(options.interval);
+  if (!Number.isFinite(interval) || interval < 15) throw new Error("--interval must be a number of seconds, at least 15");
+  const repoRoot = await repositoryRoot();
+  const stopOnSignal = () => process.exit(0);
+  process.once("SIGINT", stopOnSignal);
+  process.once("SIGTERM", stopOnSignal);
+  const result = await runDiscordRelay(repoRoot, {
+    remote: options.remote,
+    branch: options.branch,
+    envFile: options.env ?? join(repoRoot, ".env"),
+    once: options.once,
+    dryRun: options["dry-run"],
+    eventId: options.event ?? null,
+    intervalMs: interval * 1000,
+    log: (line) => stdout.write(`${new Date().toISOString()} ${line}\n`),
+  });
+  if (options["dry-run"]) print(result, true);
+}
+
 async function handoffCommand(args) {
   const options = commonOptions(args, {
     input: { type: "string" },
@@ -261,6 +292,7 @@ async function main() {
   if (command === "handoff") return handoffCommand(args);
   if (command === "publish") return publishCommand(args);
   if (command === "memory-sync") return memorySyncCommand(args);
+  if (command === "discord-relay") return discordRelayCommand(args);
   if (command === "validate") return validateCommand(args);
   if (command === "doctor") return doctorCommand(args);
   throw new Error(`Unknown command: ${command}\n\n${HELP}`);

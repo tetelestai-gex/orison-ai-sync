@@ -66,7 +66,7 @@ No network result is ever interpreted as fresh.
 
 ## Scope
 
-The repository contains no hosted service, database, watcher, scheduler, vector store, semantic model, or paid inference. The optional Memory bridge speaks only to an explicitly selected service on `127.0.0.1`; it adds no SQLite or native runtime dependency. A future MCP adapter may wrap the same read and publish operations, but it must not create a second protocol.
+The repository contains no hosted service, database, scheduler, vector store, semantic model, or paid inference. Its one watcher is the optional Discord relay (`discord-relay`). It reads verified events from the remote branch and posts summaries to Discord webhooks, and it never writes to the ledger. The optional Memory bridge speaks only to an explicitly selected service on `127.0.0.1`; it adds no SQLite or native runtime dependency. A future MCP adapter may wrap the same read and publish operations, but it must not create a second protocol.
 
 ## Persistent Memory boundary
 
